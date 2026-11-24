@@ -62,7 +62,7 @@ it:
 | steps as sections, `## 1. Install`, `## 2. Configure` | the steps side by side in a grid, as any repeated sections | a `___` between steps keeps them one under another |
 | `[65%]`, `[3/10]`, `[ ]`, `[x]` anywhere in a line | a slider or a checkbox | `\[65%]`, `\[ ]` |
 | three or more `- Key: 45%` items in one unit | a bar chart | `45\%` in every row |
-| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` - ` give two | a bar for the percentage, a ring for the `3/4` fraction | `60\%`, `3\/4` |
+| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` - ` give two | a bar for the percentage, a ring for the `3/4` fraction — usually what progress wants, so write it this way to show it | `60\%`, `3\/4`, only to keep the value as text |
 | a fraction alone on its line: `3/4` | a ratio bar | `3\/4` |
 | a list nested inside another | one flat list | a `###` or a bold line over each group's items |
 | YAML front matter (`---`, `title: …`, `---`) | two rules around a line of text | leave it out |
