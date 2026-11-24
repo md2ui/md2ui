@@ -30,7 +30,7 @@ from collections.abc import Callable
 from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE, divider_fell_back
 from md2ui.pipeline.grouper_code_blocks import extract_code_blocks
 from md2ui.pipeline.grouper_escapes import DEFERRED_ESCAPES, EARLY_ESCAPES
-from md2ui.pipeline.grouper_inline_marks import INLINE_SPACERS
+from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS
 from md2ui import check_charts, check_choices, check_feeds, check_placeholders, session
 from md2ui.meanings import Contract, undeclared
 from md2ui.pipeline.render_hints import (
@@ -109,10 +109,10 @@ def _node_text(node: dict) -> str:
         return content
     pieces = [_node_text(child) for child in node.get("children", [])]
     pieces = [piece for piece in pieces if piece]
-    # A gap can hold several separators (`A | +++ B`); an inline spacer is
-    # recorded as a one-character mark and read back as the `+++` it was.
+    # A gap can hold several separators (`A | +++ B`); an inline spacer
+    # or a ` || ` is recorded as a one-character mark and read back as written.
     separators = [
-        " ".join(INLINE_SPACERS.get(ch, ch) for ch in str(gap))
+        " ".join(INLINE_MARKS.get(ch, ch) for ch in str(gap))
         for gap in node.get("separator_chars", [])
     ]
     if len(separators) == len(pieces) - 1:

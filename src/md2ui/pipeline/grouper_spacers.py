@@ -19,6 +19,10 @@ kept as it is, which is still a correct document with its spacers in place.
 The one spacer both groupings keep is one that is ALL of a ``:::`` cell at an
 edge of its row: that spacer is the row's structure, and the row build turns it
 into space at the row's edge before any other decision reads the row.
+
+The ` || ` rule cut rides the same two text passes (``mark_inline_spacers``,
+``restore_inline_spacer_text``): it is one character to the scans too, though a
+cut and not space, so it is grouped like ` | ` and never inserted afterwards.
 """
 
 import re
@@ -26,7 +30,11 @@ import re
 from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_block_splits import SPACER_RE, _break_node_type
 from md2ui.pipeline.grouper_content_edits import edit_content, regex_edits
-from md2ui.pipeline.grouper_inline_marks import INLINE_SPACERS
+from md2ui.pipeline.grouper_inline_marks import (
+    INLINE_MARKS,
+    INLINE_RULE,
+    INLINE_SPACERS,
+)
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 _FENCE_PREFIXES = ("```", "~~~")
@@ -36,29 +44,36 @@ _FENCE_PREFIXES = ("```", "~~~")
 _INLINE_TOKEN_RE = re.compile(r"(?<![^ \t])\+{3,5}(?![^ \t])")
 _BY_SPELLING = {spelling: ch for ch, spelling in INLINE_SPACERS.items()}
 _EDGE = "".join(INLINE_SPACERS)
-_MARK_RE = re.compile(f"[{_EDGE}]")
+_MARK_RE = re.compile(f"[{''.join(INLINE_MARKS)}]")
+# A ` || ` rule cut (``INLINE_RULE``): spaced on both sides, so one at an edge of
+# its line stays text, and an escaped `\||` or `|\|` never qualifies.
+_RULE_TOKEN_RE = re.compile(r"(?<=[ \t])\|\|(?=[ \t])")
 
 
 def mark_inline_spacers(text: str) -> str:
-    """*text* with each spacer inside a line swapped for its one-character mark.
+    """*text* with each spacer inside a line swapped for its one-character mark,
+    and each ` || ` for ``INLINE_RULE``.
 
     A line that is nothing but a spacer is the vertical one and is left for the
-    block split. Runs after code blocks are taken out, so code keeps its `+`.
+    block split. A line that opens with `|` is a table row, where `||` is an
+    empty cell. Runs after code blocks are taken out, so code keeps its `+`.
     """
-    if "+++" not in text:
+    if "+++" not in text and "||" not in text:
         return text
     out = []
     for line in text.split("\n"):
         if "+++" in line and not SPACER_RE.match(line):
             line = _INLINE_TOKEN_RE.sub(lambda m: _BY_SPELLING[m.group(0)], line)
+        if "||" in line and not line.lstrip().startswith("|"):
+            line = _RULE_TOKEN_RE.sub(INLINE_RULE, line)
         out.append(line)
     return "\n".join(out)
 
 
 def restore_inline_spacers(text: str) -> str:
     """*text* with any mark the separator scans did not consume spelled again —
-    one inside inline code, say, is the author's `+++` and is drawn as such."""
-    for ch, spelling in INLINE_SPACERS.items():
+    one inside inline code, say, is the author's `+++` or `||`, drawn as such."""
+    for ch, spelling in INLINE_MARKS.items():
         text = text.replace(ch, spelling)
     return text
 
@@ -79,9 +94,9 @@ def restore_inline_spacer_text(root: MarkdownGroupNode) -> None:
             carry_edge_spacers(node, node.children[0])
             node.spacer_lead = node.spacer_trail = None
             node.spacer_beside = False
-        if any(ch in node.content for ch in INLINE_SPACERS):
-            edit_content(node, regex_edits(_MARK_RE, INLINE_SPACERS, node.content))
-        if node.link_label and any(ch in node.link_label for ch in INLINE_SPACERS):
+        if any(ch in node.content for ch in INLINE_MARKS):
+            edit_content(node, regex_edits(_MARK_RE, INLINE_MARKS, node.content))
+        if node.link_label and any(ch in node.link_label for ch in INLINE_MARKS):
             node.link_label = restore_inline_spacers(node.link_label)
         stack.extend(node.children)
     for row in rows:

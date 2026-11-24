@@ -40,7 +40,7 @@ from md2ui.utils.image_params import (
 )
 from md2ui.pipeline.generator_column_cuts import WIDE_BREAKPOINT, row_groups, stack_of
 from md2ui.pipeline.generator_column_cuts import group_gaps
-from md2ui.pipeline.grouper_inline_marks import INLINE_SPACERS
+from md2ui.pipeline.grouper_inline_marks import INLINE_RULE, INLINE_SPACERS
 from md2ui.pipeline.generator_spacers import spacer_cell
 from md2ui.pipeline.value_format import with_unit
 from md2ui.pipeline.generator_units import (
@@ -3161,16 +3161,13 @@ class LayoutGenerator:
         def cell(ch: str, i: int) -> MarkdownGroupNode | None:
             if seps is None or rule is None:
                 return None
-            if ch == "|":
-                # `Draw` wins over `Bar` — "Bar: hide" + "Draw: yes" is the
-                # useful pairing: no pipe character, just the line.
-                if rule.draw:
-                    kind = "rule"
-                elif seps.bar:
-                    kind = "glyph"
-                else:
-                    return None
-            elif not seps.dash:
+            if ch == INLINE_RULE or (ch == "|" and rule.draw):
+                # ` || ` asks for a line HERE, whatever `Draw` says; `Draw: yes`
+                # draws one at every ` | ` too, and wins over `Bar`.
+                kind = "rule"
+            elif ch == "|" and seps.bar:
+                kind = "glyph"
+            elif ch == "|" or not seps.dash:
                 return None
             else:
                 kind = "glyph"

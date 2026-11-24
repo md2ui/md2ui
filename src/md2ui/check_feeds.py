@@ -52,7 +52,7 @@ from md2ui.wire_bars import bar_keys
 Issue = tuple[str, str, str, int | None]
 
 # A spaced mark that divides a line: the grouper's separators and its spring.
-_DIVIDER_RE = re.compile(r" (?:\||-|:|\.\.\.|\+{3,5}) ")
+_DIVIDER_RE = re.compile(r" (?:\|\|?|-|:|\.\.\.|\+{3,5}) ")
 _DESTINATION_RE = re.compile(rf"\]\(({LINK_DESTINATION})\)$")
 
 

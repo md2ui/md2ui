@@ -175,7 +175,7 @@ class MarkdownGrouper:
         text, self._code_specs = extract_code_blocks(self.text)
         text = self.HTML_COMMENT_RE.sub("", text)
         text = self.ZERO_WIDTH_RE.sub("", text)
-        # A spacer inside a line becomes one separator character (ADR-203).
+        # A spacer (ADR-203) or ` || ` inside a line becomes one separator character.
         # After code is taken out, before card bodies are, so an alt slot's
         # lines are marked like any others.
         text = mark_inline_spacers(text)

@@ -185,6 +185,72 @@ def test_each_gap_takes_its_own_kind():
     print("  ✓  a mixed line draws each gap by its own character's flag")
 
 
+# ---------------------------------------------------------------------------
+# ` || ` — a cut that asks for a line HERE, whatever the theme's `Draw` says
+# ---------------------------------------------------------------------------
+
+
+def _texts(src: str) -> list[str]:
+    """The text of every leaf *src* groups into, in document order."""
+    out: list[str] = []
+
+    def walk(n):
+        if n.children:
+            for c in n.children:
+                walk(c)
+        else:
+            out.append(n.content)
+
+    walk(_processed_with_criteria(src))
+    return out
+
+
+def test_double_bar_cuts_the_line():
+    # It cuts like ` | `, but records its own gap, so the generator can tell it
+    # from a plain cut.
+    assert _texts("Add to Cart || Wishlist") == ["Add to Cart", "Wishlist"]
+    gaps = _chars("Add to Cart || Wishlist")
+    assert len(gaps) == 1 and gaps[0] not in ("|", "-"), gaps
+    print("  ✓  ` || ` cuts the line and records a gap of its own")
+
+
+def test_double_bar_draws_a_rule_whatever_draw_says():
+    for draw in (False, True):
+        cells = _seps(_layout("Add to Cart || Wishlist", _theme(draw=draw)))
+        assert [c["kind"] for c in cells] == ["rule"], (draw, cells)
+    print("  ✓  ` || ` draws its line with `Draw: no` and with `Draw: yes`")
+
+
+def test_mixed_line_draws_only_at_the_double_bar():
+    src = "Mon | Tue || Wed | Thu"
+    assert _texts(src) == ["Mon", "Tue", "Wed", "Thu"]
+    assert [c["kind"] for c in _seps(_layout(src, _theme()))] == ["rule"]
+    # `Draw: yes` makes every plain ` | ` draw too.
+    assert [c["kind"] for c in _seps(_layout(src, _theme(draw=True)))] == ["rule"] * 3
+    print("  ✓  'Mon | Tue || Wed | Thu' draws one line, between Tue and Wed")
+
+
+def test_double_bar_at_an_edge_is_text():
+    for src in ("|| Wishlist", "Add to Cart ||", "- || Wishlist"):
+        assert len(_texts(src)) == 1 and "||" in _texts(src)[0], src
+        assert _seps(_layout(src, _theme())) == [], src
+    print("  ✓  ` || ` at the start or end of a line stays text")
+
+
+def test_escaped_double_bar_is_text():
+    for src in ("A \\|\\| B", "A \\|| B", "A |\\| B"):
+        assert _texts(src) == ["A || B"], (src, _texts(src))
+        assert _seps(_layout(src, _theme(draw=True))) == [], src
+    print("  ✓  an escaped pipe keeps ` || ` literal")
+
+
+def test_double_bar_in_a_table_row_is_an_empty_cell():
+    src = "| a | b | c |\n|---|---|---|\n| x || z |\n"
+    assert _texts(src) == ["a", "b", "c", "x", "", "z"], _texts(src)
+    assert _seps(_layout(src, _theme())) == []
+    print("  ✓  `| x || z |` is a table row with an empty cell")
+
+
 def test_layout_is_untouched_when_nothing_is_drawn():
     # The feature must be invisible at its defaults: same tree, same ratios.
     src = "A - B - C"
@@ -313,6 +379,12 @@ TESTS = [
     test_dash_and_bar_flags,
     test_vertical_rule_wins_over_a_hidden_bar,
     test_each_gap_takes_its_own_kind,
+    test_double_bar_cuts_the_line,
+    test_double_bar_draws_a_rule_whatever_draw_says,
+    test_mixed_line_draws_only_at_the_double_bar,
+    test_double_bar_at_an_edge_is_text,
+    test_escaped_double_bar_is_text,
+    test_double_bar_in_a_table_row_is_an_empty_cell,
     test_layout_is_untouched_when_nothing_is_drawn,
 ]
 

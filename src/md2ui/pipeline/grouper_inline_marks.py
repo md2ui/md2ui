@@ -52,10 +52,18 @@ _LINE_SEPARATORS = frozenset("|-")
 # private characters first — and swaps back any the scans left in the text.
 INLINE_SPACERS = {"\ue140": "+++", "\ue141": "++++", "\ue142": "+++++"}
 
+# ` || ` inside a line: a cut like ` | ` that always draws a vertical line in its
+# gap, whatever `## Vertical Rule` `Draw` says. Two characters to the scans, so
+# ``grouper_spacers`` swaps it for this one the same way.
+INLINE_RULE = "\ue143"
+
+# Every private mark a line can hold, with the spelling the author wrote.
+INLINE_MARKS = {**INLINE_SPACERS, INLINE_RULE: "||"}
+
 
 # All Pass-2 separators (space required on both sides). The dots `•` `·` `∙` `‧`
 # are text, not separators (ADR-205).
-_PASS2_SEPARATORS = _LINE_SEPARATORS | frozenset(INLINE_SPACERS)
+_PASS2_SEPARATORS = _LINE_SEPARATORS | frozenset(INLINE_MARKS)
 
 
 # Markers longest-first, so ``***`` is never read as ``*`` + ``**``.

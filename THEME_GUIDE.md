@@ -2114,6 +2114,12 @@ pairing is defined:
 
 `Bar: hide` + `Draw: yes` is the useful combination: no pipe, just the line.
 
+A spaced ` || ` cuts the line like ` | ` and **always** draws a line in its gap,
+whatever `Draw` says: it is the author asking for a line at that spot, and this
+section only styles it. `Draw` decides only whether a plain ` | ` draws one too.
+A ` || ` at the start or end of a line, or written with an escaped pipe (`\|\|`),
+is text; in a table row `||` is an empty cell.
+
 ### `## Emoji styles`
 
 The section name is `## Emoji styles`. `## Emojis` is not an alias — like any
