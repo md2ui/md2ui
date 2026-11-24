@@ -120,6 +120,8 @@ CONTENT_WIDTH_MAX = 1280.0
 class TextStyle:
     font_name: str = "Arial"
     font_size: float = 13.0
+    # `Font size narrow`: the size on a page under 768px (theme_narrow).
+    font_size_narrow: float | None = None
     font_weight: str = ""  # "" = regular; reserved for future "bold" / "light" use
     color: int = dataclasses.field(default_factory=lambda: _TEXT_COLOR)
     # Every color key in THEME.md takes either one value or a bullet list; the
@@ -159,6 +161,8 @@ class TextStylePatch:
             result.font_name = self.style.font_name
         if "font_size" in self.declared:
             result.font_size = self.style.font_size
+        if "font_size_narrow" in self.declared:
+            result.font_size_narrow = self.style.font_size_narrow
         if "font_weight" in self.declared:
             result.font_weight = self.style.font_weight
         if "color" in self.declared:
@@ -181,6 +185,9 @@ class PaddingBox:
     left: float = 0.0
     right: float = 0.0
     bottom: float = 0.0
+    # The `Padding narrow` twins declared, by side ("all" for all four), applied on a
+    # page under 768px (theme_narrow); not compared, so a twin never changes equality.
+    narrow: dict[str, float] = dataclasses.field(default_factory=dict, compare=False)
 
     @property
     def x(self) -> float:

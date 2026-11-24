@@ -301,11 +301,28 @@ def _try_point(val: str, default: tuple[float, float]) -> tuple[float, float]:
         return default
 
 
+_PADDING_SIDES = {
+    "padding": "all",
+    "padding top": "top",
+    "padding left": "left",
+    "padding right": "right",
+    "padding bottom": "bottom",
+}
+# Every key a `narrow` twin replaces; `md2ui check --theme` flags a twin on any other.
+NARROW_TWIN_KEYS = ("font size", *_PADDING_SIDES)
+
+
 def _apply_padding(box: "PaddingBox", key: str, val: str) -> bool:
     """Apply a padding key to a PaddingBox in place. Returns True if it matched.
 
     ``padding`` sets all four sides; ``padding top|left|right|bottom`` sets one.
+    Each takes a ``narrow`` twin, kept on the box for a page under 768px
+    (``theme_narrow``).
     """
+    if key.endswith(" narrow") and key[: -len(" narrow")] in _PADDING_SIDES:
+        side = _PADDING_SIDES[key[: -len(" narrow")]]
+        box.narrow[side] = _try_float(val, box.narrow.get(side, 0.0))
+        return True
     if key == "padding":
         v = _try_float(val, 0.0)
         box.top = box.left = box.right = box.bottom = v
@@ -1222,9 +1239,11 @@ def tier_style(name: str, theme: "Theme") -> TextStyle:
 
 def _default_tier_style(name: str, theme: "Theme") -> TextStyle:
     scale, weight, color = _TIER_DEFAULTS[name]
+    narrow = theme.text.font_size_narrow
     return TextStyle(
         font_name=theme.text.font_name,
         font_size=theme.text.font_size * scale,
+        font_size_narrow=None if narrow is None else narrow * scale,
         font_weight=weight,
         color=color if color is not None else theme.text.color,
     )
@@ -1274,6 +1293,8 @@ def _set_text_style_field(
             ts.font_name = val
     elif key == "font size":
         ts.font_size = _try_float(val, ts.font_size)
+    elif key == "font size narrow":
+        ts.font_size_narrow = _try_float(val, ts.font_size_narrow or ts.font_size)
     elif key == "font weight":
         if val:
             ts.font_weight = val
@@ -1301,6 +1322,7 @@ _LOCAL_TEXT_ROLES = frozenset({"text", "muted", "lead", "display", "key", "value
 _TEXT_PATCH_PROPERTIES = {
     "font name": "font_name",
     "font size": "font_size",
+    "font size narrow": "font_size_narrow",
     "font weight": "font_weight",
     "font color": "color",
     "font colors": "color",
@@ -2538,6 +2560,8 @@ def parse_theme(path: Path) -> Theme:
     # just a colour still gets the tier's proportional size.
     for _t_name, _t_fields in _tier_bullets.items():
         _t_style = _default_tier_style(_t_name, theme)
+        if "font size" in _t_fields:  # its own size: the body's narrow one is not its
+            _t_style.font_size_narrow = None
         for _t_key, _t_val in _t_fields.items():
             _set_text_style_field(_t_style, _t_key, _t_val)
         setattr(theme, _t_name, _t_style)

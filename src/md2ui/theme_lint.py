@@ -46,7 +46,8 @@ from md2ui.meanings import Contract, Row
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.layout_render import load_background_images
 from md2ui.pipeline.render_text import bare_glyph
-from md2ui.pipeline.theme import SHADOW_MAX_PER_KIND, Theme
+from md2ui.pipeline.theme import NARROW_TWIN_KEYS, SHADOW_MAX_PER_KIND, Theme
+from md2ui.pipeline.theme_narrow import band_theme
 from md2ui.utils.font_loader import (
     family_name,
     load_custom_fonts,
@@ -144,6 +145,7 @@ def _lint(theme_path: Path) -> Lint:
         theme_path.read_text(encoding="utf-8")
     )
     messages += dropped_shadows(theme_path.read_text(encoding="utf-8"))
+    messages += untwinned_keys(theme_path.read_text(encoding="utf-8"))
     if contract is not None:
         theme = session.load_theme(theme_path)
         drawn = _Drawn(theme, kit)
@@ -235,7 +237,7 @@ class _Drawn:
     without the root padding): for a lone element, the element's own box."""
 
     def __init__(self, theme: Theme, kit: session.GroupingKit) -> None:
-        self.theme, self.kit = theme, kit
+        self.theme, self.kit = band_theme(theme, WIDTH), kit
         self.fonts = session.load_fonts(theme)
         # Never a download: the lint runs before a server answers its client,
         # and a background that does not answer would hold the connection. A
@@ -404,6 +406,22 @@ _CODE_BLOCK = "Text Styles → Code Block"
 
 
 _SHADOW_KEY = re.compile(r"(outer|inner)?\s*shadows?\s*:", re.IGNORECASE)
+
+
+def untwinned_keys(text: str) -> list[str]:
+    """Each ``narrow`` twin on a key that has none, which the parser ignores. Only
+    ``Font size`` and the ``Padding`` keys take one (``theme_narrow``)."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)  # as parse_theme does
+    found: list[str] = []
+    for raw in text.splitlines():
+        key, colon, _ = raw.strip().removeprefix("- ").partition(":")
+        base = key.strip().lower().removesuffix(" narrow")
+        if colon and base != key.strip().lower() and base not in NARROW_TWIN_KEYS:
+            found.append(
+                f"`{key.strip()}` is ignored: only `Font size` and the `Padding` "
+                "keys take a `narrow` twin."
+            )
+    return found
 
 
 def dropped_shadows(text: str) -> list[str]:

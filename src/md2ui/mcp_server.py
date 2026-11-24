@@ -70,6 +70,7 @@ from md2ui.pipeline.layout_render import load_background_images
 from md2ui.pipeline.render_actions import action_targets
 from md2ui.pipeline.render_glyph_faces import missing_glyphs
 from md2ui.pipeline.render_settings import VIEW
+from md2ui.pipeline.theme_narrow import band_theme
 from md2ui.utils.fetch_policy import POLICY
 from md2ui.utils.image_cache import ImageCache
 from md2ui.utils.png import encode_png
@@ -224,8 +225,9 @@ class _Shell:
             self._kit = session.load_grouping_kit()
         return self._kit
 
-    def look(self) -> tuple:
-        """``(theme, fonts, background_images)``, loaded once per process."""
+    def look(self, page_width: float) -> tuple:
+        """``(theme, fonts, background_images)``, loaded once per process; the theme
+        with its narrow twins for a page under 768px (``theme_narrow``)."""
         if self._look is None:
             if self.fetch:  # a theme image fails only where it was fetched
                 session.load_placeholders()
@@ -235,7 +237,8 @@ class _Shell:
                 session.load_fonts(theme),
                 load_background_images(theme),
             )
-        return self._look
+        theme, fonts, backgrounds = self._look
+        return band_theme(theme, page_width), fonts, backgrounds
 
 
 def _markdown(markdown: str) -> str:
@@ -399,7 +402,7 @@ def build_server(
         and which text each box holds. The first line is the page size."""
 
         def work() -> str:
-            theme, fonts, _bg = shell.look()
+            theme, fonts, _bg = shell.look(_width(width))
             ast = session.group_shared(_page(markdown), shell.kit())
             if ast is None:
                 return "(nothing to lay out)"
@@ -437,7 +440,7 @@ def build_server(
         markdown: str, width: int = 767, picture_width: int = 480, scale: float = 1.0
     ) -> Image | list[Image | str]:
         def work() -> Image | list[Image | str]:
-            theme, fonts, bg = shell.look()
+            theme, fonts, bg = shell.look(_width(width))
             ast = session.group_shared(_page(markdown), shell.kit())
             if ast is None:
                 raise ToolError("the markdown groups to nothing; run `check`")

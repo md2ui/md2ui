@@ -219,7 +219,8 @@ Every level except `### Elements` may contain `#### Text`, `#### Muted`,
 `#### Lead`, `#### Display`, `#### Key`, and `#### Value`.
 These are partial overrides: a role changes only when its block is present, and
 only the listed properties change. Supported bullets are `Font name`, `Font size`,
-`Font weight`, `Font color`, `Marker text color`, and `Marker background color`.
+`Font size narrow` (*Narrow twins*, below), `Font weight`, `Font color`, `Marker text
+color`, and `Marker background color`.
 
 ```md
 ## Styling & Spacing
@@ -302,6 +303,34 @@ Default: `0` on every level. (Links and inline code also take per-side `Padding`
 > **Tip:** to visualize padding, render with `--debug-padding` (or press **P** in the
 > interactive viewer). Section/card/root padding rings are green→blue→purple; link and
 > inline-code padding rings are shown in a distinct orange.
+
+### Narrow twins: sizes for phones
+
+A theme sized for a desktop page carries its sizes to a phone, where a large headline and
+generous padding can make the page wider than the screen. `Font size` and the `Padding` keys
+each take a **`narrow` twin** that replaces the value on a narrow page:
+
+```md
+### Root
+Padding: 48
+Padding narrow: 16           all four sides; Padding left narrow: 12 sets one
+
+## Text Styles
+
+Display
+- Font size: 48
+- Font size narrow: 36
+```
+
+A page is narrow when its width is **under 768px**, the breakpoint the image `_wide` twins
+and `Layout: Auto` already use. The **page** decides, not the box a text sits in: on one
+page every card switches together. The width is measured inside the page padding written
+for wide pages (`Padding` on `### Root`), so a `Padding narrow` on the root never moves the
+breakpoint. A twin works wherever its base key does: every text style, and every padding
+(levels, fixed styles, links, inline code). A side twin wins over `Padding narrow`, as a side
+key wins over `Padding`. Unset, a value is the same at every width, so a theme draws exactly
+as before until it adds a twin. `md2ui check --theme` flags a `narrow` twin on any other key,
+which is ignored.
 
 ### Spacing (gaps between adjacent items)
 
@@ -1228,6 +1257,7 @@ Base typography per role. The seven body roles can be overridden at structural
 levels under `## Styling & Spacing` (§3); this section supplies their global
 defaults and owns specialized typography. Subsections: `Heading1`…`Heading6`, `Text`,
 `Muted`, `Lead`, `Display`, `Key`, `Value`, `Labels`, `Links`. Each takes a bullet list.
+`Font size` takes a `Font size narrow` twin for pages under 768px (§3, *Narrow twins*).
 (`Text Overline` and `Heading{N} Overline` are not keys (ADR-205); a theme
 that still has them loads, and they style nothing.)
 

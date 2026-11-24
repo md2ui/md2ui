@@ -41,6 +41,8 @@ from md2ui.app_native_field import attach as attach_native_field
 from md2ui.app_prompt import PromptBar
 from md2ui.app_surface import fitted, follow_backing
 from md2ui.pipeline.layout_generator import LayoutGenerator
+from md2ui.pipeline.theme_narrow import band_theme
+from md2ui.pipeline.theme_model import Theme
 from md2ui.pipeline.layout_render import (
     HINT_H,
     PADDING,
@@ -326,8 +328,11 @@ def main() -> None:
 
     # Boot layout at the asked width (or a 1024 estimate) — it only sizes the
     # window; the first real layout follows once the window exists.
+    # The theme the scene is laid out and drawn with: the narrow twins on a page under
+    # 768px (theme_narrow), replaced with the scene. Loading and the title keep `theme`.
+    shown = band_theme(theme, float(args.width or 1024))
     scene = session.build_scene(
-        _gen, ast_root, node_index, theme, fonts, float(args.width or 1024)
+        _gen, ast_root, node_index, shown, fonts, float(args.width or 1024)
     )
     # Once at startup; the resize/reload rebuilds below would only repeat it.
     session.report_url_params(_gen)
@@ -405,25 +410,26 @@ def main() -> None:
     def clamp_scroll() -> None:
         cur_win_w, cur_win_h = glfw.get_window_size(window)
         _, _, _, vp_h = _viewport_metrics(cur_win_w, cur_win_h)
-        pad = theme.root.padding
-        la_w = _layout_width(cur_win_w, cur_win_h, theme)
+        pad = shown.root.padding
+        la_w = _layout_width(cur_win_w, cur_win_h, shown)
         # Y document grows by top+bottom padding; viewport is la_w × vp_h.
         scroll.clamp(scene.width, scene.height + pad.y, la_w, vp_h)
 
+    def banded(win_w: int, win_h: int) -> tuple[Theme, float]:
+        """The theme for the window's page and the width it lays out: the band is
+        read inside the page padding written for wide pages, so a `Padding narrow`
+        on the root never moves the breakpoint it depends on."""
+        band = band_theme(theme, _layout_width(win_w, win_h, theme))
+        return band, _layout_width(win_w, win_h, band)
+
     def regenerate_layout() -> None:
-        nonlocal scene, title, block_offsets
+        nonlocal scene, shown, title, block_offsets
         cur_win_w, cur_win_h = glfw.get_window_size(window)
         # The document's own minimum is memoised by session.effective_width on
         # the IDENTITY of (root, theme, fonts), so reload / reload_theme / drop
         # re-measure by handing over new objects — nothing here invalidates it.
-        scene = session.build_scene(
-            _gen,
-            ast_root,
-            node_index,
-            theme,
-            fonts,
-            _layout_width(cur_win_w, cur_win_h, theme),
-        )
+        shown, la_w = banded(cur_win_w, cur_win_h)
+        scene = session.build_scene(_gen, ast_root, node_index, shown, fonts, la_w)
         block_offsets = clamp_offsets(block_offsets, scene.scrollables)
         title = _title()
 
@@ -431,8 +437,11 @@ def main() -> None:
         """True when the window's width would build the scene already shown —
         so a height-only resize, or one above ``Max width``, rebuilds nothing."""
         cur_win_w, cur_win_h = glfw.get_window_size(window)
-        asked = _layout_width(cur_win_w, cur_win_h, theme)
-        return session.effective_width(ast_root, theme, fonts, asked) == scene.width
+        band, asked = banded(cur_win_w, cur_win_h)
+        return (
+            band is shown
+            and session.effective_width(ast_root, band, fonts, asked) == scene.width
+        )
 
     def reload() -> None:
         """Regroup the document from disk (watcher / R / drop).
@@ -501,7 +510,7 @@ def main() -> None:
                 scene.height,
                 fonts,
                 image_cache,
-                theme,
+                shown,
                 scene.layout,
                 background_images,
                 image_generation,
@@ -513,7 +522,7 @@ def main() -> None:
             win_w,
             win_h,
             scroll_state,
-            theme,
+            shown,
             dpr,
             background_images,
             overlay=lambda c: paint_scrolled(
@@ -523,7 +532,7 @@ def main() -> None:
                 hovered_block,
                 node_index,
                 fonts,
-                theme,
+                shown,
                 background_images,
             ),
         )
@@ -573,7 +582,7 @@ def main() -> None:
         cur_fb_w, _cur_fb_h = glfw.get_framebuffer_size(window)
         dpr = cur_fb_w / cur_win_w if cur_win_w > 0 else 1.0
         # Full content extent = layout + root padding (both axes), like headless.
-        pad = theme.root.padding
+        pad = shown.root.padding
         win_w_l = int(math.ceil(scene.width + pad.x))
         win_h_l = int(math.ceil(scene.height + pad.y))
         shot = skia.Surface.MakeRenderTarget(
@@ -796,7 +805,7 @@ def main() -> None:
     def content_point(mx: float, my: float) -> tuple[float, float] | None:
         cur_win_w, cur_win_h = glfw.get_window_size(window)
         return window_to_content(
-            mx, my, cur_win_w, cur_win_h, scene.width, theme, scroll
+            mx, my, cur_win_w, cur_win_h, scene.width, shown, scroll
         )
 
     def action_at(mx: float, my: float) -> Action | None:
@@ -817,7 +826,7 @@ def main() -> None:
         if point is not None:
             value = slider_value_in_rect(
                 (region.x, region.y, region.width, region.height),
-                theme,
+                shown,
                 *point,
                 region.action.value_decimals,
                 region.action.value_max or 100.0,
@@ -835,7 +844,7 @@ def main() -> None:
             if y is None:
                 print(f"[anchor] no heading {action.href}")
                 return
-            scroll.y = y + theme.root.padding.top
+            scroll.y = y + shown.root.padding.top
             clamp_scroll()
             render()
         elif action.kind == "copy":

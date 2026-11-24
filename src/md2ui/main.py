@@ -33,6 +33,7 @@ from md2ui import session, theme_lint
 from md2ui.check import check_markdown
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.layout_render import load_background_images
+from md2ui.pipeline.theme_narrow import band_theme
 from md2ui.pipeline.render_settings import VIEW
 from md2ui.utils.image_cache import ImageCache
 
@@ -120,6 +121,7 @@ def _layout_or_render(md: Path, args: argparse.Namespace) -> int:
     if theme_path:
         print(f"[theme] {theme_path}")
     fonts = session.load_fonts(theme)
+    theme = band_theme(theme, args.width)  # a page under 768px takes its narrow twins
     ast = session.group_markdown(
         md.read_text(encoding="utf-8"), session.load_grouping_kit()
     )

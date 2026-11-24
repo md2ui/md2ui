@@ -110,7 +110,10 @@ src/md2ui/pipeline/grouper_annotate.py = 575
 # a choice run's look (ADR-405; one parser per THEME.md key).
 # 2026-11-16, owner-approved: to 2642 -- a theme that styles links takes them over
 # at the `## Links` header (the grey no-theme buttons).
-src/md2ui/pipeline/theme.py = 2642
+# 2026-11-24, owner-approved (ADR-503, narrow twins): +24 to 2666 -- `Font size narrow` and the
+# `Padding … narrow` keys where their base keys are parsed, NARROW_TWIN_KEYS, and the
+# derived display tiers following the body's narrow size.
+src/md2ui/pipeline/theme.py = 2666
 # theme_model.py is the schema: the theme dataclasses and the functions that merge
 # a variant's overrides onto Primary's values. OWNER-accepted: the admission rule is
 # one sentence ("is it a field of a theme?"), growth is one field per THEME.md key,
@@ -127,14 +130,18 @@ src/md2ui/pipeline/theme.py = 2642
 # 2026-11-16, owner-approved: to 1697 -- the built-in grayscale palette, the grey
 # default buttons and `LinksTheme.take_over` (no theme draws in greys; one concept,
 # the defaults a theme starts from).
-src/md2ui/pipeline/theme_model.py = 1697
+# 2026-11-24, owner-approved (ADR-503, narrow twins): +7 to 1704 -- the twin fields on TextStyle
+# and PaddingBox, and the level patch carrying `Font size narrow`.
+src/md2ui/pipeline/theme_model.py = 1704
 
 # theme_lint.py is the theme's lint against its contract and the parser: one check per
 # way a theme says one thing and draws another. 2026-11-10: `dropped_shadows` (a layer
 # past the per-kind cap) takes it 19 past the default; each check is read alone.
 # 2026-11-10: +1, `encoding="utf-8"` on its text reads/writes, wrapped by the formatter.
 # 2026-11-18: +1, the import of font_loader.family_name, the one family-name rule.
-src/md2ui/theme_lint.py = 521
+# 2026-11-24, owner-approved (ADR-503, narrow twins): +18 to 539 -- untwinned_keys, the check
+# that flags a `narrow` twin on a key that has none.
+src/md2ui/theme_lint.py = 539
 
 # render_backgrounds.py owns which layered backgrounds exist and how they resolve:
 # image sources per element, list-card baking, fixed-style and photo-card surfaces.
@@ -250,7 +257,9 @@ src/md2ui/pipeline/grouper_separate.py = 462
 # rewriting it. Only this module holds the GL context and the window's input
 # (ADR-600); its components live in app_*.py and wire_client.py.
 # 2026-11-10: +4, `encoding="utf-8"` on its text reads/writes, wrapped by the formatter.
-src/md2ui/app.py = 1053
+# 2026-11-24, owner-approved (ADR-503, narrow twins): +5 to 1058 -- the window keeps the theme its
+# scene is laid out and drawn with, picked per page width.
+src/md2ui/app.py = 1058
 
 # wire.py: the server's own copy decides -- it verifies a client event against that
 # copy, edits it in place for the agent (marks, sliders, bars, feeds, commits), and
@@ -385,7 +394,9 @@ src/md2ui/pipeline/render_colors.py = 545
 # `patterns/` (a shared one by that name wins).
 # 2026-11-18: +2, `preview` closes its image cache: Windows CI could not delete an
 # open cache file.
-src/md2ui/mcp_server.py = 563
+# 2026-11-24, owner-approved (ADR-503, narrow twins): +3 to 566 -- `look` returns the theme for
+# the page width asked.
+src/md2ui/mcp_server.py = 566
 
 # image_cache.py fetches the pictures a document names and holds them decoded at the
 # size they are drawn. Decoding and fetching are two concepts and the seam is clean
