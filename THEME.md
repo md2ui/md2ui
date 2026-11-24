@@ -14,7 +14,7 @@ All widgets are authored Markdown; links and figures are demo content. -->
 ## Styling & Spacing
 
 ### Root
-Background color: #F6F6F6
+Background color: #00E700
 Padding: 64
 Spacing: 32
 Max width: 1440
