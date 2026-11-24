@@ -47,6 +47,33 @@ _LIST_ITEM_LABELS = frozenset(
 )
 
 
+def _survives_prune(node: MarkdownGroupNode) -> bool:
+    """Whether the empty-leaf prune keeps *node*: it has content or children, or
+    is a type that is drawn empty (a rule)."""
+    return bool(node.content or node.children or node.type in _KEEP_WHEN_EMPTY)
+
+
+def _holds_a_spelling(node: MarkdownGroupNode) -> bool:
+    """Whether *node*'s content is the spelling the author wrote rather than
+    content to cut: an image or a link is already an element, and a BREAK leaf
+    is its marker line (see :func:`_subgroup_content_classified_multi`)."""
+    return node.type in (NodeType.IMAGE, NodeType.LINK) or node.type in _BREAK_TYPES
+
+
+def _partition_data_points_onto(
+    node: MarkdownGroupNode, result: list, children: list[MarkdownGroupNode]
+) -> None:
+    """The ``if node.data_points:`` step of a split: the values *node* holds
+    move onto the *children* its split *result* made, each taking the ones
+    inside it (md2ui-ts: ``partitionDataPointsOnto``)."""
+    if not node.data_points:
+        return
+    partitioned = _partition_data_points(node.content, node.data_points, result)
+    for child, dps in zip(children, partitioned):
+        child.data_points = dps
+    node.data_points = []
+
+
 def _assign_source_line_ids(node: MarkdownGroupNode, ids: IdMint) -> None:
     """Stamp a fresh per-physical-source-line id on every single-line
     content leaf (post-order).
@@ -157,11 +184,7 @@ def _subgroup_content(
             for child in new_nodes:
                 if child.glued_content_id is None:
                     child.glued_content_id = seg_id
-    if node.data_points:
-        partitioned = _partition_data_points(node.content, node.data_points, result)
-        for child, dps in zip(new_nodes, partitioned):
-            child.data_points = dps
-        node.data_points = []
+    _partition_data_points_onto(node, result, new_nodes)
 
     # Leaf TEXT being split: splice pieces into parent instead of
     # promoting self to GROUP and nesting them one level deeper.
@@ -245,11 +268,7 @@ def _prune_empty(node: "MarkdownGroupNode") -> None:
     """
     for child in list(node.children):
         _prune_empty(child)
-    node.children = [
-        c
-        for c in node.children
-        if c.content or c.children or c.type in _KEEP_WHEN_EMPTY
-    ]
+    node.children = [c for c in node.children if _survives_prune(c)]
 
 
 def _subgroup_content_classified_multi(
@@ -281,11 +300,7 @@ def _subgroup_content_classified_multi(
     # only draws when it reaches the renderer as a LEAF, so a rule with a
     # child renders its child's literal "---" as a line of text instead.
     # ``_ _ _`` was never hit only because no splitter matches underscores.
-    if (
-        not node.content
-        or node.type in (NodeType.IMAGE, NodeType.LINK)
-        or node.type in _BREAK_TYPES
-    ):
+    if not node.content or _holds_a_spelling(node):
         return
 
     for i, splitter in enumerate(splitters):
@@ -327,15 +342,20 @@ def _apply_splitter_pieces(
         node.type, node.content = result[0][0], result[0][1]
         node.list_number = _item_number(result[0])
         return []
+    return _nest_pieces(node, result, ids)
+
+
+def _nest_pieces(
+    node: MarkdownGroupNode, result: list, ids: IdMint
+) -> list[MarkdownGroupNode]:
+    """Make a splitter's pieces *node*'s leading children and return them: the
+    nesting half both splitter walks share. A TEXT holding pieces becomes a
+    GROUP; any other node keeps its own kind and holds them."""
     new_children = [MarkdownGroupNode(type=item[0], content=item[1]) for item in result]
     for child, item in zip(new_children, result):
         child.list_number = _item_number(item)
     _inherit_glue(node, new_children, ids)
-    if node.data_points:
-        partitioned = _partition_data_points(node.content, node.data_points, result)
-        for child, dps in zip(new_children, partitioned):
-            child.data_points = dps
-        node.data_points = []
+    _partition_data_points_onto(node, result, new_children)
     if node.type == NodeType.TEXT:
         node.type = NodeType.GROUP
     node.children = new_children + node.children
@@ -348,7 +368,10 @@ def _apply_splitter_recursive(node: MarkdownGroupNode, splitter, ids: IdMint) ->
     """Apply a single splitter depth-first, ungated.
 
     Used internally by ``_subgroup_content_classified_multi`` to apply
-    remaining splitters to children created by an earlier splitter.
+    remaining splitters to children created by an earlier splitter. Unlike
+    :func:`_apply_splitter_pieces` it absorbs a single whole-content piece into
+    a node of ANY kind (a list item that is wholly a quote becomes the quote);
+    nesting is the same :func:`_nest_pieces`.
 
     Time: O(K + C), Space: O(C).
     """
@@ -366,16 +389,4 @@ def _apply_splitter_recursive(node: MarkdownGroupNode, splitter, ids: IdMint) ->
     if len(result) == 1 and not node.children:
         node.type, node.content = result[0]
     else:
-        new_children = [
-            MarkdownGroupNode(type=label, content=text) for label, text in result
-        ]
-        _inherit_glue(node, new_children, ids)
-        if node.data_points:
-            partitioned = _partition_data_points(node.content, node.data_points, result)
-            for child, dps in zip(new_children, partitioned):
-                child.data_points = dps
-            node.data_points = []
-        if node.type == NodeType.TEXT:
-            node.type = NodeType.GROUP
-        node.children = new_children + node.children
-        node.content = ""
+        _nest_pieces(node, result, ids)

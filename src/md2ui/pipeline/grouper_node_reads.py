@@ -11,6 +11,8 @@ the module safe to call from anywhere: an answer cannot leave the tree in a
 half-changed state. The functions that act on the answers live above.
 """
 
+from collections.abc import Callable, Iterator
+
 from md2ui.pipeline.grouper_escapes import (
     DEFERRED_ESCAPES,
     escapes_outside_code,
@@ -38,6 +40,21 @@ from md2ui.pipeline.grouper_value_splits import _BOUNDARY_DP_TYPES
 # one home; the meanings differ, the point at which the backslash stops being
 # markup does not.
 LATE_ESCAPE_RE = escapes_outside_code(DEFERRED_ESCAPES)
+
+
+def iter_leaves(
+    node: MarkdownGroupNode,
+    keep: Callable[[MarkdownGroupNode], bool] | None = None,
+) -> Iterator[MarkdownGroupNode]:
+    """Every leaf of *node*'s subtree in document order -- *node* itself when it
+    has no children -- that *keep* accepts (every leaf when *keep* is None)."""
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if n.children:
+            stack.extend(reversed(n.children))
+        elif keep is None or keep(n):
+            yield n
 
 
 def late_escape_edits(node: MarkdownGroupNode) -> list[tuple[int, int, str]]:

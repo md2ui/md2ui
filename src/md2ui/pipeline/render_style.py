@@ -29,7 +29,7 @@ from md2ui.pipeline.render_colors import (
     _rotate_color,
     _rotation_slot,
 )
-from md2ui.pipeline.render_text import LINK_DESTINATION, LINK_LABEL
+from md2ui.pipeline.grouper_types import _LINK_CONTENT_RE
 from md2ui.pipeline.render_text_scopes import (
     _kv_role_style as _kv_role_style,
     _has_local_font,
@@ -78,7 +78,6 @@ def set_inline_code_size(size: float) -> None:
 
 
 HEADING_SIZES = {1: 28, 2: 22, 3: 18, 4: 15, 5: 13, 6: 12}
-_LINK_RE = re.compile(rf"^\[({LINK_LABEL})\]\({LINK_DESTINATION}\)$", re.DOTALL)
 
 
 def _parse_link_label(content: str) -> str:
@@ -88,7 +87,7 @@ def _parse_link_label(content: str) -> str:
     AST-build time (``link_variant``/``link_label`` on the node dict); this is
     a safety net for a ``grouping-ast.json`` that lacks them.
     """
-    m = _LINK_RE.match(content.strip())
+    m = _LINK_CONTENT_RE.match(content.strip())
     return m.group(1) if m else content
 
 

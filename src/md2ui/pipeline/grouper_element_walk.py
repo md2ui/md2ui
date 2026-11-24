@@ -10,10 +10,12 @@ own node.
 from md2ui.pipeline.data_point_detector import DataPointDetector, DataPointType
 from md2ui.pipeline.detector_parsers import _parse_emoji
 from md2ui.pipeline.grouper_annotate import _detect_through_markers
-from md2ui.pipeline.grouper_block_passes import _apply_splitter_pieces
+from md2ui.pipeline.grouper_block_passes import (
+    _apply_splitter_pieces,
+    _holds_a_spelling,
+    _survives_prune,
+)
 from md2ui.pipeline.grouper_block_splits import (
-    _BREAK_TYPES,
-    _KEEP_WHEN_EMPTY,
     INLINE_CODE_RE,
     _split_images,
 )
@@ -53,19 +55,11 @@ def _peel_boundary_dps_walk(
     for child in list(node.children):
         _peel_boundary_dps_walk(child, detector, ids)
     _flatten_empty_text(node)
-    node.children = [
-        c
-        for c in node.children
-        if c.content or c.children or c.type in _KEEP_WHEN_EMPTY
-    ]
+    node.children = [c for c in node.children if _survives_prune(c)]
     # A BREAK leaf's content is its spelling, and an image / link is already
     # an element: neither is a line to cut (see the same guard in
     # :func:`_subgroup_content_classified_multi`).
-    if (
-        node.content
-        and node.type not in (NodeType.IMAGE, NodeType.LINK)
-        and node.type not in _BREAK_TYPES
-    ):
+    if node.content and not _holds_a_spelling(node):
         result = _split_images(node.content)
         if result is not None:
             pieces = _apply_splitter_pieces(node, result, ids)

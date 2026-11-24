@@ -10,6 +10,7 @@ with ``_tree_similar``; the layout generator only consumes the result.
 import functools
 import re
 
+from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_column_rows import row_flows
 from md2ui.pipeline.grouper_glue import _is_datapoint_split_group
 from md2ui.pipeline.grouper_types import (
@@ -273,7 +274,9 @@ def _is_rating_line(n: "MarkdownGroupNode") -> bool:
     elif n.type != NodeType.GROUP or n.source_line_id is None:
         return False
     else:
-        pieces = _leaves(n)
+        # Last leaf first: the order this read them in before iter_leaves, kept
+        # because the join below is order-sensitive (``★★☆`` vs ``☆★★``).
+        pieces = list(iter_leaves(n))[::-1]
         if len(pieces) < 2 or any(p.type != NodeType.EMOJI for p in pieces):
             return False
     text = "".join(p.content for p in pieces).replace("\ufe0f", "")
@@ -564,7 +567,7 @@ def _pair_line(n: "MarkdownGroupNode") -> int | None:
         return n.source_line_id if n.type in _PAIR_LEAF_TYPES else None
     if n.type != NodeType.GROUP:
         return None
-    pieces = _leaves(n)
+    pieces = list(iter_leaves(n))
     if any(p.type not in _PAIR_PIECE_TYPES for p in pieces):
         return None
     lines = {p.source_line_id for p in pieces}
@@ -684,7 +687,7 @@ def _kind_signatures(
     if node.type == NodeType.DATAPOINT or _is_datapoint_split_group(node):
         return str(NodeType.TEXT), str(NodeType.TEXT)
     if _is_decorated_link_line(node):
-        link = next(c for c in _leaves(node) if c.type == NodeType.LINK)
+        link = next(c for c in iter_leaves(node) if c.type == NodeType.LINK)
         return str(NodeType.LINK), f"{NodeType.LINK}{{{_link_shape(link)}}}"
     if node.type in _KIND_COLLAPSE_TYPES:
         own = kind_type(node)
@@ -704,15 +707,3 @@ def _kind_signatures(
             own += "{" + origin + "}"
     element = _element_token(node)
     return own, (own + "{" + element + "}" if element else own)
-
-
-def _leaves(n: "MarkdownGroupNode") -> list["MarkdownGroupNode"]:
-    out: list[MarkdownGroupNode] = []
-    stack = list(n.children)
-    while stack:
-        c = stack.pop()
-        if c.children:
-            stack.extend(c.children)
-        else:
-            out.append(c)
-    return out

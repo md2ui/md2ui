@@ -9,6 +9,7 @@ when its colon is escaped and never pairs. A pair that holds one is untouched,
 so every display draws as it did.
 """
 
+from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_annotate import _detect_through_markers
 from md2ui.pipeline.grouper_block_splits import _split_images
 from md2ui.pipeline.grouper_drawing_elements import restore_escaped_task_controls
@@ -111,17 +112,11 @@ def _whole_line_again(node: MarkdownGroupNode) -> None:
         node.text_style = only.text_style
 
 
-def _leaves(node: MarkdownGroupNode) -> list[MarkdownGroupNode]:
-    if not node.children:
-        return [node]
-    return [leaf for c in node.children for leaf in _leaves(c)]
-
-
 def _first_line_id(node: MarkdownGroupNode) -> int | None:
     return next(
         (
             leaf.source_line_id
-            for leaf in _leaves(node)
+            for leaf in iter_leaves(node)
             if leaf.source_line_id is not None
         ),
         None,
@@ -131,5 +126,5 @@ def _first_line_id(node: MarkdownGroupNode) -> int | None:
 def _shared_style(pair: MarkdownGroupNode) -> str | None:
     """The text tier every leaf of *pair* carries: a tier written around the
     whole line was handed down to its pieces, and comes back with the line."""
-    styles = {leaf.text_style for leaf in _leaves(pair) if leaf.content}
+    styles = {leaf.text_style for leaf in iter_leaves(pair) if leaf.content}
     return styles.pop() if len(styles) == 1 else None

@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_code_blocks import (
     _FENCE_OPEN_RE,
     extract_code_blocks,
@@ -200,15 +201,6 @@ def respell(text: str) -> tuple[str, Respelled]:
     return "".join(pieces) + text[last:], Respelled(slots, skips)
 
 
-def _leaves(node: MarkdownGroupNode, out: list[MarkdownGroupNode]) -> list:
-    """Every node with drawn words, in document order."""
-    if node.content and node.type != NodeType.CODE_BLOCK:
-        out.append(node)
-    for child in node.children:
-        _leaves(child, out)
-    return out
-
-
 def _drawn(content: str) -> str:
     """*content* with what is not drawn as words blanked, offsets kept."""
     return _UNDRAWN_RE.sub(lambda m: "\0" * len(m.group()), content)
@@ -222,7 +214,9 @@ def stamp(root: MarkdownGroupNode | None, respelled: Respelled | None) -> None:
     """Annotate the leaf each slot landed in with ``feed_slots``."""
     if root is None or respelled is None or not respelled.slots:
         return
-    leaves = _leaves(root, [])
+    leaves = list(
+        iter_leaves(root, lambda n: bool(n.content) and n.type != NodeType.CODE_BLOCK)
+    )
     drawn = [_drawn(leaf.content) for leaf in leaves]
     at, offset = 0, 0
     words = [s for s in respelled.slots if s.kind != "label"]

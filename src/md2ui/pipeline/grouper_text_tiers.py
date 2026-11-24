@@ -54,6 +54,19 @@ _NO_TIER_TYPES = frozenset(
 )
 
 
+def _owns_its_wrapper(inner: str) -> bool:
+    """Whether *inner* is an element whose own variant scheme owns the
+    underscores around it -- a link, an image, a chip or a lone emoji -- so they
+    select that element's variant, not a text tier (md2ui-ts:
+    ``ownsItsWrapper``)."""
+    return bool(
+        _LINK_CONTENT_RE.match(inner)
+        or IMAGE_RE.fullmatch(inner)
+        or INLINE_CODE_RE.fullmatch(inner)
+        or _is_lone_emoji(inner)
+    )
+
+
 def _detect_underscore_wrap(content: str) -> tuple[str, str] | None:
     """``(tier, inner)`` when *content* is ENTIRELY wrapped in underscores.
 
@@ -145,12 +158,7 @@ def _detect_underscore_span_run(
             return None
         # Same opt-out as the whole-leaf pass below: for these the
         # underscores select the ELEMENT's variant, not a text tier.
-        if (
-            _LINK_CONTENT_RE.match(inner)
-            or IMAGE_RE.fullmatch(inner)
-            or INLINE_CODE_RE.fullmatch(inner)
-            or _is_lone_emoji(inner)
-        ):
+        if _owns_its_wrapper(inner):
             return None
     return out
 
@@ -250,12 +258,7 @@ def _annotate_text_style_tiers(
     # (``_[a](/b)_``), a chip (``__`code`__``) or a lone emoji (``_🔎_``).
     # For all of them the underscores select that element's variant, not a
     # text tier, so this pass must not consume them.
-    if (
-        _LINK_CONTENT_RE.match(inner)
-        or IMAGE_RE.fullmatch(inner)
-        or INLINE_CODE_RE.fullmatch(inner)
-        or _is_lone_emoji(inner)
-    ):
+    if _owns_its_wrapper(inner):
         return
     line_id = node.source_line_id
     line = None if line_id is None else ctx.unwrapped_lines.get(line_id)

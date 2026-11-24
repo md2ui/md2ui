@@ -23,6 +23,7 @@ into space at the row's edge before any other decision reads the row.
 
 import re
 
+from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_block_splits import SPACER_RE, _break_node_type
 from md2ui.pipeline.grouper_content_edits import edit_content, regex_edits
 from md2ui.pipeline.grouper_inline_marks import INLINE_SPACERS
@@ -261,18 +262,14 @@ def _cell_spacers(lines: list[str], spacers: set[int]) -> set[int]:
     return keep
 
 
-def _leaves(root: MarkdownGroupNode) -> list[MarkdownGroupNode]:
-    """Every non-spacer leaf, in document order."""
-    out: list[MarkdownGroupNode] = []
-    stack = [root]
-    while stack:
-        node = stack.pop()
-        if not node.children:
-            if node.type != NodeType.SPACER and node is not root:
-                out.append(node)
-            continue
-        stack.extend(reversed(node.children))
-    return out
+def _drawn_leaves(root: MarkdownGroupNode) -> list[str]:
+    """The content of every non-spacer leaf below *root*, in document order."""
+    return [
+        n.content
+        for n in iter_leaves(
+            root, lambda n: n is not root and n.type != NodeType.SPACER
+        )
+    ]
 
 
 def _ranges(root: MarkdownGroupNode) -> dict[int, tuple[int, int]]:
@@ -401,7 +398,7 @@ def stamp_spacers(plain: MarkdownGroupNode, spaced: MarkdownGroupNode) -> bool:
     """
     # Content, not type: the same line can be a one-line item in one grouping
     # and the text inside that item in the other.
-    if [n.content for n in _leaves(plain)] != [n.content for n in _leaves(spaced)]:
+    if _drawn_leaves(plain) != _drawn_leaves(spaced):
         return False
     # A spacer kept for the row build that did not become a cell is in both
     # trees: it goes back from the spaced one, like every other spacer.
