@@ -1,5 +1,5 @@
 """
-Unit tests for MarkdownGrouper._subgroup_tables_walk, _parse_table,
+Unit tests for grouper_tables: _subgroup_tables_walk, _parse_table
 and _parse_row_cells.
 Run with: uv run markdown_table_tests.py
 """
@@ -7,6 +7,12 @@ Run with: uv run markdown_table_tests.py
 from md2ui import session
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines
 from md2ui.pipeline.grouper_displays import _flag_table_groups
+from md2ui.pipeline.grouper_tables import (
+    _parse_col_aligns,
+    _parse_row_cells,
+    _parse_table,
+    _subgroup_tables_walk,
+)
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 
@@ -38,14 +44,8 @@ def after_table_walk(text: str) -> MarkdownGroupNode:
     g.to_ast()
     assert g.ast is not None
     g._subgroup_content(g.ast, _split_blank_lines)
-    g._subgroup_tables_walk(g.ast)
+    _subgroup_tables_walk(g.ast)
     return g.ast
-
-
-def make_grouper() -> MarkdownGrouper:
-    g = MarkdownGrouper("")
-    g.to_ast()
-    return g
 
 
 # ---------------------------------------------------------------------------
@@ -54,25 +54,25 @@ def make_grouper() -> MarkdownGrouper:
 
 
 def test_parse_row_cells_with_outer_pipes():
-    result = MarkdownGrouper._parse_row_cells("| A | B | C |")
+    result = _parse_row_cells("| A | B | C |")
     assert result == ["A", "B", "C"], f"Got {result!r}"
     print("  ✓  _parse_row_cells: outer pipes stripped → 3 cells")
 
 
 def test_parse_row_cells_no_outer_pipes():
-    result = MarkdownGrouper._parse_row_cells("A | B | C")
+    result = _parse_row_cells("A | B | C")
     assert result == ["A", "B", "C"], f"Got {result!r}"
     print("  ✓  _parse_row_cells: no outer pipes → 3 cells")
 
 
 def test_parse_row_cells_whitespace_stripped():
-    result = MarkdownGrouper._parse_row_cells("|  foo  |  bar  |")
+    result = _parse_row_cells("|  foo  |  bar  |")
     assert result == ["foo", "bar"], f"Got {result!r}"
     print("  ✓  _parse_row_cells: internal whitespace stripped")
 
 
 def test_parse_row_cells_single_cell():
-    result = MarkdownGrouper._parse_row_cells("| only |")
+    result = _parse_row_cells("| only |")
     assert result == ["only"], f"Got {result!r}"
     print("  ✓  _parse_row_cells: single cell")
 
@@ -86,8 +86,7 @@ _TABLE_3ROW = "| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |"
 
 
 def test_parse_table_basic_structure():
-    g = make_grouper()
-    rows = g._parse_table(_TABLE_2COL_1ROW)
+    rows = _parse_table(_TABLE_2COL_1ROW)
     assert len(rows) == 2, f"Expected 2 rows, got {len(rows)}"
     assert_node(rows[0], NodeType.TABLE_HEADER, n_children=2, ctx="header")
     assert_node(rows[1], NodeType.TABLE_ROW, n_children=2, ctx="row")
@@ -96,9 +95,8 @@ def test_parse_table_basic_structure():
 
 def test_parse_table_alignment_separator_skipped():
     """The separator is read for its alignments and still emits no row."""
-    g = make_grouper()
     block = "| A | B | C |\n|:---|:---:|---:|\n| 1 | 2 | 3 |"
-    rows = g._parse_table(block)
+    rows = _parse_table(block)
     assert len(rows) == 2, f"Expected 2 rows (sep skipped), got {len(rows)}"
     assert rows[0].type == NodeType.TABLE_HEADER
     assert rows[1].type == NodeType.TABLE_ROW
@@ -112,7 +110,7 @@ def test_parse_table_alignment_separator_skipped():
 def test_parse_col_aligns_reads_each_form():
     """`:---` left, `:---:` center, `---:` right, `---` unset — and the
     surrounding whitespace of a hand-aligned delimiter row is irrelevant."""
-    f = MarkdownGrouper._parse_col_aligns
+    f = _parse_col_aligns
     assert f("| :--- | :---: | ---: |") == ["left", "center", "right"]
     assert f("|---|---|") == [None, None]
     assert f("| :---    |     :---:    |     ---: |") == ["left", "center", "right"]
@@ -123,8 +121,7 @@ def test_parse_col_aligns_reads_each_form():
 def test_a_colonless_column_stays_unset():
     """GFM's "no alignment specified": a colon-less column writes nothing, so it
     inherits the theme / the enclosing cascade instead of being forced left."""
-    g = make_grouper()
-    rows = g._parse_table("| A | B |\n|---|---|\n| 1 | 2 |")
+    rows = _parse_table("| A | B |\n|---|---|\n| 1 | 2 |")
     for row in rows:
         assert all(c.table_align is None for c in row.children), [
             c.table_align for c in row.children
@@ -133,8 +130,7 @@ def test_a_colonless_column_stays_unset():
 
 
 def test_a_mixed_delimiter_row_leaves_only_its_bare_column_unset():
-    g = make_grouper()
-    rows = g._parse_table("| A | B | C |\n|:---|---|---:|\n| 1 | 2 | 3 |")
+    rows = _parse_table("| A | B | C |\n|:---|---|---:|\n| 1 | 2 | 3 |")
     want = ["left", None, "right"]
     for row in rows:
         got = [c.table_align for c in row.children]
@@ -145,8 +141,7 @@ def test_a_mixed_delimiter_row_leaves_only_its_bare_column_unset():
 def test_a_short_delimiter_row_leaves_the_extra_columns_unset():
     """Malformed input must not raise: fewer delimiter cells than columns
     simply leaves the uncovered columns unaligned."""
-    g = make_grouper()
-    rows = g._parse_table("| A | B | C |\n|:---:|:---:|\n| 1 | 2 | 3 |")
+    rows = _parse_table("| A | B | C |\n|:---:|:---:|\n| 1 | 2 | 3 |")
     want = ["center", "center", None]
     for row in rows:
         got = [c.table_align for c in row.children]
@@ -155,8 +150,7 @@ def test_a_short_delimiter_row_leaves_the_extra_columns_unset():
 
 
 def test_table_align_round_trips():
-    g = make_grouper()
-    rows = g._parse_table("| A | B |\n|:---:|---:|\n| 1 | 2 |")
+    rows = _parse_table("| A | B |\n|:---:|---:|\n| 1 | 2 |")
     back = MarkdownGroupNode.from_dict(rows[0].to_dict())
     assert [c.table_align for c in back.children] == ["center", "right"]
     # An AST without the key reads back unaligned.
@@ -169,8 +163,7 @@ def test_table_align_round_trips():
 
 
 def test_parse_table_three_rows():
-    g = make_grouper()
-    rows = g._parse_table(_TABLE_3ROW)
+    rows = _parse_table(_TABLE_3ROW)
     assert len(rows) == 3, f"Expected 3, got {len(rows)}"
     assert rows[0].type == NodeType.TABLE_HEADER
     assert rows[1].type == NodeType.TABLE_ROW
@@ -181,8 +174,7 @@ def test_parse_table_three_rows():
 
 
 def test_parse_table_cell_content_correct():
-    g = make_grouper()
-    rows = g._parse_table(_TABLE_2COL_1ROW)
+    rows = _parse_table(_TABLE_2COL_1ROW)
     assert rows[0].children[0].type == NodeType.TABLE_CELL, (
         "header cells should be TABLE_CELL"
     )
@@ -389,8 +381,7 @@ def test_both_headings_have_tables():
 
 
 def test_parse_table_roles_stamped():
-    g = make_grouper()
-    rows = g._parse_table(_TABLE_2COL_1ROW)
+    rows = _parse_table(_TABLE_2COL_1ROW)
     assert all(c.table_role == "header" for c in rows[0].children), (
         f"Header roles: {[c.table_role for c in rows[0].children]}"
     )
@@ -430,8 +421,7 @@ def test_flag_table_groups_mixed_run_wrapped():
 
 def test_flag_table_groups_back_to_back_tables_split():
     node = MarkdownGroupNode(type=NodeType.GROUP)
-    g = make_grouper()
-    node.children = g._parse_table(_TABLE_2COL_1ROW) + g._parse_table(
+    node.children = _parse_table(_TABLE_2COL_1ROW) + _parse_table(
         "| C | D |\n|---|---|\n| 3 | 4 |"
     )
     root = MarkdownGroupNode(type="root")
@@ -489,7 +479,7 @@ def test_table_flags_serialization_round_trip():
 def test_parse_row_cells_keeps_an_escaped_pipe_in_its_cell():
     """GFM: ``\\|`` is no delimiter. It stays in its cell, a declined separator
     whose backslash Phase 6.17 drops, and in a code span it is the pipe alone."""
-    cells = MarkdownGrouper._parse_row_cells
+    cells = _parse_row_cells
     assert cells(r"| a \| b | c |") == [r"a \| b", "c"], cells(r"| a \| b | c |")
     assert cells(r"| `a \| b` | c |") == ["`a | b`", "c"]
     assert cells(r"| [S](/s) \| [M](/m) |") == [r"[S](/s) \| [M](/m)"]

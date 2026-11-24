@@ -80,6 +80,7 @@ from md2ui.pipeline.grouper_sliders import (
     stamp_sliders,
 )
 from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
+from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.grouper_glue import (
     _collapse_groups,
     _wrap_glued_content,
@@ -101,7 +102,6 @@ from md2ui.pipeline.grouper_inline_marks import (
 from md2ui.pipeline.grouper_escapes import (
     EARLY_ESCAPES,
     escapes_outside_code,
-    row_cells,
 )
 from md2ui.pipeline.grouper_memo import memoized
 from md2ui.pipeline.grouper_line_flow import (
@@ -303,11 +303,6 @@ class MarkdownGrouper:
             NodeType.BLOCKQUOTE,
         }
     )
-    TABLE_BLOCK_RE = re.compile(
-        r"(^\|.+\|\s*\n\|[\s:|-]+\|\s*\n(?:\|.+\|\s*\n?)+)",
-        re.MULTILINE,
-    )
-    TABLE_SEP_RE = re.compile(r"^\|[\s:|-]+\|$")
 
     def __init__(self, text: str):
         self.text = text
@@ -1195,7 +1190,7 @@ class MarkdownGrouper:
         card.content = ""
 
         self._subgroup_content(card, _split_blank_lines, crosses_segments=True)
-        self._subgroup_tables_walk(card)
+        _subgroup_tables_walk(card)
         self._subgroup_content(card, _split_newlines, mints_segments=True)
         self._subgroup_content_classified_multi(
             card,
@@ -1508,122 +1503,6 @@ class MarkdownGrouper:
     # Subgroup methods  (each returns self for chaining)
     # ------------------------------------------------------------------
 
-    def _subgroup_tables_walk(self, node: MarkdownGroupNode) -> None:
-        """Depth-first: find tables in content and replace with structured nodes.
-
-        Time: O(K + N), Space: O(N).
-        """
-        for child in list(node.children):
-            self._subgroup_tables_walk(child)
-
-        if not node.content:
-            return
-
-        parts = self.TABLE_BLOCK_RE.split(node.content)
-        if len(parts) == 1:
-            return  # no tables found
-
-        new_children: list[MarkdownGroupNode] = []
-        for i, part in enumerate(parts):
-            text = part.strip()
-            if not text:
-                continue
-            # Odd indices are the captured table blocks
-            if i % 2 == 1:
-                new_children.extend(self._parse_table(text))
-            else:
-                new_children.append(MarkdownGroupNode(type=NodeType.TEXT, content=text))
-
-        if len(new_children) == 1 and not node.children:
-            # Single result, no existing children — absorb into node
-            child = new_children[0]
-            node.type = child.type
-            node.content = child.content
-            node.children = child.children
-        else:
-            node.children = new_children + node.children
-            node.content = ""
-
-    @staticmethod
-    def _parse_row_cells(line: str) -> list[str]:
-        """Extract cell values from a ``|``-delimited row; an escaped ``\\|``
-        is not a delimiter (``grouper_escapes.row_cells``).
-
-        Time: O(C) where C is line length. Space: O(C).
-        """
-        return row_cells(line)
-
-    @staticmethod
-    def _parse_col_aligns(sep_line: str) -> list[str | None]:
-        """Per-column alignment from a table's delimiter row.
-
-        ``:---`` left, ``:---:`` center, ``---:`` right, ``---`` None.
-
-        None is GFM's "no alignment specified" — that column inherits the
-        theme's ``Align`` / the enclosing section's cascade, rather than being
-        forced left. (CommonMark itself has no tables; forcing a colon-less
-        column left is a browser default-stylesheet artifact, not the spec.)
-
-        Time: O(C) where C is line length. Space: O(C).
-        """
-        aligns: list[str | None] = []
-        for cell in MarkdownGrouper._parse_row_cells(sep_line):
-            left, right = cell.startswith(":"), cell.endswith(":")
-            if left and right:
-                aligns.append("center")
-            elif left:
-                aligns.append("left")
-            elif right:
-                aligns.append("right")
-            else:
-                aligns.append(None)
-        return aligns
-
-    def _parse_table(self, block: str) -> list[MarkdownGroupNode]:
-        """Convert a raw table block into a list of header/row nodes.
-
-        Returns a flat list of ``table_header`` and ``table_row`` nodes,
-        each containing ``paragraph`` children for cells.
-
-        Time: O(C) where C is block length. Space: O(C).
-        """
-        lines = [line for line in block.strip().split("\n") if line.strip()]
-        rows: list[MarkdownGroupNode] = []
-        # The separator is the SECOND line, but its alignments have to be known
-        # before the FIRST row's cells are built (the header takes the column
-        # alignment too, as GFM specifies) — so pre-scan for it rather than
-        # discovering it mid-loop.
-        aligns = next(
-            (
-                self._parse_col_aligns(ln)
-                for ln in lines
-                if self.TABLE_SEP_RE.match(ln.strip())
-            ),
-            [],
-        )
-
-        for idx, line in enumerate(lines):
-            # Skip separator row (already read for its alignments, above)
-            if self.TABLE_SEP_RE.match(line.strip()):
-                continue
-            cells = self._parse_row_cells(line)
-            if idx == 0:
-                row_node = MarkdownGroupNode(type=NodeType.TABLE_HEADER)
-                role = "header"
-            else:
-                row_node = MarkdownGroupNode(type=NodeType.TABLE_ROW)
-                role = "body"
-            for col, cell_text in enumerate(cells):
-                cell = MarkdownGroupNode(type=NodeType.TABLE_CELL, content=cell_text)
-                cell.table_role = role
-                # A short delimiter row leaves the extra columns unaligned
-                # rather than raising.
-                cell.table_align = aligns[col] if col < len(aligns) else None
-                row_node.children.append(cell)
-            rows.append(row_node)
-
-        return rows
-
     def subgroup_by_blank_lines(self) -> "MarkdownGrouper":
         """Split every node's content by ``\\n\\n`` → *paragraph* children.
 
@@ -1896,7 +1775,7 @@ class MarkdownGrouper:
         self.to_ast()
         assert self.ast is not None
         self._subgroup_content(self.ast, _split_blank_lines, crosses_segments=True)
-        self._subgroup_tables_walk(self.ast)
+        _subgroup_tables_walk(self.ast)
         self._subgroup_content(self.ast, _split_newlines, mints_segments=True)
 
         # Phase 2 — list extraction only. Item bodies are kept raw (multi-line,

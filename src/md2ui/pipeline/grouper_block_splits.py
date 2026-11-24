@@ -758,6 +758,6 @@ _BREAK_TYPES = (
 # different reason: **its position is its meaning**. An empty cell is not an absent
 # cell, it is a column with nothing in it, and a row is laid out by cell order — so
 # dropping one would renumber every column after it: `|  | A | B |` would put its
-# headers, and their alignment (_parse_table assigns ``table_align`` by index),
+# headers, and their alignment (grouper_tables._parse_table assigns ``table_align`` by index),
 # over the wrong columns.
 _KEEP_WHEN_EMPTY = _BREAK_TYPES + (NodeType.TABLE_CELL,)

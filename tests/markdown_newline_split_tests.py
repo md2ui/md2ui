@@ -4,6 +4,7 @@ Run with: uv run markdown_newline_split_tests.py
 """
 
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines, _split_newlines
+from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
 
 # ---------------------------------------------------------------------------
@@ -34,7 +35,7 @@ def after_newline_split(text: str) -> MarkdownGroupNode:
     g.to_ast()
     assert g.ast is not None
     g._subgroup_content(g.ast, _split_blank_lines)
-    g._subgroup_tables_walk(g.ast)
+    _subgroup_tables_walk(g.ast)
     g._subgroup_content(g.ast, _split_newlines)
     return g.ast
 

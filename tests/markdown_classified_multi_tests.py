@@ -9,6 +9,7 @@ from md2ui.pipeline.grouper_block_splits import (
     _split_images,
     _split_newlines,
 )
+from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
 
 # ---------------------------------------------------------------------------
@@ -39,7 +40,7 @@ def after_classified_multi(text: str) -> MarkdownGroupNode:
     g.to_ast()
     assert g.ast is not None
     g._subgroup_content(g.ast, _split_blank_lines)
-    g._subgroup_tables_walk(g.ast)
+    _subgroup_tables_walk(g.ast)
     g._subgroup_content(g.ast, _split_newlines)
     g._subgroup_content_classified_multi(
         g.ast,
