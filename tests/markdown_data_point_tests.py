@@ -235,11 +235,9 @@ def test_autolink_match_spans_its_brackets():
         m for m in detector.detect_all(f"<{url}>") if m["type"] == DataPointType.URL
     ]
     assert dp["matched"] == f"<{url}>", dp["matched"]
-    assert dp["value"]["url"] == url, dp["value"]
-    assert dp["value"]["scheme"] == "https"
     # A bare URL is untouched.
     (plain,) = [m for m in detector.detect_all(url) if m["type"] == DataPointType.URL]
-    assert plain["matched"] == url and plain["value"]["url"] == url
+    assert plain["matched"] == url
     print("  ✓  '<url>' detects as ONE url datapoint spanning its brackets")
 
 

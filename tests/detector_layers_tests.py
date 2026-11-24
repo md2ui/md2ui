@@ -22,13 +22,15 @@ from decimal import Decimal
 
 from md2ui.pipeline import detector_vocabulary as V
 from md2ui.pipeline.detector_parsers import (
+    _guard_value,
+    _parse_measurement_temp,
+    _parse_phone_international,
     _parse_blood_type,
     _parse_emoji,
     _parse_ordinal,
     _parse_ratio_colon,
     _parse_score_fraction,
     _parse_shorthand_magnitude,
-    _parse_time_12h,
     emoji_to_text,
 )
 
@@ -39,18 +41,25 @@ from md2ui.pipeline.detector_parsers import (
 def test_a_parser_takes_only_the_matched_text():
     """One positional argument, no self. The pattern table stores the function
     and calls it with the match; nothing else is available to it."""
-    assert _parse_time_12h("3:45 PM") == {
-        "hour": 15,
-        "minute": 45,
-        "subtype": "time_12h",
-        "period": "PM",
+    assert _parse_measurement_temp("75°F") == {
+        "value": Decimal("75"),
+        "unit": "F",
+        "measurement_type": "temperature",
     }
 
 
-def test_twelve_hour_time_converts_to_twenty_four():
-    """PM adds 12 — the conversion, not just the split."""
-    assert _parse_time_12h("3:45 PM")["hour"] == 15
-    assert _parse_time_12h("3:45 AM")["hour"] == 3
+def test_a_guard_parser_builds_no_value_but_still_rejects():
+    """A guard type's value is read by nothing, so none is built; a guard parser
+    that can reject a match still raises, because rejection decides which span
+    wins (``+1 555`` is too short to be a phone)."""
+    assert _guard_value("3:45 PM") is None
+    assert _parse_phone_international("+52 951 514 4173") is None
+    try:
+        _parse_phone_international("+1 555")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("+1 555 must not read as a phone")
 
 
 def test_a_fraction_score_keeps_decimal_precision():
@@ -92,15 +101,6 @@ def test_an_emoji_parses_to_its_character_and_codepoint():
 # --- the vocabulary must agree with itself ----------------------------------
 
 
-def test_the_currency_symbol_table_and_class_agree():
-    """``_CURRENCY_SYMBOLS`` is the character class the regex uses;
-    ``_SYMBOL_CURRENCY`` maps each symbol to its ISO code. A symbol in one and
-    not the other is a currency that is found but not named, or named but never
-    found."""
-    in_class = {c for c in V._CURRENCY_SYMBOLS if c not in "[]"}
-    assert in_class == set(V._SYMBOL_CURRENCY), in_class ^ set(V._SYMBOL_CURRENCY)
-
-
 def test_every_magnitude_word_has_a_multiplier():
     """``_MAGNITUDE_WORDS`` is the regex alternation; ``_MAGNITUDE_MULTIPLIERS``
     is what the parser looks the match up in. A word in the pattern with no
@@ -124,14 +124,13 @@ def test_the_month_pattern_contains_the_month_names():
 
 TESTS = [
     test_a_parser_takes_only_the_matched_text,
-    test_twelve_hour_time_converts_to_twenty_four,
+    test_a_guard_parser_builds_no_value_but_still_rejects,
     test_a_fraction_score_keeps_decimal_precision,
     test_a_shorthand_magnitude_multiplies_out,
     test_blood_type_splits_group_from_rhesus,
     test_an_ordinal_keeps_its_suffix,
     test_a_ratio_records_its_written_format,
     test_an_emoji_parses_to_its_character_and_codepoint,
-    test_the_currency_symbol_table_and_class_agree,
     test_every_magnitude_word_has_a_multiplier,
     test_the_long_month_names_are_all_twelve_and_ordered,
     test_the_month_pattern_contains_the_month_names,

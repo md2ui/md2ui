@@ -182,9 +182,3 @@ _DURATION_UNIT_SECONDS = {
     "sec": 1,
     "second": 1,
 }
-
-
-_SYMBOL_CURRENCY = {"$": "USD", "€": "EUR", "£": "GBP", "¥": "JPY"}
-
-
-_MAGNITUDE = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000, "T": 1_000_000_000_000}

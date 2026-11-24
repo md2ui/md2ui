@@ -29,10 +29,8 @@ from md2ui.pipeline.detector_vocabulary import (
     EMOJI_NAME_OVERRIDES,
     _CURRENCY_SYMBOLS,
     _DAY_NAMES_RE,
-    _DIMENSION_UNITS,
     _DURATION_UNIT_SECONDS,
     _ISO_CURRENCY_CODES,
-    _MAGNITUDE,
     _MAGNITUDE_MULTIPLIERS,
     _MAGNITUDE_WORDS,
     _MINUS,
@@ -44,7 +42,6 @@ from md2ui.pipeline.detector_vocabulary import (
     _RANGE_OP,
     _SIGN,
     _SPEED_UNITS,
-    _SYMBOL_CURRENCY,
 )
 
 
@@ -205,69 +202,58 @@ def _parse_datetime_iso(matched):
     raise ValueError("Invalid ISO datetime")
 
 
+def _guard_value(_matched):
+    """The value of a guard type nothing reads (``detector_scope._GUARD_TYPES``:
+    phone, email, url, version, quarter, date range, dimension, range, time).
+    Its span is what it is for -- it keeps a cut out of the text it covers --
+    so no value is built; the AST records ``value: null``. A guard parser that
+    can REJECT a match keeps that check (the phone and date-range ones below),
+    because rejection decides which span wins."""
+    return None
+
+
 def _parse_date_range(matched):
-    """Parse long month date range like 'January 12-28, 2026'."""
-    match = re.match(
-        rf"({_MONTH_NAMES_LONG}) (\d{{1,2}})-(\d{{1,2}}), (\d{{4}})",
-        matched,
-        re.IGNORECASE,
-    )
-    if match:
-        month, start_day, end_day, year = match.groups()
-        return {
-            "start": datetime.strptime(f"{month} {start_day}, {year}", "%B %d, %Y"),
-            "end": datetime.strptime(f"{month} {end_day}, {year}", "%B %d, %Y"),
-        }
-    raise ValueError("Invalid date range")
+    """Check a long month date range like 'January 12-28, 2026': both days
+    must exist (``February 30-31, 2026`` is not one). A guard: no value."""
+    _check_date_range(matched, _MONTH_NAMES_LONG, "%B %d, %Y")
 
 
 def _parse_date_range_short(matched):
-    """Parse short month date range like 'Jan 12-28, 2026'."""
+    """Check a short month date range like 'Jan 12-28, 2026'. A guard: no value."""
+    _check_date_range(matched, _MONTH_NAMES_SHORT, "%b %d, %Y")
+
+
+def _check_date_range(matched, months, fmt):
     match = re.match(
-        rf"({_MONTH_NAMES_SHORT}) (\d{{1,2}})-(\d{{1,2}}), (\d{{4}})",
-        matched,
-        re.IGNORECASE,
+        rf"({months}) (\d{{1,2}})-(\d{{1,2}}), (\d{{4}})", matched, re.IGNORECASE
     )
-    if match:
-        month, start_day, end_day, year = match.groups()
-        return {
-            "start": datetime.strptime(f"{month} {start_day}, {year}", "%b %d, %Y"),
-            "end": datetime.strptime(f"{month} {end_day}, {year}", "%b %d, %Y"),
-        }
-    raise ValueError("Invalid date range")
+    if not match:
+        raise ValueError("Invalid date range")
+    month, start_day, end_day, year = match.groups()
+    datetime.strptime(f"{month} {start_day}, {year}", fmt)
+    datetime.strptime(f"{month} {end_day}, {year}", fmt)
 
 
 def _parse_date_range_two_endpoints(matched):
-    """Parse two-endpoint date range like 'Jul 5 - Dec 5' or
-    'July 5, 2025 – December 5, 2025'."""
+    """Check a two-endpoint date range like 'Jul 5 - Dec 5' or
+    'July 5, 2025 – December 5, 2025': each endpoint must read as a date, so
+    ``Jul. 5 - Dec. 5`` is two dates instead. A guard: no value."""
     parts = re.split(r"\s+[-–—]\s+", matched, maxsplit=1)
     if len(parts) != 2:
         raise ValueError("Invalid two-endpoint date range")
-    start = _parse_date_range_endpoint(parts[0])
-    end = _parse_date_range_endpoint(parts[1])
-    return {
-        "start": start,
-        "end": end,
-        "has_year": start["has_year"] and end["has_year"],
-    }
+    _check_date_range_endpoint(parts[0])
+    _check_date_range_endpoint(parts[1])
 
 
-def _parse_date_range_endpoint(s):
-    """Parse one endpoint of a two-endpoint date range."""
+def _check_date_range_endpoint(s):
+    """Raise unless *s* is one endpoint of a two-endpoint date range."""
     s = s.strip().rstrip(".")
-    for fmt, has_year in (
-        ("%B %d, %Y", True),
-        ("%b %d, %Y", True),
-        ("%B %d", False),
-        ("%b %d", False),
-    ):
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%B %d", "%b %d"):
         try:
-            dt = datetime.strptime(s, fmt)
+            datetime.strptime(s, fmt)
         except ValueError:
             continue
-        if has_year:
-            return {"datetime": dt, "has_year": True}
-        return {"month": dt.month, "day": dt.day, "has_year": False}
+        return
     raise ValueError(f"Cannot parse date range endpoint: {s!r}")
 
 
@@ -1008,107 +994,6 @@ def _parse_measurement_height(matched):
     raise ValueError("Invalid height")
 
 
-def _parse_time_12h(matched):
-    """Parse 12-hour times like '3:00 PM' or '11:30 am'."""
-    match = re.match(r"(\d{1,2}):(\d{2})\s*(AM|PM)", matched, re.IGNORECASE)
-    if match:
-        hour, minute, period = match.groups()
-        hour = int(hour)
-        minute = int(minute)
-        hour_24 = hour
-        if period.upper() == "PM" and hour != 12:
-            hour_24 += 12
-        elif period.upper() == "AM" and hour == 12:
-            hour_24 = 0
-        return {
-            "hour": hour_24,
-            "minute": minute,
-            "subtype": "time_12h",
-            "period": period.upper(),
-        }
-    raise ValueError("Invalid 12h time")
-
-
-def _parse_time_hours_only(matched):
-    """Parse hours-only 12-hour times like '3 PM' or '11 AM'."""
-    m = re.match(r"(\d{1,2})\s*(AM|PM)", matched, re.IGNORECASE)
-    if m:
-        hour, period = m.groups()
-        hour = int(hour)
-        hour_24 = hour
-        if period.upper() == "PM" and hour != 12:
-            hour_24 += 12
-        elif period.upper() == "AM" and hour == 12:
-            hour_24 = 0
-        return {
-            "hour": hour_24,
-            "minute": 0,
-            "subtype": "time_12h",
-            "period": period.upper(),
-        }
-    raise ValueError("Invalid hours-only time")
-
-
-def _parse_time_24h(matched):
-    """Parse 24-hour times like '14:30' or '09:15'."""
-    match = re.match(r"(\d{1,2}):(\d{2})(?::(\d{2}))?", matched)
-    if match:
-        hour, minute, second = match.groups()
-        return {
-            "hour": int(hour),
-            "minute": int(minute),
-            "second": int(second) if second else 0,
-            "subtype": "time_24h",
-        }
-    raise ValueError("Invalid 24h time")
-
-
-def _parse_time_range_12h(matched):
-    """Parse 12-hour time ranges like '8:00 AM - 5:00 PM'."""
-    match = re.match(
-        rf"(\d{{1,2}}):(\d{{2}})\s*(AM|PM)\s*{_RANGE_OP}\s*(\d{{1,2}}):(\d{{2}})\s*(AM|PM)",
-        matched,
-        re.IGNORECASE,
-    )
-    if match:
-        h1, m1, p1, h2, m2, p2 = match.groups()
-        # Convert to 24h
-        hour1 = int(h1)
-        if p1.upper() == "PM" and hour1 != 12:
-            hour1 += 12
-        elif p1.upper() == "AM" and hour1 == 12:
-            hour1 = 0
-
-        hour2 = int(h2)
-        if p2.upper() == "PM" and hour2 != 12:
-            hour2 += 12
-        elif p2.upper() == "AM" and hour2 == 12:
-            hour2 = 0
-
-        return {
-            "start": {"hour": hour1, "minute": int(m1)},
-            "end": {"hour": hour2, "minute": int(m2)},
-            "subtype": "time_range",
-        }
-    raise ValueError("Invalid 12h time range")
-
-
-def _parse_time_range_24h(matched):
-    """Parse 24-hour time ranges like '08:00 - 17:00'."""
-    match = re.match(
-        rf"(\d{{1,2}}):(\d{{2}})\s*{_RANGE_OP}\s*(\d{{1,2}}):(\d{{2}})",
-        matched,
-    )
-    if match:
-        h1, m1, h2, m2 = match.groups()
-        return {
-            "start": {"hour": int(h1), "minute": int(m1)},
-            "end": {"hour": int(h2), "minute": int(m2)},
-            "subtype": "time_range",
-        }
-    raise ValueError("Invalid 24h time range")
-
-
 def _parse_duration_compound(matched):
     """Parse a compound duration — '4 hours 35 minutes', '1h 20m'.
 
@@ -1157,21 +1042,6 @@ def _parse_duration(matched):
     raise ValueError("Invalid duration")
 
 
-def _parse_quarter(matched):
-    """Parse quarters like 'Q3 2023' or '2024 Q1'."""
-    match = re.search(r"Q([1-4])\s*(\d{4})|(\d{4})\s*Q([1-4])", matched, re.IGNORECASE)
-    if match:
-        if match.group(1):
-            quarter, year = match.group(1), match.group(2)
-        else:
-            year, quarter = match.group(3), match.group(4)
-        return {
-            "quarter": int(quarter),
-            "year": int(year),
-        }
-    raise ValueError("Invalid quarter")
-
-
 def _parse_age_single(matched):
     """Parse ages like '35 years old'."""
     match = re.match(r"(\d+)\s*years?\s*old", matched, re.IGNORECASE)
@@ -1204,91 +1074,6 @@ def _parse_age_simple(matched):
             "type": "single",
         }
     raise ValueError("Invalid age")
-
-
-def _parse_range_between(matched):
-    """Parse ranges like 'between $100 and $500'."""
-    match = re.search(
-        r"\$?(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:and|-)\s*\$?(\d+(?:,\d{3})*(?:\.\d+)?)",
-        matched,
-        re.IGNORECASE,
-    )
-    if match:
-        min_val = match.group(1).replace(",", "")
-        max_val = match.group(2).replace(",", "")
-        is_currency = "$" in matched
-        return {
-            "min": Decimal(min_val),
-            "max": Decimal(max_val),
-            "is_currency": is_currency,
-        }
-    raise ValueError("Invalid between range")
-
-
-def _parse_range_currency(matched):
-    """Parse currency ranges like '$100-$500'."""
-    match = re.match(
-        r"\$(\d+(?:,\d{3})*(?:\.\d+)?)\s*-\s*\$(\d+(?:,\d{3})*(?:\.\d+)?)",
-        matched,
-    )
-    if match:
-        return {
-            "min": Decimal(match.group(1).replace(",", "")),
-            "max": Decimal(match.group(2).replace(",", "")),
-            "currency": "USD",
-        }
-    raise ValueError("Invalid currency range")
-
-
-def _parse_range_currency_shared(matched):
-    """Parse a currency range with one symbol and a shared magnitude —
-    '€180-200M', '$1.2-1.5M'.
-
-    The suffix belongs to BOTH endpoints, which is why the range has to be
-    read as a whole: `€180-200M` is €180M to €200M, not €180 to €200M.
-    """
-    m = re.match(
-        rf"({_CURRENCY_SYMBOLS})(\d+(?:,\d{{3}})*(?:\.\d+)?)\s*{_RANGE_OP}\s*"
-        rf"{_CURRENCY_SYMBOLS}?(\d+(?:,\d{{3}})*(?:\.\d+)?)\s*([KMBT])",
-        matched,
-        re.IGNORECASE,
-    )
-    if not m:
-        raise ValueError("Invalid shared-magnitude currency range")
-    symbol, lo, hi, mag = m.groups()
-    factor = _MAGNITUDE[mag.upper()]
-    return {
-        "min": Decimal(lo.replace(",", "")) * factor,
-        "max": Decimal(hi.replace(",", "")) * factor,
-        "currency": _SYMBOL_CURRENCY.get(symbol, "USD"),
-        "magnitude": mag.upper(),
-    }
-
-
-def _parse_range_unit(matched):
-    """Parse ranges with units like '20-30 units'."""
-    match = re.match(r"(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(\w+)", matched)
-    if match:
-        min_val, max_val, unit = match.groups()
-        return {
-            "min": Decimal(min_val),
-            "max": Decimal(max_val),
-            "unit": unit.lower(),
-        }
-    raise ValueError("Invalid unit range")
-
-
-def _parse_range_percentage(matched):
-    """Parse percentage ranges like '15-20%', '~15-20%', or '10.5 to 15.5%'."""
-    match = re.match(rf"~?(\d+(?:\.\d+)?)\s*{_RANGE_OP}\s*(\d+(?:\.\d+)?)%", matched)
-    if match:
-        min_val, max_val = match.groups()
-        return {
-            "min": Decimal(min_val),
-            "max": Decimal(max_val),
-            "unit": "percent",
-        }
-    raise ValueError("Invalid percentage range")
 
 
 def _parse_identifier(matched):
@@ -1412,24 +1197,10 @@ def _parse_statistical(matched):
     raise ValueError("Invalid statistical value")
 
 
-def _parse_phone(matched):
-    """Parse phone numbers like '(555) 123-4567' or '+1-555-123-4567'."""
-    digits = re.sub(r"\D", "", matched)
-    # Format based on length
-    if len(digits) == 10:
-        formatted = f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
-    elif len(digits) == 11 and digits[0] == "1":
-        formatted = f"+1 ({digits[1:4]}) {digits[4:7]}-{digits[7:]}"
-    else:
-        formatted = matched
-    return {
-        "digits": digits,
-        "formatted": formatted,
-    }
-
-
 def _parse_phone_international(matched):
-    """Parse international phone numbers like '+52 951 514 4173' or '+44-20-7946-0958'."""
+    """Check an international phone number like '+52 951 514 4173' or
+    '+44-20-7946-0958': its digit count must be E.164's, so ``+1 555`` is a
+    change and a number instead. A guard: no value."""
     m = re.match(
         r"\+(?P<cc>\d{1,3})(?P<sep>[ .\-])(?:(?:\d{2,5})(?P=sep))*(?:\d{2,8})",
         matched,
@@ -1437,37 +1208,9 @@ def _parse_phone_international(matched):
     if not m:
         raise ValueError(f"Cannot parse international phone: {matched!r}")
 
-    country_code = m.group("cc")
     digits = re.sub(r"\D", "", matched)
-
     if not (7 <= len(digits) <= 15):
         raise ValueError(f"Digit count {len(digits)} outside E.164 range: {matched!r}")
-
-    formatted = matched
-    if country_code == "1" and len(digits) == 11:
-        formatted = f"+1 ({digits[1:4]}) {digits[4:7]}-{digits[7:]}"
-
-    return {
-        "digits": digits,
-        "country_code": country_code,
-        "formatted": formatted,
-    }
-
-
-def _parse_version(matched):
-    """Parse version numbers like 'v1.2.3' or '2.0.0-beta'."""
-    version_str = matched.lstrip("vV")
-    parts = re.match(r"(\d+)\.(\d+)(?:\.(\d+))?(?:-(.+))?", version_str)
-    if parts:
-        major, minor, patch, prerelease = parts.groups()
-        return {
-            "major": int(major),
-            "minor": int(minor),
-            "patch": int(patch) if patch else 0,
-            "prerelease": prerelease,
-            "string": version_str,
-        }
-    raise ValueError("Invalid version")
 
 
 def _parse_file_size(matched):
@@ -1492,39 +1235,6 @@ def _parse_file_size(matched):
             "bytes": bytes_value,
         }
     raise ValueError("Invalid file size")
-
-
-def _parse_dimension(matched):
-    """Parse dimensions like '1920x1080' or '8.5 x 11 inches'."""
-    match = re.match(
-        r'(\d+(?:\.\d+)?)\s*["\']?\s*[xX×]\s*(\d+(?:\.\d+)?)\s*["\']?\s*(\w*)',
-        matched,
-    )
-    if match:
-        width, height, unit = match.groups()
-        return {
-            "width": Decimal(width),
-            "height": Decimal(height),
-            "unit": unit.lower() if unit else None,
-        }
-    raise ValueError("Invalid dimension")
-
-
-def _parse_dimension_per_unit(matched):
-    """Parse per-unit dimensions like '24 cm × 33 cm' or '9.5 in by 13 in'."""
-    m = re.match(
-        rf"(\d+(?:\.\d+)?)\s*({_DIMENSION_UNITS})\s*(?:[xX×]|by)\s*(\d+(?:\.\d+)?)\s*({_DIMENSION_UNITS})",
-        matched,
-        re.IGNORECASE,
-    )
-    if m:
-        w, unit_w, h, _unit_h = m.groups()
-        return {
-            "width": Decimal(w),
-            "height": Decimal(h),
-            "unit": unit_w.lower(),
-        }
-    raise ValueError("Invalid per-unit dimension")
 
 
 def _parse_blood_type(matched):

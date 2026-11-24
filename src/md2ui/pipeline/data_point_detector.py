@@ -43,6 +43,7 @@ from md2ui.pipeline.detector_signs import take_sign
 from md2ui.pipeline.detector_guards import PatternGuards
 from md2ui.pipeline.detector_parsers import (
     emoji_to_text,
+    _guard_value,
     _parse_age_range,
     _parse_age_simple,
     _parse_age_single,
@@ -68,8 +69,6 @@ from md2ui.pipeline.detector_parsers import (
     _parse_datetime_short_month,
     _parse_day_of_week,
     _parse_day_of_week_short,
-    _parse_dimension,
-    _parse_dimension_per_unit,
     _parse_duration,
     _parse_duration_compound,
     _parse_emoji,
@@ -86,15 +85,8 @@ from md2ui.pipeline.detector_parsers import (
     _parse_measurement_temp_dual,
     _parse_month_year,
     _parse_ordinal,
-    _parse_phone,
     _parse_phone_international,
     _parse_quantity,
-    _parse_quarter,
-    _parse_range_between,
-    _parse_range_currency,
-    _parse_range_currency_shared,
-    _parse_range_percentage,
-    _parse_range_unit,
     _parse_ranking_hash,
     _parse_ranking_place,
     _parse_ranking_top,
@@ -113,13 +105,7 @@ from md2ui.pipeline.detector_parsers import (
     _parse_shorthand_magnitude,
     _parse_signed_percentage,
     _parse_statistical,
-    _parse_time_12h,
-    _parse_time_24h,
-    _parse_time_hours_only,
-    _parse_time_range_12h,
-    _parse_time_range_24h,
     _parse_unicode_fraction,
-    _parse_version,
     _parse_weekday_date,
     _parse_weekday_day,
     _parse_weekday_day_short,
@@ -665,30 +651,30 @@ class DataPointDetector:
         self.register(
             rf"\b\d{{1,2}}:\d{{2}}\s*(?:AM|PM)\s*{_RANGE_OP}\s*\d{{1,2}}:\d{{2}}\s*(?:AM|PM)\b",
             DataPointType.TIME,
-            _parse_time_range_12h,
+            _guard_value,
         )
         self.register(
             rf"\b(?:[01]?\d|2[0-3]):[0-5]\d\s*{_RANGE_OP}\s*(?:[01]?\d|2[0-3]):[0-5]\d\b",
             DataPointType.TIME,
-            _parse_time_range_24h,
+            _guard_value,
         )
 
         # Time patterns: 3:00 PM, 14:30, 2:30 PM
         self.register(
             rf"\b\d{{1,2}}:\d{{2}}\s*(?:{_AMPM})\b",
             DataPointType.TIME,
-            _parse_time_12h,
+            _guard_value,
         )
         self.register(
             r"\b(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\s*(?:hours?)?\b",
             DataPointType.TIME,
-            _parse_time_24h,
+            _guard_value,
         )
         # Hours-only 12-hour time: 3 PM, 11 AM, 3pm, 11am
         self.register(
             rf"\b(?:1[0-2]|0?[1-9])\s*(?:{_AMPM})\b",
             DataPointType.TIME,
-            _parse_time_hours_only,
+            _guard_value,
         )
 
         # Duration patterns: 3-year period, 2-week period, 45 minutes
@@ -710,8 +696,8 @@ class DataPointDetector:
         )
 
         # Quarter patterns: Q3 2023, Q1 2024
-        self.register(r"\bQ[1-4]\s*\d{4}\b", DataPointType.QUARTER, _parse_quarter)
-        self.register(r"\b\d{4}\s*Q[1-4]\b", DataPointType.QUARTER, _parse_quarter)
+        self.register(r"\bQ[1-4]\s*\d{4}\b", DataPointType.QUARTER, _guard_value)
+        self.register(r"\b\d{4}\s*Q[1-4]\b", DataPointType.QUARTER, _guard_value)
 
         # Age patterns: 35 years old, 18-24 age group
         self.register(
@@ -730,12 +716,12 @@ class DataPointDetector:
         self.register(
             r"\bbetween\s*\$?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:and|-)\s*\$?\d+(?:,\d{3})*(?:\.\d+)?\b",
             DataPointType.RANGE,
-            _parse_range_between,
+            _guard_value,
         )
         self.register(
             r"\$\d+(?:,\d{3})*(?:\.\d+)?\s*-\s*\$\d+(?:,\d{3})*(?:\.\d+)?",
             DataPointType.RANGE,
-            _parse_range_currency,
+            _guard_value,
         )
         # A currency range that names its symbol ONCE and may share a magnitude
         # suffix across both endpoints — `€180-200M` means €180M to €200M, one
@@ -744,18 +730,18 @@ class DataPointDetector:
             rf"{_CURRENCY_SYMBOLS}\d+(?:,\d{{3}})*(?:\.\d+)?\s*{_RANGE_OP}\s*"
             rf"{_CURRENCY_SYMBOLS}?\d+(?:,\d{{3}})*(?:\.\d+)?\s*[KMBT]\b",
             DataPointType.RANGE,
-            _parse_range_currency_shared,
+            _guard_value,
         )
         self.register(
             rf"(?<![$€£¥,.\d])\b\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?\s*(?:{_QUANTITY_UNITS})\b",
             DataPointType.RANGE,
-            _parse_range_unit,
+            _guard_value,
         )
         # Percentage range: 15-20%, ~15-20%, 10.5-15.5%
         self.register(
             rf"~?\d+(?:\.\d+)?\s*{_RANGE_OP}\s*\d+(?:\.\d+)?%",
             DataPointType.RANGE,
-            _parse_range_percentage,
+            _guard_value,
         )
 
         # Identifier patterns: Invoice #4567, Case ID 2024-001, Order #123
@@ -816,14 +802,14 @@ class DataPointDetector:
         self.register(
             r"\+?1?[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b",
             DataPointType.PHONE,
-            _parse_phone,
+            _guard_value,
         )
 
         # Email patterns: user@example.com
         self.register(
             r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b",
             DataPointType.EMAIL,
-            lambda m: {"address": m.lower()},
+            _guard_value,
         )
 
         # Markdown image: ``![alt](url)``. The link twin below excludes it with
@@ -878,7 +864,7 @@ class DataPointDetector:
         self.register(
             r"<https?://[^\s<>]+>",
             DataPointType.URL,
-            lambda m: {"url": m[1:-1], "scheme": m[1:-1].split("://")[0]},
+            _guard_value,
         )
 
         # URL patterns. The character classes exclude the markdown-link
@@ -890,13 +876,13 @@ class DataPointDetector:
         self.register(
             r"https?://[^\s<>\"'\[\]()]+",
             DataPointType.URL,
-            lambda m: {"url": m, "scheme": m.split("://")[0]},
+            _guard_value,
         )
         self.register(
             r"\b(?:www\.)[^\s\[\]()]+\.[a-z]{2,}(?:/[^\s\[\]()]*)?\b"
             r"|\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:com|org|net|io|co|dev|app|ai|edu|gov)\b",
             DataPointType.URL,
-            lambda m: {"url": m, "scheme": None},
+            _guard_value,
         )
 
         # Version patterns: require a version signal — a `v` prefix, a 3rd part,
@@ -909,7 +895,7 @@ class DataPointDetector:
             r"|(?<!,)\d+\.\d+\.\d+(?:-[\w.]+)?"
             r"|(?<!,)\d+\.\d+-[\w.]+)\b",
             DataPointType.VERSION,
-            _parse_version,
+            _guard_value,
         )
 
         # File size patterns: 500 MB, 1.5 GB, 2 TB, 100 KB
@@ -923,14 +909,14 @@ class DataPointDetector:
         self.register(
             rf"(?<![$€£¥,.\d])\b\d+(?:\.\d+)?\s*(?:{_DIMENSION_UNITS})\s*(?:[xX×]|\bby\b)\s*\d+(?:\.\d+)?\s*(?:{_DIMENSION_UNITS})\b",
             DataPointType.DIMENSION,
-            _parse_dimension_per_unit,
+            _guard_value,
         )
 
         # Dimension patterns: 1920x1080, 8.5" x 11", 4 x 6 inches
         self.register(
             r'(?<![$€£¥,.\d])\b\d+(?:\.\d+)?\s*["\']?\s*[xX×]\s*\d+(?:\.\d+)?\s*["\']?\s*(?:inches|inch|in|cm|mm|px|pixels?)?\b',
             DataPointType.DIMENSION,
-            _parse_dimension,
+            _guard_value,
         )
 
         # Blood type patterns: A+, B-, O+, AB-

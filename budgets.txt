@@ -41,7 +41,9 @@ src/md2ui/pipeline/data_point_detector.py = 1190
 # functions of identical shape are one concept; the only sub-seam is by domain,
 # which scatters a uniform family to satisfy a number. OWNER-accepted, and the
 # precedent: a budget is a prompt, not a verdict.
-src/md2ui/pipeline/detector_parsers.py = 1653
+# 2026-11-24: 1653 -> 1355, the guard types nothing reads (phone, email, url,
+# version, quarter, date range, dimension, range, time) build no value.
+src/md2ui/pipeline/detector_parsers.py = 1355
 # detector_vocabulary.py: month names, currencies, units, signs, the date-chip join,
 # emoji ranges. Under the default; listed so a reader sees the third layer beside
 # the other two.

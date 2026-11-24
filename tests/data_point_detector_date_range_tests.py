@@ -157,28 +157,17 @@ def test_range_in_sentence():
     print("  ✓  sentence: embedded Jul 5 - Dec 5 → DATE_RANGE")
 
 
-def test_range_value_shape_no_year():
-    results = _detect("Jul 5 - Dec 5")
-    assert len(results) == 1
-    v = results[0]["value"]
-    assert v["has_year"] is False
-    assert v["start"] == {"month": 7, "day": 5, "has_year": False}
-    assert v["end"] == {"month": 12, "day": 5, "has_year": False}
-    print("  ✓  value: no-year range yields month/day endpoints")
-
-
-def test_range_value_shape_with_year():
-    results = _detect("Jul 5, 2025 - Dec 5, 2025")
-    assert len(results) == 1
-    v = results[0]["value"]
-    assert v["has_year"] is True
-    assert v["start"]["datetime"].year == 2025
-    assert v["start"]["datetime"].month == 7
-    assert v["start"]["datetime"].day == 5
-    assert v["end"]["datetime"].year == 2025
-    assert v["end"]["datetime"].month == 12
-    assert v["end"]["datetime"].day == 5
-    print("  ✓  value: with-year range yields datetime endpoints")
+def test_range_endpoints_are_still_validated():
+    """A date range is a guard: nothing reads its value, so none is built. Its
+    endpoints are still parsed, because a range whose day does not exist, or
+    whose endpoint does not read as a date, is not one."""
+    for text in ("Jul 5 - Dec 5", "Jul 5, 2025 - Dec 5, 2025"):
+        (dp,) = _detect(text)
+        assert dp["type"] == DataPointType.DATE_RANGE and dp["value"] is None, dp
+    for text in ("February 30-31, 2026", "Jul. 5 - Dec. 5"):
+        types = [dp["type"] for dp in _detect(text)]
+        assert DataPointType.DATE_RANGE not in types, (text, types)
+    print("  ✓  value: none built; impossible endpoints still refused")
 
 
 # ---------------------------------------------------------------------------
@@ -347,8 +336,7 @@ TESTS = [
     test_range_wins_over_partial_dates,
     # Group G
     test_range_in_sentence,
-    test_range_value_shape_no_year,
-    test_range_value_shape_with_year,
+    test_range_endpoints_are_still_validated,
     # Group H
     test_day_first_long_month,
     test_day_first_ordinal,
