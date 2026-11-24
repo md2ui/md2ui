@@ -1,8 +1,12 @@
 """
-Unit tests for MarkdownGrouper._subgroup_content_classified_multi and its splitters.
+Unit tests for grouper_block_passes._subgroup_content_classified_multi and its splitters.
 Run with: uv run markdown_classified_multi_tests.py
 """
 
+from md2ui.pipeline.grouper_block_passes import (
+    _subgroup_content,
+    _subgroup_content_classified_multi,
+)
 from md2ui.pipeline.grouper_block_splits import (
     _split_all_lists,
     _split_blank_lines,
@@ -39,12 +43,13 @@ def after_classified_multi(text: str) -> MarkdownGroupNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    g._subgroup_content(g.ast, _split_blank_lines)
+    _subgroup_content(g.ast, _split_blank_lines, g._ids)
     _subgroup_tables_walk(g.ast)
-    g._subgroup_content(g.ast, _split_newlines)
-    g._subgroup_content_classified_multi(
+    _subgroup_content(g.ast, _split_newlines, g._ids)
+    _subgroup_content_classified_multi(
         g.ast,
         [_split_all_lists, _split_images],
+        g._ids,
     )
     return g.ast
 

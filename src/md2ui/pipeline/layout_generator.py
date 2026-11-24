@@ -23,11 +23,8 @@ from md2ui.pipeline.grouper_types import (
     STRUCTURAL_BACKGROUND_KINDS,
     same_section_kind,
 )
-from md2ui.pipeline.markdown_grouper import (
-    _HEADING_TYPE_RE,
-    MarkdownGroupNode,
-    NodeType,
-)
+from md2ui.pipeline.markdown_grouper import MarkdownGroupNode, NodeType
+from md2ui.pipeline.grouper_types import _HEADING_TYPE_RE
 from md2ui.pipeline.render_hints import (
     poll_render,
     render_properties_from,

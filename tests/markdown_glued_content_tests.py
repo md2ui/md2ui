@@ -6,6 +6,7 @@ children each carry a shared `glued_content_id`.
 Run with: uv run markdown_glued_content_tests.py
 """
 
+from md2ui.pipeline.grouper_block_passes import _subgroup_content
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines, _split_newlines
 from md2ui.pipeline.markdown_grouper import (
     MarkdownGrouper,
@@ -24,8 +25,8 @@ def glued_ast(text: str):
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    g._subgroup_content(g.ast, _split_blank_lines, crosses_segments=True)
-    g._subgroup_content(g.ast, _split_newlines, mints_segments=True)
+    _subgroup_content(g.ast, _split_blank_lines, g._ids, crosses_segments=True)
+    _subgroup_content(g.ast, _split_newlines, g._ids, mints_segments=True)
     _wrap_glued_content(g.ast)
     _collapse_groups(g.ast)
     return g.ast

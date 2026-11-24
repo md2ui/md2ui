@@ -129,6 +129,22 @@ def escapes_outside_code(chars: str) -> "re.Pattern[str]":
     return re.compile(rf"(?P<code>{_CODE_SPAN})|\\(?P<ch>[{re.escape(chars)}])")
 
 
+# CommonMark-style backslash escapes: \X where X is ASCII punctuation.
+# Includes \\ → \ (the backslash itself is in the escapable set).
+#
+# The grouper's ``preprocess`` is the EARLIEST point in the pipeline, so every
+# escape resolved there is invisible to every later scan — which is why the
+# deferred sets exist at all: resolving ``/ % $`` there would make
+# ``12\/26`` indistinguishable from ``12/26``, since the detector would
+# see the same characters either way (see VALUE_ESCAPES).
+#
+# So the class is DERIVED, never typed: it is whatever CommonMark escapes
+# MINUS everything this module defers. A hand-typed complement could
+# drift silently, resolving a deferred character early so its feature never
+# sees a mark the author declined.
+BACKSLASH_ESCAPE_RE = escapes_outside_code(EARLY_ESCAPES)
+
+
 def resolve_escape(m: "re.Match[str]") -> str:
     """What a match of :func:`escapes_outside_code` reads as: the escaped
     character, or the code span unchanged."""

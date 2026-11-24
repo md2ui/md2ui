@@ -3,6 +3,7 @@ Unit tests for _split_newlines and the newline-split pass.
 Run with: uv run markdown_newline_split_tests.py
 """
 
+from md2ui.pipeline.grouper_block_passes import _subgroup_content
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines, _split_newlines
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
@@ -34,9 +35,9 @@ def after_newline_split(text: str) -> MarkdownGroupNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    g._subgroup_content(g.ast, _split_blank_lines)
+    _subgroup_content(g.ast, _split_blank_lines, g._ids)
     _subgroup_tables_walk(g.ast)
-    g._subgroup_content(g.ast, _split_newlines)
+    _subgroup_content(g.ast, _split_newlines, g._ids)
     return g.ast
 
 

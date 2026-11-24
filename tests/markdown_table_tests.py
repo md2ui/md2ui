@@ -4,6 +4,7 @@ and _parse_row_cells.
 Run with: uv run markdown_table_tests.py
 """
 
+from md2ui.pipeline.grouper_block_passes import _subgroup_content
 from md2ui import session
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines
 from md2ui.pipeline.grouper_displays import _flag_table_groups
@@ -43,7 +44,7 @@ def after_table_walk(text: str) -> MarkdownGroupNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    g._subgroup_content(g.ast, _split_blank_lines)
+    _subgroup_content(g.ast, _split_blank_lines, g._ids)
     _subgroup_tables_walk(g.ast)
     return g.ast
 

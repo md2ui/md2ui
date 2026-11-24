@@ -8,7 +8,7 @@ where it is written; whatever follows is re-parented as the section's next
 sibling, keeping source order. Paired with an empty ``## `` marker as the
 wrapper, that is how a card gets a tinted upper block and a plain footer.
 
-The stop leaves nothing behind: ``MarkdownGrouper._apply_section_stops``
+The stop leaves nothing behind: ``grouper_block_ast._apply_section_stops``
 consumes every ``section_stop`` node in Phase 1, so no later phase and nothing
 in the renderer ever sees the type.
 

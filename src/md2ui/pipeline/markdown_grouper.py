@@ -1,13 +1,8 @@
 import re
-import textwrap
 
 from md2ui.pipeline.grouper_types import (
     MarkdownGroupNode,
     NodeType,
-    _HEADING_TYPE_RE,
-    LINK_DESTINATION_RE,
-    _BracketConstruct,
-    _CardSpec,
 )
 from md2ui.pipeline.grouper_split_criteria import SplitCriteria
 from md2ui.pipeline.grouper_spacers import (
@@ -19,29 +14,14 @@ from md2ui.pipeline.grouper_spacers import (
 from md2ui.pipeline.grouper_block_splits import (
     _BREAK_TYPES,
     _KEEP_WHEN_EMPTY,
-    IMAGE_RE,
     INLINE_CODE_RE,
-    _BLOCKQUOTE_LINE_RE,
     _LIST_MARKER_RE,
-    _PARTITION_TYPES,
-    _break_node_type,
-    stamp_column_divider,
     _split_all_lists,
     _split_blank_lines,
     _split_blockquote,
     _split_images,
     _split_newlines,
     finish_lines,
-    flat_label,
-    glued_rules,
-    glued_runs,
-    scope_item_dividers,
-)
-from md2ui.pipeline.grouper_column_rows import (
-    build_column_rows,
-    build_item_rows,
-    build_vertical_springs,
-    hand_down_valign,
 )
 from md2ui.pipeline.grouper_code_blocks import (
     CodeBlockSpec,
@@ -72,7 +52,6 @@ from md2ui.pipeline.grouper_drawing_elements import (
     stamp_task_controls,
 )
 from md2ui.pipeline.grouper_sliders import (
-    _SLIDER_RE,
     protect_escaped_sliders,
     restore_escaped_sliders,
     split_sliders,
@@ -80,24 +59,36 @@ from md2ui.pipeline.grouper_sliders import (
 )
 from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
+from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN, _build_block_ast
+from md2ui.pipeline.grouper_block_passes import (
+    _apply_splitter_pieces,
+    _assign_source_line_ids,
+    _prune_empty,
+    _restructure_list_bodies,
+    _stamp_list_ordinals,
+    _subgroup_content,
+    _subgroup_content_classified_multi,
+)
+from md2ui.pipeline.grouper_cards import (
+    CardContext,
+    _expand_cards_walk,
+    _restore_unexpanded_sentinels,
+    _rewrite_constructs,
+)
 from md2ui.pipeline.grouper_text_tiers import TierContext, _annotate_text_style_tiers
 from md2ui.pipeline.grouper_glue import (
     _collapse_groups,
     _wrap_glued_content,
     _wrap_lone_root_content,
 )
-from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
+from md2ui.pipeline.grouper_ids import IdMint
 from md2ui.pipeline import grouper_feed_slots
 from md2ui.pipeline.grouper_separate import _separate_structured_content_walk
 from md2ui.pipeline.grouper_split_apply import (
     _apply_split_result,
     _flatten_empty_text,
-    _partition_data_points,
 )
-from md2ui.pipeline.grouper_escapes import (
-    EARLY_ESCAPES,
-    escapes_outside_code,
-)
+from md2ui.pipeline.grouper_escapes import BACKSLASH_ESCAPE_RE
 from md2ui.pipeline.grouper_memo import memoized
 from md2ui.pipeline.grouper_line_flow import (
     _derive_line_split_groups,
@@ -108,135 +99,6 @@ from md2ui.pipeline.data_point_detector import (
     DataPointType,
 )
 from md2ui.pipeline.detector_parsers import _parse_emoji
-from md2ui.utils.image_params import destination_url
-
-
-def _item_number(item: tuple) -> int | None:
-    """The source ordinal a splitter attached to an item, or None.
-
-    Splitters yield ``(label, text)``; ``_split_all_lists`` yields a third
-    element for an ordered item — the number the author wrote — so it survives
-    the ``1. `` marker being stripped off the text.
-    """
-    return item[2] if len(item) > 2 else None
-
-
-# ----------------------------------------------------------------------
-# Bracket-construct scanning (links / images, possibly multi-line)
-# ----------------------------------------------------------------------
-
-# A candidate that runs past either bound is abandoned. Without them a stray
-# "[" scans to end-of-document before failing, making N stray brackets O(N^2).
-_MAX_CONSTRUCT_LINES = 40
-_MAX_CONSTRUCT_CHARS = 4000
-
-# How many levels of *cards* may nest. An ordinary inline link inside a card is
-# not a card and does not consume depth, so 2 covers the real shapes (a link
-# card wrapping an image card). Past it a construct degrades to its label text.
-_MAX_CARD_DEPTH = 2
-
-# A block-content construct is swapped for this token while the document's
-# block structure is built, so its own headings stay invisible to the
-# document-level pass. Chosen to survive every line classifier: no leading
-# "#"/"-"/"*"/"+"/digit-dot/">", no "|", never indented, not zero-width, and
-# strip()-stable. It is expanded in Phase 2.13 and so never reaches the
-# data-point detector.
-_CARD_SENTINEL_FMT = "⟦md2ui-card-{}⟧"
-_CARD_SENTINEL_RE = re.compile(r"⟦md2ui-card-(\d+)⟧")
-_CARD_SENTINEL_MARK = "⟦"  # cheap "might contain one" pre-check
-
-
-def _scan_bracket_constructs(text: str) -> list[_BracketConstruct]:
-    """Find every *top-level* link / image construct in ``text``.
-
-    A balanced scanner rather than a regex: the label may itself contain
-    brackets (``[![](icon.svg)](/x)``), which ``\\[[^\\]]*\\]`` cannot count.
-    Nested constructs are deliberately *not* returned — they live inside the
-    enclosing construct's ``inner`` and are the caller's business.
-
-    Backslash-escaped characters are skipped, so ``\\[not a link\\](x)`` is not
-    reported. A construct may span lines inside its label; its destination is
-    a link's (``LINK_DESTINATION``), so ``[card](/my file)`` is not one.
-
-    Time: O(N) amortised — each candidate is bounded by _MAX_CONSTRUCT_CHARS /
-    _MAX_CONSTRUCT_LINES, so a failed scan cannot walk the whole document.
-    Space: O(number of constructs).
-    """
-    out: list[_BracketConstruct] = []
-    n = len(text)
-    i = 0
-    while i < n:
-        ch = text[i]
-        if ch == "\\":
-            i += 2
-            continue
-        is_image = ch == "!" and i + 1 < n and text[i + 1] == "["
-        if not is_image and ch != "[":
-            i += 1
-            continue
-
-        open_idx = i
-        bracket_idx = i + 1 if is_image else i
-        limit = min(n, open_idx + _MAX_CONSTRUCT_CHARS)
-
-        # Walk the label, counting nested brackets.
-        j = bracket_idx + 1
-        depth = 1
-        lines = 0
-        while j < limit:
-            c = text[j]
-            if c == "\\":
-                j += 2
-                continue
-            if c == "\n":
-                lines += 1
-                if lines > _MAX_CONSTRUCT_LINES:
-                    break
-            elif c == "[":
-                depth += 1
-            elif c == "]":
-                depth -= 1
-                if depth == 0:
-                    break
-            j += 1
-        # "](" must be adjacent — a lone "[...]" is not a construct.
-        if depth != 0 or j + 1 >= n or text[j] != "]" or text[j + 1] != "(":
-            i += 1
-            continue
-
-        # Walk the URL, counting nested parens. A URL never spans lines.
-        k = j + 2
-        pdepth = 1
-        while k < limit:
-            c = text[k]
-            if c == "\\":
-                k += 2
-                continue
-            if c == "\n":
-                break
-            if c == "(":
-                pdepth += 1
-            elif c == ")":
-                pdepth -= 1
-                if pdepth == 0:
-                    break
-            k += 1
-        if pdepth or k >= n or not LINK_DESTINATION_RE.fullmatch(text, j + 2, k):
-            i += 1
-            continue
-
-        out.append(
-            _BracketConstruct(
-                start=open_idx,
-                end=k + 1,
-                is_image=is_image,
-                inner=text[bracket_idx + 1 : j],
-                url=text[j + 2 : k],
-                raw=text[open_idx : k + 1],
-            )
-        )
-        i = k + 1
-    return out
 
 
 class MarkdownGrouper:
@@ -282,21 +144,6 @@ class MarkdownGrouper:
     subgroup calls is O(S * N), effectively O(N) for a constant S.
     """
 
-    HEADING_PATTERN = re.compile(r"^(#{1,6})\s")
-    HEADING_ID_PATTERN = re.compile(r"(?:^|\s)\{#([^{}\s]+)\}\s*$")
-    FIXED_STYLE_ID_PATTERN = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*)-([1-9][0-9]*)$")
-    # Node labels produced by _split_all_lists / _split_blockquote, whose bodies
-    # may be multi-line and need re-structuring like a mini-document.
-    _LIST_ITEM_LABELS = frozenset(
-        {
-            NodeType.LIST_ITEM,
-            NodeType.ORDERED_ITEM,
-            NodeType.TASK_OPEN,
-            NodeType.TASK_DONE,
-            NodeType.BLOCKQUOTE,
-        }
-    )
-
     def __init__(self, text: str):
         self.text = text
         self.ast: MarkdownGroupNode | None = None
@@ -304,18 +151,14 @@ class MarkdownGrouper:
         # see grouper_ids.IdMint for why they are an object.
         self._ids = IdMint()
         # Block-content link/image bodies, keyed by sentinel id. Populated by
-        # preprocess, consumed by Phase 2.13.
-        self._card_specs: dict[int, _CardSpec] = {}
+        # preprocess, consumed by Phase 2.13 (grouper_cards.CardContext).
+        self._cards = CardContext(self._ids)
         # What the two tier runs, Phase 2.16 and 6.055, share
         # (grouper_text_tiers.TierContext).
         self._tiers = TierContext(self._ids)
         # Opaque fenced/indented source, keyed by the sentinel planted during
         # preprocess and expanded after structural grouping has finished.
         self._code_specs: dict[int, CodeBlockSpec] = {}
-        # Only process() plants sentinels: the partial subgroup_by_* entry
-        # points call to_ast() but never reach Phase 2.13, so for them a
-        # sentinel would leak into the AST.
-        self._extract_cards = False
 
     # ------------------------------------------------------------------
     # Validation
@@ -373,20 +216,6 @@ class MarkdownGrouper:
         return placeholder
 
     HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-    # CommonMark-style backslash escapes: \X where X is ASCII punctuation.
-    # Includes \\ → \ (the backslash itself is in the escapable set).
-    #
-    # ``preprocess`` is the EARLIEST point in the pipeline, so every escape
-    # resolved here is invisible to every later scan — which is why the
-    # deferred sets exist at all: resolving ``/ % $`` here would make
-    # ``12\/26`` indistinguishable from ``12/26``, since the detector would
-    # see the same characters either way (see VALUE_ESCAPES).
-    #
-    # So the class is DERIVED, never typed: it is whatever CommonMark escapes
-    # MINUS everything grouper_escapes defers. A hand-typed complement could
-    # drift silently, resolving a deferred character here so its feature never
-    # sees a mark the author declined.
-    BACKSLASH_ESCAPE_RE = escapes_outside_code(EARLY_ESCAPES)
     ZERO_WIDTH_RE = re.compile("[\u200b\u200c\ufeff]")  # not U+200D, a joiner
 
     def preprocess(self) -> "MarkdownGrouper":
@@ -405,7 +234,7 @@ class MarkdownGrouper:
         Space: O(N) — produces a new string of at most the same length.
         """
         self.text, self._feed_slots = grouper_feed_slots.respell(self.text)
-        if self._extract_cards:
+        if self._cards.extract:
             # Code is opaque: protect it before removing real document
             # comments, because source code may itself contain ``<!-- -->``.
             text, self._code_specs = extract_code_blocks(self.text)
@@ -424,178 +253,12 @@ class MarkdownGrouper:
         text = protect_escaped_sliders(protect_escaped_task_controls(text))
         # Before the escape pass, so the scanner still sees "\[" as escaped,
         # and after the comment strip so card bodies carry no HTML comments.
-        text = self._rewrite_constructs(text)
+        text = _rewrite_constructs(text, self._cards)
         # Before the escape pass, which would resolve ``\\`` to ``\`` and make
         # an escaped backslash look like a break.
-        text = finish_lines(text, self.HEADING_PATTERN, self.BACKSLASH_ESCAPE_RE)
+        text = finish_lines(text, HEADING_PATTERN, BACKSLASH_ESCAPE_RE)
         self.text = text
         return self
-
-    @classmethod
-    def _construct_is_inline_only(cls, inner: str) -> bool:
-        """True when a link/image label holds nothing but inline content.
-
-        Inline-only labels can simply be flattened onto one line; anything
-        block-level (a heading, a list, a quote, a rule, a table, or a nested
-        link/image) needs a real sub-document and is left alone here.
-        """
-        # ``[[X]](/url)`` / ``[[ ]](/url)`` / ``[[65%]](/url)`` are the linked
-        # control and slider spellings: the inner brackets are a token, not a
-        # nested construct, so the link stays inline for the late control pass.
-        # A label that is one picture (``[![alt](src)](url)``) is a picture that
-        # is tapped, not a card: it stays on its line, and the image split, which
-        # reads the line after its springs and separators, takes the link too.
-        if (
-            re.fullmatch(r"\[[ xX]\]", inner)
-            or _SLIDER_RE.fullmatch(inner)
-            or IMAGE_RE.fullmatch(inner)
-        ):
-            return True
-        if "[" in inner:  # a nested link or image
-            return False
-        if "\n" not in inner:
-            # Every other block form is line-level, so a label that is already
-            # one line cannot be one. Checking anyway would misread ordinary
-            # button labels — "[>](/next)" is a chevron, not a blockquote.
-            return True
-        for line in inner.split("\n"):
-            stripped = line.strip()
-            if not stripped:
-                continue
-            if (
-                cls.HEADING_PATTERN.match(stripped)
-                or _LIST_MARKER_RE.match(stripped)
-                or _BLOCKQUOTE_LINE_RE.match(line)
-                or _break_node_type(line) is not None
-                or "|" in stripped
-            ):
-                return False
-        return True
-
-    def _rewrite_constructs(
-        self,
-        text: str,
-        depth: int = 0,
-        in_link: bool = False,
-        in_image: bool = False,
-    ) -> str:
-        """Normalise every link / image construct in *text*. One scan, three
-        outcomes per construct.
-
-        **Flatten** — a label holding only inline content but spread over
-        several lines. Some generators emit ::
-
-            [
-            Preview
-            ](/team-hub)
-
-        Phase 1 splits on blank lines and then on newlines *before* anything
-        looks for links, so this would reach the detector as three unrelated
-        leaves ("[", "Preview", "](/team-hub)"). Collapsing it to
-        ``[Preview](/team-hub)`` hands the pipeline a shape it already handles
-        end to end — variants, emoji badges and pill sizing all keep working.
-        (Deliberately divergent from CommonMark, where a blank line terminates
-        link text so the example above is *not* a link. Generators emit it and
-        the intent is unambiguous.)
-
-        **Card** — a label holding block markdown (a heading, a list, a nested
-        construct, a lone link's glued lines). It is replaced by a one-line
-        sentinel and its body stashed in ``self._card_specs``; ``to_ast`` then
-        sees an opaque, non-heading line, so the body's headings cannot nest
-        into, close, or open anything in the surrounding document. Phase 2.13
-        expands the sentinel back into a real subtree. Only when
-        ``self._extract_cards`` is set — the partial ``subgroup_by_*`` entry
-        points never reach Phase 2.13 and must not be left holding sentinels.
-
-        **Discard** — a construct whose kind already encloses it. A link inside
-        a link is not a link, so it degrades to its label text; an image inside
-        an image card is dropped outright (alt text is metadata, not display
-        text). Enforced by *ancestor*, not by parent, so a link nested through
-        an intervening image card is still caught. The same degradation applies
-        past ``_MAX_CARD_DEPTH``.
-
-        Single-line content that needs none of the above is returned byte for
-        byte unchanged.
-
-        Time: O(N) — inner texts are disjoint, so the bounded recursion still
-        visits each character a constant number of times. Space: O(N).
-        """
-        constructs = _scan_bracket_constructs(text)
-        if not constructs:
-            return text
-
-        out: list[str] = []
-        prev = 0
-        for c in constructs:
-            out.append(text[prev : c.start])
-            prev = c.end
-
-            same_kind = in_image if c.is_image else in_link
-            block = not self._construct_is_inline_only(c.inner) or c.is_group_link(text)
-
-            if (same_kind and block) or (block and depth >= _MAX_CARD_DEPTH):
-                # Prohibited or too deep: keep a link's visible label, drop an
-                # image entirely. The label may hold constructs of its own.
-                # Only a same-kind *card* is prohibited. A plain one has no
-                # block content, so it cannot nest any further — it passes
-                # through below and becomes an ordinary LINK or IMAGE leaf: a
-                # button drawn inside a link card, a photo inside an image
-                # card. Such a button takes its own clicks and the card the
-                # rest of its area (``render_actions.hit_region``, ADR-404).
-                if not c.is_image:
-                    out.append(
-                        self._rewrite_constructs(c.inner, depth, in_link, in_image)
-                    )
-                continue
-
-            if block:
-                # Flattening block content would mangle it, so without card
-                # extraction (the partial entry points) it is left verbatim.
-                out.append(
-                    self._plant_card(c, depth, in_link, in_image)
-                    if self._extract_cards
-                    else text[c.start : c.end]
-                )
-                continue
-
-            if "\n" in text[c.start : c.end]:
-                out.append(f"{'!' * c.is_image}[{flat_label(c.inner)}]({c.url})")
-            else:
-                out.append(text[c.start : c.end])
-
-        out.append(text[prev:])
-        return "".join(out)
-
-    def _plant_card(
-        self,
-        c: "_BracketConstruct",
-        depth: int,
-        in_link: bool,
-        in_image: bool,
-    ) -> str:
-        """Stash a block-content construct and return its sentinel.
-
-        The body is normalised in the same way as the document (so nested
-        constructs inside it are flattened, carded or discarded) with this
-        construct's kind added to the enclosing set.
-        """
-        # Dedent first: a card written inside a list item carries that item's
-        # continuation indent on every line, and an indented ``## Title`` does
-        # not match HEADING_PATTERN — the body would parse as flat text. Only
-        # the COMMON prefix goes, so nested indentation inside the card (a
-        # sub-list, say) is preserved.
-        inner = self._rewrite_constructs(
-            textwrap.dedent(c.inner),
-            depth + 1,
-            in_link or not c.is_image,
-            in_image or c.is_image,
-        )
-        inner = finish_lines(inner, self.HEADING_PATTERN, self.BACKSLASH_ESCAPE_RE)
-        cid = len(self._card_specs)
-        self._card_specs[cid] = _CardSpec(
-            is_image=c.is_image, url=c.url, inner=inner, raw=c.raw
-        )
-        return _CARD_SENTINEL_FMT.format(cid)
 
     # ------------------------------------------------------------------
     # AST construction
@@ -623,647 +286,8 @@ class MarkdownGrouper:
             self.ast = MarkdownGroupNode(type="root")
             return self
 
-        self.ast = self._build_block_ast(self.text)
+        self.ast = _build_block_ast(self.text, self._ids)
         return self
-
-    def _build_block_ast(self, text: str) -> "MarkdownGroupNode":
-        """Build a heading-level AST for *text* and return its root.
-
-        The block-structure core of :meth:`to_ast`, factored out so it can be
-        applied to a *fragment* as its own little document — a card body (the
-        markdown inside ``![ … ](url)`` / ``[ … ](url)``) is grouped by its own
-        headings without those headings nesting into, closing, or opening
-        anything in the surrounding document.
-
-        Glued-segment ids come from ``self._ids`` either way, so ids
-        stay unique across the document and every fragment in it.
-
-        Multi-line raw text is deliberately left on the nodes; Phase 1's
-        blank-line / newline splits (which walk the whole tree) break it up
-        later, so a spliced fragment behaves exactly like top-level content.
-
-        Time: O(N), Space: O(N) — see :meth:`to_ast`.
-        """
-        root = MarkdownGroupNode(type="root")
-        if not text.strip():
-            return root
-
-        lines = scope_item_dividers(text.split("\n"))
-
-        # Detect headings and BREAK lines. `hr_lines` holds all three kinds — a
-        # painted `---` rule, an invisible `___` break and a `***` section stop
-        # cut the document identically (they end a glued run and split the
-        # body's children); they differ only in what they leave behind, which
-        # _segment_lines_with_hrs decides by re-testing the line.
-        headings = []
-        hr_lines: set[int] = set()
-        for i, line in enumerate(lines):
-            if _break_node_type(line) is not None:
-                hr_lines.add(i)
-                continue
-            m = self.HEADING_PATTERN.match(line)
-            if m:
-                headings.append((i, len(m.group(1)), line))
-        # A `---` tight inside a run of lines divides that block rather than
-        # cutting it: it stays a line of its text, minted by _split_newlines.
-        hr_lines -= glued_rules(lines, hr_lines, {ln for ln, _, _ in headings})
-
-        # Per-line glued content-segment ids: each glued run (two or more
-        # lines, ``glued_runs``) shares one id; a lone line is not "glued" ->
-        # None. Ids are minted in document order and shared with the
-        # blank-line splitter's counter.
-        line_seg_id: list[int | None] = [None] * len(lines)
-        for run in glued_runs(lines, hr_lines):
-            gid = self._ids.next_glued()
-            for k in run:
-                line_seg_id[k] = gid
-
-        if not headings:
-            if hr_lines:
-                root.children = self._segment_lines_with_hrs(
-                    lines, hr_lines, 0, len(lines), line_seg_id
-                )
-                # No section for a `***` to close, so it only ever cut.
-                self._apply_section_stops(root)
-                # ... and with no heading anywhere, a `:::` has nothing to lift
-                # out of; it only partitions this one run.
-                build_column_rows(root)
-                build_vertical_springs(root)
-            else:
-                root.content = "\n".join(lines).strip()
-            return root
-
-        # A contiguous non-blank run sitting directly against a heading (no
-        # blank line between them) is absorbed into that heading's group as
-        # leading children, ahead of the heading node — e.g. a hero image on
-        # the line immediately above its heading. The run is only absorbed
-        # when it is bounded above by a blank line, a horizontal rule, or the
-        # document start; a run that runs straight out of the *previous*
-        # heading is that heading's body and stays there ("first heading
-        # absorbs first").
-        #
-        # The PARTITION breaks — ``:::`` across and ``...`` down — are
-        # TRANSPARENT to the peel, which the other three are not. Each says
-        # "what is above me and what is below me share one box", and sharing a
-        # box means being SIBLINGS — so an image written above one of them,
-        # above a heading, has to travel INTO that heading's group, or it is
-        # stranded in the previous section and the partition has nothing to
-        # divide. The guard below still stops the walk at a real heading, so a
-        # partition cannot drag a whole previous section along with it.
-        heading_lines = {ln for ln, _, _ in headings}
-
-        def peel_start(line_num: int) -> int:
-            run_start = line_num
-            j = line_num - 1
-            while j >= 0 and lines[j].strip() and j not in heading_lines:
-                if j in hr_lines and _break_node_type(lines[j]) not in _PARTITION_TYPES:
-                    break
-                run_start = j
-                j -= 1
-            if j >= 0 and j in heading_lines:
-                return line_num
-            return run_start
-
-        peel_starts = [peel_start(ln) for ln, _, _ in headings]
-
-        # Preamble before first heading → segmented TEXT/HR children in order
-        # (excludes any run absorbed by the first heading below).
-        root.children.extend(
-            self._segment_lines_with_hrs(
-                lines, hr_lines, 0, peel_starts[0], line_seg_id
-            )
-        )
-
-        # Stack of (group_or_root, level)
-        stack: list[tuple[MarkdownGroupNode, int]] = [(root, 0)]
-
-        for idx, (line_num, level, heading_text) in enumerate(headings):
-            # Body ends where the next heading's absorbed run begins, so peeled
-            # lines belong to the next group rather than this one's body.
-            content_end = (
-                peel_starts[idx + 1] if idx + 1 < len(headings) else len(lines)
-            )
-
-            # Group node is the section container — flag it so the layout generator
-            # can mark the heading section directly (bg/padding/spacing) instead of
-            # guessing from heading-typed leaves (which breaks for style-split headings).
-            group_node = MarkdownGroupNode(type=NodeType.GROUP)
-            group_node.heading_group = True
-            group_node.heading_level = level
-
-            # Absorbed leading run (e.g. image glued above the heading)
-            group_node.children.extend(
-                self._segment_lines_with_hrs(
-                    lines, hr_lines, peel_starts[idx], line_num, line_seg_id
-                )
-            )
-
-            # Heading node is a leaf (text only, can be style-split later)
-            visible_heading = heading_text.lstrip("# ")
-            heading_id = None
-            fixed_style_key = None
-            attr = self.HEADING_ID_PATTERN.search(visible_heading)
-            if attr is not None:
-                heading_id = attr.group(1)
-                visible_heading = visible_heading[: attr.start()].rstrip()
-                style_match = self.FIXED_STYLE_ID_PATTERN.fullmatch(heading_id)
-                if style_match is not None:
-                    fixed_style_key = style_match.group(1)
-            group_node.heading_id = heading_id
-            group_node.fixed_style_key = fixed_style_key
-            heading_node = MarkdownGroupNode(
-                content=visible_heading, type=f"heading{level}"
-            )
-            heading_node.glued_content_id = line_seg_id[line_num]
-            group_node.children.append(heading_node)
-
-            # Body: ordered TEXT/HORIZONTAL_RULE children preserving source position
-            group_node.children.extend(
-                self._segment_lines_with_hrs(
-                    lines, hr_lines, line_num + 1, content_end, line_seg_id
-                )
-            )
-
-            while len(stack) > 1 and stack[-1][1] >= level:
-                stack.pop()
-
-            stack[-1][0].children.append(group_node)
-            stack.append((group_node, level))
-
-        self._apply_section_stops(root)
-        # After the stops, so a `:::` lifts through a tree whose sections are
-        # already final: both are Phase 1 instructions and neither type survives.
-        build_column_rows(root)
-        # After the rows, so a spring inside a `:::` cell partitions that CELL
-        # rather than the row — the cell is the box with height to give away.
-        build_vertical_springs(root)
-        # Last, so it sees whatever shape the row build left behind.
-        self._lift_trailing_content_breaks(root)
-        return root
-
-    @classmethod
-    def _lift_trailing_content_breaks(cls, node: "MarkdownGroupNode") -> None:
-        """Move a ``___`` that ends a heading section out as its next SIBLING.
-
-        A heading swallows to the next heading, so a break written under a
-        section's last line lands INSIDE that section — and a break inside one
-        group cannot separate that group from the next. Which makes ``___``
-        unable to do the one job it exists for: "it only cuts, which is what
-        breaking up a repeated-element grid needs". Left inside, two identical
-        ``## `` sections with a ``___`` between them would grid side by side,
-        exactly as if it were not written.
-
-        Only ``___``. ``---`` stays where it is on purpose: it is the spelling
-        every markdown generator reaches for when it wants a visible divider, so
-        a document written by someone who has never heard of this project is
-        full of them, and lifting those would break up card boards nobody asked
-        to break up. The rare, deliberate spelling is the one that may
-        restructure.
-
-        Children first, so a nested section hands its break up before its holder
-        is examined and a break can travel out of several levels at once.
-
-        Time: O(nodes), Space: O(width).
-        """
-        for child in node.children:
-            cls._lift_trailing_content_breaks(child)
-        out: list[MarkdownGroupNode] = []
-        for child in node.children:
-            out.append(child)
-            while (
-                child.heading_group
-                and child.children
-                and child.children[-1].type == NodeType.CONTENT_BREAK
-            ):
-                out.append(child.children.pop())
-        node.children = out
-
-    @classmethod
-    def _apply_section_stops(cls, node: "MarkdownGroupNode") -> None:
-        """Close every heading section at its ``***`` and lift the tail out.
-
-        The second split, run once the headings' own split has built the tree:
-        a ``***`` says "this section ends here", so everything after it inside
-        that section is re-parented as the section's next SIBLING, keeping
-        source order. That is the whole feature — a footer row that must sit
-        beside the heading's box rather than inside it.
-
-        A node closes its CHILDREN's sections, never its own — only the parent
-        can hold what a section gives up. So a stop sitting directly under a
-        heading section is deliberately left in place here and consumed one
-        level up; that is also what makes stops compose. Lift a tail whose
-        first item is another ``***`` and it becomes the parent's stop, closing
-        the parent too, exactly as if it had been authored there.
-
-        Consequences worth naming, all of them falling out of the walk:
-
-        * A stop no heading section holds — at the root, or in a fragment with
-          no headings — only ever cut. It is dropped and nothing moves.
-        * A section that has been stopped cannot be re-entered: a later, deeper
-          heading nested into it during the build sits after the stop, so it
-          rides out with the rest of the tail.
-        * Children first, so an inner section has already handed its tail up
-          before its holder is examined.
-
-        No ``SECTION_STOP`` survives the pass over the whole tree, so nothing
-        downstream of Phase 1 ever sees the type.
-
-        Time: O(nodes), Space: O(width) for the rebuilt child lists.
-        """
-        out: list[MarkdownGroupNode] = []
-        for child in node.children:
-            cls._apply_section_stops(child)
-            out.append(child)
-            if not child.heading_group:
-                continue
-            for i, grandchild in enumerate(child.children):
-                if grandchild.type == NodeType.SECTION_STOP:
-                    out.extend(child.children[i + 1 :])
-                    del child.children[i:]  # drops the stop with the tail
-                    break
-        if node.heading_group:
-            # Leave a stop of our own for the parent to consume.
-            node.children = out
-        else:
-            node.children = [c for c in out if c.type != NodeType.SECTION_STOP]
-
-    @staticmethod
-    def _segment_lines_with_hrs(
-        lines: list[str],
-        hr_lines: set[int],
-        start: int,
-        end: int,
-        line_seg_id: list[int | None] | None = None,
-    ) -> list[MarkdownGroupNode]:
-        """Build ordered TEXT/BREAK children from lines[start:end].
-
-        Each contiguous non-HR run becomes one TEXT node; each HR line becomes
-        one BREAK node of whatever kind ``_break_node_type`` says it is. Empty
-        runs are dropped. This preserves the source order of breaks relative to
-        surrounding content. A ``:::`` divider also carries its authored cell
-        weight, the one break kind that has a number on it.
-
-        When *line_seg_id* is given, each TEXT node is stamped with the glued
-        content-segment id of its first non-blank source line (``None`` when
-        that line is not part of a multi-line glued run).
-
-        Time: O(N), Space: O(N).
-        """
-        out: list[MarkdownGroupNode] = []
-        buf: list[str] = []
-        first_idx: list[int | None] = [None]
-
-        def flush() -> None:
-            text = "\n".join(buf).strip()
-            if text:
-                node = MarkdownGroupNode(type=NodeType.TEXT, content=text)
-                if line_seg_id is not None and first_idx[0] is not None:
-                    node.glued_content_id = line_seg_id[first_idx[0]]
-                out.append(node)
-            buf.clear()
-            first_idx[0] = None
-
-        for i in range(start, end):
-            if i in hr_lines:
-                flush()
-                # Never None: hr_lines was built from this very test.
-                kind = _break_node_type(lines[i])
-                assert kind is not None
-                brk = MarkdownGroupNode(type=kind, content=lines[i].strip())
-                if kind == NodeType.COLUMN_DIVIDER:
-                    # ``:::2`` — the share the cell ABOVE this divider takes.
-                    # Stamped here because this is the last point the raw line
-                    # exists; _build_column_rows reads it off the node.
-                    stamp_column_divider(brk, lines[i])
-                out.append(brk)
-            else:
-                if first_idx[0] is None and lines[i].strip():
-                    first_idx[0] = i
-                buf.append(lines[i])
-        flush()
-        return out
-
-    # ------------------------------------------------------------------
-    # Generic tree walker used by every subgroup method
-    # ------------------------------------------------------------------
-
-    def _assign_source_line_ids(self, node: MarkdownGroupNode) -> None:
-        """Stamp a fresh per-physical-source-line id on every single-line
-        content leaf (post-order).
-
-        Called at Phase 2.3, where each leaf is exactly one source line. A leaf
-        whose content still spans multiple lines (embedded newline — e.g. a
-        glued prose block) is deliberately left unstamped: its pieces, if an
-        intra-line splitter later touches it, come from different lines and must
-        stack, not flow. Groups get no id here — a group's effective line id is
-        derived from its children (see _group_source_line_id)."""
-        if node.children:
-            for c in node.children:
-                self._assign_source_line_ids(c)
-            return
-        stripped = node.content.strip()
-        if stripped and "\n" not in stripped:
-            node.source_line_id = self._ids.next_source_line()
-
-    def _subgroup_content(
-        self,
-        node: MarkdownGroupNode,
-        splitter,
-        crosses_segments: bool = False,
-        mints_segments: bool = False,
-    ) -> list[MarkdownGroupNode] | None:
-        """Depth-first: apply *splitter* to every node that has content.
-
-        Returns ``None`` when *node* should stay in its parent's
-        ``children`` list, or a list of replacement nodes for the parent
-        to splice in place of *node*. Splicing kicks in when a leaf
-        ``TEXT`` node is split into multiple parts — the parts replace
-        the original node rather than nesting under a new wrapper
-        ``GROUP``, which would add a redundant level.
-
-        *crosses_segments* must be True only for the blank-line split, the one
-        splitter that crosses glued content-segment boundaries: its first piece
-        continues the parent's segment while each later multi-line piece starts a
-        fresh segment. *mints_segments* must be True only for the newline split:
-        once blank lines are gone, any node split into multiple single-newline
-        lines is itself one glued segment, so an untagged node mints a shared id
-        for its pieces (this catches a lone multi-line paragraph that the
-        blank-line split never wrapped). Every other splitter stays within one
-        segment, so children simply inherit the parent's ``glued_content_id``.
-
-        Time: O(K + N), Space: O(N).
-        """
-        new_children: list[MarkdownGroupNode] = []
-        for child in list(node.children):
-            spliced = self._subgroup_content(
-                child, splitter, crosses_segments, mints_segments
-            )
-            if spliced is None:
-                new_children.append(child)
-            else:
-                new_children.extend(spliced)
-        node.children = new_children
-        _flatten_empty_text(node)
-
-        if not node.content:
-            return None
-
-        # A BREAK leaf's content is the SPELLING the author wrote, never content
-        # to be parsed — see the same guard in
-        # :meth:`_subgroup_content_classified_multi`, where re-reading one is
-        # what stops a spaced ``- - -`` painting. This walker takes arbitrary
-        # splitters too, so it carries the invariant rather than leaving the
-        # bug to come back through the other door.
-        if node.type in _BREAK_TYPES:
-            return None
-
-        result = splitter(node.content)
-        if result is None:
-            return None
-
-        if len(result) == 1 and not node.children:
-            # Single result, no existing children — absorb into node. A heading
-            # absorbing an ordered item (``## 1. Foo``) IS the heading ordinal,
-            # so keep its level: the classified-multi consumer nests the item
-            # under the heading node instead, and _stamp_list_ordinals reads the
-            # parent there — both paths must annotate the same way.
-            heading = _HEADING_TYPE_RE.match(node.type)
-            node.type, node.content = result[0][0], result[0][1]
-            node.list_number = _item_number(result[0])
-            if heading and node.type == NodeType.ORDERED_ITEM:
-                node.list_heading_level = int(heading.group(1))
-            return None
-
-        new_nodes = [
-            MarkdownGroupNode(type=item[0], content=item[1]) for item in result
-        ]
-        for child, item in zip(new_nodes, result):
-            child.list_number = _item_number(item)
-        if crosses_segments:
-            for i, text in enumerate(item[1] for item in result):
-                if i == 0 and node.glued_content_id is not None:
-                    # Continuation of the parent's segment (e.g. a heading-run
-                    # body) — a member, not its own wrapper.
-                    new_nodes[i].glued_content_id = node.glued_content_id
-                elif "\n" in text:
-                    # A fresh multi-line paragraph segment: it is its own wrapper.
-                    new_nodes[i].glued_content_id = self._ids.next_glued()
-                    new_nodes[i]._glue_root = True
-        else:
-            seg_id = node.glued_content_id
-            if seg_id is None and mints_segments and len(new_nodes) >= 2:
-                # A lone multi-line paragraph: one glued segment of its own.
-                seg_id = self._ids.next_glued()
-            if seg_id is not None:
-                for child in new_nodes:
-                    if child.glued_content_id is None:
-                        child.glued_content_id = seg_id
-        if node.data_points:
-            partitioned = _partition_data_points(node.content, node.data_points, result)
-            for child, dps in zip(new_nodes, partitioned):
-                child.data_points = dps
-            node.data_points = []
-
-        # Leaf TEXT being split: splice pieces into parent instead of
-        # promoting self to GROUP and nesting them one level deeper.
-        if node.type == NodeType.TEXT and not node.children:
-            hand_down_valign(node, new_nodes)  # a `...` region's place goes too
-            return new_nodes
-
-        # Content-derived children go before existing heading children
-        if node.type == NodeType.TEXT:
-            node.type = NodeType.GROUP
-        node.children = new_nodes + node.children
-        node.content = ""
-        return None
-
-    def _restructure_list_bodies(self, node: "MarkdownGroupNode") -> None:
-        """Re-structure each list-item *body* like a mini-document.
-
-        After Phase 2 extracts list items, an item's body is still raw
-        multi-line text (blank lines preserved). Block structure was applied to
-        the whole document in Phase 1, before the items existed, so the body
-        never got it. Run the same passes scoped to each list-item subtree:
-        blank-line split → paragraphs, then newline split (minting one glued
-        segment per multi-line paragraph). Images are split later, in the
-        Phase 5.5 element walk, so they land inside their paragraph's glued segment.
-
-        Post-order so nested structure is handled before the item itself.
-        Time: O(N) over list-item bodies, Space: O(N).
-        """
-        for child in list(node.children):
-            self._restructure_list_bodies(child)
-        if node.type in self._LIST_ITEM_LABELS and node.content:
-            self._subgroup_content(node, _split_blank_lines, crosses_segments=True)
-            self._subgroup_content(node, _split_newlines, mints_segments=True)
-            build_item_rows(node, stamp_column_divider)
-
-    def _expand_cards_walk(self, node: "MarkdownGroupNode") -> None:
-        """Replace every card sentinel with the subtree for its body.
-
-        Runs as Phase 2.13 — after the list splitters have stripped markers
-        (so ``- ⟦md2ui-card-3⟧`` is an item whose *body* is the sentinel, and
-        expanding cannot destroy the marker) and before
-        ``_assign_source_line_ids`` / ``_split_images`` / the whole of Phase 3+,
-        which then treat a card's children as ordinary nodes. That is the point
-        of the placement: the body is walked, detected and classified exactly
-        once, like any other content — a nested ``process()`` would run the
-        three most expensive phases over it twice.
-
-        The whole walk is skipped when the document has no cards, so the common
-        case costs one dict check.
-
-        Time: O(K + body sizes), Space: O(depth).
-        """
-        for child in list(node.children):
-            self._expand_cards_walk(child)
-        if node.content and _CARD_SENTINEL_MARK in node.content:
-            self._expand_cards_in(node)
-
-    def _expand_cards_in(self, node: "MarkdownGroupNode") -> None:
-        """Expand the sentinels held in ``node.content`` in place.
-
-        A sentinel usually owns the whole content (its own source line, or a
-        list item's body). When it is embedded in prose the surrounding text
-        is kept as TEXT siblings, mirroring ``_split_inline``.
-        """
-        pieces = _CARD_SENTINEL_RE.split(node.content)
-        if len(pieces) == 1:
-            return
-
-        new_children: list["MarkdownGroupNode"] = []
-        for i, piece in enumerate(pieces):
-            if i % 2 == 0:
-                if piece.strip():
-                    new_children.append(
-                        MarkdownGroupNode(type=NodeType.TEXT, content=piece.strip())
-                    )
-                continue
-            spec = self._card_specs.get(int(piece))
-            if spec is None:  # unknown id — keep the token visible, not silent
-                new_children.append(
-                    MarkdownGroupNode(type=NodeType.TEXT, content=piece)
-                )
-                continue
-            new_children.append(self._build_card(spec))
-
-        _inherit_glue(node, new_children, self._ids)
-        if node.type == NodeType.TEXT:
-            node.type = NodeType.GROUP
-        node.content = ""
-        node.children = new_children + node.children
-
-    def _build_card(self, spec: _CardSpec) -> "MarkdownGroupNode":
-        """Build the node for one card, body and all.
-
-        The body is grouped as its own little document via
-        :meth:`_build_block_ast`, so its headings never nest into, close, or
-        open a section in the surrounding document, and is then given the same
-        block passes Phase 1 + 2 + 2.1 give the top level — scoped to this
-        subtree, so the cost is O(body) and bodies are disjoint.
-
-        An image card keeps its URL as ``card_bg_url`` (the renderer paints it
-        behind the body). A link card is a plain GROUP carrying ``link_url``,
-        so it cannot alter fingerprints — the renderer draws nothing for it.
-        """
-        if spec.is_image:
-            card = MarkdownGroupNode(type=NodeType.IMAGE_CARD)
-            card.card_bg_url = destination_url(spec.url)
-        else:
-            card = MarkdownGroupNode(type=NodeType.GROUP)
-            card.link_url = spec.url
-
-        sub = self._build_block_ast(spec.inner)
-        if sub.children:
-            card.children, card.valign_group = sub.children, sub.valign_group
-        elif sub.content:
-            card.children = [MarkdownGroupNode(type=NodeType.TEXT, content=sub.content)]
-        # A card never keeps content of its own: _subgroup_content's absorb
-        # branch would otherwise rewrite its type from under it.
-        card.content = ""
-
-        self._subgroup_content(card, _split_blank_lines, crosses_segments=True)
-        _subgroup_tables_walk(card)
-        self._subgroup_content(card, _split_newlines, mints_segments=True)
-        self._subgroup_content_classified_multi(
-            card,
-            [_split_all_lists, _split_blockquote],
-        )
-        self._prune_empty(card)
-        self._restructure_list_bodies(card)
-        self._stamp_list_ordinals(card)
-        # A body may itself hold a card (a link card wrapping an image card).
-        self._expand_cards_walk(card)
-        return card
-
-    def _restore_unexpanded_sentinels(self, node: "MarkdownGroupNode") -> None:
-        """Put the original markdown back wherever a sentinel survived.
-
-        Nothing should reach here, but a scanner/expander mismatch must
-        degrade to that construct's markdown rather than painting
-        ``⟦md2ui-card-7⟧`` on the page.
-        """
-        if node.content and _CARD_SENTINEL_MARK in node.content:
-
-            def sub(m: re.Match) -> str:
-                spec = self._card_specs.get(int(m.group(1)))
-                return spec.raw if spec else m.group(0)
-
-            node.content = _CARD_SENTINEL_RE.sub(sub, node.content)
-        for child in node.children:
-            self._restore_unexpanded_sentinels(child)
-
-    def _stamp_list_ordinals(self, node: "MarkdownGroupNode") -> None:
-        """Stamp each ORDERED_ITEM with the ordinal to draw, and — for an item
-        split out of a heading — that heading's level.
-
-        A run is the contiguous ORDERED_ITEM siblings under one parent; any
-        non-ordered sibling ends it. The run **starts at the number the author
-        wrote** and counts up from there, so a list written 1./1./1. still
-        renders 1,2,3 (CommonMark: only the first number counts) while one
-        written 3./4. renders 3,4. A ``## 1. Foo`` heading splits into a lone
-        ordered item under its own heading node — a run of one — so it keeps its
-        own number instead of every heading in the document rendering "1".
-
-        ``list_heading_level`` is stamped here because this is the only walk that
-        sees an item's parent: the item carries no heading flags of its own (the
-        section's live two levels up), and the generator must not guess.
-
-        Time: O(K), Space: O(depth).
-        """
-        heading = _HEADING_TYPE_RE.match(node.type)
-        counter = 0
-        in_run = False
-        for child in node.children:
-            if child.type == NodeType.ORDERED_ITEM:
-                if not in_run and child.list_number is not None:
-                    counter = child.list_number
-                else:
-                    counter += 1
-                in_run = True
-                child.list_ordinal = counter
-                if heading:
-                    child.list_heading_level = int(heading.group(1))
-            else:
-                counter, in_run = 0, False
-            self._stamp_list_ordinals(child)
-
-    @staticmethod
-    def _prune_empty(node: "MarkdownGroupNode") -> None:
-        """Remove leaf children that have no content and no children.
-
-        Horizontal-rule nodes are preserved unconditionally — they must
-        survive to the renderer (they are kept even if ever contentless).
-
-        Time: O(K), Space: O(1) (in-place).
-        """
-        for child in list(node.children):
-            MarkdownGrouper._prune_empty(child)
-        node.children = [
-            c
-            for c in node.children
-            if c.content or c.children or c.type in _KEEP_WHEN_EMPTY
-        ]
 
     # ------------------------------------------------------------------
     # Subgroup methods  (each returns self for chaining)
@@ -1277,7 +301,7 @@ class MarkdownGrouper:
         if self.ast is None:
             self.to_ast()
         assert self.ast is not None
-        self._subgroup_content(self.ast, _split_blank_lines)
+        _subgroup_content(self.ast, _split_blank_lines, self._ids)
         return self
 
     def subgroup_by_all_lists(self) -> "MarkdownGrouper":
@@ -1296,142 +320,8 @@ class MarkdownGrouper:
         if self.ast is None:
             self.to_ast()
         assert self.ast is not None
-        self._subgroup_content(self.ast, _split_all_lists)
+        _subgroup_content(self.ast, _split_all_lists, self._ids)
         return self
-
-    # ------------------------------------------------------------------
-    # Multi-splitter subgroup methods
-    # ------------------------------------------------------------------
-
-    def _subgroup_content_classified_multi(
-        self,
-        node: MarkdownGroupNode,
-        splitters: list,
-    ) -> None:
-        """Apply multiple authored splitters in a single tree walk.
-
-        For each node, applies the first splitter. If it produces children, the
-        remaining splitters are applied to those children via
-        ``_apply_splitter_recursive``. This avoids redundant tree walks.
-
-        Time: O(K + S*N), where S is the number of splitters.
-        Space: O(N).
-        """
-        for child in list(node.children):
-            self._subgroup_content_classified_multi(child, splitters)
-        _flatten_empty_text(node)
-
-        # A BREAK leaf joins IMAGE and LINK here for the same reason: its
-        # content is the SPELLING the author wrote, not content to be parsed.
-        # _segment_lines_with_hrs already claimed the line and minted the node,
-        # and every dash spelling holding a space is also a list item to the
-        # list splitter — ``- - -`` and ``- ---`` both are. Re-reading one lands
-        # in the else-branch below (the absorb needs ``node.type == TEXT``, and
-        # a rule is not TEXT), which empties the rule and nests the spelling
-        # under it as a child. That costs the paint outright: a horizontal_rule
-        # only draws when it reaches the renderer as a LEAF, so a rule with a
-        # child renders its child's literal "---" as a line of text instead.
-        # ``_ _ _`` was never hit only because no splitter matches underscores.
-        if (
-            not node.content
-            or node.type in (NodeType.IMAGE, NodeType.LINK)
-            or node.type in _BREAK_TYPES
-        ):
-            return
-
-        for i, splitter in enumerate(splitters):
-            if node.content:
-                result = splitter(node.content)
-                if result is None:
-                    continue
-                if self._apply_splitter_pieces(node, result):
-                    # Apply remaining splitters to the newly created children
-                    for remaining in splitters[i + 1 :]:
-                        for child in list(node.children):
-                            self._apply_splitter_recursive(child, remaining)
-                    break
-
-    def _apply_splitter_pieces(
-        self, node: MarkdownGroupNode, result: list
-    ) -> list[MarkdownGroupNode]:
-        """Put a splitter's ``(label, text)`` *result* into *node*; return the
-        children it nested, or ``[]`` when the one piece was absorbed.
-
-        Shared by the two walks that apply such a splitter to a node's content
-        — the multi-splitter walk above (lists, blockquotes) and the element
-        walk (images, :meth:`_peel_boundary_dps_walk`) — so absorbing or
-        nesting a split cannot come to mean two different things.
-        """
-        # A single whole-content piece is absorbed in place. TEXT and SEGMENT
-        # only: those two are "a piece of a line", which is what a
-        # whole-content split result replaces. Every other label is something
-        # the node must stay -- a VALUE, a list item, a table cell, and above
-        # all a heading, which would otherwise BECOME the image in
-        # ``## ![logo](x)``. The image split runs after segments exist, and a
-        # SEGMENT holding one image is that image, not a wrapper around it.
-        if (
-            len(result) == 1
-            and not node.children
-            and node.type in (NodeType.TEXT, NodeType.SEGMENT)
-        ):
-            node.type, node.content = result[0][0], result[0][1]
-            node.list_number = _item_number(result[0])
-            return []
-        new_children = [
-            MarkdownGroupNode(type=item[0], content=item[1]) for item in result
-        ]
-        for child, item in zip(new_children, result):
-            child.list_number = _item_number(item)
-        _inherit_glue(node, new_children, self._ids)
-        if node.data_points:
-            partitioned = _partition_data_points(node.content, node.data_points, result)
-            for child, dps in zip(new_children, partitioned):
-                child.data_points = dps
-            node.data_points = []
-        if node.type == NodeType.TEXT:
-            node.type = NodeType.GROUP
-        node.children = new_children + node.children
-        node.content = ""
-        node.applicable = None  # now an internal node; cache no longer needed
-        return new_children
-
-    def _apply_splitter_recursive(self, node: MarkdownGroupNode, splitter) -> None:
-        """Apply a single splitter depth-first, ungated.
-
-        Used internally by ``_subgroup_content_classified_multi`` to apply
-        remaining splitters to children created by an earlier splitter.
-
-        Time: O(K + C), Space: O(C).
-        """
-        for child in list(node.children):
-            self._apply_splitter_recursive(child, splitter)
-        _flatten_empty_text(node)
-
-        if not node.content:
-            return
-
-        result = splitter(node.content)
-        if result is None:
-            return
-
-        if len(result) == 1 and not node.children:
-            node.type, node.content = result[0]
-        else:
-            new_children = [
-                MarkdownGroupNode(type=label, content=text) for label, text in result
-            ]
-            _inherit_glue(node, new_children, self._ids)
-            if node.data_points:
-                partitioned = _partition_data_points(
-                    node.content, node.data_points, result
-                )
-                for child, dps in zip(new_children, partitioned):
-                    child.data_points = dps
-                node.data_points = []
-            if node.type == NodeType.TEXT:
-                node.type = NodeType.GROUP
-            node.children = new_children + node.children
-            node.content = ""
 
     # ------------------------------------------------------------------
     # Data point annotation
@@ -1535,14 +425,16 @@ class MarkdownGrouper:
 
         # Only this entry point runs Phase 2.13, so only this one may plant
         # card sentinels (see _rewrite_constructs).
-        self._extract_cards = True
+        self._cards.extract = True
 
         # Phase 1 — block structure (order-sensitive)
         self.to_ast()
         assert self.ast is not None
-        self._subgroup_content(self.ast, _split_blank_lines, crosses_segments=True)
+        _subgroup_content(
+            self.ast, _split_blank_lines, self._ids, crosses_segments=True
+        )
         _subgroup_tables_walk(self.ast)
-        self._subgroup_content(self.ast, _split_newlines, mints_segments=True)
+        _subgroup_content(self.ast, _split_newlines, self._ids, mints_segments=True)
 
         # Phase 2 — list extraction only. Item bodies are kept raw (multi-line,
         # blank lines preserved) so the body-restructuring pass below can give
@@ -1552,20 +444,21 @@ class MarkdownGrouper:
         # out as a sibling.
         # Links are not split here; a boundary link is peeled later by
         # _peel_boundary_dps_walk (ADR-200), like a boundary emoji.
-        self._subgroup_content_classified_multi(
+        _subgroup_content_classified_multi(
             self.ast,
             [_split_all_lists, _split_blockquote],
+            self._ids,
         )
-        self._prune_empty(self.ast)
+        _prune_empty(self.ast)
 
         # Phase 2.1 — restructure each multi-line list-item / blockquote body
         # like a mini-document (blank-split → newline-split/mint), scoped to
         # those subtrees (via _LIST_ITEM_LABELS) so other content is untouched.
-        self._restructure_list_bodies(self.ast)
+        _restructure_list_bodies(self.ast, self._ids)
 
         # Phase 2.1b — stamp each ordered item's 1-based running ordinal for the
         # numbered-list gutter marker (the source number is discarded upstream).
-        self._stamp_list_ordinals(self.ast)
+        _stamp_list_ordinals(self.ast)
 
         # Phase 2.13 — expand block-content link/image cards. Placed here
         # because list markers are stripped by now (so a card that is a list
@@ -1573,9 +466,9 @@ class MarkdownGrouper:
         # — line ids, the image split, and all of Phase 3+ — then walks a
         # card's children as ordinary nodes, exactly once. Skipped entirely
         # when the document has no cards.
-        if self._card_specs:
-            self._expand_cards_walk(self.ast)
-            self._prune_empty(self.ast)
+        if self._cards.specs:
+            _expand_cards_walk(self.ast, self._cards)
+            _prune_empty(self.ast)
 
         # Phase 2.15 — stamp per-physical-source-line ids. At this point every
         # content leaf is exactly one source line (Phase 1 newline split and
@@ -1583,7 +476,7 @@ class MarkdownGrouper:
         # intra-line and inherits each parent leaf's id via _inherit_glue). No
         # later pass mints a new line, so every same-line intra-line split
         # inherits one shared id.
-        self._assign_source_line_ids(self.ast)
+        _assign_source_line_ids(self.ast, self._ids)
 
         # Phase 2.16 — authored display tiers, whole-LINE pass. Deliberately
         # here, before datapoint detection: ``_`` is a regex word character, so
@@ -1610,8 +503,8 @@ class MarkdownGrouper:
         # and the expander ever disagree, put the original markdown back so the
         # construct degrades to its markdown instead of painting the
         # token. Must run before the detector sees any content.
-        if self._card_specs:
-            self._restore_unexpanded_sentinels(self.ast)
+        if self._cards.specs:
+            _restore_unexpanded_sentinels(self.ast, self._cards)
 
         # Phase 3 — data-point annotation before any inline splitting.
         # Gives Phase 4+5 access to protected ranges so data-point regions
@@ -1808,7 +701,7 @@ class MarkdownGrouper:
         ):
             result = _split_images(node.content)
             if result is not None:
-                pieces = self._apply_splitter_pieces(node, result)
+                pieces = _apply_splitter_pieces(node, result, self._ids)
                 take_picture_links([node, *pieces])
                 for piece in pieces:
                     self._peel_elements(piece, detector)

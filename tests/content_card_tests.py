@@ -20,11 +20,9 @@ from md2ui.pipeline.grouper_block_splits import (
     _break_node_type,
 )
 from md2ui.pipeline.data_point_detector import DataPointDetector
-from md2ui.pipeline.markdown_grouper import (
-    MarkdownGrouper,
-    NodeType,
-    _CARD_SENTINEL_RE,
-)
+from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN
+from md2ui.pipeline.grouper_cards import _CARD_SENTINEL_RE, _construct_is_inline_only
+from md2ui.pipeline.markdown_grouper import MarkdownGrouper, NodeType
 
 HERO = "hero.png"
 
@@ -61,7 +59,7 @@ def _flat(node):
 def test_sentinel_is_inert_to_every_line_classifier():
     """It must not read as a heading, rule, list, quote or table row."""
     token = "⟦md2ui-card-0⟧"
-    assert not MarkdownGrouper.HEADING_PATTERN.match(token)
+    assert not HEADING_PATTERN.match(token)
     # Every thematic-break spelling at once: rule, content break, section stop.
     assert _break_node_type(token) is None
     assert not _LIST_MARKER_RE.match(token)
@@ -80,7 +78,7 @@ def test_legacy_entry_points_plant_no_sentinels():
     """subgroup_by_* never reach Phase 2.13, so they must not plant either."""
     g = MarkdownGrouper(f"![\n## Title\nbody\n]({HERO})")
     g.to_ast()
-    assert g._card_specs == {}, g._card_specs
+    assert g._cards.specs == {}, g._cards.specs
     assert not any(_CARD_SENTINEL_RE.search(c) for _, c in _flat(g.ast) if c)
     print("  ✓  legacy entry points plant no sentinels")
 
@@ -118,7 +116,7 @@ def test_single_line_label_is_never_block():
     for text in ["[>](/next)", "[a | b](/x)", "[- x](/x)", "[# h](/x)"]:
         ast = _processed(text)
         assert not _find(ast, NodeType.IMAGE_CARD), text
-        assert MarkdownGrouper._construct_is_inline_only(text[1 : text.index("]")])
+        assert _construct_is_inline_only(text[1 : text.index("]")])
     print("  ✓  a single-line label is never treated as block content")
 
 

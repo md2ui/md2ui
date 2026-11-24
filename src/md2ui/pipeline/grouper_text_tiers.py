@@ -106,7 +106,7 @@ def _detect_underscore_span_run(
     whole underscore spans separated by whitespace, else ``None``.
 
     ``_High 78_ _Low 56_`` is two authored tiers sitting on one line, not
-    one wrap — :meth:`_detect_underscore_wrap` rightly rejects it. Each span
+    one wrap — :func:`_detect_underscore_wrap` rightly rejects it. Each span
     keeps its OWN run length, so ``_a_ __b__`` is muted then lead.
 
     Underscores only. ``*`` is not a tier, and an asterisk run of this

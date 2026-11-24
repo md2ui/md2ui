@@ -10,6 +10,10 @@ from tempfile import TemporaryDirectory
 
 import skia
 
+from md2ui.pipeline.grouper_block_passes import (
+    _stamp_list_ordinals,
+    _subgroup_content_classified_multi,
+)
 from md2ui.pipeline.data_point_detector import DataPointDetector
 from md2ui.pipeline.grouper_block_splits import _split_all_lists, _split_blockquote
 from md2ui.pipeline.generator_markers import (
@@ -50,8 +54,10 @@ def _grouped(md: str) -> MarkdownGrouper:
     g.to_ast()
     g.subgroup_by_blank_lines()
     assert g.ast is not None
-    g._subgroup_content_classified_multi(g.ast, [_split_all_lists, _split_blockquote])
-    g._stamp_list_ordinals(g.ast)
+    _subgroup_content_classified_multi(
+        g.ast, [_split_all_lists, _split_blockquote], g._ids
+    )
+    _stamp_list_ordinals(g.ast)
     return g
 
 

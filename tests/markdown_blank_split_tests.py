@@ -3,6 +3,7 @@ Unit tests for _split_blank_lines and _subgroup_content.
 Run with: uv run markdown_blank_split_tests.py
 """
 
+from md2ui.pipeline.grouper_block_passes import _subgroup_content
 from md2ui.pipeline.grouper_block_splits import _split_blank_lines
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
 
@@ -33,7 +34,7 @@ def after_blank_split(text: str) -> MarkdownGroupNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    g._subgroup_content(g.ast, _split_blank_lines)
+    _subgroup_content(g.ast, _split_blank_lines, g._ids)
     return g.ast
 
 

@@ -20,10 +20,13 @@ emoji badge, pill sizing) follows for free.
 Run with: uv run python tests/multiline_link_tests.py
 """
 
-from md2ui.pipeline.markdown_grouper import (
-    MarkdownGrouper,
+from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+from md2ui.pipeline.grouper_cards import (
+    CardContext,
+    _rewrite_constructs,
     _scan_bracket_constructs,
 )
+from md2ui.pipeline.grouper_ids import IdMint
 from md2ui.pipeline.grouper_types import _classify_link_content
 
 URL = "/@codatemplates/team-hub-quick-start"
@@ -32,11 +35,11 @@ URL = "/@codatemplates/team-hub-quick-start"
 def _flatten(text: str) -> str:
     """The flatten-only half of _rewrite_constructs.
 
-    A grouper that has not been through `process()` leaves `_extract_cards`
-    off, so block-content constructs are left alone instead of becoming card
-    sentinels — the behaviour these tests pin down.
+    A CardContext with `extract` off, as before `process()` sets it, leaves
+    block-content constructs alone instead of planting card sentinels — the
+    behaviour these tests pin down.
     """
-    return MarkdownGrouper(text)._rewrite_constructs(text)
+    return _rewrite_constructs(text, CardContext(IdMint()))
 
 
 # ---------------------------------------------------------------------------

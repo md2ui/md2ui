@@ -10,7 +10,7 @@ from and how long that stays true, on one comment that draws nothing:
 This reads the Markdown the server sent, and no grouping: a section's name and
 its comment are what the author typed, so they are found where the author typed
 them. Headings are recognised exactly as the grouper recognises them
-(``MarkdownGrouper.HEADING_PATTERN`` and ``HEADING_ID_PATTERN``), outside fences,
+(``grouper_block_ast.HEADING_PATTERN`` and ``HEADING_ID_PATTERN``), outside fences,
 and a section's lines end where the grouper ends it. That extent is only where
 ``wire_patch`` looks: a patch is kept only when regrouping agrees.
 """
@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 from md2ui.pipeline.grouper_block_splits import _PARTITION_TYPES, _break_node_type
 from md2ui.pipeline.grouper_types import NodeType
-from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN
 
 _FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 _COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
@@ -102,7 +102,7 @@ def _scan(lines: list[str]) -> tuple[list[tuple[int, int, str]], set[int]]:
         if _break_node_type(line) is not None:
             breaks.add(i)
             continue
-        heading = MarkdownGrouper.HEADING_PATTERN.match(line)
+        heading = HEADING_PATTERN.match(line)
         if heading:
             headings.append((i, len(heading.group(1)), line.lstrip("# ")))
     return headings, breaks
@@ -157,7 +157,7 @@ def sections(markdown: str) -> list[Section]:
     starts = [_peel_start(lines, h[0], heading_lines) for h in headings]
     out: list[Section] = []
     for k, (line, level, text) in enumerate(headings):
-        attr = MarkdownGrouper.HEADING_ID_PATTERN.search(text)
+        attr = HEADING_ID_PATTERN.search(text)
         heading_id = attr.group(1) if attr else None
         title = _words(text[: attr.start()] if attr else text)
         body_end = headings[k + 1][0] if k + 1 < len(headings) else len(lines)

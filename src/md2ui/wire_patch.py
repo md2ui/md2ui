@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import Literal
 
 from md2ui import session
-from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN
 from md2ui.pipeline.render_actions import Target
 from md2ui.wire import MessageLog
 from md2ui.wire_edits import _LINK_TOKEN, _signature, _targets
@@ -109,7 +109,7 @@ def patch_section_markdown(
             )
         return candidate, []
     new = replacement.strip("\n").split("\n")
-    heading = MarkdownGrouper.HEADING_PATTERN.match(new[0])
+    heading = HEADING_PATTERN.match(new[0])
     whole = heading is not None
     if heading is not None and len(heading.group(1)) != section.level:
         raise FrameError(
@@ -195,7 +195,7 @@ def insert_section_markdown(
         )
     taken = {s.name for s in sections(markdown)}
     for _line, deeper, text in headings:
-        attr = MarkdownGrouper.HEADING_ID_PATTERN.search(text)
+        attr = HEADING_ID_PATTERN.search(text)
         if attr and attr.group(1) in taken:
             raise FrameError(
                 "bad_target",
