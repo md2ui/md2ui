@@ -19,11 +19,8 @@ from md2ui.pipeline.grouper_annotate import _stamp_leaf_kinds
 from md2ui.pipeline.grouper_split_criteria import SplitCriteria
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.layout_script_parser import LayoutNode
-from md2ui.pipeline.markdown_grouper import (
-    ASTPatternAnalyzer,
-    MarkdownGroupNode,
-    MarkdownGrouper,
-)
+from md2ui.pipeline.markdown_grouper import MarkdownGroupNode, MarkdownGrouper
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.theme import RootTheme, Theme, parse_theme
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

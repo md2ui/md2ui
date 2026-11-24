@@ -21,12 +21,8 @@ from md2ui import session
 from md2ui.pipeline.grouper_block_splits import _break_node_type
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.layout_script_parser import LayoutNode
-from md2ui.pipeline.markdown_grouper import (
-    ASTPatternAnalyzer,
-    MarkdownGrouper,
-    MarkdownGroupNode,
-    NodeType,
-)
+from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
 
 def ast(text: str) -> MarkdownGroupNode:

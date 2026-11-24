@@ -14,7 +14,7 @@ Run with: uv run tests/image_word_count_tests.py
 
 from image_min_width_tests import _scene
 from markdown_datapoint_split_tests import _processed_with_criteria
-from md2ui.pipeline.grouper_text_lengths import drawn_word_count
+from md2ui.pipeline.grouper_fingerprints import drawn_word_count
 
 _PHOTO = "https://example.com/photo.jpg?md2ui.aspect_ratio=4:3"
 _LONG_ALT = "{} interface showing a coding task and agent progress inside the app."

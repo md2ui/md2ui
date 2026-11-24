@@ -40,7 +40,8 @@ from md2ui.pipeline.generator_column_cuts import row_groups, stack_category
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 from md2ui.pipeline.layout_generator import LayoutGenerator, _row_weights
 from md2ui.pipeline.layout_script_parser import LayoutNode
-from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer, MarkdownGrouper
+from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.utils.font_loader import make_font
 
 

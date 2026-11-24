@@ -565,7 +565,8 @@ def test_a_marker_before_ordinary_text_is_still_a_list():
 def _sections_grid(doc: str) -> bool:
     """True when two same-shaped `## ` sections in *doc* end up side by side."""
     from md2ui.pipeline.layout_generator import LayoutGenerator
-    from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer, MarkdownGrouper
+    from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+    from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
     g = MarkdownGrouper(doc)
     g.to_ast()

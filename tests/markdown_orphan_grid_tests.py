@@ -6,7 +6,8 @@ card width. Built from hand-set nodes (kind_hash / repeated_children assigned
 directly) so no pipeline run is needed.
 """
 
-from md2ui.pipeline.markdown_grouper import MarkdownGroupNode, ASTPatternAnalyzer
+from md2ui.pipeline.markdown_grouper import MarkdownGroupNode
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
 
 def _node(kind, type_="group", children=None):

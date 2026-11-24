@@ -28,7 +28,8 @@ Run with: uv run python tests/layout_column_valign_tests.py
 
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.layout_script_parser import LayoutNode
-from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer, MarkdownGrouper
+from md2ui.pipeline.markdown_grouper import MarkdownGrouper
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.render_measure import _box_valign_offsets, _row_valign_offsets
 from md2ui.pipeline.render_style import FontSet
 from md2ui.pipeline.theme import Theme

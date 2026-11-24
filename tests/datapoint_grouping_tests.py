@@ -299,7 +299,7 @@ def test_date_chips_share_uniform_fingerprint():
     # A backticked date is inline_code as a leaf, but its chip is still
     # group(text,text) — so all chips (and only chips) share one fingerprint,
     # distinct from a plain-text header.
-    from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer
+    from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
     ast = _processed("**Header**\nJun-5\nJun-6\n`Jun-7`")
     ASTPatternAnalyzer(ast).fingerprints()

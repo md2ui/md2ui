@@ -136,10 +136,8 @@ from md2ui.pipeline.render_text_scopes import (
 from md2ui.pipeline.render_glyph_faces import glyph_advance
 from md2ui.pipeline.render_text_paint import _draw_text_with_emoji, draw_glyph_runs
 from md2ui.pipeline.grouper_types import normalize_emoji_kind
-from md2ui.pipeline.markdown_grouper import (
-    ASTPatternAnalyzer,
-    MarkdownGroupNode,
-)
+from md2ui.pipeline.markdown_grouper import MarkdownGroupNode
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.theme import (
     BG_IMAGE,
     CONTENT_WIDTH_MAX,

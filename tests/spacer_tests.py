@@ -33,7 +33,8 @@ from md2ui.pipeline.grouper_block_splits import _break_node_type
 from md2ui.pipeline.grouper_spacers import strip_spacer_lines
 from md2ui.pipeline.layout_generator import LayoutGenerator, LayoutNode
 from md2ui.pipeline.layout_render import load_grouping_ast_node
-from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer, NodeType
+from md2ui.pipeline.markdown_grouper import NodeType
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.render_measure import _leaf_height
 from md2ui.pipeline.render_style import FontSet
 from md2ui.pipeline.theme import Theme, parse_theme

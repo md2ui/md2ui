@@ -29,11 +29,8 @@ import random
 from markdown_datapoint_split_tests import _processed_with_criteria
 
 import md2ui.pipeline.grouper_kinds as kinds_module
-from md2ui.pipeline.markdown_grouper import (
-    ASTPatternAnalyzer,
-    MarkdownGroupNode,
-    NodeType,
-)
+from md2ui.pipeline.markdown_grouper import MarkdownGroupNode, NodeType
+from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
 _IMAGE = "![Teacher](https://images.unsplash.com/photo-1500648767791.jpg)\n"
 
