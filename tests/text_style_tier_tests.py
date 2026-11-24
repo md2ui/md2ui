@@ -31,8 +31,11 @@ from md2ui.pipeline.layout_render import (
 from md2ui.pipeline.render_style import _kv_role_style
 from md2ui.pipeline.markdown_grouper import (
     MarkdownGroupNode,
-    MarkdownGrouper,
     NodeType,
+)
+from md2ui.pipeline.grouper_text_tiers import (
+    _detect_underscore_span_run,
+    _detect_underscore_wrap,
 )
 from md2ui.pipeline.theme import Theme, parse_theme, tier_style
 from md2ui import session
@@ -89,7 +92,7 @@ def _theme_from(md: str) -> Theme:
 
 
 def test_wrap_maps_run_length_to_tier():
-    det = MarkdownGrouper._detect_underscore_wrap
+    det = _detect_underscore_wrap
     assert det("_a_") == ("muted", "a")
     assert det("__a__") == ("lead", "a")
     assert det("___a___") == ("display", "a")
@@ -97,7 +100,7 @@ def test_wrap_maps_run_length_to_tier():
 
 
 def test_wrap_rejects_partial_and_unbalanced():
-    det = MarkdownGrouper._detect_underscore_wrap
+    det = _detect_underscore_wrap
     assert det("plain text") is None
     assert det("Text with a __bold__ word") is None, "mid-sentence is not a tier"
     assert det("__a_") is None, "unbalanced runs"
@@ -110,7 +113,7 @@ def test_wrap_rejects_two_separate_spans():
     # `_A_ _B_` starts and ends with a marker but is NOT one wrap: treating it
     # as one would strip a wrapper that was never there. Same guard as
     # _detect_style_wrap uses for the asterisk family.
-    det = MarkdownGrouper._detect_underscore_wrap
+    det = _detect_underscore_wrap
     assert det("_A_ _B_") is None
     assert det("__A__ and __B__") is None
     print("  ✓  a run of separate spans is not one wrap")
@@ -125,7 +128,7 @@ def test_wrap_rejects_two_separate_spans():
 
 
 def test_run_gives_each_span_its_own_tier():
-    det = MarkdownGrouper._detect_underscore_span_run
+    det = _detect_underscore_span_run
     assert det("_High 78_ _Low 56_") == [
         ("muted", "High 78"),
         ("muted", "Low 56"),
@@ -139,7 +142,7 @@ def test_run_gives_each_span_its_own_tier():
 
 
 def test_run_may_mix_tiers():
-    det = MarkdownGrouper._detect_underscore_span_run
+    det = _detect_underscore_span_run
     assert det("_High 78_ __Low 56__") == [
         ("muted", "High 78"),
         ("lead", "Low 56"),
@@ -148,7 +151,7 @@ def test_run_may_mix_tiers():
 
 
 def test_run_needs_at_least_two_whole_spans():
-    det = MarkdownGrouper._detect_underscore_span_run
+    det = _detect_underscore_span_run
     assert det("_only one_") is None, "one span is the whole-wrap case"
     assert det("Text with a _italic_ word") is None, "text outside a span"
     assert det("_A_ - _B_") is None, "a separator splits it, not this"
@@ -159,7 +162,7 @@ def test_run_needs_at_least_two_whole_spans():
 def test_run_defers_to_key_value_and_element_variants():
     """A tight colon means key-value; a link / chip / emoji wrapper selects
     that ELEMENT's variant, not a text tier. All own the line already."""
-    det = MarkdownGrouper._detect_underscore_span_run
+    det = _detect_underscore_span_run
     assert det("__Key:__ __value__") is None
     assert det("_`a`_ _`b`_") is None
     assert det("_[Muted link](/x)_ _[Other](/y)_") is None
