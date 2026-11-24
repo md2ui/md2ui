@@ -9,6 +9,8 @@ description: Items that each carry a current status (orders, tickets, jobs); use
 ```markdown
 ## Your orders
 
+Delivered: 1/4
+
 - **Desk lamp** : Order 4821 ... `Shipped` : Arrives Thursday
 - **Wool throw** : Order 4817 ... `Delivered` : Left at the door
 - **Ceramic mugs** : Order 4809 ... `Processing` : Ships in 2 days
@@ -18,6 +20,7 @@ description: Items that each carry a current status (orders, tickets, jobs); use
 ```
 
 **Why each marker**
+- `Delivered: 1/4` on its own line draws a ring: how many rows have arrived, counted. When the list is progress (steps done, items ready), draw it this way; "1 of 4" in words draws nothing — `dashboards.md`.
 - ` ... ` is a spring: the item goes left and its status right — `structure.md`.
 - ` : ` stacks each side, name over id and status over detail — the two-column row in `dashboards.md`.
 - The status is the primary field: each row is read for where it stands.
