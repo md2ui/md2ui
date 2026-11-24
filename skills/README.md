@@ -157,6 +157,7 @@ it means.
 | slider, quantity | `Volume: [65%]`, `Quantity: ➖ [3/10] ➕` | a value the user drags — a percentage, or a count whose denominator is the range | static progress—use `Elapsed: 65%`; ➖ ➕ buttons, a turn per press |
 | stat | `_Revenue_` on its own line, then `$129,201.40` under it — or on one line, `_Revenue_ : $129,201.40` | a measured value with its label above it; a run of them grids as tiles | a sentence, which keeps its colon as written: `Day one: the old town` |
 | hero number | `___$12,480.55___` | the one number the section is about | several numbers |
+| heading-style line | `= ## $12` — `= #` to `= ######`, a space, then the text | a line in that heading's text style that opens no section and draws no box: a large price or figure inside a card, a headline over a run | a section's title, which is `## Title` |
 | progress bar | `Elapsed: 45%` | progress toward a known whole | a lone number; a figure with no whole (a price, a count, a total), which stays a stat, never rescaled into a percentage to draw a bar |
 | chart | three or more `- Key: value` list items in one unit (`40%`, `$220.06`, `5K`), each value alone; any other unit, a count included, as bare numbers right under `Storage (GB):`, no blank line between | one measure compared across items; signed values draw gains and losses from zero | two values; ports, years or versions |
 | ring | `Disk: 61/128 GB` | a part of a whole that is not a percentage | a part over a whole with no key or unit, which draws a ratio bar |
@@ -167,7 +168,7 @@ it means.
 | code block | a fenced or four-space-indented block | literal source, with an explicit fence language when syntax colour helps | a status or short label—use inline backticks |
 | caption | `_Available balance_` | a quiet label over or under a value | a heading |
 | image | `![Harbour Lights](https://…/cover.jpg)` | a picture the data came with — a cover, a photo, a logo, a map, raster or SVG. The user's window loads it, so when your data has one, show it. Its shapes are patterns: `people`, `picture-rows`, `listing`, `photo-card` (one featured item drawn over its own photo), `profile`, `split`, `article`, `guide` | a picture you would have to invent a URL for |
-| card / section | `## Title` and its lines | one topic, or one item | a single line |
+| card / section | `## Title` and its lines | one topic, or one item | a single line: a `## ` over one `___x___` line boxes that line as a card of its own, and `= ## x` is the large line with no box |
 
 For a whole section of a reply (a status list, choices, an agenda, an inbox), its pattern is
 a place to start: `guide("patterns")` lists them. A pattern is a reference, not a template —

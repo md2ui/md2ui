@@ -83,6 +83,7 @@ So one colon draws four ways, decided by how it is spaced and what follows it:
 |---|---|
 | Section title | `## Balance` |
 | Authored hero figure | `___$12,480___` |
+| A heading's look, no section | `= ## $12` — a line, not a section or its box |
 | Hero figure with its icon | `___🔋 82%___` — the glyph grows with the number; `🔋 - ___82%___` puts a badge beside it |
 | Supporting lead | `__Ready for your next trip.__` |
 | Caption | `_Available this month_` |
@@ -106,6 +107,11 @@ Use underscore wrappers for these authored tiers; asterisk emphasis
 is ordinary emphasis, and a wrapped backtick chip selects a chip variant rather than
 `Display`. Heading levels express section ownership, so do not change a heading's
 level merely to obtain a different font size.
+
+The tiers are sizes of body text. To give a line a heading's typography — its font and
+colour — without opening a section, write `= #` … `= ######`, a space, then the text:
+`= ## $12` inside a card is a price in Heading 2's text style. `- = # x` and
+`> = # x` work too, but `= #` on its own line is the form to write.
 
 When one title must be louder than its peers at the same level — a band headline among small
 card titles — keep the small ones as headings and write the loud one as a tier inside an

@@ -233,8 +233,11 @@ A run does not need a wrapper to grid — a top-level run grids on its own
 (see [`repetition.md`](repetition.md)), and an extra wrapper shifts every background
 rotation slot after it ([`colour.md`](colour.md)).
 
-**The trailing space is required.** `#` alone on a line is literal text and renders as a
-stray `#` character. This is easy to get wrong and gives no warning.
+**The trailing space is required.** `#` or `##` alone on a line, with no space, is literal
+text and prints as a stray `#` or `##`. This is easy to get wrong and gives no warning.
+
+A title in a heading's look that should open no section at all is a line, not an empty
+marker: `= ## text` ([`text.md`](text.md)).
 
 ## `___` cuts a run; `---` draws a rule
 
