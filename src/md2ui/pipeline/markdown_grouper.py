@@ -12,7 +12,6 @@ from md2ui.pipeline.grouper_spacers import (
     strip_spacer_lines,
 )
 from md2ui.pipeline.grouper_block_splits import (
-    _LIST_MARKER_RE,
     _split_all_lists,
     _split_blank_lines,
     _split_blockquote,
@@ -97,23 +96,12 @@ class MarkdownGrouper:
     spliced into the parent's children list in place of the original,
     avoiding a redundant wrapper group around the pieces.
 
-    Typical usage::
+    Typical usage, through the real pipeline (``session.group_markdown`` does
+    exactly this with the grouping kit)::
 
         grouper = MarkdownGrouper(text)
-        grouper.to_ast()
-        grouper.subgroup_by_blank_lines()
-        grouper.subgroup_by_all_lists()
+        grouper.process(criteria, detector)
         print(json.dumps(grouper.ast.to_dict(), indent=2))
-
-    All ``subgroup_*`` methods return *self* so calls can be chained::
-
-        ast = (MarkdownGrouper(text)
-               .to_ast()
-               .subgroup_by_blank_lines()
-               .subgroup_by_all_lists()
-               .ast)
-
-    (The full pipeline is :meth:`process`; these are partial entry points.)
 
     Complexity variables used throughout this class:
         N = total characters in the input text
@@ -163,42 +151,6 @@ class MarkdownGrouper:
     # Preprocessing
     # ------------------------------------------------------------------
 
-    FENCED_CODE_RE = re.compile(r"^(`{3,}|~{3,}).*\n[\s\S]*?^\1\s*$", re.MULTILINE)
-    # A 4-space/tab indented run is a CommonMark indented code block only when it
-    # is a genuine block start — at the document start or after a blank line. It
-    # cannot interrupt a paragraph or a list item's continuation, so an indented
-    # run that immediately follows a non-blank line (e.g. the sub-bullets of a
-    # double-digit ordered item ``10. ...`` whose content aligns at 4 spaces) is
-    # left intact for the list parser. ``lead`` (start-of-text or the blank line)
-    # is preserved by the replacement so surrounding structure is untouched.
-    INDENTED_CODE_RE = re.compile(
-        r"(?P<lead>\A|\n[ \t]*\n)(?P<code>(?:(?: {4}|\t).+\n?)+)"
-    )
-
-    @staticmethod
-    def _indented_code_sub(m: "re.Match[str]") -> str:
-        """Replace an indented run with the code placeholder — unless it is a
-        list item's body.
-
-        A list item's continuation is indented to its *content column*, so
-        ``-   `` legitimately puts it at 4 spaces, and a blank line between the
-        marker and the body satisfies this pattern's ``lead``. Without this
-        check that body reads as an indented code block and is destroyed —
-        which silently ate any link/image card written inside such an item.
-
-        To find what opened the block, walk back past blank lines *and* past
-        further indented lines — an item's body can be several indented runs,
-        and for all but the first the nearest non-blank line is the body
-        itself. The first line at column zero is the one that decides.
-        ``lead`` is preserved either way so surrounding structure is untouched.
-        """
-        placeholder = m.group("lead") + "[unsupported element (code block)]\n"
-        for line in reversed(m.string[: m.start()].split("\n")):
-            if not line.strip() or line[:1] in (" ", "\t"):
-                continue
-            return m.group(0) if _LIST_MARKER_RE.match(line) else placeholder
-        return placeholder
-
     HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
     ZERO_WIDTH_RE = re.compile("[\u200b\u200c\ufeff]")  # not U+200D, a joiner
 
@@ -206,8 +158,8 @@ class MarkdownGrouper:
         """Take code blocks out of the text and resolve CommonMark backslash escapes.
 
         Fenced code blocks (``` or ~~~) and indented code blocks (4-space / tab)
-        are swapped for sentinels expanded after grouping, or, on the partial
-        entry points, for a placeholder line. Backslash escapes ``\\X`` are
+        are swapped for sentinels expanded after grouping (Phase 6.08), and so
+        are block-content link/image cards (Phase 2.13). Backslash escapes ``\\X`` are
         replaced by the literal character ``X`` for any ASCII-punctuation ``X``
         (the CommonMark-escapable set), and zero-width / BOM characters are
         stripped.
@@ -218,17 +170,10 @@ class MarkdownGrouper:
         Space: O(N) — produces a new string of at most the same length.
         """
         self.text, self._feed_slots = grouper_feed_slots.respell(self.text)
-        if self._cards.extract:
-            # Code is opaque: protect it before removing real document
-            # comments, because source code may itself contain ``<!-- -->``.
-            text, self._code_specs = extract_code_blocks(self.text)
-            text = self.HTML_COMMENT_RE.sub("", text)
-        else:
-            # Partial-pipeline entry points never reach the expansion phase,
-            # so they keep a visible placeholder.
-            text = self.HTML_COMMENT_RE.sub("", self.text)
-            text = self.FENCED_CODE_RE.sub("[unsupported element (code block)]\n", text)
-            text = self.INDENTED_CODE_RE.sub(self._indented_code_sub, text)
+        # Code is opaque: protect it before removing real document comments,
+        # because source code may itself contain ``<!-- -->``.
+        text, self._code_specs = extract_code_blocks(self.text)
+        text = self.HTML_COMMENT_RE.sub("", text)
         text = self.ZERO_WIDTH_RE.sub("", text)
         # A spacer inside a line becomes one separator character (ADR-203).
         # After code is taken out, before card bodies are, so an alt slot's
@@ -271,40 +216,6 @@ class MarkdownGrouper:
             return self
 
         self.ast = _build_block_ast(self.text, self._ids)
-        return self
-
-    # ------------------------------------------------------------------
-    # Subgroup methods  (each returns self for chaining)
-    # ------------------------------------------------------------------
-
-    def subgroup_by_blank_lines(self) -> "MarkdownGrouper":
-        """Split every node's content by ``\\n\\n`` → *paragraph* children.
-
-        Time: O(K + N), Space: O(N).
-        """
-        if self.ast is None:
-            self.to_ast()
-        assert self.ast is not None
-        _subgroup_content(self.ast, _split_blank_lines, self._ids)
-        return self
-
-    def subgroup_by_all_lists(self) -> "MarkdownGrouper":
-        """Detect any markdown list (unordered, ordered, task)
-        and split into labeled children.
-
-        Labels assigned per item:
-          - ``list_item``    — unordered  (``- `` / ``* `` / ``+ ``)
-          - ``ordered_item`` — ordered    (``1. `` / ``2) ``)
-          - ``task_open``    — unchecked  (``- [ ] ``)
-          - ``task_done``    — checked    (``- [x] `` / ``- [X] ``)
-
-        Time: O(K + N), Space: O(N).
-        Up to 3 regex attempts per line, still O(1) per char.
-        """
-        if self.ast is None:
-            self.to_ast()
-        assert self.ast is not None
-        _subgroup_content(self.ast, _split_all_lists, self._ids)
         return self
 
     # ------------------------------------------------------------------
@@ -406,10 +317,6 @@ class MarkdownGrouper:
         # most questions the phases ask the detector and criteria are repeats. Wrapping
         # here reaches every phase through the parameters it already takes.
         criteria, detector = memoized(criteria, detector)
-
-        # Only this entry point runs Phase 2.13, so only this one may plant
-        # card sentinels (see _rewrite_constructs).
-        self._cards.extract = True
 
         # Phase 1 — block structure (order-sensitive)
         self.to_ast()

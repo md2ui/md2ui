@@ -22,6 +22,7 @@ Run with: uv run python tests/multiline_link_tests.py
 
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 from md2ui.pipeline.grouper_cards import (
+    _CARD_SENTINEL_RE,
     CardContext,
     _rewrite_constructs,
     _scan_bracket_constructs,
@@ -35,9 +36,8 @@ URL = "/@codatemplates/team-hub-quick-start"
 def _flatten(text: str) -> str:
     """The flatten-only half of _rewrite_constructs.
 
-    A CardContext with `extract` off, as before `process()` sets it, leaves
-    block-content constructs alone instead of planting card sentinels — the
-    behaviour these tests pin down.
+    A block-content construct is planted as a card sentinel instead; see
+    test_block_content_becomes_a_card.
     """
     return _rewrite_constructs(text, CardContext(IdMint()))
 
@@ -161,8 +161,9 @@ def test_single_line_content_is_untouched():
     print("  ✓  single-line content is untouched byte for byte")
 
 
-def test_block_content_is_left_alone():
-    """Block labels need a sub-document, not a flatten — leave them intact."""
+def test_block_content_becomes_a_card():
+    """Block labels need a sub-document, not a flatten: each is stashed whole
+    as a card body and replaced by one sentinel line."""
     for text in [
         "![\n## Payday\ntext\n](u.png)",  # heading
         "[\n![](i.svg)\n](/x)",  # nested image
@@ -171,8 +172,12 @@ def test_block_content_is_left_alone():
         "[\n| a | b |\n](/x)",  # table
         "[\n---\n](/x)",  # rule
     ]:
-        assert _flatten(text) == text, text
-    print("  ✓  block-content labels are left alone")
+        ctx = CardContext(IdMint())
+        out = _rewrite_constructs(text, ctx)
+        assert _CARD_SENTINEL_RE.fullmatch(out), (text, out)
+        (spec,) = ctx.specs.values()
+        assert spec.raw == text, (text, spec)
+    print("  ✓  block-content labels become cards, never flattened")
 
 
 # ---------------------------------------------------------------------------
@@ -234,7 +239,7 @@ TESTS = [
     test_trailing_space_still_reads_as_pure_emoji,
     test_multiline_image_alt_flattens,
     test_single_line_content_is_untouched,
-    test_block_content_is_left_alone,
+    test_block_content_becomes_a_card,
     test_multiline_link_becomes_one_link_node,
     test_multiline_matches_single_line_end_to_end,
     test_multiline_link_does_not_disturb_neighbours,

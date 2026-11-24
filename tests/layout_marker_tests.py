@@ -10,12 +10,8 @@ from tempfile import TemporaryDirectory
 
 import skia
 
-from md2ui.pipeline.grouper_block_passes import (
-    _stamp_list_ordinals,
-    _subgroup_content_classified_multi,
-)
+from md2ui import session
 from md2ui.pipeline.data_point_detector import DataPointDetector
-from md2ui.pipeline.grouper_block_splits import _split_all_lists, _split_blockquote
 from md2ui.pipeline.generator_markers import (
     build_marker_props,
     marker_gutter_x,
@@ -48,20 +44,17 @@ from md2ui.pipeline.theme import (
 )
 
 
-def _grouped(md: str) -> MarkdownGrouper:
-    """Group *md* far enough to mint list items and stamp their ordinals."""
-    g = MarkdownGrouper(md)
-    g.to_ast()
-    g.subgroup_by_blank_lines()
-    assert g.ast is not None
-    _subgroup_content_classified_multi(
-        g.ast, [_split_all_lists, _split_blockquote], g._ids
-    )
-    _stamp_list_ordinals(g.ast)
-    return g
+_KIT = session.load_grouping_kit()
 
 
-def _items(g: MarkdownGrouper) -> list:
+def _grouped(md: str) -> MarkdownGroupNode:
+    """Group *md* through the real pipeline, which stamps the ordinals."""
+    ast = session.group_markdown(md, _KIT)
+    assert ast is not None
+    return ast
+
+
+def _items(ast: MarkdownGroupNode) -> list:
     out: list = []
 
     def walk(n):
@@ -70,7 +63,7 @@ def _items(g: MarkdownGrouper) -> list:
         for c in n.children:
             walk(c)
 
-    walk(g.ast)
+    walk(ast)
     return out
 
 

@@ -3,6 +3,7 @@ Unit tests for MarkdownGrouper preprocessing: preprocess() and to_ast().
 Run with: uv run markdown_preprocessing_tests.py
 """
 
+from md2ui import session
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
 
 # ---------------------------------------------------------------------------
@@ -44,6 +45,30 @@ def ast(text: str) -> MarkdownGroupNode:
     return g.ast
 
 
+_KIT = session.load_grouping_kit()
+
+
+def grouped_leaves(text: str) -> list[tuple[str, str]]:
+    """``(type, content)`` of every leaf the real pipeline makes of *text*."""
+    root = session.group_markdown(text, _KIT)
+    assert root is not None
+    out: list[tuple[str, str]] = []
+
+    def walk(n: MarkdownGroupNode) -> None:
+        if not n.children:
+            out.append((n.type, n.content))
+        for c in n.children:
+            walk(c)
+
+    walk(root)
+    return out
+
+
+def code_blocks(text: str) -> list[str]:
+    """The source of every CODE_BLOCK leaf the real pipeline makes of *text*."""
+    return [c for t, c in grouped_leaves(text) if t == NodeType.CODE_BLOCK]
+
+
 def preprocessed(text: str) -> str:
     """Return the text after preprocess() only."""
     g = MarkdownGrouper(text)
@@ -58,51 +83,37 @@ def preprocessed(text: str) -> str:
 
 def test_fenced_code_backticks():
     text = "Before.\n```python\nx = 1\n```\nAfter."
-    result = preprocessed(text)
-    assert "```" not in result
-    assert "x = 1" not in result
-    assert "[unsupported element (code block)]" in result
-    assert "Before." in result
-    assert "After." in result
-    print("  ✓  preprocess: fenced code (backticks)")
+    assert code_blocks(text) == ["x = 1\n"]
+    texts = [c for t, c in grouped_leaves(text) if t != NodeType.CODE_BLOCK]
+    assert texts == ["Before.", "After."], texts
+    print("  ✓  preprocess: fenced code (backticks) becomes one code block")
 
 
 def test_fenced_code_tildes():
     text = "Before.\n~~~\nsome code\n~~~\nAfter."
-    result = preprocessed(text)
-    assert "~~~" not in result
-    assert "some code" not in result
-    assert "[unsupported element (code block)]" in result
-    assert "Before." in result
-    assert "After." in result
-    print("  ✓  preprocess: fenced code (tildes)")
+    assert code_blocks(text) == ["some code\n"]
+    texts = [c for t, c in grouped_leaves(text) if t != NodeType.CODE_BLOCK]
+    assert texts == ["Before.", "After."], texts
+    print("  ✓  preprocess: fenced code (tildes) becomes one code block")
 
 
 def test_fenced_code_long_fence():
-    # 4+ backticks should also be treated as a fence
-    text = "````\nsome source\n````\n"
-    result = preprocessed(text)
-    assert "````" not in result, f"Backticks should be removed, got: {result!r}"
-    assert "some source" not in result, f"Fence body should be removed, got: {result!r}"
-    assert "[unsupported element (code block)]" in result
+    # 4+ backticks are a fence too.
+    assert code_blocks("````\nsome source\n````\n") == ["some source\n"]
     print("  ✓  preprocess: fenced code (4+ backticks)")
 
 
 def test_indented_code_4_spaces():
     text = "Paragraph.\n\n    indented code\n    more code\n\nAfter."
-    result = preprocessed(text)
-    assert "    indented code" not in result
-    assert "[unsupported element (code block)]" in result
-    assert "After." in result
+    assert code_blocks(text) == ["indented code\nmore code\n"], code_blocks(text)
+    assert ("text", "After.") in grouped_leaves(text)
     print("  ✓  preprocess: indented code (4 spaces)")
 
 
 def test_indented_code_tab():
     text = "Paragraph.\n\n\tindented code\n\nAfter."
-    result = preprocessed(text)
-    assert "\tindented code" not in result
-    assert "[unsupported element (code block)]" in result
-    assert "After." in result
+    assert code_blocks(text) == ["indented code\n"]
+    assert ("text", "After.") in grouped_leaves(text)
     print("  ✓  preprocess: indented code (tab)")
 
 
@@ -138,27 +149,16 @@ def test_blockquote_nested():
     print("  ✓  preprocess: blockquote (nested >>) survives")
 
 
-def test_multiple_unsupported():
-    # Only code blocks are replaced (2); the blockquote body survives. The
-    # indented code block is preceded by a blank line so it is a genuine block
-    # (an indented run cannot start a code block right after a non-blank line).
+def test_multiple_code_blocks_and_a_quote():
+    # Both code blocks are code; the blockquote between them is not. The
+    # indented one is preceded by a blank line so it is a genuine block (an
+    # indented run cannot start a code block right after a non-blank line).
     text = (
         "Intro.\n```\nfence_body\n```\n> blockquote_body\n\n    indented_body\nOutro."
     )
-    result = preprocessed(text)
-    assert "fence_body" not in result, f"Fence body should be removed, got: {result!r}"
-    assert "blockquote_body" in result, (
-        f"Blockquote body should survive, got: {result!r}"
-    )
-    assert "indented_body" not in result, (
-        f"Indented body should be removed, got: {result!r}"
-    )
-    assert result.count("[unsupported element") == 2, (
-        f"Expected 2 replacements, got {result.count('[unsupported element')}: {result!r}"
-    )
-    assert "Intro." in result
-    assert "Outro." in result
-    print("  ✓  preprocess: multiple unsupported elements (blockquote survives)")
+    assert code_blocks(text) == ["fence_body\n", "indented_body\n"], code_blocks(text)
+    assert ("blockquote", "blockquote_body") in grouped_leaves(text)
+    print("  ✓  preprocess: two code blocks, and the blockquote between them survives")
 
 
 def test_indented_code_requires_blank_line():
@@ -166,18 +166,15 @@ def test_indented_code_requires_blank_line():
     # interrupt a paragraph / list item) — e.g. a double-digit ordered item whose
     # continuation aligns at 4 spaces. A run after a blank line still is code.
     cont = "10. Item ten\n    - detail line\n"
-    r1 = preprocessed(cont)
-    assert "detail line" in r1, f"list continuation must survive: {r1!r}"
-    assert "[unsupported element" not in r1, f"must not be code: {r1!r}"
+    assert code_blocks(cont) == [], grouped_leaves(cont)
+    assert ("list_item", "detail line") in grouped_leaves(cont)
 
     para = "A paragraph line\n    still the paragraph\n"
-    r2 = preprocessed(para)
-    assert "still the paragraph" in r2 and "[unsupported element" not in r2
+    assert code_blocks(para) == []
+    assert ("text", "still the paragraph") in grouped_leaves(para)
 
     genuine = "Intro.\n\n    real_code_body\n\nOutro."
-    r3 = preprocessed(genuine)
-    assert "real_code_body" not in r3, f"genuine code block must be replaced: {r3!r}"
-    assert r3.count("[unsupported element") == 1
+    assert code_blocks(genuine) == ["real_code_body\n"]
     print("  ✓  preprocess: indented code requires a preceding blank line")
 
 
@@ -530,16 +527,20 @@ def test_multiple_hrs():
 # ---------------------------------------------------------------------------
 
 
-def test_code_block_replaced_before_ast():
-    # Even though the code block starts with 4 spaces, to_ast should not
-    # treat the placeholder as indented code; heading should still parse.
+def test_code_block_stays_in_its_section():
+    # The code block is taken out before the block AST is built, so its lines
+    # never read as structure, and it comes back inside its heading's section.
     text = "# Title\n\n```python\ncode here\n```\n\nBody."
-    root = ast(text)
-    group = root.children[0]
-    body = group.children[1]
-    assert "code here" not in body.content
-    assert "[unsupported element (code block)]" in body.content
-    print("  ✓  to_ast: code block replaced before AST construction")
+    root = session.group_markdown(text, _KIT)
+    assert root is not None
+    (section,) = root.children
+    kinds = [(c.type, c.content) for c in section.children]
+    assert kinds == [
+        ("heading1", "Title"),
+        (NodeType.CODE_BLOCK, "code here\n"),
+        ("text", "Body."),
+    ], kinds
+    print("  ✓  to_ast: a code block stays in its section, as one code block")
 
 
 def test_blockquote_survives_to_ast():
@@ -644,7 +645,7 @@ TESTS = [
     test_blockquote_single,
     test_blockquote_multiline,
     test_blockquote_nested,
-    test_multiple_unsupported,
+    test_multiple_code_blocks_and_a_quote,
     test_indented_code_requires_blank_line,
     test_plain_text_unchanged,
     test_zero_width_joiner_survives_preprocess,
@@ -678,7 +679,7 @@ TESTS = [
     test_hr_before_first_heading,
     test_multiple_hrs,
     # to_ast — preprocess integration
-    test_code_block_replaced_before_ast,
+    test_code_block_stays_in_its_section,
     test_blockquote_survives_to_ast,
     test_an_escaped_hash_is_text_not_a_heading,
     test_an_escaped_angle_is_text_not_a_quote,

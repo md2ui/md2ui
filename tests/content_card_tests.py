@@ -74,15 +74,6 @@ def test_sentinel_never_survives_processing():
     print("  ✓  no sentinel survives into the final AST")
 
 
-def test_legacy_entry_points_plant_no_sentinels():
-    """subgroup_by_* never reach Phase 2.13, so they must not plant either."""
-    g = MarkdownGrouper(f"![\n## Title\nbody\n]({HERO})")
-    g.to_ast()
-    assert g._cards.specs == {}, g._cards.specs
-    assert not any(_CARD_SENTINEL_RE.search(c) for _, c in _flat(g.ast) if c)
-    print("  ✓  legacy entry points plant no sentinels")
-
-
 # ---------------------------------------------------------------------------
 # Image cards
 # ---------------------------------------------------------------------------
@@ -462,7 +453,6 @@ def test_a_one_line_label_without_a_spring_stays_a_pill():
 TESTS = [
     test_sentinel_is_inert_to_every_line_classifier,
     test_sentinel_never_survives_processing,
-    test_legacy_entry_points_plant_no_sentinels,
     test_image_with_markdown_alt_becomes_a_card,
     test_plain_image_is_untouched,
     test_single_line_label_is_never_block,

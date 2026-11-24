@@ -620,8 +620,8 @@ def _break_node_type(line: str) -> str | None:
 
     Indentation carries no meaning here, matching CommonMark, which treats
     up to three spaces as insignificant — a lone ``***`` is a section stop
-    at any indent. Four or more spaces is a code block, already consumed by
-    ``INDENTED_CODE_RE`` in :meth:`preprocess`.
+    at any indent. Four or more spaces is a code block, already taken out by
+    ``grouper_code_blocks.extract_code_blocks`` in preprocessing.
 
     Time: O(len(line)), Space: O(1).
     """

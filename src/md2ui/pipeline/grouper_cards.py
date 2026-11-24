@@ -170,16 +170,10 @@ def _scan_bracket_constructs(text: str) -> list[_BracketConstruct]:
 
 @dataclass
 class CardContext:
-    """The document's card bodies, by sentinel id, and its id mint.
-
-    *extract* is set only by the full pipeline: the partial ``subgroup_by_*``
-    entry points never reach Phase 2.13, so for them a sentinel would leak into
-    the AST and block content is left verbatim instead.
-    """
+    """The document's card bodies, by sentinel id, and its id mint."""
 
     ids: IdMint
     specs: dict[int, _CardSpec] = field(default_factory=dict)
-    extract: bool = False
 
 
 def _construct_is_inline_only(inner: str) -> bool:
@@ -254,9 +248,7 @@ def _rewrite_constructs(
     sentinel and its body stashed in ``ctx.specs``; ``to_ast`` then
     sees an opaque, non-heading line, so the body's headings cannot nest
     into, close, or open anything in the surrounding document. Phase 2.13
-    expands the sentinel back into a real subtree. Only when
-    ``ctx.extract`` is set — the partial ``subgroup_by_*`` entry
-    points never reach Phase 2.13 and must not be left holding sentinels.
+    expands the sentinel back into a real subtree.
 
     **Discard** — a construct whose kind already encloses it. A link inside
     a link is not a link, so it degrades to its label text; an image inside
@@ -298,13 +290,8 @@ def _rewrite_constructs(
             continue
 
         if block:
-            # Flattening block content would mangle it, so without card
-            # extraction (the partial entry points) it is left verbatim.
-            out.append(
-                _plant_card(c, ctx, depth, in_link, in_image)
-                if ctx.extract
-                else text[c.start : c.end]
-            )
+            # Flattening block content would mangle it: it becomes a card.
+            out.append(_plant_card(c, ctx, depth, in_link, in_image))
             continue
 
         if "\n" in text[c.start : c.end]:
