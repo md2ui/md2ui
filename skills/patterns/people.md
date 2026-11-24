@@ -10,9 +10,9 @@ description: A short list with a small picture per row, a name over a detail, an
 ```markdown
 ## Today
 
-- ![Eva Novak](eva.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Eva Novak** : _Received_ ... +$5,710.20
-- ![Northwind Exchange](exchange.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Northwind Exchange** : _Received_ ... +$714.00
-- ![Marco Ruiz](marco.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Marco Ruiz** : _Sent_ ... −$120.00
+- ![Eva Novak](eva.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Eva Novak** : _Received_ ... +$5,710.20
+- ![Northwind Exchange](exchange.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Northwind Exchange** : _Received_ ... +$714.00
+- ![Marco Ruiz](marco.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Marco Ruiz** : _Sent_ ... −$120.00
 ```
 
 **Why each marker**

@@ -10,13 +10,13 @@ description: A run of measured details about one thing, each a tile with its nam
 ## Trip details
 
 ### Distance
-___212___ - _km_
+___212___ | _km_
 
 ### Average speed
-___74___ - _km/h_
+___74___ | _km/h_
 
 ### Energy used
-___31___ - _kWh_
+___31___ | _kWh_
 
 ### Driving time
 ___2:51___
@@ -31,5 +31,5 @@ ___1___
 **Why each marker**
 - Each reading is a `###` of its own, so each is a tile, and the run of matching tiles grids — `repetition.md`.
 - The figure is the tile's primary field: `___…___`, the Display tier — `text.md`.
-- The unit is muted, after ` - `, so the figure stays a bare number beside it.
+- The unit is muted, after ` | `, so the figure stays a bare number beside it.
 - A reading with no unit keeps the figure alone; every tile still has the same two lines.

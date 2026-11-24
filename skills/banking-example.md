@@ -39,8 +39,8 @@ _Expires:_ 12\/26
 
 ## Recent Transactions
 
-- *🛍️* - **Online Order** : _Yesterday, 3:45 PM_ ... `-$189.99` : _Shopping_
-- *⚡* - **Electricity Bill** : _Nov 17, 2:15 PM_ ... `-$85.00` : _Utilities_
+- *🛍️* | **Online Order** : _Yesterday, 3:45 PM_ ... `-$189.99` : _Shopping_
+- *⚡* | **Electricity Bill** : _Nov 17, 2:15 PM_ ... `-$85.00` : _Utilities_
 
 # Summary
 

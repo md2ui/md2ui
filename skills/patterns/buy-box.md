@@ -9,8 +9,8 @@ description: The options of one item, its price, its quantity and the button tha
 ```markdown
 ## Ridgeline Espresso Blend
 
-`Medium roast` - `⭐ 4.7`
-___$16.00___ - ~~$19.00~~
+`Medium roast` | `⭐ 4.7`
+___$16.00___ | ~~$19.00~~
 
 _Pack size_
 [250 g](agent:pick?size=250g&md2ui.choice=size) | *[500 g](agent:pick?size=500g&md2ui.choice=size)* | *[1 kg](agent:pick?size=1kg&md2ui.choice=size)*

@@ -12,12 +12,12 @@ description: What someone offers, a card per service with one line on it, its ki
 
 ### Portrait sessions
 Natural-light portraits for people, pets and families.
-`Studio` - `Outdoor` - `Headshots`
+`Studio` | `Outdoor` | `Headshots`
 [`Book a session →`](agent:book?service=portraits)
 
 ### Event coverage
 Weddings, launches and conferences, from first guest to last dance.
-`Weddings` - `Corporate` - `Live edits`
+`Weddings` | `Corporate` | `Live edits`
 [`See packages →`](agent:open?service=events)
 ```
 

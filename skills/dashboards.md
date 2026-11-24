@@ -31,7 +31,7 @@ Overview of your monthly expenses at a glance.
 
 ---
 
-___$15,830.32___ - ⬆️ 5.9% - vs. Last week ... `This Week`
+___$15,830.32___ | ⬆️ 5.9% | vs. Last week ... `This Week`
 
 - Mon: 49%
 - Tue: 78%
@@ -45,7 +45,7 @@ Line by line, and each line is doing one job:
 | `## Title ... [icons]` | a **spring** | title left, actions hard right |
 | description | plain text | the caption under the title |
 | `---` | the **drawn rule** | the hairline under the header |
-| `___$x___ - ⬆️ 5.9% - … ... \`chip\`` | display tier + separators + spring | the big stat, its delta, and a period chip at the right edge |
+| `___$x___ \| ⬆️ 5.9% \| … ... \`chip\`` | display tier + separators + spring | the big stat, its delta, and a period chip at the right edge |
 | `- Key: value` run | a **chart** | bars, from three or more rows in one unit |
 
 **For the rule under a header, use `---`.** `___` paints nothing — it is the run cut, the
@@ -59,18 +59,18 @@ can see that also separates.
 The row that makes a transaction list, a leaderboard, a line-item table. One line:
 
 ```md
-- *🛍️* - **Streaming Subscription** : February 04, 9:17 PM ... `-$199.00` : Subscription
+- *🛍️* | **Streaming Subscription** : February 04, 9:17 PM ... `-$199.00` : Subscription
 ```
 
 Three constructs composing, and the order they resolve in matters:
 
 1. **`...` splits first** into a left region and a right region;
 2. **` : ` binds tighter**, so each region stacks into two lines;
-3. **`*🛍️* - `** is a separated emoji, so it draws as a badge rather than an inline glyph.
+3. **`*🛍️* | `** is a separated emoji, so it draws as a badge rather than an inline glyph.
 
 Result: badge, name over date, pushed apart, amount over category. That is the whole row.
 
-**The emoji needs its separator.** `*🛍️* **Name**` with no ` - ` leaves the emoji as inline
+**The emoji needs its separator.** `*🛍️* **Name**` with no ` | ` leaves the emoji as inline
 text at body size. See [`elements.md`](elements.md) — separation is what makes an element.
 
 ## A row with a coloured gutter
@@ -82,11 +82,11 @@ tint is drawn is the theme's; without it the rows render as a plain quote or a p
 **A rule per row — one blockquote per row:**
 
 ```md
-> 4:00 PM - Finish packing
+> 4:00 PM | Finish packing
 
-> 6:00 PM - Drop off keys
+> 6:00 PM | Drop off keys
 
-> 6:30 PM - Leave for airport
+> 6:30 PM | Leave for airport
 ```
 
 The blank lines are the whole construct: consecutive `>` lines are one quote and share one
@@ -94,7 +94,7 @@ bar down the side, while blank-separated ones get a bar each. Both shapes are us
 for "this block is quoted", a bar per row for a timeline. See
 [`structure.md`](structure.md).
 
-A ` - ` inside each row gives the "time, then title" pair.
+A ` | ` inside each row gives the "time, then title" pair.
 
 **A token per row — an ordinary list:**
 
@@ -113,7 +113,7 @@ A ` - ` inside each row gives the "time, then title" pair.
 - 12:30 PM ... Client Meeting
 ```
 
-The ` ... ` keeps each item one row, time left and title right; a list item that ` - `
+The ` ... ` keeps each item one row, time left and title right; a list item that ` | `
 divides is a group, and a run of them grids as tiles ([`repetition.md`](repetition.md)).
 
 A theme's tints are dealt per item and restart inside each section, so a second card tints the
@@ -132,7 +132,7 @@ the `- `. All three spellings side by side: `renders/gutter-rows-900.png`.
 
 - **A big number**: `___$847M___` — the Display tier. Wrapping the whole leaf is what
   picks the tier; a wrapper inside a sentence is just emphasis.
-- **A stat with a delta**: separate the parts — `___$847M___ - ⬆️ 12% - vs. Q3 2023`.
+- **A stat with a delta**: separate the parts — `___$847M___ | ⬆️ 12% | vs. Q3 2023`.
 - **A day tile**: `Mon-15` — or `Jun-15` — draws as a day chip, the weekday or month
   uppercased above the number. That is the whole calendar-widget header: one word of
   markdown, no emphasis wrappers.
@@ -274,7 +274,7 @@ to write fewer cards.** The same document packs differently at each width.
   chips leave the mosaic solvable.
 - **Do not add width to get a layout.** It constrains the solve rather than steering it.
 - **Write cards that read at any cell width.** Two identical cards can land at different
-  widths, and a ` - `-separated stat row reflows into a stack in a narrow cell.
+  widths, and a ` | `-separated stat row reflows into a stack in a narrow cell.
 - **Check what needs room at the width it ships at.** A `:::` row of a picture beside text
   stacks in a narrow cell, and a `::: 1 >` divider treats that cell as narrow space; see
   [`structure.md`](structure.md).
@@ -430,7 +430,7 @@ the construct is missing.
 - [ ] one `##` per card, three or more of them if you want a mosaic
 - [ ] `---` (not `___`) for the rule under each header
 - [ ] `...` in the heading for title-left / actions-right
-- [ ] every badge emoji separated with ` - `
+- [ ] every badge emoji separated with ` | `
 - [ ] value runs uniform in kind, or chipped
 - [ ] heroes authored as `___x___`, supporting figures under muted labels
 - [ ] rows that want an accent written as `> ` per row or `- ` items

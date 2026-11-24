@@ -10,7 +10,7 @@ description: The one figure a page is about, what it belongs to, its label, its 
 ## The Long Table
 
 _Listeners this month_
-___48,210___ - `▲ 6%`
+___48,210___ | `▲ 6%`
 _Episode 112 leads, with 9,400 plays_
 ```
 
@@ -19,5 +19,5 @@ _Episode 112 leads, with 9,400 plays_
 - A project may give the leading section its own style; its styles, if any, are in `guide("theme")`.
 - The label, the figure and the line are glued: one group, read top down — `structure.md`.
 - `___…___` is the Display tier, the largest thing on the page — `text.md`.
-- The change is a chip after ` - `; a rise or a fall takes the theme's token.
+- The change is a chip after ` | `; a rise or a fall takes the theme's token.
 - The last muted line says what the figure rests on, or its range: a high and a low, a period.

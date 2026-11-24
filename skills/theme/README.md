@@ -95,7 +95,7 @@ differently:
 
 | written | drawn as | styled by | colour key |
 |---|---|---|---|
-| `⭐` alone, in a run, or separated (`Prose - ⭐`) | a **badge** | `### Primary` — wrapper picks `### Secondary` / `### Tertiary` / `### Quaternary` | **`Icon color`** |
+| `⭐` alone, in a run, or separated (`Prose \| ⭐`) | a **badge** | `### Primary` — wrapper picks `### Secondary` / `### Tertiary` / `### Quaternary` | **`Icon color`** |
 | `⭐ Popular today` | an inline glyph at text size | `### Text` | `Color` |
 | `[⭐](/x)` · `[⭐ Save](/x)` | inside the button | `### Link` | `Color` |
 | `` `⭐` `` · `` *`⭐`* `` | inside the chip | `### Inline` | `Color` |
@@ -134,8 +134,8 @@ disc pinned separately.
 
 ## From `skills/images.md`
 
-A separator between them (` - `, ` | `) is allowed and keeps the row; it is drawn
-or hidden by `## Separators`, exactly as it is between chips or buttons.
+A ` | ` between them is allowed and keeps the row; it draws a line under
+`## Vertical Rule` `Draw: yes`, and ` || ` always does, exactly as between chips or buttons.
 
 Space the row with `Image row spacing` under `### Elements`; `Image col spacing` is the
 stacked case. Both default to 0, so a run of images sits flush by default.
@@ -312,8 +312,8 @@ Alignment: top
 
 `Bar color` accepts one colour or a list. A list advances once per blockquote
 and restarts in the next enclosing heading section; consecutive `>` lines are
-one blockquote and therefore share one colour. `Space` is the gap to the content, and ` - ` with `Dash: hide` under
-`## Separators` gives the "time, then title" pair inside each row.
+one blockquote and therefore share one colour. `Space` is the gap to the content, and ` | `
+gives the "time, then title" pair inside each row.
 
 With `Aside: no`, the same bar becomes a horizontal rule above the quote. `Bar width` remains
 its thickness and `Bar length` (50px by default) sets its length. For an aside marker,
@@ -398,7 +398,7 @@ An agenda usually wants a date above its rows, and that is a day chip: write `Mo
 
 ---
 
-- **A stat with a delta**: separate the parts — `___$847M___ - ⬆️ 12% - vs. Q3 2023`.
+- **A stat with a delta**: separate the parts — `___$847M___ | ⬆️ 12% | vs. Q3 2023`.
   Colour the arrows with `## Fixed colors` → `### Emoji` using the `datapoints` scope, so
   the arrow *and* the number beside it go green or red together.
 - **A labelled bar per row**: a `Key: n%` run renders as `### Key Value Bars`.
@@ -812,9 +812,6 @@ Padding: 0
 - +$8,450.00: Text color: #00A878, Fill color: #00000000
 - -$2,340.50: Text color: #D85D10, Fill color: #00000000
 - **** **** **** 9012: Text color: #FFFFFF, Fill color: #00000000
-
-## Separators
-Dash: hide
 
 ## Emoji styles
 Font: assets/fonts/OpenMoji-black-glyf.ttf

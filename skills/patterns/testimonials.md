@@ -14,13 +14,13 @@ description: What people say about a product or service, a card per quote with i
 ★★★★★
 The lesson plans saved me hours every week, and my students ask for the next one.
 
-![Maria Lopez](https://images.example.com/people/maria-lopez.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Maria Lopez** : _Grade 5 teacher_
+![Maria Lopez](https://images.example.com/people/maria-lopez.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Maria Lopez** : _Grade 5 teacher_
 
 ### 
 ★★★★☆
 Clear, short and easy to adapt. I would like more science units.
 
-![Daniel Kim](https://images.example.com/people/daniel-kim.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Daniel Kim** : _Head of science_
+![Daniel Kim](https://images.example.com/people/daniel-kim.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Daniel Kim** : _Head of science_
 ```
 
 **Why each marker**

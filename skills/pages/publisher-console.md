@@ -1,6 +1,6 @@
 # 
 
-__Makers__ - [`Create ▾`](https://harbor.example.com/create) [`Explore ▾`](https://harbor.example.com/explore) ... **[🔍 Search](https://harbor.example.com/search)** - ☀️ - [`🌐 English ▾`](https://harbor.example.com/language) ***[Harbor Workbench](https://harbor.example.com/workbench)***
+__Makers__ | [`Create ▾`](https://harbor.example.com/create) [`Explore ▾`](https://harbor.example.com/explore) ... **[🔍 Search](https://harbor.example.com/search)** | ☀️ | [`🌐 English ▾`](https://harbor.example.com/language) ***[Harbor Workbench](https://harbor.example.com/workbench)***
 ***
 ___
 
@@ -176,4 +176,4 @@ ___
 
 ---
 +++
-[`Privacy`](https://harbor.example.com/privacy) | [`Terms`](https://harbor.example.com/terms) | [`Brand assets`](https://harbor.example.com/brand) ... Get updates by email - [Subscribe](https://harbor.example.com/newsletter) - [`🌐 English ▾`](https://harbor.example.com/language)
+[`Privacy`](https://harbor.example.com/privacy) | [`Terms`](https://harbor.example.com/terms) | [`Brand assets`](https://harbor.example.com/brand) ... Get updates by email | [Subscribe](https://harbor.example.com/newsletter) | [`🌐 English ▾`](https://harbor.example.com/language)

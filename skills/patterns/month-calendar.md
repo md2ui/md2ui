@@ -9,7 +9,7 @@ description: A month of days as a grid, with today, the days that hold events an
 ```markdown
 ### 
 
-__March__ ... "📅" - `2027` @bs
+__March__ ... "📅" | `2027` @bs
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|

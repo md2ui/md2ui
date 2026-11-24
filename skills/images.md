@@ -115,8 +115,8 @@ the instruction, and nothing needs annotating:
 The row shares the width between its pictures, so a `max_width` on each is what stops three
 logos becoming three giant panels. A run too long for the width wraps onto a second row
 rather than shrinking, so the same line reads as a strip on a wide screen and as two rows on
-a narrow one. A separator between them (` - `, ` | `) is allowed and keeps the row; the theme draws
-or hides it, exactly as it does between chips or buttons. By default a run of images sits
+a narrow one. A ` | ` between them is allowed and keeps the row; it draws a line exactly where it
+would between chips or buttons. By default a run of images sits
 flush.
 
 To line logos of different heights up on their middles rather than their tops, end the line
@@ -220,7 +220,7 @@ ceiling and `min_width` a floor, and the other cells take up the difference.
 **On a single line, the picture and what follows stay a row** without any of this:
 
 ```md
-![Cover](cover.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1) - __Ease into Sleep__ : _Meditation_ - [▶️](/play)
+![Cover](cover.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1) | __Ease into Sleep__ : _Meditation_ | [▶️](/play)
 ```
 
 gives the picture, the stacked title/subtitle, and the play button on one row.
@@ -413,11 +413,11 @@ picture, and `@ct` centres them against it (`elements.md`). Keep ` | ` and ` - `
 a piece, because they split it again; a comma or a dot keeps it whole:
 
 ```md
-![Emily Johnson](emily.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Emily Johnson** : _CEO_ @ct
-![Striped tee](tee.jpg?md2ui.max_width=80&md2ui.aspect_ratio=3:4) - **Striped Clash Tee** : _Size M, Qty 2_ : **$344.00** @ct
+![Emily Johnson](emily.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Emily Johnson** : _CEO_ @ct
+![Striped tee](tee.jpg?md2ui.max_width=80&md2ui.aspect_ratio=3:4) | **Striped Clash Tee** : _Size M, Qty 2_ : **$344.00** @ct
 ```
 
-When the lines carry their own ` - ` or ` | ` runs, or a bar, keep
+When the lines carry their own ` | ` runs, or a bar, keep
 them as written in an indented `:::0` row, between a `...` above and below (`structure.md`):
 
 ```md

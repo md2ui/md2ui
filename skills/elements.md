@@ -12,24 +12,24 @@ and they follow one rule.
 
 An element is only drawn as an element when you made it one. It has to **own the line**, be
 part of a **run** of elements with nothing else on the line, or be **explicitly separated**
-from the prose beside it by ` - `, ` | ` or ` : `. Otherwise it stays inside the
+from the prose beside it by ` | ` or ` : `. Otherwise it stays inside the
 sentence: a chip becomes a text-marker, a link becomes a recolored word run, an emoji stays
 a glyph at the surrounding text size.
 
-Those three separators always cut the line — ` : ` stacks the pieces into a column, the others
-set them side by side — so separation is a decision you make rather than one the renderer
-makes for you — and `\-` `\|` `\:` declines a cut you did not mean
+Those separators always cut the line — ` : ` stacks the pieces into a column, ` | ` sets
+them side by side, and ` || ` does too with a line drawn between them — so separation is a
+decision you make rather than one the renderer makes for you — and `\|` `\-` `\:` declines a cut you did not mean
 ([`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines)).
 A fourth, a spaced `+++`, separates the same way, with blank space in the gap instead of a
 character: `⭐ +++ Popular`.
 
 ```md
 ⭐ Popular                  one line of text, small inline star
-⭐ - Popular                [BADGE ⭐] Popular
+⭐ | Popular                [BADGE ⭐] Popular
 This is the `Label`        one line of text, `Label` as a marker
-Draft - `Label`            Draft [CHIP Label]
+Draft | `Label`            Draft [CHIP Label]
 Read the [docs](/d) here   one line of text, "docs" recolored
-Read more - [docs](/d)     Read more [BUTTON docs]
+Read more | [docs](/d)     Read more [BUTTON docs]
 ```
 
 **This is the control.** If your icons are rendering as tiny inline glyphs when you wanted
@@ -71,7 +71,7 @@ ___"📞"___   Display
 prose and keeps its quotes; so does `Press "📞" to dial`, where the quotes are
 punctuation you typed. That is deliberate — nothing here removes text you wrote.
 
-Use it per instance: `⭐ - "📞"` is a badge and a text glyph on one line. A whole
+Use it per instance: `⭐ | "📞"` is a badge and a text glyph on one line. A whole
 **run** works too — quote each one, and none of them becomes an element:
 
 ```md
@@ -99,10 +99,10 @@ The pieces of one line sit on a shared **baseline** by default. End the line wit
 to say otherwise:
 
 ```md
-14:30 : LHR : London - **short** @tp     short sits at the TOP
-14:30 : LHR : London - **short** @ct     centred
-14:30 : LHR : London - **short** @bm     at the BOTTOM
-14:30 : LHR : London - **short** @bs     baseline — the default, written out
+14:30 : LHR : London | **short** @tp     short sits at the TOP
+14:30 : LHR : London | **short** @ct     centred
+14:30 : LHR : London | **short** @bm     at the BOTTOM
+14:30 : LHR : London | **short** @bs     baseline — the default, written out
 ```
 
 It aligns **that line only**, and it outranks the theme's alignment for the level, so reach
@@ -110,8 +110,8 @@ for it where one row differs. A line that is not a row ignores
 it, and the token is never drawn either way. To write one literally, escape it: `\@ct`.
 
 An **image** joins a run the same way — `![a](a.png) ![b](b.png)` is a strip of two
-pictures, `![logo](l.png) [Buy](/b)` a picture beside a button — and a separator between
-them is drawn or hidden exactly as it is between chips. Words do not turn its line back
+pictures, `![logo](l.png) [Buy](/b)` a picture beside a button — and a ` | ` between
+them draws a line exactly where it would between chips. Words do not turn its line back
 into prose: a picture cannot be drawn at text size, so the words either side of it become
 pieces of the row too. See `images.md`.
 
@@ -170,7 +170,7 @@ every flow.
 
 ### An icon INSIDE a button
 
-`⭐ - [Saved](/saved)` is a badge beside a button; `[🔖 Saved](/saved)` is one button with the
+`⭐ | [Saved](/saved)` is a badge beside a button; `[🔖 Saved](/saved)` is one button with the
 icon inside. Lines of these glue into one card and stack, a sidebar or a menu: links to another
 place, the page the user is on as the main action. In the demo project's spellings, for example:
 
@@ -390,8 +390,8 @@ one does, the badge is only one of the spellings; pick the spelling by the icon'
 
 | the icon… | write | you get | not for |
 |---|---|---|---|
-| labels the word beside it | `🎧 Listeners: 4,210` · `"📦" - Ships from Lisbon` | a glyph at text size, in the line or in its own column, with no badge behind it | a list that reads clearly without it |
-| stands for its item: a tile, a card, a list row | `🛍️ - **Corner Market** …` · `📶` on its own line | a badge | a glyph that only repeats the title's word |
+| labels the word beside it | `🎧 Listeners: 4,210` · `"📦" \| Ships from Lisbon` | a glyph at text size, in the line or in its own column, with no badge behind it | a list that reads clearly without it |
+| stands for its item: a tile, a card, a list row | `🛍️ \| **Corner Market** …` · `📶` on its own line | a badge | a glyph that only repeats the title's word |
 | belongs to the section's one number | `___🔋 82%___` | a glyph at the number's size, beside it | a card with several numbers |
 | relates two values, from one to the other | `__Lisbon__ ... 🚆 ... __Porto__` | a badge standing between them; quote it, `"🚆"`, for the glyph alone | a separator between unrelated items |
 | gives a whole card's verdict | `✅` on its own line, under the line that says it | a badge | a verdict nobody needs at a glance |
@@ -400,7 +400,7 @@ one does, the badge is only one of the spellings; pick the spelling by the icon'
 | judges a value | `` `⬆ 12%` `` | a glyph inside the chip, coloured by the theme | a value with no direction |
 
 The number's glyph has two spellings and they mean different things. Inside the tier,
-`___🔋 82%___`, it belongs to the number and grows with it. Separated, `🔋 - ___82%___`, it
+`___🔋 82%___`, it belongs to the number and grows with it. Separated, `🔋 | ___82%___`, it
 is the card's badge, drawn as the theme draws badges, beside a Display number.
 
 **One glyph per meaning.** Pick the glyph that names the thing — `🍴` for dining, `⚡` for
@@ -421,9 +421,9 @@ item that is off is the same badge muted:
 | on, current, selected | `💡`, with its emphasis in the text beside it — unless `guide("theme")` declares a spelling for it |
 
 ```md
-🎬 - **Movie night** : __Running__
-🌙 - **Bedtime** : _10:30 PM_
-~~🏖️~~ - **Away** : _Off_
+🎬 | **Movie night** : __Running__
+🌙 | **Bedtime** : _10:30 PM_
+~~🏖️~~ | **Away** : _Off_
 ```
 
 Where the state has its own glyph — `✅` done, `⭐` against `☆` in a rating — the glyph
@@ -439,7 +439,7 @@ the theme styles each context separately:
 
 | written | drawn as |
 |---|---|
-| `⭐` alone, in a run, or separated (`Prose - ⭐`) | a **badge** — the wrapper picks its variant |
+| `⭐` alone, in a run, or separated (`Prose \| ⭐`) | a **badge** — the wrapper picks its variant |
 | `⭐ Popular today` | an inline glyph at text size |
 | `"⭐"` | an inline glyph at text size — *Quote an element to keep it text* |
 | `[⭐](/x)` · `[⭐ Save](/x)` | inside the button |

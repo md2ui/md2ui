@@ -1,6 +1,6 @@
 **FERNLEY GOODS** ... [`HOME`](/home) [`SHOP 🔽`](/shop) [`JOURNAL`](/journal) [`HELP`](/help) ... *[🔍](agent:search)* *[🔔](agent:notifications)* __[MY BAG 🛒](agent:open-bag)__ ![Your profile](https://example.com/profile-avatar.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) @ct
 
-[`Menswear`](/men) - › - [`Winter Layers`](/men/winter) - › - [`Outerwear`](/outerwear) - › - Jackets
+[`Menswear`](/men) | › | [`Winter Layers`](/men/winter) | › | [`Outerwear`](/outerwear) | › | Jackets
 
 ___
 ![Quilted field jacket, front](https://example.com/field-jacket-front.jpg?md2ui.aspect_ratio=4:5)
@@ -15,7 +15,7 @@ ___
 # Quilted Field Jacket
 ⭐⭐⭐⭐⭐ _(4.7 from 168 Reviews)_
 
-___$184.00___ - ~~$230.00~~
+___$184.00___ | ~~$230.00~~
 
 **Available Color**
 [🟢](agent:pick-color?color=olive&md2ui.choice=color) | *[🔵](agent:pick-color?color=navy&md2ui.choice=color)*
@@ -32,7 +32,7 @@ ___
 
 **SKU\:** FG-88102-OLV
 **Tags\:** Men, Jacket, Quilted, Outerwear
-**Share\:** - _[📘](https://example.com/share/a)_ _[🐦](https://example.com/share/b)_ _[📷](https://example.com/share/c)_ _[💼](https://example.com/share/d)_
+**Share\:** | _[📘](https://example.com/share/a)_ _[🐦](https://example.com/share/b)_ _[📷](https://example.com/share/c)_ _[💼](https://example.com/share/d)_
 :::2.4
 ___
 
@@ -40,7 +40,7 @@ ___
 
 ___
 ## Review List
-_Showing 1-3 of 24 results_ ... _Sort by_ - __[Newest 🔽](agent:sort-reviews)__
+_Showing 1-3 of 24 results_ ... _Sort by_ | __[Newest 🔽](agent:sort-reviews)__
 
 - ![Dana Whitlock](https://example.com/reviewer-dana.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
   :::0
@@ -74,7 +74,7 @@ _Tell other buyers how it fits and wears. Your email address is never shown._
 ***
 ::: 2 >
 ### 
-... ___4.7___ - out of 5 ...
+... ___4.7___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (168 Reviews) ...
 

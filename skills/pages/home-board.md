@@ -2,11 +2,11 @@
 
 Tue 10
 
-- 8:30 AM - Design Sync
+- 8:30 AM | Design Sync
 ___
-- 11:00 AM - Lunch with Odile
+- 11:00 AM | Lunch with Odile
 ___
-- 2:00 PM - Budget Walkthrough
+- 2:00 PM | Budget Walkthrough
 
 ## 
 
@@ -14,7 +14,7 @@ _Partly cloudy_
 
 ---
 
-⛅ - ___58°___
+⛅ | ___58°___
 
 _High 62 • Low 45_
 
@@ -25,7 +25,7 @@ _Showers after noon_
 
 ---
 
-🌦️ - ___52°___
+🌦️ | ___52°___
 
 _High 55 • Low 41_
 
@@ -81,7 +81,7 @@ __Morning Ferry__
 
 ## 
 
-📍 - ___Next___ - `🚋7`
+📍 | ___Next___ | `🚋7`
 ___in 11 min___
 
 _Tap to refresh_
@@ -116,11 +116,11 @@ ___ORL___ ... ✈️ ... ___TBN___
 
 Thu 12
 
-> 9:00 AM - Feed the cat
+> 9:00 AM | Feed the cat
 
-> 12:30 PM - Collect the parcel
+> 12:30 PM | Collect the parcel
 
-> 4:45 PM - Head to the station
+> 4:45 PM | Head to the station
 
 ## 
 

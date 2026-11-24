@@ -39,7 +39,7 @@ value; divide the line and the value is a segment of its own, beside the icon as
 
 ```md
 ___🔋 82%___                  → the icon and the value, both Display
-🔋 - ___82%___                → an icon badge beside a Display value
+🔋 | ___82%___                → an icon badge beside a Display value
 ```
 
 ## A label and its value: write the label above it
@@ -59,8 +59,8 @@ __$412M__
 The value takes whatever weight you give it — plain, `__Lead__` or `___Display___` — and a
 blank line between pairs makes each one a group, so a run of them repeats as a set
 ([`repetition.md`](repetition.md)). On one line, a spaced colon stacks the same pair:
-`_Revenue_ : $129,201.40`, and ` - ` puts several side by side,
-`_Duration_ : 11:05 - _Calories_ : 182 kcal`. A chip goes on the value's line the same way:
+`_Revenue_ : $129,201.40`, and ` | ` puts several side by side,
+`_Duration_ : 11:05 | _Calories_ : 182 kcal`. A chip goes on the value's line the same way:
 `_Status_` over `` `Active` ``.
 
 A value that draws reads its label from the colon on its line: `Progress: 60%` is a bar,
@@ -84,7 +84,7 @@ So one colon draws four ways, decided by how it is spaced and what follows it:
 | Section title | `## Balance` |
 | Authored hero figure | `___$12,480___` |
 | A heading's look, no section | `= ## $12` — a line, not a section or its box |
-| Hero figure with its icon | `___🔋 82%___` — the glyph grows with the number; `🔋 - ___82%___` puts a badge beside it |
+| Hero figure with its icon | `___🔋 82%___` — the glyph grows with the number; `🔋 \| ___82%___` puts a badge beside it |
 | Supporting lead | `__Ready for your next trip.__` |
 | Caption | `_Available this month_` |
 | A label and its value | `_Owner_` over `Alex` |
@@ -174,7 +174,7 @@ Where the theme gives markers no colours, the span draws as ordinary text. The s
   [`elements.md`](elements.md).
 
 A chip run is a good way to render tags or statuses. Separate its members explicitly:
-`` `Draft` - `Review` `` is a run of two.
+`` `Draft` | `Review` `` is a run of two.
 
 **A chip is for a word the reader scans for** — a status, a category, a tag, where an item comes
 from: `` `Free cancellation` ``, `` `Made for you` ``, `` `You follow` ``. Chips share one look, so the
@@ -185,7 +185,7 @@ fewer there are, the more each one says:
 - **A rating is one chip with its word beside it,** and its count muted after:
 
   ```md
-  `9.0` - Wonderful - _1,002 reviews_
+  `9.0` | Wonderful | _1,002 reviews_
   ```
 
 - **A status belongs at the edge of its title:** `` **Home in Raito** ... `★ New` ``.
@@ -195,7 +195,7 @@ fewer there are, the more each one says:
   `` `Artist` `` chip on each card says what the heading already said; in a list that mixes
   kinds, the same chip is what tells them apart.
 - **Two kinds of chip on one card look alike unless one takes a variant.** Wrap one kind in
-  `*…*`, and the theme draws it with another look: `` `Pool` - `Wi-Fi` - *`Free cancellation`* `` keeps the amenities and
+  `*…*`, and the theme draws it with another look: `` `Pool` | `Wi-Fi` | *`Free cancellation`* `` keeps the amenities and
   the policy apart (`guide("theme")` lists the variants).
 - **When a chip's colour should mean something,** put the glyph inside it, `` `✓ Shipped` ``, so a
   theme pin can colour it ([`colour.md`](colour.md)).

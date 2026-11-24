@@ -10,7 +10,7 @@ _Thursday, March 12 · after hours_
 
 ## QVL
 
-___$131.06___ - `+2.66`
+___$131.06___ | `+2.66`
 _Quillvale Robotics, past 6 months_
 
 *[1D](agent:range?r=1D)* *[1M](agent:range?r=1M)* **[6M](agent:range?r=6M)** *[1Y](agent:range?r=1Y)*

@@ -12,7 +12,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 |---|---|---|
 | a row / grid of cards | repeated **groups** of the same shape — a heading with its lines, or 2+ glued lines | [`repetition/only-repeated-groups-grid-and-that-is-the-control`](repetition.md#only-repeated-groups-grid-and-that-is-the-control) |
 | a row of short items | put them on **one line**, separated | [`repetition/choose-the-arrangement-by-the-spelling`](repetition.md#choose-the-arrangement-by-the-spelling) |
-| one-line items as a column, or as a grid | `A - B` lines stack; the same as list items `- A - B` grid | [`repetition/choose-the-arrangement-by-the-spelling`](repetition.md#choose-the-arrangement-by-the-spelling) |
+| one-line items as a column, or as a grid | `A \| B` lines stack; the same as list items `- A \| B` grid | [`repetition/choose-the-arrangement-by-the-spelling`](repetition.md#choose-the-arrangement-by-the-spelling) |
 | a mosaic | 3+ `##` sections, in a theme that turns on Bento | [`dashboards/the-mosaic`](dashboards.md#the-mosaic) |
 | a complete account overview to start from | the worked example | [`banking-example.md`](banking-example.md) |
 | a card with a title in a size no heading offers | untitled `## ` marker + `__Title__` | [`structure/an-empty-heading-marker-opens-a-section-with-no-title`](structure.md#an-empty-heading-marker-opens-a-section-with-no-title) |
@@ -31,7 +31,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a title left, actions right | `## Title ... [`📋`](/copy)` | [`dashboards/the-card-recipe`](dashboards.md#the-card-recipe) |
 | the main action, a quieter one, a minor one — by where it sits | the spelling `guide("theme")` gives its place; bare `[Go](/x)` where it names none | [`elements/an-actions-weight-and-place`](elements.md#an-actions-weight-and-place) |
 | an icon **inside** a button | `[🔖 Saved](/saved)` | [`elements/an-icon-inside-a-button`](elements.md#an-icon-inside-a-button) |
-| an icon **beside** a block | `⭐ - Popular` — ` - ` divides; use ` — ` in prose | [`elements/separate-it-or-it-stays-inline-text`](elements.md#separate-it-or-it-stays-inline-text) |
+| an icon **beside** a block | `⭐ \| Popular` — a spaced ` - ` divides too; use ` — ` in prose | [`elements/separate-it-or-it-stays-inline-text`](elements.md#separate-it-or-it-stays-inline-text) |
 | an icon, link or chip to read as **plain text** | `"⭐"` — quote it to decline the badge/button/chip | [`elements/quote-an-element-to-keep-it-text`](elements.md#quote-an-element-to-keep-it-text) |
 | an icon **with its number**, at the number's size | `___🔋 82%___` | [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) |
 | an icon **between** two values, from one to the other | `__Lisbon__ ... 🚆 ... __Porto__` | [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) |

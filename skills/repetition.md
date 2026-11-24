@@ -58,7 +58,7 @@ A leaf is one line; a group is a heading with its lines, or two or more lines gl
 |---|---|
 | `Alpha` (one line) | **stacks** |
 | `- Alpha` (plain list item) | **stacks** |
-| `- ![](a.png) - **Alpha**` (list item of two pieces) | grids |
+| `- ![](a.png) \| **Alpha**` (list item of two pieces) | grids |
 | `[Alpha](/a)` alone on its line | **stacks** |
 | `![](a.png)` alone on its line | **stacks** |
 | `Alpha` + a second line | grids |
@@ -122,8 +122,8 @@ items at 1024px:
 
 | you want | write | the run |
 |---|---|---|
-| a column of one-line items | lines `**Wi-Fi** - Free in every room`, spring lines `Check-in ... 3 PM`, or spring list items `- Check-in ... 3 PM` | stacks |
-| a grid of one-line items | the same as list items, `- **Wi-Fi** - Free in every room`, or `:::` rows closed with `;;;` | grids |
+| a column of one-line items | lines `**Wi-Fi** \| Free in every room`, spring lines `Check-in ... 3 PM`, or spring list items `- Check-in ... 3 PM` | stacks |
+| a grid of one-line items | the same as list items, `- **Wi-Fi** \| Free in every room`, or `:::` rows closed with `;;;` | grids |
 | stat tiles | a label over its value, `_Revenue_` above `$129,201.40`, a blank line between tiles | grids |
 | a grid of rich items | glued blocks (a title line + a body line), or `:::` rows closed with `;;;` | grids |
 | a column of blocks that would grid | a `___` between them | stacks |

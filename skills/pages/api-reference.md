@@ -10,7 +10,7 @@ The Plinth API does not offer batch writes. Every request acts on a single objec
 
 The Plinth API can differ from one account to the next as we release new [versions](/api/versioning) and features. [Sign in](https://console.example.com/login?next=%2Fapi) to read these pages with your own test key and data filled in.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
 
 ## New to Plinth?
 
@@ -82,7 +82,7 @@ A key can also be set on one request alone. That suits booking platforms that ac
 
 Make every API call over [HTTPS](https://example.com/https). Requests over plain HTTP are refused, as are requests with no authentication.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
 
 #### CREATE A PLINTHCLIENT ... *[Ruby ↕](agent:choose-language?block=create-client)* [📋](agent:copy?block=create-client) [✨](agent:ask?block=create-client)
 
@@ -118,38 +118,38 @@ Plinth uses standard HTTP status codes to tell you whether a request succeeded. 
 
 Some `4xx` errors your integration can recover from on its own (e.g., a date that is [no longer available](/availability)) include an [error code](/error-codes) that says in a word what went wrong.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
 
 ### Attributes
 
 ---
 
-***`code`*** - _nullable string_
+***`code`*** | _nullable string_
 For errors your integration can recover from, a short string giving the [error code](/error-codes).
 
 ---
 
-***`venue_code`*** - _nullable string_
+***`venue_code`*** | _nullable string_
 For holds a venue declined, a short string with the [venue’s own reason](/venues#declines) when it gives one.
 
 ---
 
-***`message`*** - _nullable string_
+***`message`*** | _nullable string_
 A human-readable message explaining the error in more detail. For availability errors, it is safe to show to your guests.
 
 ---
 
-***`param`*** - _nullable string_
+***`param`*** | _nullable string_
 If the error is about one parameter, that parameter’s name. Use it to place the message next to the matching form field.
 
 ---
 
-***`booking`*** - _nullable hash_
+***`booking`*** | _nullable hash_
 The [Booking object](/api/bookings/object) for errors returned by a request that touches a booking.
 
 ---
 
-***`type`*** - _enum_
+***`type`*** | _enum_
 The category of the error. One of `api_error`, `availability_error`, `idempotency_error`, or `invalid_request_error`
 
 | Possible enum values |
@@ -161,25 +161,25 @@ The category of the error. One of `api_error`, `availability_error`, `idempotenc
 
 ### More ... [`Expand all`](agent:expand-all?section=errors)
 
-- ***`advice_code`*** - _nullable string_
+- ***`advice_code`*** | _nullable string_
 - ---
-- ***`hold`*** - _nullable string_
+- ***`hold`*** | _nullable string_
 - ---
-- ***`doc_url`*** - _nullable string_
+- ***`doc_url`*** | _nullable string_
 - ---
-- ***`venue_advice_code`*** - _nullable string_
+- ***`venue_advice_code`*** | _nullable string_
 - ---
-- ***`venue_decline_code`*** - _nullable string_
+- ***`venue_decline_code`*** | _nullable string_
 - ---
-- ***`quote`*** - _nullable hash_
+- ***`quote`*** | _nullable hash_
 - ---
-- ***`quote_tier`*** - _nullable string_
+- ***`quote_tier`*** | _nullable string_
 - ---
-- ***`request_log_url`*** - _nullable string_
+- ***`request_log_url`*** | _nullable string_
 - ---
-- ***`deposit`*** - _nullable hash_
+- ***`deposit`*** | _nullable hash_
 - ---
-- ***`waitlist_entry`*** - _nullable hash_
+- ***`waitlist_entry`*** | _nullable hash_
 ***
 
 #### HTTP STATUS CODE SUMMARY
@@ -275,4 +275,4 @@ To expand several objects in one request, list each of them in the `expand` arra
 - Related guide: [Expanding responses](/expand)
 - Related video: [Expand](https://video.example.com/watch?v=expand-basics)
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**

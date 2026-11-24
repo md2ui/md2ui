@@ -14,7 +14,7 @@ description: One item drawn over its own photo, its name, a line, tags and the a
 +++++
 ## Cliffside cabin in Big Sur
 A timber cabin above the ocean, with a wood stove and a deck facing west.
-`⭐ 4.8` - `2 nights`
+`⭐ 4.8` | `2 nights`
 [Reserve](agent:reserve?stay=big-sur-cabin)
 ](https://images.example.com/stays/big-sur-cabin.jpg)
 ```

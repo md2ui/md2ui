@@ -62,7 +62,7 @@ it:
 | steps as sections, `## 1. Install`, `## 2. Configure` | the steps side by side in a grid, as any repeated sections | a `___` between steps keeps them one under another |
 | `[65%]`, `[3/10]`, `[ ]`, `[x]` anywhere in a line | a slider or a checkbox | `\[65%]`, `\[ ]` |
 | three or more `- Key: 45%` items in one unit | a bar chart | `45\%` in every row |
-| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` - ` give two | a bar for the percentage, a ring for the `3/4` fraction — usually what progress wants, so write it this way to show it | `60\%`, `3\/4`, only to keep the value as text |
+| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` \| ` give two | a bar for the percentage, a ring for the `3/4` fraction — usually what progress wants, so write it this way to show it | `60\%`, `3\/4`, only to keep the value as text |
 | a fraction alone on its line: `3/4` | a ratio bar | `3\/4` |
 | a list nested inside another | one flat list | a `###` or a bold line over each group's items |
 | YAML front matter (`---`, `title: …`, `---`) | two rules around a line of text | leave it out |
@@ -93,7 +93,7 @@ need it.
   the largest treatment, one hero number or one big picture, and everything else less. When the user asks about one of several items (the step they are on, the one stock they named), that one leads: its detail in the heaviest text, the others kept and quieter (`_…_`). Items
   the user picks by their picture (products, stays, places, albums) are cards with a large
   picture; items the user reads down (songs, transactions, messages, reviews, days) are rows
-  with a small one: `- ![Title](….jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **Title** : _detail_ ... value`.
+  with a small one: `- ![Title](….jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **Title** : _detail_ ... value`.
 - **A body over ~100 words takes the full width,** and its section's cards stack
   ([`repetition.md`](repetition.md)).
 - **A link's label stays on one line.** A long title written as a button makes its card as
@@ -147,11 +147,11 @@ it means.
 | button | `[Retry](agent:retry)` | what the user came to do here — one per place they decide; a run of offers (rooms, plans) carries one per card | an action every item repeats, which is a quieter button or an icon button |
 | quieter button | by its place, below | an alternative to the main one, or an action the page is not for — Later, Details, Share | the one thing the page is for |
 | text link | by its place, below | a minor action, a way in that repeats on every card, or a link to another place — Skip, Learn more, a footer | the action you want taken |
-| emoji badge | `⭐ - Popular`, or `⭐` on its own line | an item's identity, drawn as a badge. Its wrapper is its size, and the size follows where it sits — `guide("theme")` lists which size goes where with this theme — and `~~⭐~~` is the same badge muted. An icon that belongs to a number goes inside its tier, `___🔋 82%___`; one between two values stands between them, `__Lisbon__ ... 🚆 ... __Porto__`; one that labels a word stays in its text, `🎧 Listeners: 4,210` — [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) | decoration on lines that read clearly without it |
+| emoji badge | `⭐ \| Popular`, or `⭐` on its own line | an item's identity, drawn as a badge. Its wrapper is its size, and the size follows where it sits — `guide("theme")` lists which size goes where with this theme — and `~~⭐~~` is the same badge muted. An icon that belongs to a number goes inside its tier, `___🔋 82%___`; one between two values stands between them, `__Lisbon__ ... 🚆 ... __Porto__`; one that labels a word stays in its text, `🎧 Listeners: 4,210` — [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) | decoration on lines that read clearly without it |
 | icon button | by its place, below: `[▶️](/x)` | an action a glyph already names — call, message, share, like, play, close — where the page is not about it; the item's own main action keeps its words — [`elements/words-an-icon-or-both`](elements.md#words-an-icon-or-both) | anything needing a word to be clear |
 | choice set | `[Yes](agent:a) *[No](agent:b)*`; in a form, with `md2ui.choice`, above | a question the user answers by tapping; peers share one wrapper | links inside a sentence |
 | tappable card | the block inside `[ … ](agent:open?id=7)`: two or more glued lines, such as a bold title over its caption (one line is a button) | one item the user opens or picks | a card with several actions |
-| list row | `- 🎙️ - **Hard Fork** : _Today, 58 min_ ... _[▶️](agent:play?id=41)_`: a badge or picture, a title over its detail, a value or action at the edge; `1.` items when the order is a rank | one of many items the user scans down — a transaction, a track, a message, a setting | the same attributes compared across items, which is a table |
+| list row | `- 🎙️ \| **Hard Fork** : _Today, 58 min_ ... _[▶️](agent:play?id=41)_`: a badge or picture, a title over its detail, a value or action at the edge; `1.` items when the order is a rank | one of many items the user scans down — a transaction, a track, a message, a setting | the same attributes compared across items, which is a table |
 | task | `- [ ] Review the numbers` | something the user completes | a setting's state |
 | toggle | `Notifications ... [x]` | a setting that is on or off | a task |
 | slider, quantity | `Volume: [65%]`, `Quantity: ➖ [3/10] ➕` | a value the user drags — a percentage, or a count whose denominator is the range | static progress—use `Elapsed: 65%`; ➖ ➕ buttons, a turn per press |
@@ -192,9 +192,9 @@ are the ones that draw something you did not expect, and none of them shows in t
   too;
 - only repeated **groups** grid — single lines stay stacked, by design, and a one-line list
   item that a separator divides is a group;
-- a spaced ` - ` ` | ` ` : ` divides its line, a sentence too. `\-` `\|` `\:`
-  decline a division, a comma never makes one, and prose takes an em dash (` — `), which
-  never divides;
+- a spaced ` | ` ` : ` divides its line, a sentence too, and so does a spaced ` - `;
+  ` || ` divides and draws a line in the gap. `\|` `\-` `\:` decline a division, a comma
+  never makes one, and prose takes an em dash (` — `), which never divides;
 - a value is **drawn** — a chip, a bar, a ring — when its line is nothing but elements and
   values; escaping its own punctuation (`45\%`, `\$412M`) keeps it text.
 

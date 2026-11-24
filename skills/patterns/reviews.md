@@ -15,13 +15,13 @@ ___4.6___
 _Based on 212 reviews_
 
 ### 
-![Sam Ortiz](https://images.example.com/people/sam-ortiz.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Sam Ortiz** : _3 days ago_
+![Sam Ortiz](https://images.example.com/people/sam-ortiz.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Sam Ortiz** : _3 days ago_
 ★★★★☆
 **Warm and quiet, even on a full flight**
 The fabric stays soft after a dozen washes, and the hood keeps the draft out.
 
 ### 
-![Lena Fischer](https://images.example.com/people/lena-fischer.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Lena Fischer** : _1 week ago_
+![Lena Fischer](https://images.example.com/people/lena-fischer.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Lena Fischer** : _1 week ago_
 ★★★☆☆
 **Good, but runs small**
 I ordered my usual size and had to send it back for a larger one.

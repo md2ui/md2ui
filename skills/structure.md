@@ -62,15 +62,15 @@ as a single rule. A blank line between them makes each row its own quote with it
 is the agenda / timeline row (see [`dashboards.md`](dashboards.md)):
 
 ```md
-> 4:00 PM - Finish packing        ┐
-> 6:00 PM - Drop off keys         │ one quote, ONE bar down the side
-> 6:30 PM - Leave for airport     ┘
+> 4:00 PM | Finish packing        ┐
+> 6:00 PM | Drop off keys         │ one quote, ONE bar down the side
+> 6:30 PM | Leave for airport     ┘
 
-> 4:00 PM - Finish packing        ┐
+> 4:00 PM | Finish packing        ┐
                                   │
-> 6:00 PM - Drop off keys         │ three quotes, a bar EACH
+> 6:00 PM | Drop off keys         │ three quotes, a bar EACH
                                   │
-> 6:30 PM - Leave for airport     ┘
+> 6:30 PM | Leave for airport     ┘
 ```
 
 Both shapes, and the list-token version, are in `renders/gutter-rows-900.png`.
@@ -109,15 +109,15 @@ the requirement behind three features; a leaf gets the ordinary behaviour:
 | `Layout: Bento` | three or more sections at one level ([`dashboards.md`](dashboards.md)) |
 
 Two pieces on **one** line never count: a line has no consecutive lines to glue, so
-`___A___ - ___B___` is one leaf split into segments, and a segment is not a sibling.
+`___A___ | ___B___` is one leaf split into segments, and a segment is not a sibling.
 
 The **styling** does survive the split, so do not restructure to protect it. Each segment keeps
 whatever tier wrapped it, and so does a segment that had a badge peeled off the front:
 
 ```md
-___Lisbon___ - 🚆 - ___Porto___  both cities still Display, badge between them
-🔋 - ___82%___                  badge, then the charge still Display
-_Full in 40 min - 12 W_         both pieces still Muted
+___Lisbon___ | 🚆 | ___Porto___  both cities still Display, badge between them
+🔋 | ___82%___                  badge, then the charge still Display
+_Full in 40 min | 12 W_         both pieces still Muted
 ```
 
 So when a feature you asked for quietly did not happen, count the lines first — but count them
@@ -150,9 +150,9 @@ otherwise stay in: here it lifts the footer line out of the card's tinted panel.
 ```md
 ### Web Design
 Crafts engaging, user-friendly websites.
-`Landing Page` - `One Page` - `Website`
+`Landing Page` | `One Page` | `Website`
 ***
-__Explore__ - [➡️](/web-design)
+__Explore__ | [➡️](/web-design)
 ```
 
 **Each `***` leaves one enclosing section.** Write as many as the levels you want to climb.
@@ -303,10 +303,11 @@ its cell. `;;;` ends one `:::` row and nothing more. The next two PARTITION one 
 either side share a space, and divide it across or down. `+++` does neither: it is space
 inside the run, and a card holding one still matches its twins.
 
-**A spaced separator divides its line.** ` - ` ` | ` ` : ` need a space on each
+**A spaced separator divides its line.** ` | ` ` || ` ` : ` ` - ` need a space on each
 side, and there they divide whatever is around them — a sentence as readily as a run. How
 the line reads is not the test; what you typed is. Unspaced is not a separator at all, which
-is why `well-known`, `2026-09-18` and `a|b|c` are left alone.
+is why `well-known`, `2026-09-18` and `a|b|c` are left alone. ` | ` is the cut to write;
+` || ` cuts the same way and always draws a vertical line in the gap; a literal pipe is `\|`.
 
 In prose, write an em dash (` — `): ` - ` divides a line wherever it is.
 
@@ -384,14 +385,14 @@ available for charting.
 **The long dashes are NOT separators.** ` — ` and ` – ` are punctuation, not structure: write
 `Let's start simple — I'll guide you.` and it stays one sentence. That is deliberate — they are
 not on the escape list above, so if they split you would have had no way to say "not here".
-Only the ASCII ` - ` composes a row.
+Of the dashes, only the ASCII ` - ` divides.
 
 Two questions, two escapes — *did the line split* (a separator, declined with `\-`) and *was
 the value drawn* (a run of nothing but elements and values, declined by escaping the value's own
 punctuation):
 
 ```md
-Jul-5 - Dec-5                    two day chips — a run of values, so they draw
+Jul-5 | Dec-5                    two day chips — a run of values, so they draw
 Open the panel - Jul-5 is here   two pieces, and Jul-5 stays text — the line is prose
 Delivered Jul-5.                 one piece — no separator, so nothing splits
 GMT +9 \- Aug-12                 one piece — the separator is escaped
@@ -402,10 +403,10 @@ GMT +9 \- Aug-12                 one piece — the separator is escaped
 ```md
 Draft, In review, Shipped                              one line
 We tested the app, it crashed twice, so we rolled back one line
-Draft - In review - Shipped                            three pieces
+Draft | In review | Shipped                            three pieces
 ```
 
-Write ` - ` or ` | ` when list items must become separate pieces.
+Write ` | ` when list items must become separate pieces.
 
 An escape declines whatever *rides* on the split, too: a peeled-off piece can be detected as a
 date, a currency or a percentage, so `GMT +9 \- Aug-12` keeps the line whole and leaves `Aug-12`
@@ -438,7 +439,7 @@ edge from the level's `Horizontal align`.
 ```md
 Subtotal ... $42.50                 → Subtotal left, $42.50 right
 ... Read more                       → the whole line right
-Terms - Privacy ...                 → the whole line left
+Terms | Privacy ...                 → the whole line left
 Home ... About ... Contact          → left, centre, right
 ... Centred ...                     → centred
 450 : Done ... 35 : Users           → two stacked columns, pushed apart
@@ -456,14 +457,13 @@ B and C centred together / right — **not** four evenly spaced items. A spring 
 slack to an edge; it never distributes it. There is no space-between. For evenly spaced
 items, write a repeated run and let it grid.
 
-Spacing is the same as for ` - ` and ` | ` — a space on both sides — except that the
+Spacing is the same as for ` | ` — a space on both sides — except that the
 start and end of the line also count, so `... A` and `A ...` are springs. Exactly three
 dots: `....` and `wait...what` are literal text, and so is `\...` — write `Loading...` or
 `Loading \...` to end a line on dots rather than push it left.
 
-`...` splits **before** every other separator, so `A ... B - C` is `A` on the left and
-`B - C` together on the right, with the dash between B and C drawn or hidden as the theme
-says. Nothing is ever drawn in the spring's own gap.
+`...` splits **before** every other separator, so `A ... B | C` is `A` on the left and
+`B | C` together on the right, with a line between B and C only where the theme draws one. Nothing is ever drawn in the spring's own gap.
 
 **It works on a heading line too**, which is how a card header gets its title on the left
 and its action icons hard right:
@@ -475,7 +475,7 @@ and its action icons hard right:
 Two things to know:
 
 - **A spring places a row.** It is at its best on a line with structure in it —
-  `Subtotal ... $42.50`, `## Title ... [icons]`, `Label ... [x]`, `🙂 - __You__ ...` — where it
+  `Subtotal ... $42.50`, `## Title ... [icons]`, `Label ... [x]`, `🙂 | __You__ ...` — where it
   reaches both edges of the card no matter how wide the layout made it. **It works on every
   line, prose included**: `He paused ... unsure what to say next.` is two pieces pushed to
   the two edges, not a sentence. For an ellipsis inside a sentence, write the single character
@@ -569,7 +569,7 @@ stays one column. Only a `:::` adds a column; to start a new row, close the one 
 picture beside a button — write them on **one line** instead and they stay on it; see
 `elements.md` and `images.md`. Reach for `:::` when a cell needs more than a line.
 
-**With no number, each cell is as wide as its content**, like the pieces of a ` - ` line:
+**With no number, each cell is as wide as its content**, like the pieces of a ` | ` line:
 `A` `:::` `B` `:::` `C` sits the three side by side, packed, not stretched across the row.
 
 **A number sizes the cell ABOVE the divider**, and turns the row into proportions that
@@ -633,7 +633,7 @@ ___
 Three things worth knowing:
 
 - **A row is a request, not a command.** A cell that does not fit beside the others at the
-  width they are given moves to the next line, as a piece of a ` - ` line does; at a narrow
+  width they are given moves to the next line, as a piece of a ` | ` line does; at a narrow
   width every cell can end up on its own line. It is why a row inside a narrow card
   behaves — you do not have to plan for it.
 - **A `:::` closes a heading opened inside the row**, so `## Title` in cell 2 does not

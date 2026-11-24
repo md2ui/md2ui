@@ -12,7 +12,7 @@ description: A piece of writing read top to bottom (an explanation, an article, 
 
 ![A car-free street](street.jpg?md2ui.aspect_ratio=4:3,2:1@600)
 
-![Ana Ruiz](ana.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Ana Ruiz** : _2 hours ago_ ... 🕑 _6 min read_
+![Ana Ruiz](ana.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Ana Ruiz** : _2 hours ago_ ... 🕑 _6 min read_
 
 __In 1999 Alder Falls closed its centre to cars. Nobody wants them back.__
 

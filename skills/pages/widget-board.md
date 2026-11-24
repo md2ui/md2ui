@@ -19,7 +19,7 @@ ___5.8km___ ... 58/100 km
 
 ---
 
-_Duration_ : 32:14 - _Avg. pace_ : 5:33 /km - _Calories_ : 341 kcal
+_Duration_ : 32:14 | _Avg. pace_ : 5:33 /km | _Calories_ : 341 kcal
 
 ## 
 _Routines_
@@ -39,14 +39,14 @@ _8.11.26_
 00:12:36 ... *[⏸️](agent:pause-recording)*
 
 ## 
-↪️ - ___220m___ ... 64/100 km
+↪️ | ___220m___ ... 64/100 km
 
 ---
 
-_ETA_ : 09:15 - _Time left_ : 8 min - _Distance left_ : 1.4 km
+_ETA_ : 09:15 | _Time left_ : 8 min | _Distance left_ : 1.4 km
 
 ## 
-🔋 - ___48%___
+🔋 | ___48%___
 
 - Mon: 90%
 - Tue: 76%
@@ -88,7 +88,7 @@ ___04:25___ ... `+6H`
 
 ## 
 Lantern Hill\, Marrow Vale
-GMT +1 - Nov 10
+GMT +1 | Nov 10
 
 Elapsed: 30%
 
@@ -102,10 +102,10 @@ ___
 ![Blue hatchback](https://example.com/blue-hatchback.jpg?md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 :::0
 __Wait by the north entrance__
-_Blue hatchback_ - _RV 2093_
+_Blue hatchback_ | _RV 2093_
 
 ## 
-🔌 - __Charging...__
+🔌 | __Charging...__
 61% · 35 min left
 
 61/100
@@ -118,10 +118,10 @@ _9 Nov 2026_
 :::4
 ___
 
-_Distance_ : 12.3km - _Average speed_ : 18.4km/h - _Energy_ : 290kcal
+_Distance_ : 12.3km | _Average speed_ : 18.4km/h | _Energy_ : 290kcal
 
 ## 
-__Training Days__ ... 📅 - `November` `2026`
+__Training Days__ ... 📅 | `November` `2026`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -132,7 +132,7 @@ __Training Days__ ... 📅 - `November` `2026`
 | `23` | `24` | `25` | `26` | `27` | `28` | `29` |
 
 ## 
-__Coming Up__ ... 📅 - `December` `2026`
+__Coming Up__ ... 📅 | `December` `2026`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
