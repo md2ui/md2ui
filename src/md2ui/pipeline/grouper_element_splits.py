@@ -14,7 +14,7 @@ line prose and nothing peels.
 
 from md2ui.pipeline.grouper_split_criteria import Criterion, _rule_applicable
 from md2ui.pipeline.data_point_detector import DataPointType
-from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE
+from md2ui.pipeline.grouper_block_splits import IMAGE_RE, INLINE_CODE_RE
 from md2ui.pipeline.grouper_inline_marks import (
     _detect_style_wrap,
     _link_wrapper_span,
@@ -28,7 +28,7 @@ from md2ui.pipeline.grouper_ranges import (
     _merge_ranges,
 )
 from md2ui.pipeline.grouper_separator_splits import _PASS2_SEPARATORS
-from md2ui.pipeline.grouper_types import NodeType
+from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType, link_destination
 
 
 def _split_emoji_clusters(text: str) -> list[tuple[int, int]]:
@@ -387,3 +387,25 @@ def _split_elements(
         result.append((node_label, wrapped(middle), None))
     result += [_piece(h) for h in trailing]
     return result if result else None
+
+
+def take_picture_links(nodes: list[MarkdownGroupNode]) -> None:
+    """Give each linked picture among *nodes* its link: the image split cut
+    ``[![alt](src)](url)`` out whole, so that its line was read with it, and it
+    becomes the IMAGE ``![alt](src)`` carrying ``link_url`` -- what a link card
+    holding one picture collapses to (``grouper_glue``), clicked the same way.
+
+    The detector reads the linked picture as one IMAGE span, wrapper and all;
+    it now spans the picture alone, as on a picture written without a link."""
+    for node in nodes:
+        url = link_destination(node.content) if node.type == NodeType.IMAGE else None
+        if url is None:
+            continue
+        image = IMAGE_RE.match(node.content, 1)
+        assert image is not None  # _PICTURE_RE matched this very shape
+        node.content, node.link_url = image.group(1), url
+        node.data_points = [
+            {**dp, "start": 0, "end": len(node.content), "matched": node.content}
+            for dp in node.data_points
+            if dp["type"] == DataPointType.IMAGE
+        ]

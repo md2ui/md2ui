@@ -831,10 +831,13 @@ class DataPointDetector:
         # reason the link is: the match is the PROTECTED RANGE that stops the
         # separator and colon splits cutting inside the alt text or the URL.
         # The parser is the link's, handed the span without its ``!``.
+        # A linked picture, ``[![alt](src)](url)``, is one span, as the linked
+        # control below is: read as a link, it would end at the picture's ``)``.
+        image = re.compile(rf"!\[[^\]]*\]\({LINK_DESTINATION}\)")
         self.register(
-            rf"!\[[^\]]*\]\({LINK_DESTINATION}\)",
+            rf"\[{image.pattern}\]\({LINK_DESTINATION}\)|{image.pattern}",
             DataPointType.IMAGE,
-            lambda m: _parse_markdown_link(m[1:]),
+            lambda m: _parse_markdown_link(image.findall(m)[0][1:]),
         )
 
         # Drawing-element token: a task control ``[ ]`` / ``[x]`` or a slider

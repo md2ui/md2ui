@@ -217,6 +217,55 @@ def test_a_capped_image_flows_at_its_cap():
     print("  ✓  a capped image flows at its cap, not at the image floor")
 
 
+_LINKED = "[![Logo](logo.png)](https://example.com/home)"
+
+
+def _picture(ast):
+    (image,) = [n for n in _walk_ast(ast) if n.type == "image"]
+    return image
+
+
+def test_a_linked_picture_keeps_its_line_and_its_spring():
+    """A link around a picture only says where a tap goes: the line is read as
+    the same line without the link. The image split cuts the picture out with
+    its ``[…](url)`` after the spring has read the line, and the link lands on
+    the picture, not in a card that would take it off the line."""
+    ast = _processed_with_criteria(f"{_LINKED} ... Try the samples")
+    image = _picture(ast)
+    (label,) = [n for n in _walk_ast(ast) if n.content == "Try the samples"]
+    assert image.link_url == "https://example.com/home", image.link_url
+    assert image.content == "![Logo](logo.png)", image.content
+    assert image.source_line_id == label.source_line_id, "the label left the line"
+    assert label.authored_align == "right", label.authored_align
+    print("  ✓  a linked picture keeps its line, and the spring sends the label right")
+
+
+def test_a_linked_picture_keeps_its_separator():
+    """A ` - ` after a linked picture is a separator, as after a plain one."""
+    ast = _processed_with_criteria(f"{_LINKED} - md2ui")
+    holder = next(n for n in _walk_ast(ast) if _picture(ast) in n.children)
+    assert holder.separator_chars == ["-"], holder.separator_chars
+    assert not [n for n in _walk_ast(ast) if "- md2ui" in (n.content or "")], (
+        "the separator was drawn as text"
+    )
+    assert _picture(ast).link_url == "https://example.com/home"
+    print("  ✓  a ` - ` after a linked picture is a separator, not text")
+
+
+def test_a_linked_picture_alone_is_a_tapped_picture():
+    """On a line of its own, in a heading as the avatars in skills/ write it,
+    the linked picture is still one picture carrying its link, and the picture
+    the detector read is the same as on a picture written without one."""
+    plain = _picture(_processed_with_criteria("![Logo](logo.png)")).data_points
+    assert plain, "the plain picture must carry its image value"
+    for md in (_LINKED, f"### {_LINKED}"):
+        image = _picture(_processed_with_criteria(md))
+        assert image.link_url == "https://example.com/home", (md, image.link_url)
+        assert image.content == "![Logo](logo.png)", (md, image.content)
+        assert image.data_points == plain, (md, image.data_points)
+    print("  ✓  a linked picture alone on its line is one picture with its link")
+
+
 TESTS = [
     test_two_same_line_images_make_a_row,
     test_two_images_on_their_own_lines_stay_a_col,
@@ -228,6 +277,9 @@ TESTS = [
     test_a_separated_line_flows_with_words_and_an_image,
     test_a_long_image_run_wraps_when_narrow,
     test_a_capped_image_flows_at_its_cap,
+    test_a_linked_picture_keeps_its_line_and_its_spring,
+    test_a_linked_picture_keeps_its_separator,
+    test_a_linked_picture_alone_is_a_tapped_picture,
 ]
 
 if __name__ == "__main__":

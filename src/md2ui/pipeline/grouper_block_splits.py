@@ -40,7 +40,11 @@ _LABEL_BOX_RE = re.compile(
 )
 
 # An image; `![alt]()`, an empty source, is one with no picture.
-IMAGE_RE = re.compile(rf"(!\[[^\]]*\]\({LINK_DESTINATION}\))")
+_IMAGE = rf"!\[[^\]]*\]\({LINK_DESTINATION}\)"
+IMAGE_RE = re.compile(rf"({_IMAGE})")
+# What the image split cuts out: an image, or a link whose label is one image
+# (`[![alt](src)](url)`, a picture that is tapped), wrapper and all.
+_PICTURE_RE = re.compile(rf"(\[{_IMAGE}\]\({LINK_DESTINATION}\)|{_IMAGE})")
 
 INLINE_CODE_RE = re.compile(r"(`[^`]+`)")
 
@@ -363,7 +367,8 @@ def _split_inline(
 
 
 def _split_images(content: str):
-    """Split out ``![alt](url)`` → *image* nodes.
+    """Split out ``![alt](url)`` → *image* nodes; a linked one keeps its
+    ``[…](url)`` for ``take_picture_links``.
 
     Image markup inside a code span (`` `![alt](photo.jpg)` ``) is literal
     text and never becomes an image. This runs in the element walk just ahead
@@ -374,7 +379,7 @@ def _split_images(content: str):
     Time: O(C), Space: O(C).
     """
     code = [m.span() for m in INLINE_CODE_RE.finditer(content)]
-    return _split_inline(content, IMAGE_RE, NodeType.IMAGE, protected=code or None)
+    return _split_inline(content, _PICTURE_RE, NodeType.IMAGE, protected=code or None)
 
 
 # The whole-line BREAK spellings, each given its own job. All are whole-line

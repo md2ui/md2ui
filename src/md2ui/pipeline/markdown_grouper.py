@@ -64,6 +64,7 @@ from md2ui.pipeline.grouper_annotate import (
 from md2ui.pipeline.grouper_element_splits import (
     _split_elements,
     _split_emoji_clusters,
+    take_picture_links,
 )
 from md2ui.pipeline.grouper_drawing_elements import (
     protect_escaped_task_controls,
@@ -459,7 +460,14 @@ class MarkdownGrouper:
         # ``[[X]](/url)`` / ``[[ ]](/url)`` / ``[[65%]](/url)`` are the linked
         # control and slider spellings: the inner brackets are a token, not a
         # nested construct, so the link stays inline for the late control pass.
-        if re.fullmatch(r"\[[ xX]\]", inner) or _SLIDER_RE.fullmatch(inner):
+        # A label that is one picture (``[![alt](src)](url)``) is a picture that
+        # is tapped, not a card: it stays on its line, and the image split, which
+        # reads the line after its springs and separators, takes the link too.
+        if (
+            re.fullmatch(r"\[[ xX]\]", inner)
+            or _SLIDER_RE.fullmatch(inner)
+            or IMAGE_RE.fullmatch(inner)
+        ):
             return True
         if "[" in inner:  # a nested link or image
             return False
@@ -2162,7 +2170,9 @@ class MarkdownGrouper:
         ):
             result = _split_images(node.content)
             if result is not None:
-                for piece in self._apply_splitter_pieces(node, result):
+                pieces = self._apply_splitter_pieces(node, result)
+                take_picture_links([node, *pieces])
+                for piece in pieces:
                     self._peel_elements(piece, detector)
         self._peel_elements(node, detector)
 

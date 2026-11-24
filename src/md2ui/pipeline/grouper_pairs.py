@@ -12,6 +12,7 @@ so every display draws as it did.
 from md2ui.pipeline.grouper_annotate import _detect_through_markers
 from md2ui.pipeline.grouper_block_splits import _split_images
 from md2ui.pipeline.grouper_drawing_elements import restore_escaped_task_controls
+from md2ui.pipeline.grouper_element_splits import take_picture_links
 from md2ui.pipeline.grouper_ranges import _bracket_quote_ranges, _merge_pq
 from md2ui.pipeline.grouper_sliders import restore_escaped_sliders
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
@@ -66,6 +67,7 @@ def _as_written(pair: MarkdownGroupNode, detector) -> MarkdownGroupNode:
             for t, part in pieces
             if part.strip()
         ]
+        take_picture_links(line.children)
     restore_escaped_task_controls(line)
     restore_escaped_sliders(line)
     return line
