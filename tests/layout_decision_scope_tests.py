@@ -27,12 +27,10 @@ class RecordingGenerator(LayoutGenerator):
         super().__init__()
         self.consulted = []
 
-    def _decide_group_icon_aside(
-        self, node, available_width, parent, in_glued=True, owner_level=0
-    ):
+    def _decide_group_icon_aside(self, node, available_width, parent, owner_level=0):
         self.consulted.append(node)
         return super()._decide_group_icon_aside(
-            node, available_width, parent, in_glued, owner_level
+            node, available_width, parent, owner_level
         )
 
 

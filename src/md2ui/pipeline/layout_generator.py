@@ -510,7 +510,6 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         runs: list[tuple[int, int]],
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode | None:
         """Tile each run of *node*'s children in place; lay out the rest as if
@@ -529,7 +528,6 @@ class LayoutGenerator:
                 node,
                 node.children[start:end],
                 available_width,
-                in_glued,
                 owner_level,
             )
             if mosaic is not None:
@@ -544,7 +542,6 @@ class LayoutGenerator:
         return self._build_grouped(
             node,
             available_width,
-            in_glued,
             owner_level,
             packed={start: (built, run_end[start]) for start, built in packed.items()},
         )
@@ -554,7 +551,6 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         cells: list[MarkdownGroupNode],
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode | None:
         """Pack *cells* — a run of *node*'s children — into an order-preserving
@@ -617,9 +613,7 @@ class LayoutGenerator:
         def cell_at(i: int, s: int) -> tuple[LayoutNode, float]:
             key = (i, s)
             if key not in cell_cache:
-                sub = self._render_child(
-                    cells[i], span_w(s), node, in_glued, owner_level
-                )
+                sub = self._render_child(cells[i], span_w(s), node, owner_level)
                 h = (
                     self._measure(sub, span_w(s))
                     if self._measure is not None
@@ -795,7 +789,6 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         available_width: float,
         parent: MarkdownGroupNode | None,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Classify *node* and delegate to the appropriate builder.
@@ -811,8 +804,6 @@ class LayoutGenerator:
             raise RuntimeError(
                 "Call ASTPatternAnalyzer.fingerprints() before LayoutGenerator.generate()"
             )
-
-        glued = in_glued or node.glued_content_group
 
         # The level that owns this node's children (spacing/gap resolution):
         # a heading section owns its content; otherwise the inherited owner.
@@ -865,7 +856,7 @@ class LayoutGenerator:
 
         # Transparent passthrough: a group whose only child is itself a group
         # (incl. the root over a glued wrapper) adds no layout level — render the
-        # child in place, carrying the glued flag down. A table container never
+        # child in place. A table container never
         # passes through (a single-row table's row is a group, but the table
         # identity lives on the container).
         # A spacer is silenced here as it is in the fingerprint (ADR-203): it
@@ -886,7 +877,7 @@ class LayoutGenerator:
             # ADR-100: the grouper already decided this; consume the flag.
             and same_section_kind(node, solid[0])
         ):
-            result = self._decide_group(solid[0], child_width, node, glued, own)
+            result = self._decide_group(solid[0], child_width, node, own)
             if len(node.children) > 1:
                 result = self._ride_spacers(node, solid[0], result, child_width)
             # Carry a heading-section flag onto the collapsed child so the section
@@ -956,7 +947,7 @@ class LayoutGenerator:
         # lose its section styling entirely: the node is BOTH a heading group
         # and a column row, and only the tail knows about the first half.
         if node.column_row_group:
-            result = self._build_column_row(node, child_width, glued, own)
+            result = self._build_column_row(node, child_width, own)
         elif (
             self._theme_asides
             and not generator_displays._drawn_chart(self._ctx, node)
@@ -968,11 +959,9 @@ class LayoutGenerator:
             # reaches the bento branch in _decide_group_rules.
             and not (self._bento and self._bento_runs(node))
         ):
-            result = self._decide_group_icon_aside(
-                node, child_width, parent, glued, own
-            )
+            result = self._decide_group_icon_aside(node, child_width, parent, own)
         else:
-            result = self._decide_group_rules(node, child_width, parent, glued, own)
+            result = self._decide_group_rules(node, child_width, parent, own)
         # Children are built; restore the ancestor suppression state so this
         # node's own marker decision (below) sees whether an ANCESTOR owns one.
         self._marker_suppressed = prev_suppressed
@@ -1073,14 +1062,13 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         available_width: float,
         parent: MarkdownGroupNode | None,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Rule-based layout: every group the theme's icon aside does not take."""
         # Table containers (grouper table_group flag): deterministic column-
         # aligned layout — never bento'd, flowed, or gridded.
         if node.table_group:
-            return self._build_table(node, available_width, in_glued, owner_level)
+            return self._build_table(node, available_width, owner_level)
         # Chart containers (grouper chart_group / line_group flag): one drawn
         # chart leaf, measured/oriented entirely by the renderer.
         if generator_displays._drawn_chart(self._ctx, node):
@@ -1094,17 +1082,13 @@ class LayoutGenerator:
             "kv_percent_bar",
             "line_chart",
         ) and generator_displays._dp_display_enabled(self._ctx, node):
-            return self._build_datapoint_display(
-                node, available_width, in_glued, owner_level
-            )
+            return self._build_datapoint_display(node, available_width, owner_level)
         # Date chips are grouper-built group(key, day) nodes → a themed card
         # over two text leaves. Repeated adjacent chips reach here via
         # _build_grouped and grid.
         if node.datapoint_display == "date_chip":
             if generator_displays._dp_display_enabled(self._ctx, node):
-                return self._build_date_chip(
-                    node, available_width, in_glued, owner_level
-                )
+                return self._build_date_chip(node, available_width, owner_level)
             # Chips off. The grouper split `Aug 12` into key + day regardless —
             # it has no theme to gate on — and _derive_line_split_groups
             # withholds line_split_group from that group precisely BECAUSE a
@@ -1129,9 +1113,7 @@ class LayoutGenerator:
         # lead-in paragraph — keeps its place in the stack at full width.
         # Infeasible (too few divisions at this width) → None → the rules below.
         if self._bento and (runs := self._bento_runs(node)):
-            packed = self._build_bento_runs(
-                node, runs, available_width, in_glued, owner_level
-            )
+            packed = self._build_bento_runs(node, runs, available_width, owner_level)
             if packed is not None:
                 return packed
 
@@ -1142,11 +1124,11 @@ class LayoutGenerator:
         # any other: cut out of prose because it cannot be drawn as text, it
         # leaves [text, image, text] pieces that flow as one line's row.
         if node.line_split_group:
-            return self._flow_line_group(node, available_width, in_glued, owner_level)
+            return self._flow_line_group(node, available_width, owner_level)
 
         # Priority 3: full-width → col
         if self._is_full_width(node, parent):
-            return self._build_col(node, available_width, in_glued, owner_level)
+            return self._build_col(node, available_width, owner_level)
 
         # Priority 4: grid each contiguous run of repeated siblings, in place.
         # repeated_children holds the children that have an adjacent
@@ -1164,10 +1146,10 @@ class LayoutGenerator:
             or any(getattr(c, "orphan_grid", False) for c in node.children)
             or self._packs_any_unique(node)
         ):
-            return self._build_grouped(node, available_width, in_glued, owner_level)
+            return self._build_grouped(node, available_width, owner_level)
 
         # Default: full-width col
-        return self._build_col(node, available_width, in_glued, owner_level)
+        return self._build_col(node, available_width, owner_level)
 
     # ------------------------------------------------------------------
     # The theme's icon aside
@@ -1178,7 +1160,6 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         available_width: float,
         parent: MarkdownGroupNode | None,
-        in_glued: bool = True,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Put *node*'s lone-emoji icon in a gutter when its level asks for one.
@@ -1202,12 +1183,8 @@ class LayoutGenerator:
                 else children[-1]
             )
             if self._aside_fits(icon, children, available_width, owner_level):
-                return self._build_icon_aside(
-                    node, available_width, in_glued, owner_level
-                )
-        return self._decide_group_rules(
-            node, available_width, parent, in_glued, owner_level
-        )
+                return self._build_icon_aside(node, available_width, owner_level)
+        return self._decide_group_rules(node, available_width, parent, owner_level)
 
     def _collect_url_props(self, ast_root: MarkdownGroupNode) -> None:
         """Read ``?md2ui.*`` params off every image leaf into yaml-shaped entries.
@@ -1515,7 +1492,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Place a lone-emoji icon in a gutter beside a col of the rest.
@@ -1550,10 +1526,10 @@ class LayoutGenerator:
             "aside_fixed": True,
         }
         if len(rest) == 1:
-            rest_cell = self._render_child(rest[0], rest_w, node, in_glued, owner_level)
+            rest_cell = self._render_child(rest[0], rest_w, node, owner_level)
         else:
             rest_children = [
-                self._render_child(c, rest_w, node, in_glued, owner_level) for c in rest
+                self._render_child(c, rest_w, node, owner_level) for c in rest
             ]
             rest_cell = LayoutNode(
                 type="col",
@@ -1757,7 +1733,7 @@ class LayoutGenerator:
         # aspect cap toward fewer columns rather than toward a tall-thin sliver.
         w = float(max(bucket * CELL_HEIGHT_BUCKET, 1))
         if self._measure is not None:
-            sub = self._render_child(unit, w, parent, False, owner_level)
+            sub = self._render_child(unit, w, parent, owner_level)
             h = self._measure(sub, w) or 0.0
         else:
             h = _estimate_cell_height(unit, w)
@@ -1979,7 +1955,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Full-width column: stack all children vertically.
@@ -1991,9 +1966,7 @@ class LayoutGenerator:
         children: list[LayoutNode] = []
         for child in node.children:
             if _is_group(child):
-                built = self._decide_group(
-                    child, available_width, node, in_glued, owner_level
-                )
+                built = self._decide_group(child, available_width, node, owner_level)
                 children.append(built)
             else:
                 children.append(self._make_leaf(child, node, available_width))
@@ -2132,7 +2105,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """An authored ``:::`` row: one cell per division.
@@ -2155,15 +2127,13 @@ class LayoutGenerator:
         groups, written = row_groups(node, len(node.children), available_width)
         cells = [self._column_stack(node, g) for g in groups]
         if len(cells) == 1:  # no cut applies at this width: the cells stack
-            only = self._render_child(
-                cells[0], available_width, node, in_glued, owner_level
-            )
+            only = self._render_child(cells[0], available_width, node, owner_level)
             return self._edge_spacers(node, only, available_width)
         gaps = group_gaps(node, groups)
         weights = _row_weights(node, len(cells), written)
         if weights is None:
             return self._flow_line_group(
-                node, available_width, in_glued, owner_level, cells, gaps
+                node, available_width, owner_level, cells, gaps
             )
 
         # The row's gaps are cells of no weight: a line's, laid between its cells.
@@ -2180,7 +2150,7 @@ class LayoutGenerator:
             if len(line_cells) == 1:
                 lines.append(
                     self._render_child(
-                        line_cells[0], available_width, node, in_glued, owner_level
+                        line_cells[0], available_width, node, owner_level
                     )
                 )
                 continue
@@ -2192,7 +2162,7 @@ class LayoutGenerator:
                 type="row",
                 ratios=line_weights,
                 children=[
-                    self._render_child(c, w, node, in_glued, owner_level)
+                    self._render_child(c, w, node, owner_level)
                     for c, w in zip(line_cells, widths)
                 ],
             )
@@ -2222,7 +2192,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Table container: a ``table``-flagged col of ``table_row`` rows.
@@ -2242,7 +2211,7 @@ class LayoutGenerator:
                 for cell in child.children:
                     if _is_group(cell):
                         built = self._decide_group(
-                            cell, available_width / n, child, in_glued, owner_level
+                            cell, available_width / n, child, owner_level
                         )
                     else:
                         built = self._make_leaf(cell, child, available_width / n)
@@ -2270,9 +2239,7 @@ class LayoutGenerator:
                 )
             elif _is_group(child):
                 rows.append(
-                    self._decide_group(
-                        child, available_width, node, in_glued, owner_level
-                    )
+                    self._decide_group(child, available_width, node, owner_level)
                 )
             else:
                 rows.append(self._make_leaf(child, node, available_width))
@@ -2291,7 +2258,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """A date chip (`Mon 15` / `Jun 15`) as a card wrapping two stacked
@@ -2328,7 +2294,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Container-level bar replacements, keeping the ORIGINAL text leaves
@@ -2344,7 +2309,7 @@ class LayoutGenerator:
         p = dict(node.datapoint_payload or {})
         dpth = generator_displays._dp_theme(self._ctx)
         if d == "line_chart":
-            return self._line_chart_col(node, available_width, in_glued, owner_level)
+            return self._line_chart_col(node, available_width, owner_level)
         if d == "unit_ratio":
             if generator_displays._unit_ratio_is_ring(self._ctx):
                 return generator_displays._build_ring(self._ctx, node)
@@ -2354,12 +2319,11 @@ class LayoutGenerator:
                     node,
                     p,
                     available_width,
-                    in_glued,
                     owner_level,
                     position,
                 )
             leaves = [
-                self._render_child(c, available_width, node, in_glued, owner_level)
+                self._render_child(c, available_width, node, owner_level)
                 for c in node.children
             ]
             widths = [
@@ -2388,14 +2352,13 @@ class LayoutGenerator:
         # kv_percent_bar
         position = dpth.kv_bar.position if dpth is not None else "below"
         return self._kv_bar_col(
-            node, p, "percent", available_width, in_glued, owner_level, position
+            node, p, "percent", available_width, owner_level, position
         )
 
     def _kv_pair_node(
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool,
         owner_level: int,
     ) -> LayoutNode | None:
         """``row[key, value]`` for a KEY_VALUE pair, or ``col`` when it can't fit.
@@ -2420,12 +2383,8 @@ class LayoutGenerator:
         value = next((c for c in node.children if c.type == NodeType.VALUE), None)
         if key is None or value is None:
             return None
-        built_key = self._render_child(
-            key, available_width, node, in_glued, owner_level
-        )
-        built_value = self._render_child(
-            value, available_width, node, in_glued, owner_level
-        )
+        built_key = self._render_child(key, available_width, node, owner_level)
+        built_value = self._render_child(value, available_width, node, owner_level)
         key_min = self._unit_min(key)
         value_min = self._unit_min(value)
         gap = _col_gap(key, self._theme, owner_level, self._owner_key)
@@ -2449,7 +2408,6 @@ class LayoutGenerator:
         payload: dict,
         kind: str,
         available_width: float,
-        in_glued: bool,
         owner_level: int,
         position: str,
     ) -> LayoutNode:
@@ -2463,13 +2421,13 @@ class LayoutGenerator:
         show_value = dpth is None or kind != "percent" or dpth.kv_bar.show_value
         inner = None
         if show_key and show_value:
-            inner = self._kv_pair_node(node, available_width, in_glued, owner_level)
+            inner = self._kv_pair_node(node, available_width, owner_level)
         else:
             key = next((c for c in node.children if c.type == NodeType.KEY), None)
             value = next((c for c in node.children if c.type == NodeType.VALUE), None)
             if key is not None and value is not None:
                 visible = [
-                    self._render_child(c, available_width, node, in_glued, owner_level)
+                    self._render_child(c, available_width, node, owner_level)
                     for c, shown in ((key, show_key), (value, show_value))
                     if shown
                 ]
@@ -2484,7 +2442,7 @@ class LayoutGenerator:
                 inner = visible[0]
         if inner is None:
             # Defensive: unexpected KV shape keeps the stacked build.
-            inner = self._build_col(node, available_width, in_glued, owner_level)
+            inner = self._build_col(node, available_width, owner_level)
         # The label/value text and its bar are ONE datapoint element: flag the
         # text part line_split so the renderer's _line_side exception spaces the
         # text↔bar gap with element (not group) spacing — matching
@@ -2498,7 +2456,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool,
         owner_level: int,
     ) -> LayoutNode:
         """Key and last value over the drawn line of ``Key: a → b → c``.
@@ -2509,14 +2466,10 @@ class LayoutGenerator:
         key = next((c for c in node.children if c.type == NodeType.KEY), None)
         value = next((c for c in node.children if c.type == NodeType.VALUE), None)
         if key is None or value is None:
-            inner = self._build_col(node, available_width, in_glued, owner_level)
+            inner = self._build_col(node, available_width, owner_level)
         else:
-            built_key = self._render_child(
-                key, available_width, node, in_glued, owner_level
-            )
-            built_value = self._render_child(
-                value, available_width, node, in_glued, owner_level
-            )
+            built_key = self._render_child(key, available_width, node, owner_level)
+            built_value = self._render_child(value, available_width, node, owner_level)
             payload = node.datapoint_payload or {}
             points = payload.get("points") or [{}]
             fmt = self._theme.charts.value_format if self._theme is not None else "1"
@@ -2540,7 +2493,6 @@ class LayoutGenerator:
         node: MarkdownGroupNode,
         payload: dict,
         available_width: float,
-        in_glued: bool,
         owner_level: int,
         position: str,
     ) -> LayoutNode:
@@ -2552,7 +2504,6 @@ class LayoutGenerator:
                 payload,
                 "kv_unit",
                 available_width,
-                in_glued,
                 owner_level,
                 position,
             )
@@ -2564,18 +2515,13 @@ class LayoutGenerator:
                 payload,
                 "kv_unit",
                 available_width,
-                in_glued,
                 owner_level,
                 position,
             )
         visible: list[LayoutNode] = []
         if dpth.unit_ratio_show_key:
-            visible.append(
-                self._render_child(key, available_width, node, in_glued, owner_level)
-            )
-        built_value = self._render_child(
-            value, available_width, node, in_glued, owner_level
-        )
+            visible.append(self._render_child(key, available_width, node, owner_level))
+        built_value = self._render_child(value, available_width, node, owner_level)
         if not dpth.unit_ratio_show_total:
             generator_displays._with_text_override(
                 self._ctx,
@@ -2677,7 +2623,6 @@ class LayoutGenerator:
         item: MarkdownGroupNode,
         available_width: float,
         parent: MarkdownGroupNode,
-        in_glued: bool,
         owner_level: int,
     ) -> float:
         """The width a packing candidate asks for: what its content needs so that
@@ -2710,7 +2655,7 @@ class LayoutGenerator:
         hit = self._block_w_cache.get(key)
         if hit is not None:
             return hit
-        built = self._render_child(item, available_width, parent, in_glued, owner_level)
+        built = self._render_child(item, available_width, parent, owner_level)
         width = max(
             self._measure_block(built, available_width), self._run_min_width(item)
         )
@@ -2797,7 +2742,6 @@ class LayoutGenerator:
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
         packed: dict[int, tuple[LayoutNode, int]] | None = None,
     ) -> LayoutNode:
@@ -2846,7 +2790,6 @@ class LayoutGenerator:
                                 available_width,
                                 ocols,
                                 node,
-                                in_glued,
                                 owner_level,
                             )
                         )
@@ -2871,10 +2814,9 @@ class LayoutGenerator:
                             kids[i:j],
                             available_width,
                             node,
-                            in_glued,
                             owner_level,
                             width_of=lambda c: self._block_width(
-                                c, available_width, node, in_glued, owner_level
+                                c, available_width, node, owner_level
                             ),
                             one_run=False,
                             fill=True,
@@ -2883,9 +2825,7 @@ class LayoutGenerator:
                     )
                     i = j
                     continue
-                built = self._render_child(
-                    child, available_width, node, in_glued, owner_level
-                )
+                built = self._render_child(child, available_width, node, owner_level)
                 sections.append(built)
                 i += 1
                 continue
@@ -2935,7 +2875,6 @@ class LayoutGenerator:
                             run,
                             available_width,
                             node,
-                            in_glued,
                             owner_level,
                             width_of=lambda c: self._line_item_width(
                                 c, available_width
@@ -2954,7 +2893,6 @@ class LayoutGenerator:
                             run,
                             available_width,
                             node,
-                            in_glued,
                             owner_level,
                             width_of=lambda c: self._line_item_width(
                                 c, available_width
@@ -2976,7 +2914,7 @@ class LayoutGenerator:
                             self._fit_polls,
                             run,
                             lambda c: self._render_child(
-                                c, available_width, node, in_glued, owner_level
+                                c, available_width, node, owner_level
                             ),
                         )
                     )
@@ -3021,13 +2959,11 @@ class LayoutGenerator:
                 cols = 1
             if cols > 1:
                 sections.extend(
-                    self._grid_rows(
-                        run, available_width, cols, node, in_glued, owner_level
-                    )
+                    self._grid_rows(run, available_width, cols, node, owner_level)
                 )
             else:
                 sections.extend(
-                    self._render_child(c, available_width, node, in_glued, owner_level)
+                    self._render_child(c, available_width, node, owner_level)
                     for c in run
                 )
             i = j
@@ -3043,7 +2979,6 @@ class LayoutGenerator:
         child: MarkdownGroupNode,
         available_width: float,
         parent: MarkdownGroupNode,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> LayoutNode:
         """Render one child full-width: recurse into groups, leaf otherwise."""
@@ -3052,9 +2987,7 @@ class LayoutGenerator:
                 type="col",
                 ratios=[1.0] * len(child.children),
                 children=[
-                    self._render_child(
-                        c, available_width, parent, in_glued, owner_level
-                    )
+                    self._render_child(c, available_width, parent, owner_level)
                     for c in child.children
                 ],
             )
@@ -3074,16 +3007,13 @@ class LayoutGenerator:
                 render_properties={"separator": {"char": child.content, "kind": sep}},
             )
         if _is_group(child):
-            return self._decide_group(
-                child, available_width, parent, in_glued, owner_level
-            )
+            return self._decide_group(child, available_width, parent, owner_level)
         return self._make_leaf(child, parent, available_width)
 
     def _flow_line_group(
         self,
         node: MarkdownGroupNode,
         available_width: float,
-        in_glued: bool = False,
         owner_level: int = 0,
         cells: list[MarkdownGroupNode] | None = None,
         gaps: list[str] | None = None,
@@ -3107,7 +3037,7 @@ class LayoutGenerator:
         pieces = self._with_separators(node, cells, gaps=gaps)
         width_of = lambda c: self._line_item_width(c, available_width)  # noqa: E731
         flow = lambda **kw: self._flow_rows(  # noqa: E731
-            pieces, available_width, node, in_glued, owner_level, **kw
+            pieces, available_width, node, owner_level, **kw
         )
         lines: list = []
         rows = flow(width_of=width_of, lines=lines)
@@ -3467,7 +3397,6 @@ class LayoutGenerator:
         items: list[MarkdownGroupNode],
         available_width: float,
         parent: MarkdownGroupNode,
-        in_glued: bool = False,
         owner_level: int = 0,
         width_of=None,
         line_split: bool = False,
@@ -3527,9 +3456,7 @@ class LayoutGenerator:
                 return
             if len(batch) == 1:
                 rows.append(
-                    self._render_child(
-                        batch[0], available_width, parent, in_glued, owner_level
-                    )
+                    self._render_child(batch[0], available_width, parent, owner_level)
                 )
             else:
                 # Spend the leftover. The batch was measured at the width each
@@ -3553,7 +3480,7 @@ class LayoutGenerator:
                     ratios=cells,
                     children=[
                         self._mark_fill(
-                            self._render_child(item, w, parent, in_glued, owner_level),
+                            self._render_child(item, w, parent, owner_level),
                             fill,
                         )
                         for item, w in zip(batch, cells)
@@ -3651,7 +3578,6 @@ class LayoutGenerator:
         available_width: float,
         cols: int,
         parent: MarkdownGroupNode,
-        in_glued: bool = False,
         owner_level: int = 0,
     ) -> list[LayoutNode]:
         """Emit grid rows (batches of *cols*) for *items*, recursing each item at
@@ -3692,7 +3618,7 @@ class LayoutGenerator:
                     width = max(0.0, (available_width - (n - 1) * gap) / n)
                     row_cols = n
                 row_children = [
-                    self._render_child(item, width, parent, in_glued, owner_level)
+                    self._render_child(item, width, parent, owner_level)
                     for item in batch
                 ]
                 row = LayoutNode(

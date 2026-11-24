@@ -58,7 +58,9 @@ src/md2ui/pipeline/detector_vocabulary.py = 190
 # 2026-11-11, owner-approved: +5 to 4044 -- the run poll (ADR-301), which lives
 # here: image cards vote in it, and a run of heading sections is polled at its
 # own level.
-src/md2ui/pipeline/layout_generator.py = 4044
+# 2026-11-24: 4044 -> 3965, the unread in_glued parameter removed from 21
+# methods (branch grouper-split).
+src/md2ui/pipeline/layout_generator.py = 3965
 # generator_displays.py: building the drawn datapoint displays (date chips, rings,
 # bars, charts, lines) and the gates that enable them. Under the default.
 src/md2ui/pipeline/generator_displays.py = 361
