@@ -75,11 +75,14 @@ src/md2ui/pipeline/generator_units.py = 801
 # in draw_link_box, and the segmented runs painted before the content boxes. The
 # drawing itself is in render_counts.py and render_segmented.py.
 src/md2ui/pipeline/layout_render.py = 2965
-# markdown_grouper.py: the grouper's phase sequence and its walks. Each phase's
-# logic lives in a grouper_* module; this file owns their ordering, which is where
-# every phase is named. If it grows, take a seam from SEAMS in
-# scripts/check_conventions.py (fingerprints first).
-src/md2ui/pipeline/markdown_grouper.py = 2672
+# markdown_grouper.py: the grouper's phase sequence (_process_once, where every
+# phase is named and ordered, and which the md2ui-ts fixtures read by its phase
+# comments) plus preprocessing and the partial subgroup_by_* entry points. Each
+# phase's logic lives in a grouper_* module. 2026-11-24: 2672 -> 645, the block
+# AST, block passes, cards, tables, text tiers, element walk and fingerprints
+# moved out (branch grouper-split). If it grows, take a seam from SEAMS in
+# scripts/check_conventions.py.
+src/md2ui/pipeline/markdown_grouper.py = 645
 # grouper_annotate.py is the stamps on a FINISHED tree (glue, escapes, emoji kinds,
 # section keys, style scopes, leaf kinds, ATX levels, rotation channels), as
 # per-node steps of one walk rather than several walks. One concept: flags on a

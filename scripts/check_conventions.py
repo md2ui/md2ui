@@ -66,7 +66,8 @@ SEAMS = {
         "measurement / painting"
     ),
     "src/md2ui/pipeline/markdown_grouper.py": (
-        "block AST / splitters / fingerprints / annotation phases"
+        "preprocessing (code blocks, comments, escapes) / the partial "
+        "subgroup_by_* entry points"
     ),
 }
 

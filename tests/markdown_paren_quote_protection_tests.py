@@ -33,6 +33,7 @@ import random
 from md2ui.pipeline.grouper_ranges import _bracket_quote_ranges, _merge_pq
 from md2ui.pipeline.grouper_content_edits import edit_content
 from md2ui.pipeline.grouper_inline_marks import quoted_element_edits
+from md2ui.pipeline.grouper_element_walk import _expand_emoji_run_dp
 from md2ui.pipeline.data_point_detector import DataPointDetector, DataPointType
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
 
@@ -554,6 +555,22 @@ def test_unquoted_run_still_peels():
     print("  \u2713  an unquoted emoji run is still three badges")
 
 
+def test_emoji_run_dp_expands_one_per_emoji():
+    """One EMOJI data point over a glued run becomes one per visual emoji, each
+    with its own offsets, so the element walk peels one badge per emoji; a
+    selector-bearing emoji stays one cluster."""
+    text = "\u2b50\u2b50\u2764\ufe0f rated"
+    detector = DataPointDetector()
+    (run,) = [
+        dp for dp in detector.detect_pipeline(text) if dp["type"] == DataPointType.EMOJI
+    ]
+    pieces = _expand_emoji_run_dp(text, run, detector)
+    assert [(p["start"], p["end"]) for p in pieces] == [(0, 1), (1, 2), (2, 4)], pieces
+    assert [p["matched"] for p in pieces] == ["\u2b50", "\u2b50", "\u2764\ufe0f"]
+    assert _expand_emoji_run_dp("\u2b50 x", pieces[0], detector) == [pieces[0]]
+    print("  \u2713  an emoji-run data point expands to one per emoji")
+
+
 def test_strip_unit_apostrophe_guard():
     """An opening ' attached to a letter is an apostrophe, never a wrapper."""
     for kept in ("Alice's 📞", "don't panic"):
@@ -764,6 +781,7 @@ TESTS = [
     test_quoted_run_is_one_text_leaf,
     test_quoted_chip_run_is_not_chips,
     test_unquoted_run_still_peels,
+    test_emoji_run_dp_expands_one_per_emoji,
     test_strip_unit_apostrophe_guard,
     test_quoted_emoji_is_text_not_a_badge,
     test_single_quoted_emoji_is_text,
