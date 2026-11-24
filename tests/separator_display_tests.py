@@ -1,10 +1,11 @@
 """
-Unit tests for DRAWN row separators (## Separators / ## Vertical Rule).
+Unit tests for DRAWN row separators (` || ` and ## Vertical Rule).
 
-The split consumes ` - ` / ` | ` and the grouper only records which
-characters they were (``separator_chars``, one per gap) — whether any is drawn
-back is a theme decision, applied by the layout generator, which inserts a
-synthetic cell the way it already inserts gutter markers. So the grouping AST is
+The split consumes ` - ` / ` | ` / ` || ` and the grouper only records which
+they were (``separator_chars``, one per gap). A drawn separator is always a
+rule: a ` || ` gap gets one, a ` | ` gap gets one when the theme says
+`Draw: yes`, and a ` - ` never does. The layout generator inserts it as a
+synthetic cell the way it already inserts gutter markers, so the grouping AST is
 identical under every theme; only the layout changes.
 
 Run with: uv run python tests/separator_display_tests.py
@@ -24,13 +25,9 @@ from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.theme import Theme, parse_theme
 
 
-def _theme(**flags) -> Theme:
+def _theme(draw: bool = False) -> Theme:
     t = Theme()
-    for k, v in flags.items():
-        if k == "draw":
-            t.vertical_rule.draw = v
-        else:
-            setattr(t.separators, k, v)
+    t.vertical_rule.draw = draw
     return t
 
 
@@ -60,16 +57,14 @@ def _layout(src: str, theme: Theme):
 
 def test_theme_defaults_match_the_old_behaviour():
     t = Theme()
-    assert (t.separators.dash, t.separators.bar) == (False, False)
     assert t.vertical_rule.draw is False
-    print("  ✓  defaults: dash/bar hidden, no rule")
+    print("  ✓  defaults: no rule")
 
 
 def test_theme_md_parses_the_blocks():
     md = (
-        "## Separators\n"
+        "## Separators\n"  # removed: a literal pipe is `\\|`, a line comes from below
         "Dash: show\n"
-        "Bullet: hide\n"  # a key from before ADR-205: read as nothing
         "Bar: show\n"
         "\n"
         "## Vertical Rule\n"
@@ -81,23 +76,21 @@ def test_theme_md_parses_the_blocks():
         p = Path(d) / "THEME.md"
         p.write_text(md)
         t = parse_theme(p)
-    assert (t.separators.dash, t.separators.bar) == (True, True)
-    assert not hasattr(t.separators, "bullet")
+    assert not hasattr(t, "separators")
     assert t.vertical_rule.draw is True
     assert t.vertical_rule.stroke_width == 3
-    print("  ✓  ## Separators / ## Vertical Rule parse show/hide + stroke")
+    print("  ✓  ## Vertical Rule parses draw + stroke; ## Separators is nothing")
 
 
 def test_a_theme_without_the_blocks_keeps_the_historical_defaults():
-    # A theme need not declare ## Separators or ## Vertical Rule. Leaving them out draws no
-    # separator, and a ` | ` stays a glyph until a theme asks for the drawn line.
+    # A theme need not declare ## Vertical Rule. Leaving it out draws no line at
+    # a ` | `; a ` || ` still draws one, in the default stroke.
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "THEME.md"
         p.write_text("# A theme with neither block\n\n## Fonts\n")
         t = parse_theme(p)
-    assert (t.separators.dash, t.separators.bar) == (False, False)
     assert t.vertical_rule.draw is False
-    print("  ✓  a theme without the blocks draws no separator, no rule")
+    print("  ✓  a theme without the block draws no rule at a ` | `")
 
 
 # ---------------------------------------------------------------------------
@@ -150,39 +143,21 @@ def test_hidden_by_default_emits_no_cells():
 
 def test_a_dot_is_text_not_a_cell():
     # A dot divides nothing (ADR-205): it is drawn inside its text.
-    assert _seps(_layout("A • B • C", _theme(dash=True, bar=True))) == []
+    assert _seps(_layout("A • B • C", _theme(draw=True))) == []
     print("  ✓  '•' emits no separator cell; it is drawn as text")
 
 
-def test_dash_and_bar_flags():
-    assert [c["char"] for c in _seps(_layout("A - B - C", _theme(dash=True)))] == [
-        "-",
-        "-",
-    ]
-    assert [
-        c["char"] for c in _seps(_layout("One | Two | Three", _theme(bar=True)))
-    ] == ["|", "|"]
-    print("  ✓  Dash / Bar draw their own glyph when switched on")
-
-
-def test_vertical_rule_wins_over_a_hidden_bar():
-    # "Bar: hide" + "Draw: yes" is the useful pairing: no pipe, just the line.
-    cells = _seps(_layout("One | Two", _theme(bar=False, draw=True)))
-    assert [c["kind"] for c in cells] == ["rule"], cells
-    # …and it still wins when the glyph is also on, so the states can't fight.
-    cells = _seps(_layout("One | Two", _theme(bar=True, draw=True)))
-    assert [c["kind"] for c in cells] == ["rule"], cells
-    print("  ✓  Draw wins over Bar — hidden or shown")
+def test_draw_makes_every_bar_a_rule_never_a_dash():
+    cells = _seps(_layout("One | Two | Three", _theme(draw=True)))
+    assert [c["kind"] for c in cells] == ["rule", "rule"], cells
+    assert _seps(_layout("A - B - C", _theme(draw=True))) == []
+    print("  ✓  `Draw: yes` draws a rule at every ` | `, nothing at a ` - `")
 
 
 def test_each_gap_takes_its_own_kind():
-    t = _theme(dash=True, bar=False, draw=True)
-    cells = _seps(_layout("A | B - C", t))
-    assert [(c["char"], c["kind"]) for c in cells] == [
-        ("|", "rule"),
-        ("-", "glyph"),
-    ], cells
-    print("  ✓  a mixed line draws each gap by its own character's flag")
+    cells = _seps(_layout("A | B - C", _theme(draw=True)))
+    assert [(c["char"], c["kind"]) for c in cells] == [("|", "rule")], cells
+    print("  ✓  a mixed line draws a rule at its ` | ` gap only")
 
 
 # ---------------------------------------------------------------------------
@@ -253,9 +228,9 @@ def test_double_bar_in_a_table_row_is_an_empty_cell():
 
 def test_layout_is_untouched_when_nothing_is_drawn():
     # The feature must be invisible at its defaults: same tree, same ratios.
-    src = "A - B - C"
+    src = "One | Two | Three"
     off = _layout(src, _theme())
-    on = _layout(src, _theme(dash=True))
+    on = _layout(src, _theme(draw=True))
 
     def shape(n):
         return (n.type, tuple(n.ratios), tuple(shape(c) for c in n.children))
@@ -330,7 +305,7 @@ def _all_shown() -> Theme:
     from md2ui.pipeline.theme import parse_theme as _pt
 
     t = _pt(_P("data/markdown/tests/THEME.md"))
-    t.separators.dash = t.separators.bar = True
+    t.vertical_rule.draw = True
     return t
 
 
@@ -338,7 +313,6 @@ def test_separator_keeps_the_element_gap_whatever_it_separates():
     # A separator's own spacing must not depend on its neighbours: not between
     # two colon COLUMNS, nor between a column and a leaf.
     t = _all_shown()
-    t.vertical_rule.draw = False
     el = t.elements.row_spacing
     group = "450 : ___Project done___"
     for label, src in (
@@ -353,21 +327,19 @@ def test_separator_keeps_the_element_gap_whatever_it_separates():
     print("  ✓  every separator keeps the element gap on both sides")
 
 
-def test_a_drawn_rule_separator_spaces_like_the_glyph():
-    # The `|` painted as a vertical rule is the same cell — its gaps must not
-    # change with how it is drawn.
-    glyph = _all_shown()
-    glyph.vertical_rule.draw = False
-    rule = _all_shown()
-    rule.vertical_rule.draw = True
-    src = "450 : ___Project done___ | 35 : ___Happy users___"
-    assert _row_gaps(src, glyph) == _row_gaps(src, rule)
-    print("  ✓  a `|` drawn as a rule spaces like the glyph")
+def test_a_double_bar_rule_spaces_like_a_drawn_bar():
+    # A rule is the same cell whichever asked for it — ` || ` with `Draw: no`,
+    # or ` | ` with `Draw: yes` — so its gaps must not change with that.
+    off = _all_shown()
+    off.vertical_rule.draw = False
+    src = "450 : ___Project done___ {} 35 : ___Happy users___"
+    assert _row_gaps(src.format("||"), off) == _row_gaps(src.format("|"), _all_shown())
+    print("  ✓  a ` || ` rule spaces like a ` | ` drawn under `Draw: yes`")
 
 
 TESTS = [
     test_separator_keeps_the_element_gap_whatever_it_separates,
-    test_a_drawn_rule_separator_spaces_like_the_glyph,
+    test_a_double_bar_rule_spaces_like_a_drawn_bar,
     test_theme_defaults_match_the_old_behaviour,
     test_theme_md_parses_the_blocks,
     test_a_theme_without_the_blocks_keeps_the_historical_defaults,
@@ -376,8 +348,7 @@ TESTS = [
     test_comma_is_not_a_row_separator,
     test_hidden_by_default_emits_no_cells,
     test_a_dot_is_text_not_a_cell,
-    test_dash_and_bar_flags,
-    test_vertical_rule_wins_over_a_hidden_bar,
+    test_draw_makes_every_bar_a_rule_never_a_dash,
     test_each_gap_takes_its_own_kind,
     test_double_bar_cuts_the_line,
     test_double_bar_draws_a_rule_whatever_draw_says,

@@ -2997,7 +2997,7 @@ class LayoutGenerator:
             # An inline spacer (ADR-203): the leaf builder sizes it.
             return self._make_leaf(child, parent, available_width)
         if sep is not None:
-            # A drawn row separator (## Separators): a synthetic cell with no
+            # A drawn row separator (a rule): a synthetic cell with no
             # markdown node behind it, exactly like a gutter marker, so the
             # renderer draws it from render_properties instead of node_index.
             return LayoutNode(
@@ -3082,7 +3082,7 @@ class LayoutGenerator:
         # collapse to their content, or there is no slack for the spring to open
         # and the regions sit flush against each other. Flagged off the GROUPER
         # node for the same reason ``block_line`` is: the laid-out row also holds
-        # the cells ## Separators inserts.
+        # the drawn separators' cells.
         if node.align_group:
             for r in rows:
                 r.spring = True
@@ -3099,8 +3099,8 @@ class LayoutGenerator:
         # …and a line whose every piece is a BLOCK (colon columns, KV pairs) is
         # not a line of words: internally it flows, but toward its neighbors it
         # is a group of groups and must take the group gap. Read off the GROUPER
-        # node, never the laid-out row — that row also holds the cells
-        # ## Separators inserts, so `[col, sep, col]` would test as "not all
+        # node, never the laid-out row — that row also holds the drawn
+        # separators' cells, so `[col, sep, col]` would test as "not all
         # blocks" and the spacing would silently depend on whether the theme
         # draws ` | `.
         result.block_line = bool(cells) and all(c.children for c in cells)
@@ -3122,12 +3122,12 @@ class LayoutGenerator:
         to the pieces after it. *gaps* are the gaps between *items* when they
         are a whole `:::` row read at one width (``group_gaps``).
 
-        The split ate the ` - ` / ` • ` / ` | ` and the grouper only recorded
-        which characters they were (``separator_chars``, one per gap) — whether
-        any of them is drawn is a THEME decision, and this is the first place in
-        the pipeline that has the theme. Returns the children unchanged when the
-        line has no separators or the theme draws none of them, so the default
-        layout is bit-identical to having no feature at all.
+        The split ate the ` - ` / ` | ` / ` || ` and the grouper only recorded
+        which they were (``separator_chars``, one per gap). A ` || ` gap always
+        gets a rule; a ` | ` gap gets one when the theme says `Draw: yes`, and
+        this is the first place in the pipeline that has the theme. Returns the
+        children unchanged when the line has no separators or none is drawn, so
+        the default layout is bit-identical to having no feature at all.
 
         The cells go through ``_flow_rows`` as ordinary items, so they are
         measured, packed and wrapped with everything else.
@@ -3155,24 +3155,15 @@ class LayoutGenerator:
         if len(kids) < 2:
             chars = []
 
-        seps = theme.separators if theme is not None else None
         rule = theme.vertical_rule if theme is not None else None
 
         def cell(ch: str, i: int) -> MarkdownGroupNode | None:
-            if seps is None or rule is None:
+            # ` || ` asks for a line HERE, whatever `Draw` says; `Draw: yes`
+            # draws one at every ` | ` too. A cut draws nothing else.
+            if rule is None or not (ch == INLINE_RULE or (ch == "|" and rule.draw)):
                 return None
-            if ch == INLINE_RULE or (ch == "|" and rule.draw):
-                # ` || ` asks for a line HERE, whatever `Draw` says; `Draw: yes`
-                # draws one at every ` | ` too, and wins over `Bar`.
-                kind = "rule"
-            elif ch == "|" and seps.bar:
-                kind = "glyph"
-            elif ch == "|" or not seps.dash:
-                return None
-            else:
-                kind = "glyph"
             n = MarkdownGroupNode(type=NodeType.TEXT, content=ch)
-            n.separator_kind = kind
+            n.separator_kind = "rule"
             return n
 
         def gap_cells(gap: str, i: int) -> list[MarkdownGroupNode]:
@@ -3312,17 +3303,10 @@ class LayoutGenerator:
         """
         if item.type == NodeType.SPACER:
             return self._row_spacer_px(item.content)
-        sep = item.separator_kind
-        if sep is not None:
-            # A rule is its stroke; a glyph measures like the character it is.
-            if sep == "rule":
-                theme = self._theme
-                return theme.vertical_rule.stroke_width if theme else 1.0
-            if self._measure_line is not None:
-                w = self._measure_line(item)
-                if w is not None:
-                    return w
-            return LEAF_WIDTH.get("one_word", 100.0)
+        if item.separator_kind is not None:
+            # A drawn separator is a rule: as wide as its stroke.
+            theme = self._theme
+            return theme.vertical_rule.stroke_width if theme else 1.0
         if item.type == NodeType.IMAGE:
             # Neither measurer sizes an image — both return None for one — so
             # without this branch a photo would fall to the LEAF_WIDTH table

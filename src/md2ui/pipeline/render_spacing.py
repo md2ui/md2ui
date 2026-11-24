@@ -444,8 +444,8 @@ def _is_rule_leaf(child: LayoutNode, node_index: dict) -> bool:
 
 
 def _is_separator_cell(n: LayoutNode) -> bool:
-    """True for a DRAWN row separator (## Separators): the ` - ` / ` • ` / ` | `
-    cell the generator puts back between a line's pieces.
+    """True for a DRAWN row separator (a rule): the cell the generator puts in a
+    ` || ` gap, or a ` | ` one under `## Vertical Rule` `Draw: yes`.
 
     No ``node_index`` lookup — the cell is synthetic, has no markdown node behind
     it, and carries its own render props, the same way a gutter marker does.

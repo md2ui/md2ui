@@ -474,11 +474,11 @@ class MarkdownGroupNode:
         # say why the chart it was a row of did not draw. Never serialized.
         self.unpaired: "MarkdownGroupNode | None" = None
         # The ROW separator characters this node's children were split at
-        # (` - ` / ` • ` / ` | `), one per GAP in document order — a line can mix
-        # them ("A • B | C - D"), so a single character would misreport. The
-        # split consumes them, so this is the only record they were ever there;
-        # the layout generator draws them back between the pieces when
-        # ## Separators says to. Display-only: it never changes the tree, which
+        # (` - ` / ` | ` / the ` || ` mark), one per GAP in document order — a
+        # line can mix them ("A | B - C"), so a single character would misreport.
+        # The split consumes them, so this is the only record they were ever
+        # there; the layout generator draws a rule in a gap when ` || ` or
+        # ## Vertical Rule says to. Display-only: it never changes the tree, which
         # is what keeps the grouper theme-independent.
         self.separator_chars: list[str] = []
         # A SPACER's side (ADR-203): "prev" when it closes what came before it,

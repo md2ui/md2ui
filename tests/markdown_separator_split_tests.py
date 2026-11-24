@@ -3,8 +3,8 @@ Unit tests for grouper_separator_splits._split_separators.
 
 Covers the line separators (` | `, ` - `), pins commas as punctuation, and pins
 the dots (•, ·, ∙, ‧) as text per ADR-205.
-Every separator is CONSUMED — whether it is drawn back is a theme decision
-(## Separators), fed by `separator_chars`.
+Every separator is CONSUMED — whether a rule is drawn in its gap is the
+generator's decision (` || `, ## Vertical Rule), fed by `separator_chars`.
 
 Run with: uv run tests/markdown_separator_split_tests.py
 """

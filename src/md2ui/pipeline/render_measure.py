@@ -282,13 +282,9 @@ def _leaf_height(
         return max(float(lm.get("size", 0.0)), _t.text.font_size)
     sep = (render_properties or {}).get("separator")
     if sep is not None:
-        # A drawn row separator (## Separators). A rule stretches to the row —
-        # _is_separator_rule puts it on the same fill path as a blockquote bar —
-        # so it claims no height of its own; a glyph is one line of text.
-        # A rule stretches to the row (see _is_bar_marker), so it claims no
-        # height; a glyph is one text line, measured the way a text box is so
-        # the baselines line up.
-        return 0.0 if sep.get("kind") == "rule" else _t.text.font_size * LINE_SCALE
+        # A drawn row separator is a rule: it stretches to the row (see
+        # _is_bar_marker), so it claims no height of its own.
+        return 0.0
     _rp = render_properties or {}
     dpb = _rp.get("datapoint_bar")
     if dpb is not None:
@@ -420,9 +416,8 @@ def _leaf_first_baseline(
         return size + max(0.0, (line_h - size) / 2.0)
     _sep = _rp.get("separator")
     if _sep is not None:
-        # A separator GLYPH is one line of text and must sit on the same
-        # baseline as the pieces it divides; a rule is a line, nothing to align.
-        return None if _sep.get("kind") == "rule" else _t.text.font_size
+        # A drawn separator is a rule: a line, nothing to align.
+        return None
     if any(_rp.get(k) is not None for k in ("datapoint_bar", "chart", "line_chart")):
         return None
     if _rp.get("ring_role") is not None:
@@ -775,10 +770,8 @@ def _leaf_natural_width(
         return min(float(lm.get("size", 0.0)), available)
     sep = (render_properties or {}).get("separator")
     if sep is not None:
-        if sep.get("kind") == "rule":
-            return min(_t.vertical_rule.stroke_width, available)
-        font = _span_font(fonts, _t.text.font_size, False, False)
-        return min(font.measureText(sep.get("char") or ""), available)
+        # A drawn separator is a rule: as wide as its stroke.
+        return min(_t.vertical_rule.stroke_width, available)
     _rp = render_properties or {}
     if _rp.get("datapoint_bar") is not None:
         # The bar is the stretch member: claiming the full width forces its
@@ -1032,11 +1025,10 @@ def _is_bar_marker(child: LayoutNode) -> bool:
     lm = child.render_properties.get("list_marker")
     if bool(lm) and lm.get("mode") == "bar" and lm.get("aside", True):
         return True
-    # A ` | ` painted as a vertical rule (## Vertical Rule) has the same need:
-    # it is a line down the row, so it must span the row's height, not the
-    # first line's. Same shape, same path.
-    sep = child.render_properties.get("separator")
-    return bool(sep) and sep.get("kind") == "rule"
+    # A drawn row separator (## Vertical Rule) has the same need: it is a line
+    # down the row, so it must span the row's height, not the first line's.
+    # Same shape, same path.
+    return bool(child.render_properties.get("separator"))
 
 
 def _is_row_spacer(child: LayoutNode) -> bool:

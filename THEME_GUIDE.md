@@ -370,7 +370,7 @@ the same construct always looks the same:
 | Item | Gap it takes | Why |
 |---|---|---|
 | A **line block** (one source line's flowed pieces) | element, one-sided | a line reads as one element toward its neighbours. Exceptions: a glued card spaces as a card, a heading's line as a heading, and a line whose pieces are **all blocks** (colon columns, KV pairs) as a *group* — it is a group of groups, not a line of words |
-| A **row separator** (` - ` ` \| `, see `## Separators`) | element, both sides | a separator divides whatever is beside it; its spacing must not change with what that happens to be |
+| A **row separator** (` - ` ` \| ` ` \|\| `, see `## Vertical Rule`) | element, both sides | a separator divides whatever is beside it; its spacing must not change with what that happens to be |
 | A **horizontal rule** (`---`) | **group**, both sides | a rule is a divider between blocks. A section boundary still wins — it describes the neighbour, not the rule |
 | A **content break** (`___`) | **none** — it is transparent | it cuts a run without occupying space; the pair either side keeps the single gap it would have had |
 | A **KV key** and its value | element | the value never detaches from its key, whatever shape it is |
@@ -2076,26 +2076,13 @@ only one inside its wrapper, its own cycle deals it slot 0 every time. Put
 `sync` on the level that **lends** the slot (the wrapper), never on the one
 borrowing it.
 
-### `## Separators`
-
-Row separators (` - `, ` | `) are **consumed** by the split — the line becomes its
-pieces and the character is gone. These flags say whether it is drawn back into the
-gap between those pieces. Purely display: the grouper only records *which*
-character split the line, so the same markdown renders either way. A dot (` • `
-` · `) divides nothing: it is text, drawn where it is written.
-
-```md
-Dash: hide          # ` - `
-Bar: hide           # ` | `
-```
-
-`show` / `hide` (`yes` / `no` / `true` / `1` also work); both are hidden by default.
-A drawn separator takes the **element** gap on both sides whatever it separates.
-
 ### `## Vertical Rule`
 
-The vertical twin of `## Horizontal Rule`: paints ` | ` as a drawn line spanning
-the row instead of a pipe character.
+Row separators (` - `, ` | `, ` || `) are **consumed** by the split: the line
+becomes its pieces and the characters are gone. A cut draws nothing back, except a
+line from this section. A literal pipe or dash is written escaped (`\|`, `\-`),
+and stays text. A dot (` • ` ` · `) divides nothing: it is text, drawn where it is
+written.
 
 ```md
 Draw: no
@@ -2103,22 +2090,17 @@ Stroke color: #C0C0C0
 Stroke width: 1
 ```
 
-`Draw` **wins over `Bar`** above, so it is not gated on the glyph flag — every
-pairing is defined:
+The vertical twin of `## Horizontal Rule`: a line spanning the row, drawn in the
+gap of a cut.
 
-| `Bar` | `Draw` | Result |
-|---|---|---|
-| `hide` | `no` | nothing |
-| `show` | `no` | the `\|` character |
-| any | `yes` | the line |
+- A spaced ` || ` cuts the line like ` | ` and **always** draws a line in its gap,
+  whatever `Draw` says: it is the author asking for a line at that spot, and this
+  section only styles it.
+- `Draw: yes` makes every plain ` | ` draw a line too. A ` - ` never draws one.
+- A ` || ` at the start or end of a line, or written with an escaped pipe
+  (`\|\|`), is text; in a table row `||` is an empty cell.
 
-`Bar: hide` + `Draw: yes` is the useful combination: no pipe, just the line.
-
-A spaced ` || ` cuts the line like ` | ` and **always** draws a line in its gap,
-whatever `Draw` says: it is the author asking for a line at that spot, and this
-section only styles it. `Draw` decides only whether a plain ` | ` draws one too.
-A ` || ` at the start or end of a line, or written with an escaped pipe (`\|\|`),
-is text; in a table row `||` is an empty cell.
+A drawn line takes the **element** gap on both sides whatever it separates.
 
 ### `## Emoji styles`
 

@@ -111,7 +111,7 @@ def _row_separator_chars(
     before the first piece or after the last belong to no gap. So `A +++ +++ B`
     keeps both spacers, which then add up (ADR-203).
 
-    Display-only (``separator_chars`` ▸ ## Separators). O(C log R).
+    Display-only (``separator_chars`` ▸ the generator's drawn rules). O(C log R).
     """
     is_safe = _make_is_safe(sorted_protected, content)
     n = len(content)

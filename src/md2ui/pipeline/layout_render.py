@@ -1247,50 +1247,24 @@ def draw_horizontal_rule(
     )
 
 
-def _draw_row_separator(
-    canvas: skia.Canvas,
-    box: LayoutBox,
-    sep: dict,
-    fonts: FontSet,
-    theme: "Theme",
-) -> None:
-    """Draw a row separator cell: the character, or a vertical rule.
+def _draw_row_separator(canvas: skia.Canvas, box: LayoutBox, theme: "Theme") -> None:
+    """Draw a row separator cell: a vertical rule.
 
-    ``rule`` is the vertical twin of :func:`draw_horizontal_rule` — same stroke
-    keys, turned 90°, spanning the cell's full height (the cell was stretched to
-    the row by ``_is_bar_marker``). ``glyph`` draws the separator character in
-    the body text style — and since it IS the body color, it takes the body color's
-    replacement too, or a bullet would stay the sheet's color on a card that
-    recolored the words
-    either side of it.
+    The vertical twin of :func:`draw_horizontal_rule` — same stroke keys, turned
+    90°, spanning the cell's full height (the cell was stretched to the row by
+    ``_is_bar_marker``).
     """
-    if sep.get("kind") == "rule":
-        vr = theme.vertical_rule
-        x = box.x + box.width / 2
-        canvas.drawLine(
-            x,
-            box.y,
-            x,
-            box.y + box.height,
-            skia.Paint(
-                Color=_replace_color(vr.stroke_color, box.bg_stack, theme, "stroke"),
-                Style=skia.Paint.kStroke_Style,
-                StrokeWidth=vr.stroke_width,
-                AntiAlias=True,
-            ),
-        )
-        return
-    ch = sep.get("char") or ""
-    if not ch:
-        return
-    size = theme.text.font_size
-    canvas.drawString(
-        ch,
-        box.x,
-        box.y + size,
-        _span_font(fonts, size, False, False),
+    vr = theme.vertical_rule
+    x = box.x + box.width / 2
+    canvas.drawLine(
+        x,
+        box.y,
+        x,
+        box.y + box.height,
         skia.Paint(
-            Color=_replace_color(theme.text.color, box.bg_stack, theme),
+            Color=_replace_color(vr.stroke_color, box.bg_stack, theme, "stroke"),
+            Style=skia.Paint.kStroke_Style,
+            StrokeWidth=vr.stroke_width,
             AntiAlias=True,
         ),
     )
@@ -2187,11 +2161,9 @@ def draw_content_box(
         return
 
     # Drawn row separator: another synthetic box with no markdown node — the
-    # ` - ` / ` • ` / ` | ` the split ate, put back by the generator when
-    # ## Separators asks for it.
-    sep = (box.render_properties or {}).get("separator")
-    if sep is not None:
-        _draw_row_separator(canvas, box, sep, fonts, _theme)
+    # rule the generator puts in a ` || ` gap, or a ` | ` one under `Draw: yes`.
+    if (box.render_properties or {}).get("separator") is not None:
+        _draw_row_separator(canvas, box, _theme)
         return
 
     # Stacking-cards key label: a synthetic box with no markdown node, drawn

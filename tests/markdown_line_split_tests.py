@@ -67,8 +67,8 @@ def test_glued_paragraph_inner_containers_flagged():
         for f in flagged
     )
     assert [c.type for c in peel.children] == [NodeType.EMOJI, NodeType.SEGMENT]
-    # The `|` is consumed and recorded on the container (## Separators decides
-    # whether it is drawn back).
+    # The `|` is consumed and recorded on the container (## Vertical Rule decides
+    # whether a line is drawn there).
     assert [c.type for c in seps.children] == [
         NodeType.SEGMENT,
         NodeType.SEGMENT,

@@ -203,10 +203,10 @@ def _separate_structured_content_walk(
     # piece it was cut from.
     sep_result = _split_separators(node.content, sorted_protected)
     if sep_result is not None:
-        # Record the character the split ate, so ## Separators can have it
-        # drawn back between the pieces. Display-only — nothing structural
-        # reads it, and it is set before the children so a later collapse
-        # carries it with them.
+        # Record the character the split ate, so the generator can draw a
+        # rule between the pieces where one is asked for. Display-only —
+        # nothing structural reads it, and it is set before the children so a
+        # later collapse carries it with them.
         node.separator_chars = _row_separator_chars(node.content, sorted_protected)
         new_children = [
             MarkdownGroupNode(type=lbl, content=txt) for lbl, txt in sep_result
@@ -393,7 +393,7 @@ def _promote_align_regions(
     needs no knowledge of springs at all and its precedence rules are
     untouched. It also means the parent's ``separator_chars`` is naturally
     empty across a spring gap — a spring is an absence of separator, and
-    ## Separators can never draw a glyph into the gap the author opened.
+    no rule can be drawn into the gap the author opened.
 
     Returns True when it fired, in which case the caller must stop: the
     regions have already been walked and hold whatever structure they have.

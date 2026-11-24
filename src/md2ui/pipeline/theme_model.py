@@ -1432,26 +1432,11 @@ class HorizontalRulePatch:
 
 
 @dataclasses.dataclass
-class SeparatorsTheme:
-    """Whether a consumed ROW separator is drawn back between the pieces.
-
-    The split eats ` - ` / ` | ` and keeps only the segments, so these are pure
-    display: the grouper records WHICH character split the line
-    (``separator_char``) and the layout generator puts a cell back in the gap
-    when the flag here is on. A dot is text since ADR-205, drawn as written.
-    """
-
-    dash: bool = False
-    bar: bool = False
-
-
-@dataclasses.dataclass
 class VerticalRuleTheme:
-    """The vertical twin of ``HorizontalRuleTheme``: ` | ` painted as a line.
+    """The vertical twin of ``HorizontalRuleTheme``: a line drawn in a cut's gap.
 
-    ``draw`` WINS over ``SeparatorsTheme.bar`` — "Bar: hide" + "Draw: yes" is
-    the useful combination (no pipe character, just the line), so the rule is
-    not gated on the glyph flag.
+    A ` || ` cut always draws one; ``draw`` makes every plain ` | ` draw one too.
+    A cut draws nothing else: a literal pipe is written ``\\|``.
     """
 
     draw: bool = False
@@ -1656,7 +1641,6 @@ class Theme:
     horizontal_rule_overrides: dict[str, HorizontalRulePatch] = dataclasses.field(
         default_factory=dict
     )
-    separators: SeparatorsTheme = dataclasses.field(default_factory=SeparatorsTheme)
     vertical_rule: VerticalRuleTheme = dataclasses.field(
         default_factory=VerticalRuleTheme
     )

@@ -2473,19 +2473,6 @@ def parse_theme(path: Path) -> Theme:
         elif section == "horizontal rule":
             _parse_horizontal_rule_line(theme.horizontal_rule, line)
 
-        # ---- Separators ----------------------------------------------------
-        elif section == "separators":
-            if ":" in line and not line.startswith("- "):
-                key, _, val = line.partition(":")
-                key = key.strip().lower()
-                # "show"/"hide" reads better than yes/no for a glyph, but
-                # _parse_bool's spellings keep working.
-                shown = val.strip().lower() == "show" or _parse_bool(val.strip())
-                if key == "dash":
-                    theme.separators.dash = shown
-                elif key == "bar":
-                    theme.separators.bar = shown
-
         # ---- Vertical Rule -------------------------------------------------
         elif section == "vertical rule":
             if ":" in line and not line.startswith("- "):

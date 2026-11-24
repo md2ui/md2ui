@@ -536,7 +536,7 @@ def _flowed_rows(text, theme, width):
     return out
 
 
-_WRAP_THEME = "# T\n## Styling & Spacing\n### Elements\nGroup spacing: 20\n## Separators\nBar: show\n"
+_WRAP_THEME = "# T\n## Styling & Spacing\n### Elements\nGroup spacing: 20\n## Vertical Rule\nDraw: yes\n"
 _WORDS = [
     "`Alpha`",
     "`Bravo`",

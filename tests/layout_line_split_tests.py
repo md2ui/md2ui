@@ -644,15 +644,13 @@ def test_a_line_of_words_still_takes_the_element_gap():
 
 def test_block_line_spacing_does_not_depend_on_the_theme():
     # The test reads the GROUPER's pieces, never the laid-out row — that row also
-    # holds the cells ## Separators inserts, so testing it would make the gap
+    # holds the drawn separators' cells, so testing it would make the gap
     # depend on whether ` | ` is drawn.
     import copy
 
     drawn, fonts = _themed_fonts()
     plain = copy.deepcopy(drawn)
-    plain.separators.bar = False
     plain.vertical_rule.draw = False
-    drawn.separators.bar = True
     drawn.vertical_rule.draw = True
     assert _top_gaps(_BLOCK_ROW_DOC, plain, fonts) == _top_gaps(
         _BLOCK_ROW_DOC, drawn, fonts
@@ -671,16 +669,16 @@ _SPACER_LINE = (
 _DRAWN_SEP_LINE = "- *🛍️* - Alpha | Beta | Gamma ... `-$199.00`\n"
 
 
-def _built(src: str, width: float, bar: bool = False):
+def _built(src: str, width: float, draw: bool = False):
     """(generator, root, layout) for *src* through the real pipeline, with the
-    fixture theme (drawing ` | ` when *bar*) — the generator keeps its
+    fixture theme (drawing ` | ` when *draw*) — the generator keeps its
     measurers after generate()."""
     from pathlib import Path
 
     from md2ui import session
 
     theme = session.load_theme(Path("data/markdown/tests/THEME.md"))
-    theme.separators.bar = bar
+    theme.vertical_rule.draw = draw
     fonts = session.load_fonts(theme)
     ast = session.group_markdown(src, session.load_grouping_kit())
     assert ast is not None
@@ -746,14 +744,14 @@ def test_line_ask_counts_an_inline_spacer():
 
 
 def test_line_ask_counts_drawn_separators():
-    # With `Bar: show` each ` | ` is drawn: each glyph is a cell of the flow,
+    # With `Draw: yes` each ` | ` is drawn: each rule is a cell of the flow,
     # with a gap on either side, and the ask must hold them all.
-    gen, root, layout = _built(_DRAWN_SEP_LINE, 767, bar=True)
+    gen, root, layout = _built(_DRAWN_SEP_LINE, 767, draw=True)
     theme = gen._theme
-    assert theme is not None and theme.separators.bar
+    assert theme is not None and theme.vertical_rule.draw
     line = next(ln for ln in _nested_lines(root) if ln.separator_chars)
     pieces = gen._with_separators(line)
-    glyphs = [p for p in pieces if p.separator_kind == "glyph"]
+    glyphs = [p for p in pieces if p.separator_kind == "rule"]
     assert len(glyphs) == line.separator_chars.count("|") >= 2
     kids = line.children
     gap = theme.elements.row_spacing or 0.0
