@@ -3,7 +3,7 @@
 Converts a MarkdownGroupNode AST (after ASTPatternAnalyzer.fingerprints() has
 been called) into a LayoutNode tree for a given available width.
 
-Precondition: ASTPatternAnalyzer(ast).fingerprints(include_unique=True) must be
+Precondition: ASTPatternAnalyzer(ast).fingerprints() must be
 called before generate() so that node_id, fingerprint_hash, repeated_children,
 text_length_category, avg_word_count, child_types, and child_type_counts are
 all populated.

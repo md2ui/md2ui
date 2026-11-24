@@ -208,18 +208,6 @@ def _slider_track_rect(box: LayoutBox, theme: Theme) -> skia.Rect:
     )
 
 
-def slider_value_at(
-    box: LayoutBox,
-    theme: Theme,
-    x: float,
-    y: float,
-    decimals: int | None = None,
-    maximum: float = 100.0,
-) -> float:
-    """Map a content point to a clamped slider value in its own domain."""
-    return slider_value_in_rect(slider_rect(box, theme), theme, x, y, decimals, maximum)
-
-
 def slider_value_in_rect(
     rect: tuple[float, float, float, float],
     theme: Theme,

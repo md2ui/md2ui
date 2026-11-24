@@ -49,7 +49,7 @@ def layout(text: str, width: float = 1000.0, theme=None) -> LayoutNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     return LayoutGenerator().generate(g.ast, width, theme)
 
 
@@ -63,7 +63,7 @@ def layout_processed(text: str, width: float = 1000.0, theme=None) -> LayoutNode
     g = MarkdownGrouper(text)
     g.process(criteria=None, detector=None)
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     return LayoutGenerator().generate(g.ast, width, theme)
 
 
@@ -251,7 +251,7 @@ def test_a_zero_cell_is_still_given_width_by_the_generator():
     g = MarkdownGrouper("Status\n:::0\nA much longer body of text here.\n")
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     gen.generate(g.ast, 900.0, None)
     node = next(n for n in _walk_md(g.ast) if n.column_row_group)
     weights = _row_weights(node, len(node.children))
@@ -266,7 +266,7 @@ def test_a_zero_cell_leaves_the_rest_of_the_width_to_its_neighbours():
     g = MarkdownGrouper("Status\n:::0\nBody\n")
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     gen.generate(g.ast, 900.0, None)
     node = next(n for n in _walk_md(g.ast) if n.column_row_group)
     weights = _row_weights(node, len(node.children))

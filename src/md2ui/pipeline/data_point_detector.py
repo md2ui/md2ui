@@ -1148,21 +1148,3 @@ class DataPointDetector:
                 filtered.append(current)
 
         return filtered
-
-    def detect_by_type(self, text, data_type):
-        """
-        Detect only specific types of data points.
-
-        Args:
-            text: String to search.
-            data_type: DataPointType enum value to filter by.
-
-        Returns:
-            List of matching data points.
-        """
-        all_results = self.detect_all(text)
-        return [r for r in all_results if r["type"] == data_type]
-
-    def get_types(self):
-        """Return list of registered DataPointType values."""
-        return list(set(data_type for _, data_type, _ in self.patterns))

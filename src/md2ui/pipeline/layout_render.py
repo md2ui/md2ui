@@ -365,7 +365,7 @@ def load_grouping_ast_node(source: "str | dict") -> MarkdownGroupNode:
     node = MarkdownGroupNode.from_dict(d)
     _attach_data_points(node, d)
     _stamp_heading_ctx(node)
-    ASTPatternAnalyzer(node).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(node).fingerprints()
     return node
 
 

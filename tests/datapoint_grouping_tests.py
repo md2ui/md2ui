@@ -302,7 +302,7 @@ def test_date_chips_share_uniform_fingerprint():
     from md2ui.pipeline.markdown_grouper import ASTPatternAnalyzer
 
     ast = _processed("**Header**\nJun-5\nJun-6\n`Jun-7`")
-    ASTPatternAnalyzer(ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(ast).fingerprints()
     chips = _displays(ast, "date_chip")
     assert len(chips) == 3
     fps = {c.fingerprint_hash for c in chips}

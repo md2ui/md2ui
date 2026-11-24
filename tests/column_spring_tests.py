@@ -52,7 +52,7 @@ def layout(text: str, width: float = 900.0) -> LayoutNode:
     g = MarkdownGrouper(text)
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     return LayoutGenerator().generate(g.ast, width, None)
 
 

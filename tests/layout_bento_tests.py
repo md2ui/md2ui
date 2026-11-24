@@ -76,7 +76,7 @@ def _section(level: int, *children: dict) -> dict:
 
 def _ast(d: dict) -> MarkdownGroupNode:
     root = MarkdownGroupNode.from_dict(d)
-    ASTPatternAnalyzer(root).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(root).fingerprints()
     _stamp_leaf_kinds(root)
     return root
 

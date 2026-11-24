@@ -378,46 +378,6 @@ def _drop_orphan_marker(s: str) -> str:
     return s
 
 
-def _detect_dp_style_marker(
-    content: str,
-    dp_start: int,
-    dp_end: int,
-    lo: int,
-    hi: int,
-) -> str | None:
-    """Return the markdown style marker immediately wrapping a single dp,
-    or ``None``.
-
-    Checks longer markers first (``___``, ``***``, ``**``, ``__``, ``~~``) so
-    that ``**$50**`` matches ``**`` rather than ``*``.  Bounds-checked against
-    ``[lo, hi]`` (the enclosing inner-content range) so a dp at the edge
-    of the content cannot reach past it.
-
-    A candidate must also be the WHOLE delimiter run on both sides, so
-    ``___$12,480.55___`` reports ``___`` (the display tier) instead of
-    peeling ``__`` off a three-underscore run and leaving a stray ``_`` for
-    Phase 6.055 to read as a different tier.
-    """
-    for m in ("___", "***", "**", "__", "~~", "*", "_", "`"):
-        ml = len(m)
-        if dp_start - ml < lo or dp_end + ml > hi:
-            continue
-        if not (
-            content[dp_start - ml : dp_start] == m
-            and content[dp_end : dp_end + ml] == m
-        ):
-            continue
-        ch = m[0]
-        before = dp_start - ml - 1
-        after = dp_end + ml
-        if before >= lo and content[before] == ch:
-            continue
-        if after < hi and content[after] == ch:
-            continue
-        return m
-    return None
-
-
 # Run lengths that can OPEN a wrap, per marker character. ``*`` and ``_``
 # carry the italic / bold / bold-italic ladder. ``~`` is a marker only when
 # doubled — a lone ``~`` is "approximately" (``~420 ppm``) and ``~~~`` is

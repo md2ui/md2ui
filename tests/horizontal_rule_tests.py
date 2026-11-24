@@ -570,7 +570,7 @@ def _sections_grid(doc: str) -> bool:
     g = MarkdownGrouper(doc)
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     lay = LayoutGenerator().generate(g.ast, 1000.0, None)
 
     def walk(n):

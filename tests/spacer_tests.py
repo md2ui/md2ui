@@ -47,7 +47,7 @@ _KIT = session.load_grouping_kit()
 def group(text: str):
     root = session.group_markdown(text, _KIT)
     assert root is not None
-    ASTPatternAnalyzer(root).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(root).fingerprints()
     return root
 
 
@@ -241,7 +241,7 @@ def test_the_spaced_tree_keeps_no_run_from_the_first_analysis():
     live = session.group_markdown(text, _KIT)
     assert live is not None
     rebuilt = load_grouping_ast_node(live.to_dict())
-    ASTPatternAnalyzer(rebuilt).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(rebuilt).fingerprints()
     marks = [
         [(n.content, n.run_key, n.orphan_grid) for n in walk(t)]
         for t in (live, rebuilt)

@@ -1287,8 +1287,8 @@ class MarkdownGrouper:
     # Datapoint display annotation (Phases 6.06 / 6.07)
     # ------------------------------------------------------------------
 
-    # Underscore run length -> authored display tier. Longest first, mirroring
-    # _detect_dp_style_marker, so ``___x___`` is never read as ``_`` + ``__x__``.
+    # Underscore run length -> authored display tier. The whole run is read, so
+    # ``___x___`` is never taken as ``_`` + ``__x__``.
     _TEXT_STYLE_TIERS = {3: "display", 2: "lead", 1: "muted"}
     _UNDERSCORE_RUN_ITER = re.compile(r"_+")
     # Leaf types an underscore wrap must not retype. Links and images own the
@@ -1847,7 +1847,7 @@ class MarkdownGrouper:
         elif self.ast.children:
             # Node ids are positions, and the spacers took some: number the
             # tree again. Their hashes are silenced, so no fingerprint moves.
-            ASTPatternAnalyzer(self.ast).fingerprints(include_unique=True)
+            ASTPatternAnalyzer(self.ast).fingerprints()
             # The spacers are leaves, and a group's leaf kinds count them.
             _stamp_leaf_kinds(self.ast)
         return self
@@ -2125,7 +2125,7 @@ class MarkdownGrouper:
         # Phase 6.5 — fingerprint & annotate text_length_category on the
         # final tree, so callers don't need a separate fingerprints() call to
         # get populated text_length_category off process().
-        ASTPatternAnalyzer(self.ast).fingerprints(include_unique=True)
+        ASTPatternAnalyzer(self.ast).fingerprints()
 
         return self
 
@@ -2293,19 +2293,13 @@ class MarkdownGrouper:
 class ASTPatternAnalyzer:
     """Analyze repeated tree patterns in a MarkdownGroupNode AST.
 
-    Does NOT modify the original tree.  Uses **node paths** — tuples of
-    child indices like ``(0, 2, 1)`` — as stable references back to the
-    AST.  Call ``node_at(path)`` to resolve any path to its node.
+    Stamps the tree in place: each node's fingerprint and kind hashes, its
+    ``node_id`` (its path of child indices, ``"0.2.1"``), its sibling runs and
+    its text-length categories.
 
     Complexity variables:
         K = total nodes in the AST
         D = max depth of the tree
-
-    Example::
-
-        analyzer = ASTPatternAnalyzer(grouper.ast)
-        for fp, paths in analyzer.fingerprints().items():
-            nodes = [analyzer.node_at(p) for p in paths]
     """
 
     def __init__(self, root: MarkdownGroupNode):
@@ -2318,48 +2312,18 @@ class ASTPatternAnalyzer:
         self._line_kinds: dict[int, int | None] = {}
 
     # ------------------------------------------------------------------
-    # Path resolution
-    # ------------------------------------------------------------------
-
-    def node_at(self, path: tuple[int, ...]) -> MarkdownGroupNode:
-        """Resolve a path to its MarkdownGroupNode in the original tree.
-
-        Time: O(D), Space: O(1).
-
-        Args:
-            path: Tuple of child indices.  ``()`` = root, ``(0,)`` = first
-                  child, ``(0, 2)`` = third child of first child, etc.
-        """
-        node = self.root
-        for idx in path:
-            node = node.children[idx]
-        return node
-
-    # ------------------------------------------------------------------
     # Approach 1 — Structural fingerprinting
     # ------------------------------------------------------------------
 
-    def fingerprints(
-        self, max_depth: int | None = None, include_unique: bool = False
-    ) -> dict[str, list[tuple[int, ...]]]:
-        """Map each structural fingerprint to the node paths that share it.
+    def fingerprints(self) -> None:
+        """Stamp every node's structural fingerprint, kind, id, runs and
+        text-length categories.
 
         Time: O(K), Space: O(K).
 
         A fingerprint encodes ``label(child_fps...)`` recursively, e.g.
         ``"heading(paragraph(),list_item(),list_item())"``.
-
-        Args:
-            max_depth: If set, truncate fingerprints below this depth
-                       (nodes deeper than *max_depth* are recorded as
-                       ``"label(...)"``)
-            include_unique: If True, also return fingerprints that appear
-                            only once.  Default False (2+ only).
-
-        Returns:
-            ``{fingerprint: [path, ...]}``
         """
-        all_fps: dict[str, list[tuple[int, ...]]] = {}
         self._hash_word_counts = {}
         # The line-kind cache is keyed by id(node), and an id is only a
         # node's identity while that node is alive — so it lives exactly as
@@ -2367,13 +2331,10 @@ class ASTPatternAnalyzer:
         # later call on a tree that may have changed.
         self._line_kinds = {}
         try:
-            self._build_fingerprint(self.root, (), 0, max_depth, all_fps)
+            self._build_fingerprint(self.root, ())
         finally:
             self._line_kinds = {}
         self._annotate_text_lengths()
-        if include_unique:
-            return all_fps
-        return {fp: paths for fp, paths in all_fps.items() if len(paths) >= 2}
 
     def _annotate_orphans(self, node: MarkdownGroupNode) -> None:
         """Flag lone children that are single members of a KIND *node*'s sibling
@@ -2411,125 +2372,111 @@ class ASTPatternAnalyzer:
         self,
         node: MarkdownGroupNode,
         path: tuple[int, ...],
-        depth: int,
-        max_depth: int | None,
-        out: dict[str, list[tuple[int, ...]]],
     ) -> tuple[str, int, str]:
         tag = node.type
-        if max_depth is not None and depth >= max_depth:
-            fp = tag + "(...)"
+        child_results = [
+            self._build_fingerprint(child, path + (i,))
+            for i, child in enumerate(node.children)
+        ]
+        # A spacer is blank space (ADR-203): indexed like any child, but
+        # silenced — no part of what its parent matches.
+        child_results = [
+            r for r, c in zip(child_results, node.children) if c.type != NodeType.SPACER
+        ]
+        child_fps = [r[0] for r in child_results]
+        child_wcs = [r[1] for r in child_results]
+        child_kinds = [r[2] for r in child_results]
+
+        # The "same-kind" signatures: what this node runs on, and what it
+        # adds to its parent's (see kind_signatures).
+        kind_sig, kind_up = kind_signatures(node, child_kinds)
+
+        # Segment children into maximal contiguous "same-kind" RUNS, each
+        # keyed by a unique run_key. A sibling extends the current run when it
+        # is exact-kind equal to its predecessor OR — for multi-child groups
+        # (cards) only — within the recursive tree-edit tolerance of the run's
+        # SEED (_tree_similar). Anchoring every member to the seed (not the
+        # previous member) bounds drift: A,B,C only co-run if each is within
+        # budget of one reference card, so look-alikes can't chain apart.
+        # Leaf/childless members (pills, KV lines, plain texts) only ever
+        # match exactly. Runs stay contiguous and in document order — the layout
+        # grid never pulls non-adjacent siblings together — and the generator
+        # re-segments each run into columns at render time.
+        # Spacers are silenced here too: a run reads straight past one.
+        kids = [c for c in node.children if c.type != NodeType.SPACER]
+        buckets: dict[int, list[MarkdownGroupNode]] = {}
+        n_kids = len(kids)
+        i = 0
+        while i < n_kids:
+            seed = kids[i]
+            j = i + 1
+            while j < n_kids:
+                cur = kids[j]
+                prev = kids[j - 1]
+                joined = (
+                    cur.kind_hash is not None and cur.kind_hash == prev.kind_hash
+                ) or (
+                    seed.children
+                    and cur.children
+                    and _tree_similar(seed, cur, self._line_kinds)
+                )
+                if not joined:
+                    break
+                j += 1
+            run = kids[i:j]
+            if len(run) >= 2 and all(m.kind_hash is not None for m in run):
+                run_key = _fnv1a_64(run[0].node_id + "#run")
+                for m in run:
+                    m.run_key = run_key
+                buckets[run_key] = list(run)
+            i = j if j > i else i + 1
+        node.repeated_children = buckets
+        # Flag orphaned repeated elements now — children's buckets/kinds are
+        # already computed (bottom-up), so no separate traversal is needed.
+        self._annotate_orphans(node)
+
+        # Cache the immediate children's type composition on the node so
+        # consumers (e.g. layout rules) can ask "what types are here, and
+        # how many of each?" in O(1) without re-walking children.
+        node.child_types = [c.type for c in node.children]
+        type_counts: dict[str, int] = {}
+        for t in node.child_types:
+            type_counts[t] = type_counts.get(t, 0) + 1
+        node.child_type_counts = type_counts
+
+        # Order- and count-preserving fingerprint: every child fingerprint
+        # is included in document order, so [text, image, text] and
+        # [image, text] produce distinct hashes.
+        fp = tag + "(" + ",".join(child_fps) + ")"
+
+        # Leaf word count: own content if leaf, else sum of children's counts
+        if not node.children:
             leaf_wc = drawn_word_count(node)
-            # Truncated: no recursion, so the kind signature is the bare type
-            # (callers use max_depth=None, so this path is not exercised by the
-            # grid bucketing below).
-            kind_sig = kind_up = str(tag)
         else:
-            child_results = [
-                self._build_fingerprint(child, path + (i,), depth + 1, max_depth, out)
-                for i, child in enumerate(node.children)
-            ]
-            # A spacer is blank space (ADR-203): indexed like any child, but
-            # silenced — no part of what its parent matches.
-            child_results = [
-                r
-                for r, c in zip(child_results, node.children)
-                if c.type != NodeType.SPACER
-            ]
-            child_fps = [r[0] for r in child_results]
-            child_wcs = [r[1] for r in child_results]
-            child_kinds = [r[2] for r in child_results]
+            leaf_wc = sum(child_wcs)
 
-            # The "same-kind" signatures: what this node runs on, and what it
-            # adds to its parent's (see kind_signatures).
-            kind_sig, kind_up = kind_signatures(node, child_kinds)
-
-            # Segment children into maximal contiguous "same-kind" RUNS, each
-            # keyed by a unique run_key. A sibling extends the current run when it
-            # is exact-kind equal to its predecessor OR — for multi-child groups
-            # (cards) only — within the recursive tree-edit tolerance of the run's
-            # SEED (_tree_similar). Anchoring every member to the seed (not the
-            # previous member) bounds drift: A,B,C only co-run if each is within
-            # budget of one reference card, so look-alikes can't chain apart.
-            # Leaf/childless members (pills, KV lines, plain texts) only ever
-            # match exactly. Runs stay contiguous and in document order — the layout
-            # grid never pulls non-adjacent siblings together — and the generator
-            # re-segments each run into columns at render time.
-            # Spacers are silenced here too: a run reads straight past one.
-            kids = [c for c in node.children if c.type != NodeType.SPACER]
-            buckets: dict[int, list[MarkdownGroupNode]] = {}
-            n_kids = len(kids)
-            i = 0
-            while i < n_kids:
-                seed = kids[i]
-                j = i + 1
-                while j < n_kids:
-                    cur = kids[j]
-                    prev = kids[j - 1]
-                    joined = (
-                        cur.kind_hash is not None and cur.kind_hash == prev.kind_hash
-                    ) or (
-                        seed.children
-                        and cur.children
-                        and _tree_similar(seed, cur, self._line_kinds)
-                    )
-                    if not joined:
-                        break
-                    j += 1
-                run = kids[i:j]
-                if len(run) >= 2 and all(m.kind_hash is not None for m in run):
-                    run_key = _fnv1a_64(run[0].node_id + "#run")
-                    for m in run:
-                        m.run_key = run_key
-                    buckets[run_key] = list(run)
-                i = j if j > i else i + 1
-            node.repeated_children = buckets
-            # Flag orphaned repeated elements now — children's buckets/kinds are
-            # already computed (bottom-up), so no separate traversal is needed.
-            self._annotate_orphans(node)
-
-            # Cache the immediate children's type composition on the node so
-            # consumers (e.g. layout rules) can ask "what types are here, and
-            # how many of each?" in O(1) without re-walking children.
-            node.child_types = [c.type for c in node.children]
-            type_counts: dict[str, int] = {}
-            for t in node.child_types:
-                type_counts[t] = type_counts.get(t, 0) + 1
-            node.child_type_counts = type_counts
-
-            # Order- and count-preserving fingerprint: every child fingerprint
-            # is included in document order, so [text, image, text] and
-            # [image, text] produce distinct hashes.
-            fp = tag + "(" + ",".join(child_fps) + ")"
-
-            # Leaf word count: own content if leaf, else sum of children's counts
-            if not node.children:
-                leaf_wc = drawn_word_count(node)
-            else:
-                leaf_wc = sum(child_wcs)
-
-            # A datapoint value fingerprints as plain TEXT so a stat block
-            # matches structurally regardless of how the value ended up shaped:
-            #   * a same-line datapoint SPLIT group (one value line shattered
-            #     into datapoint/text pieces, e.g. "750/1800 Kcal", "75/100g"),
-            #     which must collapse to a single TEXT leaf (not
-            #     group(text(),text())) so it matches the unsplit value line; and
-            #   * a pure DATAPOINT LEAF (a whole value like "$129,201.40" or
-            #     "+$22,910"), so it matches a value that DID split (e.g.
-            #     "+2,588" → text) — both read as "one value" for structure.
-            # Only the emitted fingerprint changes; children still recurse above
-            # (node_ids/index assigned) and the node type/data_points/rendering
-            # are untouched.
-            if _is_datapoint_split_group(node) or (
-                not node.children and node.type == NodeType.DATAPOINT
-            ):
-                fp = NodeType.TEXT + "()"
+        # A datapoint value fingerprints as plain TEXT so a stat block
+        # matches structurally regardless of how the value ended up shaped:
+        #   * a same-line datapoint SPLIT group (one value line shattered
+        #     into datapoint/text pieces, e.g. "750/1800 Kcal", "75/100g"),
+        #     which must collapse to a single TEXT leaf (not
+        #     group(text(),text())) so it matches the unsplit value line; and
+        #   * a pure DATAPOINT LEAF (a whole value like "$129,201.40" or
+        #     "+$22,910"), so it matches a value that DID split (e.g.
+        #     "+2,588" → text) — both read as "one value" for structure.
+        # Only the emitted fingerprint changes; children still recurse above
+        # (node_ids/index assigned) and the node type/data_points/rendering
+        # are untouched.
+        if _is_datapoint_split_group(node) or (
+            not node.children and node.type == NodeType.DATAPOINT
+        ):
+            fp = NodeType.TEXT + "()"
 
         node.run_key, node.orphan_grid = None, False  # no earlier pass's run survives
         node.fingerprint_hash = _fnv1a_64(fp)
         node.kind_hash = _fnv1a_64(kind_sig)
         node.node_id = ".".join(str(i) for i in path)
         self._index[node.node_id] = node
-        out.setdefault(fp, []).append(path)
         self._hash_word_counts.setdefault(node.fingerprint_hash, []).append(leaf_wc)
         return fp, leaf_wc, kind_up
 
@@ -2586,63 +2533,3 @@ class ASTPatternAnalyzer:
                         )
 
         _propagate(self.root)
-
-
-if __name__ == "__main__":
-    sample = """\
-# Introduction
-
-Welcome to the guide.
-This is the intro paragraph.
-
-More intro content here.
-
-# Getting Started
-
-## Prerequisites
-
-You need Python 3.10+.
-
-## Installation
-
-Run pip install mypackage.
-
-### From source
-
-Clone the repo and run setup.py.
-
-# Features
-
-Key features:
-
-- Fast parsing
-- Recursive grouping
-- Multiple split strategies
-
-Ordered steps:
-
-1. Install
-2. Configure
-3. Run
-
-## TODO
-
-- [x] Write parser
-- [x] Add heading grouping
-- [ ] Add table support
-- [ ] Write documentation
-"""
-    grouper = MarkdownGrouper(sample)
-    grouper.to_ast().subgroup_by_blank_lines().subgroup_by_all_lists()
-
-    print("=== Pattern Analysis ===\n")
-    assert grouper.ast is not None
-    analyzer = ASTPatternAnalyzer(grouper.ast)
-
-    print("--- Repeated structural fingerprints ---")
-    for fp, paths in sorted(analyzer.fingerprints().items(), key=lambda x: -len(x[1])):
-        print(f"  {len(paths)}x  {fp}")
-        for p in paths:
-            node = analyzer.node_at(p)
-            tag = node.content[:40] or node.type
-            print(f"       path={p}  → {tag!r}")

@@ -39,7 +39,7 @@ def a_row(weights: str = ":::1") -> LayoutNode:
     g = MarkdownGrouper(f"Alpha\n{weights}\nBeta\n")
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     lay = LayoutGenerator().generate(g.ast, 900.0, None)
 
     def walk(n):
@@ -137,7 +137,7 @@ def test_an_unnumbered_row_aligns_as_a_line():
     g = MarkdownGrouper("Alpha\n:::\nBeta\n")
     g.to_ast()
     assert g.ast is not None
-    ASTPatternAnalyzer(g.ast).fingerprints(include_unique=True)
+    ASTPatternAnalyzer(g.ast).fingerprints()
     lay = LayoutGenerator().generate(g.ast, 900.0, None)
     row = lay.children[0]
     assert row.type == "row" and row.line_split, row
