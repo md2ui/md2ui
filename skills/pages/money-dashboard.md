@@ -68,8 +68,6 @@ ___
 ___
 - 🎬 - **Film Rental** : _Nov 5\, 9:30 PM_ ... -$5.99 : _Entertainment_
 
-***
-
 ## 
 
 ### 

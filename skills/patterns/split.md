@@ -15,7 +15,6 @@ Get a slice of pizza or the whole pie, from the spots you have been meaning to t
 ![A picnic of takeout](https://example.com/picnic.jpg?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 :::1.6
 ___
-***
 ```
 
 **Why each marker**

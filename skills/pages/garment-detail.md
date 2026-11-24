@@ -18,16 +18,15 @@ ___
 ___$184.00___ - ~~$230.00~~
 
 **Available Color**
-***[🟢](agent:pick-color?color=olive)*** ***[🔵](agent:pick-color?color=navy)***
+[🟢](agent:pick-color?color=olive&md2ui.choice=color) | *[🔵](agent:pick-color?color=navy&md2ui.choice=color)*
 
-**Quantity**
-_[➖](agent:quantity?change=-1)_ - __1__ - _[➕](agent:quantity?change=1)_
+Quantity: ➖ [1/10] ➕
 
 ___
 **Available Size**
-_[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick-size?size=m)__ __[L](agent:pick-size?size=l)__ __[XL](agent:pick-size?size=xl)__ __[XXL](agent:pick-size?size=xxl)__
+*[XS](agent:pick-size?size=xs&md2ui.choice=size)* | *[S](agent:pick-size?size=s&md2ui.choice=size)* | [M](agent:pick-size?size=m&md2ui.choice=size) | *[L](agent:pick-size?size=l&md2ui.choice=size)* | *[XL](agent:pick-size?size=xl&md2ui.choice=size)* | *[XXL](agent:pick-size?size=xxl&md2ui.choice=size)*
 
-[BUY IT NOW](agent:buy-now) *[ADD TO BAG](agent:add-to-bag)*
+[BUY IT NOW](agent:buy-now?md2ui.commit=1) *[ADD TO BAG](agent:add-to-bag?md2ui.commit=1)*
 
 ---
 

@@ -48,15 +48,31 @@ own Markdown, never as a command.
 
 ## What changes most answers
 
-Any raw answer is safe to send: ordinary Markdown renders as it is, with nothing to add or
-remove. Only a few spellings divide a line, and everything that merely looks like them is
-text — write it freely, and escape nothing else:
+Ordinary Markdown renders, and most of an answer needs nothing added. A few shapes written out
+of habit mean something here, though — they divide a line, end a grid or draw a control — and
+none of them shows in the source. Each row is one, and the last column keeps it as you meant
+it:
 
-| divides its line | never divides |
-|---|---|
-| a spaced ` - ` or ` \| `, in a sentence too: write ` — ` there | a colon (`Day one: the old town`, `10:30`); `well-known`, `10–12`, an en dash ` – `, an em dash ` — `, a dot ` · ` ` • `; the same characters unspaced; ` / `, `;`, ` + `, commas, parentheses |
+| you write | md2ui draws | to keep it as you meant |
+|---|---|---|
+| a spaced ` - ` in a sentence: `It is great - bright and warm` | two pieces side by side | an em dash ` — `, or `\-` |
+| a spaced ` \| ` or ` : ` outside a table | two pieces, side by side or stacked | `\|`, `\:` |
+| a spaced ` ... ` | a spring: the pieces pushed to the two edges | `\...`, or an ellipsis `…` |
+| `---` between blocks that have no heading over them | a rule that also ends the grid there | `___` to cut with no rule; no mark at all to keep the grid |
+| steps as sections, `## 1. Install`, `## 2. Configure` | the steps side by side in a grid, as any repeated sections | a `___` between steps keeps them one under another |
+| `[65%]`, `[3/10]`, `[ ]`, `[x]` anywhere in a line | a slider or a checkbox | `\[65%]`, `\[ ]` |
+| three or more `- Key: 45%` items in one unit | a bar chart | `45\%` in every row |
+| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` - ` give two | a bar for the percentage, a ring for the `3/4` fraction | `60\%`, `3\/4` |
+| a fraction alone on its line: `3/4` | a ratio bar | `3\/4` |
+| a list nested inside another | one flat list | a `###` or a bold line over each group's items |
+| YAML front matter (`---`, `title: …`, `---`) | two rules around a line of text | leave it out |
 
-To keep one of them as text, `\-` `\|` hold it. A label over its value is two lines: `_Owner_` above `Alex`.
+Everything else that looks like a separator is text, written freely: a tight colon
+(`Day one: the old town`, `10:30`), `well-known`, `10–12`, ` – `, ` — `, ` · `, ` / `, `;`,
+` + `, commas, parentheses. A colon between two numbers never draws (`Opens: 14:30`,
+`Ratio: 3:4`): a ring is written with a slash, `3/4`. Every escape and what it declines is one table:
+[`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines).
+A label over its value is two lines: `_Owner_` above `Alex`.
 
 Names your tools return count too: a remaster, a file name or a product name often carries
 its own ` - ` or ` | `. Escape it to show the name as its source spells it
@@ -106,7 +122,9 @@ need it.
   ([`verifying.md`](verifying.md)).
 - **A page you sent earlier holds what your tools returned then.** Under each section a tool
   filled, say where it came from and how long that stays true:
-  `<!-- from: calendar.list_events; fresh: 10m -->`. A comment draws nothing. To go back,
+  `<!-- from: calendar.list_events; fresh: 10m -->`, on the line straight under its heading.
+  A comment draws nothing, but on a line of its own between two glued lines it ends their
+  block, as a blank line would ([`structure.md`](structure.md)). To go back,
   check before you send: `showing(message_id=…)` names the sections past their `fresh:` as
   `stale`, without changing the window. Re-read only those and `patch` each one, which also
   brings the page back. With nothing stale, `show(message_id=…)` re-sends the page as it was.

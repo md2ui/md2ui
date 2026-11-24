@@ -28,7 +28,6 @@ Try Plinth’s [no-code dashboard](/no-code) or a tool from [our app directory](
 ```text
 https://api.example.com
 ```
-***
 
 #### CLIENT LIBRARIES
 
@@ -65,8 +64,6 @@ $ gem install plinth-sdk
 ... [🐙 PLINTH-RUBY](https://code.example.com/plinth/plinth-ruby)
 :::0
 ___
-***
-***
 ___
 
 # Authentication
@@ -111,8 +108,6 @@ booking.confirm() # Sends the same one-request API key.
 #### YOUR TEST KEY
 
 The examples on this page are filled in with your own test secret key, so each one runs as written. Only you can see it.
-***
-***
 ___
 
 # Errors
@@ -210,8 +205,6 @@ The category of the error. One of `api_error`, `availability_error`, `idempotenc
 | `availability_error` | Availability errors are the ones you should expect most. They occur when a guest asks for dates or a room that is already taken. |
 | `idempotency_error` | Idempotency errors occur when an `Idempotency-Key` is sent again with a different endpoint or different parameters from the first request. |
 | `invalid_request_error` | Invalid request errors occur when a request includes parameters that are not valid. |
-***
-***
 ___
 
 # Handling errors
@@ -257,8 +250,6 @@ rescue => e
   # A failure that has nothing to do with Plinth
 end
 ```
-***
-***
 ___
 
 # Expanding Responses

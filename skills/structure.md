@@ -133,6 +133,11 @@ The failure mode: you write a page with one `# Title` at the top and everything 
 it, and the whole document becomes a single section. If your theme paints `Heading 1`, the
 entire page takes that paint.
 
+**A numbered heading is a numbered item at the heading's size.** `## 1. Install` draws its
+number as a list's would. Steps written as `## 1.`, `## 2.` sections are repeated sections, so
+they grid side by side like any others; a `___` between them keeps them one under another, in
+reading order ([`repetition.md`](repetition.md)).
+
 ## `***` ends a section
 
 `***` alone on a line closes the section holding it. Everything after is lifted out as that
@@ -150,14 +155,63 @@ Crafts engaging, user-friendly websites.
 __Explore__ - [➡️](/web-design)
 ```
 
-**It climbs exactly one level, so write one per heading you are inside.**
+**Each `***` leaves one enclosing section.** Write as many as the levels you want to climb.
+Write none before a heading of the same or higher level, or at the end of the document: there
+is nothing left for them to close. **A `##` under a `#` band is one more level, wherever it is
+written** — on its own line, or as the first cell of a `:::` row.
 
-**A heading written inside a `:::` row counts as one more heading you are inside.** A band
-holding `___` + `## Title` + `:::` + picture + `___` closes with `***` twice: the first closes
-the title's section, the second the band.
+Count the open sections at the point you write it:
 
-Symptom of getting this wrong: content that should start a new band stays inside the
-previous one and inherits its background.
+```md
+# {#pricing-1}
+
+## Plans
+### Basic
+$9 a month
+### Pro
+$29 a month
+***
+[Compare plans](/compare)
+***
+***
+Prices include tax.
+```
+
+| at | open sections | so |
+|---|---|---|
+| the first `***` | `#`, `##`, `### Pro` | it leaves `### Pro`: the link stands in `## Plans`, under the cards, not inside the last one |
+| the next two | `#`, `##` | they leave `##` and the band: the last line stands at the top level, outside the band's paint |
+
+Three behaviours follow from the count:
+
+- **A deeper heading after `***` starts outside the section it closed.** `# Hero`, its text,
+  `***`, then `##` cards: the cards are siblings of the hero at the top level, not inside it.
+- **Extra closers at the top level are ignored.** Once nothing is open, another `***` changes
+  nothing.
+- **Extra closers inside a wrapper close the wrapper.** Under `## Group`, `### C1` then
+  `***` `***` leaves `### C1` *and* `## Group`, so a `### C2` written next stands outside the
+  group, as a card of its own. Count to the level you want, not one more.
+
+Symptom of too few: content that should start a new band stays inside the previous one and
+inherits its background, or a footer line rides inside the last card.
+
+**Cards grid only while they are the same kind.** Anything only some of them carry beyond what
+a run tolerates ([`repetition.md`](repetition.md)) — a rule, a block of stranded content — ends
+the grid there. That is by design. A footer line left inside the last card by a missing
+closer, even after a blank line, makes that card a different kind, and it drops out of the
+grid; one `***` before the footer puts it back.
+
+**`***` draws nothing.** In CommonMark it is a horizontal rule; here it only closes. For a
+line, write `---`. For a line between sections, each on its own row, write `***` then `---`:
+
+```md
+## Shipping
+Free over $50.
+***
+---
+## Returns
+30 days.
+```
 
 ## An empty heading marker opens a section with no title
 
@@ -182,11 +236,11 @@ rotation slot after it ([`colour.md`](colour.md)).
 **The trailing space is required.** `#` alone on a line is literal text and renders as a
 stray `#` character. This is easy to get wrong and gives no warning.
 
-## `___` cuts a run; `---` only paints one
+## `___` cuts a run; `---` draws a rule
 
 `___` alone on a line is a content break: it splits a run of siblings and paints nothing.
 `---` paints a visible rule, with or without a blank line above it: straight under a line it
-is still a rule, never a heading for that line.
+is still a rule, never a heading for that line. Where it stands decides whether it also cuts.
 
 **Written tight between two lines, `---` divides one block.** With no blank line on either side,
 the lines and their rules stay one block — one card, one `:::` cell — with each rule drawn under
@@ -205,18 +259,18 @@ With a blank line on either side, a `---` is a block of its own.
 The two marks look interchangeable and are not, because a heading owns everything down to the
 next heading:
 
-| written between two `##` sections | what happens |
-|---|---|
-| `___` | **lifted out of the section above**, so it lands between them and cuts |
-| `---` | **swallowed by the section above** as its last child — it paints, and cuts nothing |
+| written between | `___` | `---` |
+|---|---|---|
+| two `##` sections | **lifted out of the section above**, so it lands between them and cuts | **swallowed by the section above** as its last child — it paints inside that card |
+| two blocks with no heading over them | cuts | stands between them as a block of its own, so it cuts too: the blocks above and below it grid apart, and a `---` between every block keeps them in one column |
 
 Only `___` is lifted, and deliberately: `---` is the spelling every generator emits for a
 divider, so lifting those would break up card boards nobody asked to break up. The rare
 spelling is the one allowed to restructure.
 
-**Cutting nothing is not the same as changing nothing.** The section that swallowed a `---`
-now carries a child the next section does not, so a run of same-shaped cards stops matching
-and stops gridding. Give every card in the run its own `---`, or cut with `___`.
+**Swallowed is not the same as unchanged.** The section that swallowed a `---` now carries a
+child the next section does not, which can make it stop matching its twins. Give every card in
+the run its own `---`, or cut with `___`.
 
 So **`___` is the cut** — for breaking a band of same-shaped sections so they stop
 gridding, and for ending a `:::` row. Reach for `---` when you want the line drawn, and
@@ -253,10 +307,29 @@ is why `well-known`, `2026-09-18` and `a|b|c` are left alone.
 
 In prose, write an em dash (` — `): ` - ` divides a line wherever it is.
 
-**Escape a separator to keep the line whole.** `\-` `\|` `\:` `\.` stop that
+**Escape a separator to keep the line whole.** `\-` `\|` `\:` stop that
 character splitting the line — `Fri, Aug 14 \- Sun, Aug 16` stays one piece. A dot (` · ` ` • `)
 never divides, so `Concha y Toro · Vino tinto` is one piece as written. The backslash is not drawn. The long dashes `—` `–` never divide, so write ` — ` for a dash inside a sentence and `\-`
 when you need the ASCII one to stay put.
+
+### Every escape, and what it declines
+
+This is the whole set; the other notes point here.
+
+| Escape | Declines | Example |
+|---|---|---|
+| `\-` `\|` `\:` with a space either side | the division of the line | `Fri, Aug 14 \- Sun, Aug 16`, `Key \: value` |
+| `\-` `\:` tight inside a token | that token's reading as a value | `Mon\-15` (no day chip), `14\:30` (plain text) |
+| `\.` | a `...` spring | `Wait for it \... then go` |
+| `\,` | nothing you will meet — a comma never divides a line; the backslash is dropped | `Cat\, Dog` draws `Cat, Dog` |
+| `\/` `\%` `\$` | the value: the token is text and draws nothing | `4\/8`, `Elapsed: 45\%`, `\$412M` |
+| `\[` | a control | `\[65%]`, `\[ ] later` |
+| `\#` `\>` `\+` `\@` | a control mark at the start of a line or inline | `\# 1 pick`, `\> not a quote`, `\+++`, `\@ct` |
+| `\*` | markup: a literal star | `5 \* 3` |
+
+Every other backslash before ASCII punctuation is ordinary CommonMark (`\_`, `\(`) and draws
+the character. A backslash before a non-ASCII character (`\—`, `\·`) is drawn, because those
+divide nothing and there is nothing to decline.
 
 **End a line with `\` to break it without starting a new text.** Every line is its own
 text; a trailing backslash joins the next line onto it, drawn on a new line of the same
@@ -268,7 +341,9 @@ Springfield, IL 62701
 ```
 
 The next line must follow directly and not start a block (a list item, heading, quote or
-table row); otherwise the backslash is drawn. Two trailing spaces do nothing.
+table row); otherwise the backslash is drawn. Two trailing spaces are harmless and add
+nothing: lines written with no blank line between them are already separate lines of one card.
+What starts a new card is a blank line.
 
 Dividing a line is not the same as drawing its pieces. A sentence cut at a dash gives two
 sentences; each piece is then read on its own, and a piece that reads as prose keeps its
@@ -339,7 +414,7 @@ wherever they appear — in prose, and inside a `_…_` muted line: `_kawsar's_w
 run with the identifier intact. Writing it as a chip `` `user_id` `` is still fine, but it is
 now a styling choice rather than a workaround.
 
-**`\_` is still not one of the five**, and it only matters for an underscore that is NOT inside
+**`\_` declines nothing of md2ui's** (it is not in the table above), and it only matters for an underscore that is NOT inside
 a word — one next to a space or another underscore, as in `_leading \_underscore_`. There the
 underscore is kept as text and the line draws in italic rather than muted; a literal
 underscore inside a word or in a chip keeps the line muted.
@@ -782,7 +857,6 @@ freely:
 ___Everything you crave\
 delivered to your door___
 [Find restaurants](/restaurants) *[Learn more](/about)*
-***
 ___
 
 # {#features-1}
@@ -794,7 +868,6 @@ Copy.
 ![](b.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
 #### Feature two
 Copy.
-***
 ___
 
 # {#split-1}
@@ -807,16 +880,15 @@ Delivered in minutes.
 ![](photo.jpg?md2ui.min_width=320)
 :::1.6
 ___
-***
-***
 ```
 
 - **One name per look.** `{#split-1}`, `{#split-2}` and `{#split-3}` all take `#### Split`; the
   number only keeps each id unique ([`colour.md`](colour.md)).
-- **Close every band with `***`**, one for each heading you are inside — counting a heading
-  written inside a `:::` row, which is why the last band closes twice — **and cut with `___`**
-  so each band takes the full width rather than sharing a line with the next
-  ([`repetition.md`](repetition.md)).
+- **Cut every band with `___`** so each band takes the full width rather than sharing a line
+  with the next ([`repetition.md`](repetition.md)). The next `# ` band already closes the one
+  before it, so write `***` only when content, not a heading, follows a band: one per open
+  section, and the `##` inside a split band is one of them, so content after the split band
+  above takes two ([`ends-a-section`](#ends-a-section)).
 - **Leave a blank line under the band's `# ` line**, so its first block belongs to what
   follows rather than to the band itself.
 - **Fill each band with the construct its content asks for:** a row of cards

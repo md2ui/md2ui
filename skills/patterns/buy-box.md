@@ -16,7 +16,7 @@ _Pack size_
 [250 g](agent:pick?size=250g&md2ui.choice=size) | *[500 g](agent:pick?size=500g&md2ui.choice=size)* | *[1 kg](agent:pick?size=1kg&md2ui.choice=size)*
 
 _Grind_
-*[Whole bean](agent:pick?grind=whole&md2ui.choice=grind)* [Espresso](agent:pick?grind=espresso&md2ui.choice=grind) *[Filter](agent:pick?grind=filter&md2ui.choice=grind)*
+*[Whole bean](agent:pick?grind=whole&md2ui.choice=grind)* | [Espresso](agent:pick?grind=espresso&md2ui.choice=grind) | *[Filter](agent:pick?grind=filter&md2ui.choice=grind)*
 
 How many: ➖ [2/9] ➕
 

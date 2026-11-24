@@ -67,8 +67,8 @@ unscrolled, with its cut and fade; that is the block working, not something to f
 In a `:::` row a code block is a cell like any other. Beside a taller neighbour it takes the
 row's height and shows more of its lines.
 
-**A code block with a title** is a heading glued to the fence: the section is the panel, and
-its heading the title strip. Leave the copy button off the heading — every block has one unless the theme turns it off:
+**A code block with a title** is a heading over the fence, glued or with a blank line between:
+the section is the panel, and its heading the title strip. Leave the copy button off the heading — every block has one unless the theme turns it off:
 
 ```md
 ### Initialize the client

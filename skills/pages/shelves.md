@@ -20,8 +20,6 @@ _4.7 ⭐ (2,500+), 14 min_
 **Oakfire Flatbreads** ... *[🤍](agent:save?store=oakfire&shelf=loved)*
 _4.6 ⭐ (900+), 35 min_
 
-***
-
 ## Deals this week ... [`See all`](agent:see-all?shelf=deals)
 
 ### 
@@ -47,8 +45,6 @@ _4.2 ⭐ (600+), 27 min_
 `Free dessert over $25`
 **Copper Pot Dumplings** ... *[🤍](agent:save?store=copper-pot&shelf=deals)*
 _4.9 ⭐ (1,200+), 24 min_
-
-***
 
 ## Quickest to arrive ... [`See all`](agent:see-all?shelf=quickest)
 

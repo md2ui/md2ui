@@ -32,8 +32,8 @@ lines. Available width determines how many columns fit.
 
 A run is **contiguous siblings with the same shape**. Same child types, same order, similar
 size. Three cards each `image + heading + paragraph + link` are a run. A card may carry one
-line more or less than its siblings, any number of chips or buttons, or no picture where they
-have one, and still run with them. To keep a missing picture's place, write it empty, `![Name]()`: it
+line more or less than its siblings (except a block of exactly two lines, below), any number of
+chips or buttons, or no picture where they have one, and still run with them. To keep a missing picture's place, write it empty, `![Name]()`: it
 draws a quiet box the size of its siblings' pictures, so every line below it lines up.
 
 Practical consequence: **keep repeated items structurally identical.** If one card needs a
@@ -139,7 +139,7 @@ top-level `##` sections go 3-across, and a longer run tiles under `Layout: Bento
 shifts every background-rotation slot after it ([`colour.md`](colour.md)). Wrap only when
 you want the band painted as its own section.
 
-`***` moves what follows to the top level, which is fine.
+`***` moves what follows one level up, which is fine.
 
 ## `___` is the off switch — and the way to shape a run
 
@@ -284,7 +284,8 @@ cards instead of six different cards.
 
 It means a per-item override is not really per-item. If you annotate one image in a run, it
 applies to all of them; if you annotate several differently, a majority vote picks one and
-the conflict is reported. **Annotate every member identically**, or none.
+the conflict is reported. **Annotate the first member and the others follow**; if you
+annotate several, give them the same values.
 
 ## Checklist
 

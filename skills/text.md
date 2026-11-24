@@ -16,8 +16,16 @@ display tier:
 | `__From $145 per night__` | Lead | a standfirst, a lead-in line |
 | `___$12,480.55___` | Display | the big number |
 
-They are exact CommonMark synonyms for asterisks, so the same file still reads correctly
-anywhere else — italic → bold → bold-italic, in the same order of weight.
+Elsewhere they read as CommonMark emphasis — italic → bold → bold-italic, in the same order
+of weight — so the same file still reads correctly anywhere else. In md2ui, what a wrapper
+means depends on what it wraps:
+
+| It wraps | `_` `__` `___` | `*` `**` `***` |
+|---|---|---|
+| a word or phrase inside a sentence | emphasis | the same emphasis |
+| a whole leaf (a line, or a segment) | a tier: Muted, Lead, Display | ordinary emphasis, never a tier |
+| a chip, a link or a button | a variant from the second ladder | a variant from the first ladder ([`elements.md`](elements.md)) |
+| an emoji badge | its size | the same size |
 
 **Scope is the whole leaf.** A wrapper inside a sentence is just emphasis:
 
@@ -59,6 +67,15 @@ A value that draws reads its label from the colon on its line: `Progress: 60%` i
 `Disk: 61/128 GB` a ring, `Price: $710 → $713 → $720` a line, and three or more
 `- Key: value` rows in one unit a chart ([`dashboards.md`](dashboards.md)). Keep that colon
 tight to the label; a spaced ` : ` stacks two pieces into columns instead.
+
+So one colon draws four ways, decided by how it is spaced and what follows it:
+
+| You write | It draws |
+|---|---|
+| `Note: the build failed`, `Revenue: $129,201.40`, `Opens: 14:30` | the line as written — a tight colon before words, a plain figure or a time is text |
+| `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB`, `Price: $710 → $713 → $720` | the figure the value draws (bar, ring, line), labelled by the key — a ring needs a slash: `Score: 3:4` and `Opens: 14:30` stay text |
+| three or more `- Key: value` items in one unit, `- Speed: 45%` | a chart — an ordinary breakdown list in percentages becomes one; `45\%` keeps the rows text |
+| `_Revenue_ : $129,201.40` | the label stacked over its value |
 
 ## Choose the text role before its size
 

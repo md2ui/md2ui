@@ -10,7 +10,6 @@ ___
 # 
 
 [`HARBOR`](https://harbor.example.com/publish)
-***
 ___
 
 # 
@@ -28,7 +27,6 @@ Put your apps and games on the Harbor store and grow an audience that stays. Get
 +++++
 :::1
 ___
-***
 ___
 
 # 
@@ -75,7 +73,6 @@ Seasonal events, deals and nudges keep people playing between releases. See the 
 ...
 *[Read the guide](https://harbor.example.com/console/guides/retain/)*
 ***
-***
 ___
 
 # 
@@ -113,7 +110,6 @@ Find other makers who ship on Harbor
 +++
 **Maker Forum**
 Get answers from the Harbor community
-***
 ___
 
 # 
@@ -167,7 +163,6 @@ ___
 [`Report a docs issue`](https://harbor.example.com/issues/new?area=docs)
 [`Harbor help`](https://harbor.example.com/help)
 [`Take part in research`](https://harbor.example.com/research)
-***
 ___
 
 # 
@@ -175,7 +170,6 @@ ___
 ---
 +++++
 ![Harbor for Makers](https://example.com/harbor-makers-wordmark.png?md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Harbor`](https://harbor.example.com/) [`Web`](https://harbor.example.com/web) [`Server`](https://harbor.example.com/server) [`Hosting`](https://harbor.example.com/hosting) [`Every product`](https://harbor.example.com/products)
-***
 ___
 
 # 
@@ -183,4 +177,3 @@ ___
 ---
 +++
 [`Privacy`](https://harbor.example.com/privacy) | [`Terms`](https://harbor.example.com/terms) | [`Brand assets`](https://harbor.example.com/brand) ... Get updates by email - [Subscribe](https://harbor.example.com/newsletter) - [`🌐 English ▾`](https://harbor.example.com/language)
-***

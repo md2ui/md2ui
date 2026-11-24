@@ -587,6 +587,7 @@ keeps its own (*Several images side by side*).
 | beside it in wide space only | `::: 1 >` |
 | a picture never narrower than N | `?md2ui.min_width=N` |
 | a circular avatar | `?md2ui.shape=circle` |
+| one picture's corners rounded by its own amount, not the theme's | `?md2ui.corner_radius=12`, in px |
 | an item with no picture of its own: a person with no photo, a company with no logo | a placeholder the theme offers, `![Sara Zane](?md2ui.placeholder=avatar:SZ&md2ui.shape=circle)`: `guide("theme")` lists them |
 | an image centred inside a left-aligned card | `?md2ui.content_align=center` |
 | different in wide space | any property + its `_wide` twin |

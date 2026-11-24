@@ -87,7 +87,7 @@ ___
 🍽️ Kitchen
 🛜 Wifi
 🚗 Free parking on premises
-🔥 Shared barbecue - open all year, bring your own charcoal
+🔥 Shared barbecue — open all year, bring your own charcoal
 🏡 Private terrace
 🌳 Shared orchard – Fully fenced
 📹 Camera at the farm gate
@@ -200,6 +200,8 @@ A friendly, generous place; it feels like visiting family. The hayloft is beauti
 Easy stay, the host showed us around on arrival, so we knew where everything was. It all worked perfectly; we spent the evening on the terrace watching the light change.  
 I only wish the barbecue had a cover for rain, but otherwise, everything was simple and comfortable.
 [Show more](/show-more/review-6)
+
+***
 
 [Show all 164 reviews](/show/all/reviewers)
 

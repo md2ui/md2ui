@@ -189,7 +189,8 @@ links outside the photo-card run when reusing photographs that require credit.
 
 ## From `skills/text.md`
 
-Every `Key: value` pair uses **`Key` for its key and `Value` for its value** under
+Every pair read as a key and a value — a key over a value that draws, `Progress: 60%`,
+`Disk: 61/128 GB` — uses **`Key` for its key and `Value` for its value** under
 `## Text Styles`. These are independent of the three authored underscore tiers —
 `Muted`, `Lead`, `Display` — so changing `Display` does not resize pairs, and changing
 `Value` does not resize `___…___` text. State neither and a key keeps its automatic
@@ -208,7 +209,7 @@ says changes how its pair is styled.
 | Authored hero figure | `___$12,480___` | `Display` |
 | Supporting lead | `__Ready for your next trip.__` | `Lead` |
 | Caption | `_Available this month_` | `Muted` |
-| Inferred stat | `Income: $4,250` | `Key` and `Value` |
+| Key over a drawn value | `Progress: 60%` | `Key` and `Value` |
 | Ordinary text pair | `Owner: Alex` | `Text Overline` and body text |
 | Status chip | `` `Draft` `` | `Inline Code` |
 
@@ -455,12 +456,12 @@ independently, which is what lets one card carry both:
 
 | what | styled by |
 |---|---|
-| `Duration: 08:21` — every pair, uniformly | `## Text Styles` → `Key` and `Value` |
+| `Progress: 60%` — every pair, uniformly | `## Text Styles` → `Key` and `Value` |
 | `___53min___` — authored | `## Text Styles` → `Display` |
 | `_Arrival in_` — authored caption | `Muted` |
 
 So write the two or three numbers that should shout as `___x___`, leave the supporting
-figures as ordinary `Key: value`, and size the two families apart in the theme. Measured on
+figures as `Key: value` pairs that draw, and size the two families apart in the theme. Measured on
 a 16-card board: a 36px `Display` over a 12/17px `Key`/`Value` footer.
 
 `Key` / `Value` reach every pair, so the choice is the theme's and it is the same one all the
@@ -721,7 +722,7 @@ add missing styling without replacing their fonts or palette.
 | Photo card | Identify the owning heading/card style before setting the scrim, radius and padding (the room for the photo is `Spacer large` under `### Image Cards`); keep photo-only gradients off shared plain-panel styles |
 | Text on a photo | `On background color: image` provides readable text; a filled child button or chip uses its own surface context |
 | Hero, lead and caption | `Display`, `Lead` and `Muted` style whole-leaf underscore wrappers |
-| Inferred stat label and figure | Independent `Key` / `Value` blocks; `Text Overline` handles ordinary automatic keys |
+| Drawn value's key and figure | Independent `Key` / `Value` blocks; `Text Overline` handles ordinary automatic keys |
 | Button or chip variant | Both fill and text color are readable, including transparent variants |
 | Task controls | Both checked and unchecked states appear in the document and have visible layers |
 | Bars, rings or charts | Style the actual drawing family and its track; their typography is separate from authored text tiers |

@@ -67,11 +67,11 @@ _in 6 min_
 
 ___Salt and Cedar___
 __Morning Ferry__
-[⏪](/prev) [⏸️](/pause) [⏩](/next)
+[⏪](agent:previous-track) [⏸️](agent:pause) [⏩](agent:next-track)
 
 ## 
 
-`Errands` ... [➕](/add)
+`Errands` ... [➕](agent:add-errand)
 
 - [ ] Renew the parking permit
 - [ ] Pick up the dry cleaning
@@ -124,7 +124,7 @@ Thu 12
 
 ## 
 
-_Refresh status_ ... [🔄](/refresh)
+_Refresh status_ ... [🔄](agent:refresh-status)
 
 ---
 

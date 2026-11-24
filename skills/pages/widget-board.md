@@ -36,7 +36,7 @@ _Train leaves in 22 min_
 __Voice Memo__ ... [⚙️](/memo)
 _8.11.26_
 
-00:12:36 ... *[⏸️](/pause)*
+00:12:36 ... *[⏸️](agent:pause-recording)*
 
 ## 
 ↪️ - ___220m___ ... 64/100 km

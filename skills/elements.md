@@ -16,11 +16,12 @@ from the prose beside it by ` - `, ` | ` or ` : `. Otherwise it stays inside the
 sentence: a chip becomes a text-marker, a link becomes a recolored word run, an emoji stays
 a glyph at the surrounding text size.
 
-Those four separators always cut the line — ` : ` stacks the pieces into a column, the others
+Those three separators always cut the line — ` : ` stacks the pieces into a column, the others
 set them side by side — so separation is a decision you make rather than one the renderer
 makes for you — and `\-` `\|` `\:` declines a cut you did not mean
-([`structure.md`](structure.md)). A spaced `+++` separates the same way, with blank space
-in the gap instead of a character: `⭐ +++ Popular`.
+([`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines)).
+A fourth, a spaced `+++`, separates the same way, with blank space in the gap instead of a
+character: `⭐ +++ Popular`.
 
 ```md
 ⭐ Popular                  one line of text, small inline star
@@ -371,8 +372,9 @@ name it in the user's words: `[Book the 9:40](agent:book?id=7)` comes back as th
 "Book the 9:40". Answer it or act on it, rather than acknowledging it. Your answer replaces the
 page, so it carries everything they still need from the old one.
 
-**An anchor id is a word.** One that ends in a number, `{#featured-card-1}`, also selects a
-fixed heading style from the theme, so leave the number off an id that is only a target.
+**An anchor id is a word.** One that ends in a hyphen and a whole number from 1,
+`{#featured-card-1}`, also selects a fixed heading style from the theme, so leave the `-N` off
+an id that is only a target; a digit with no hyphen before it, `{#q4}`, is an ordinary id.
 
 # Emoji
 

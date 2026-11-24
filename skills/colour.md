@@ -31,7 +31,7 @@ the whole run it sits in. A pin reaches **every** place its token appears, so it
 the token always means, never one item's state: the state of one item is its wrapper.
 
 **`{#name-1}` asks for one specific style.** A heading id in lowercase kebab-case ending in a
-number selects a named style the theme defines — `## Premium {#premium-1}`, as in
+hyphen and a whole number from 1 — `name-N` — selects a named style the theme defines — `## Premium {#premium-1}`, as in
 [`banking-example.md`](banking-example.md). It is how you say "this card, not the one the
 cycle would have dealt it" — and more than colour: a named style is a whole card look, so it is
 also how two kinds of card share one heading level. Reuse the name with a new number for each

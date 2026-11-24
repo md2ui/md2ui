@@ -27,8 +27,6 @@ $14.50
 _Ines Varga, 4.9 ⭐_
 $21.00
 
-***
-
 ## Read by the author ... [`Browse all`](agent:browse?shelf=audio)
 ```
 
@@ -37,4 +35,4 @@ $21.00
 - An untitled `### ` opens each card, so the picture leads; the ratio on the first picture sets the run — `images.md`.
 - The name leads the card, the save is a quieter icon action at its edge, the detail is a caption under it.
 - Every card holds the same lines, so the shelf grids — `repetition.md`.
-- `***` ends a shelf; the next one repeats the same shape.
+- The next shelf's `##` ends this one, so no `***` is needed between shelves; write one only when content, not a heading, follows the last card — `structure.md`.

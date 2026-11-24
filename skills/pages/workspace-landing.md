@@ -35,7 +35,7 @@ _\- The Office Review_
 
 ___
 
-![](https://example.com/icon-briefs.png?md2ui.max_width=60)
+![](https://example.com/icon-briefs.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
 :::0
 ## Briefs
 
@@ -53,7 +53,6 @@ _Instead of_
 ![A Tandem brief](https://example.com/tandem-brief.png?md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 :::
 
 
@@ -61,7 +60,7 @@ _Instead of_
 
 ___
 
-![](https://example.com/icon-boards.png?md2ui.max_width=60)
+![](https://example.com/icon-boards.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
 :::0
 ## Boards
 
@@ -78,7 +77,6 @@ _Instead of_
 ![A Tandem board](https://example.com/tandem-board.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 :::
 
 
@@ -86,7 +84,7 @@ _Instead of_
 
 ___
 
-![](https://example.com/icon-tables.png?md2ui.max_width=60)
+![](https://example.com/icon-tables.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
 :::0
 ## Tables
 
@@ -103,7 +101,6 @@ _Instead of_
 ![A Tandem table](https://example.com/tandem-table.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 :::
 
 
@@ -111,7 +108,7 @@ _Instead of_
 
 ___
 
-![](https://example.com/icon-automations.png?md2ui.max_width=60)
+![](https://example.com/icon-automations.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
 :::0
 ## Automations
 
@@ -128,7 +125,6 @@ _Instead of_
 ![A Tandem automation](https://example.com/tandem-automation.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 :::
 
 
