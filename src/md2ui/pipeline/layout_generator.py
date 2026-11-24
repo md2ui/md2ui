@@ -13,6 +13,7 @@ import math
 
 from md2ui.pipeline import generator_displays, generator_markers, generator_spacers
 from md2ui.pipeline import generator_fit_votes, generator_spring_wrap
+from md2ui.pipeline import generator_wrap_first
 from md2ui.pipeline.layout_script_parser import LayoutNode
 
 # The ``Orphan row`` vocabulary lives with the parser that validates it,
@@ -3036,8 +3037,15 @@ class LayoutGenerator:
         # One cell per piece: the row's gaps and edges are its line's.
         pieces = self._with_separators(node, cells, gaps=gaps)
         width_of = lambda c: self._line_item_width(c, available_width)  # noqa: E731
+        floor = generator_wrap_first.floors(
+            width_of,
+            self._piece_stacks,
+            lambda c: self._with_separators(c) if c.line_split_group else c.children,
+            self._unit_min,
+            self._theme,
+        )
         flow = lambda **kw: self._flow_rows(  # noqa: E731
-            pieces, available_width, node, owner_level, **kw
+            pieces, available_width, node, owner_level, floor=floor, **kw
         )
         lines: list = []
         rows = flow(width_of=width_of, lines=lines)
@@ -3053,6 +3061,7 @@ class LayoutGenerator:
         # A `:::` row that wraps its cells has stacked them: a vote in its run.
         if not line and generator_fit_votes.row_stacks(polls, node, rows):
             width_of = generator_fit_votes.cell_per_line(width_of, available_width)
+            floor = None  # a cell per line: no text wraps to keep one beside it
             lines = []
             rows = flow(width_of=width_of, lines=lines)
         if line:  # where a spring line wrapped, its pieces settle (ADR-304)
@@ -3405,6 +3414,7 @@ class LayoutGenerator:
         balance: bool = False,
         breaks: set[int] | frozenset[int] = frozenset(),
         lines: list | None = None,
+        floor=None,
     ) -> list[LayoutNode]:
         """Flow-wrap a run of same-line pieces: greedy first-fit batches in
         document order — as many items per row as fit at their measured
@@ -3432,7 +3442,8 @@ class LayoutGenerator:
         and the hole is what the packing exists to remove.
 
         *breaks* (piece ids) start a new row wherever they fall; *lines*
-        receives the pieces of each row.
+        receives the pieces of each row. A line's *floor* lets its text wrap before
+        a piece moves (``generator_wrap_first``, ADR-305).
         """
         theme = self._theme
 
@@ -3502,6 +3513,9 @@ class LayoutGenerator:
         def close() -> None:
             nonlocal batch, widths, cur_w
             if batch:
+                widths = generator_wrap_first.share(
+                    batch, widths, floor, available_width, theme
+                )
                 batches.append((batch, widths))
             batch, widths, cur_w = [], [], 0.0
 
@@ -3513,7 +3527,12 @@ class LayoutGenerator:
             # draws, so a batch that "fit" overflowed and got scaled down.
             pair_gap = _flow_pair_gap(batch[-1], item, theme) if batch else 0.0
             needed = w if not batch else cur_w + pair_gap + w
-            if batch and (needed > available_width or id(item) in breaks):
+            over = needed > available_width
+            if over and batch and id(item) not in breaks:
+                over = not generator_wrap_first.fits(
+                    batch + [item], floor, available_width, theme
+                )
+            if batch and (over or id(item) in breaks):
                 close()
                 needed = w
             batch.append(item)

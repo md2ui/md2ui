@@ -60,7 +60,11 @@ src/md2ui/pipeline/detector_vocabulary.py = 190
 # own level.
 # 2026-11-24: 4044 -> 3965, the unread in_glued parameter removed from 21
 # methods (branch grouper-split).
-src/md2ui/pipeline/layout_generator.py = 3965
+# 2026-11-24, owner-approved: +19 to 3984 -- the flow's hooks for text wrapping
+# before its line gives up a piece (ADR-305): the floor passed from
+# _flow_line_group, the fit test in _flow_rows' batching and the share on close.
+# The rule itself lives in generator_wrap_first.py.
+src/md2ui/pipeline/layout_generator.py = 3984
 # generator_displays.py: building the drawn datapoint displays (date chips, rings,
 # bars, charts, lines) and the gates that enable them. Under the default.
 src/md2ui/pipeline/generator_displays.py = 361

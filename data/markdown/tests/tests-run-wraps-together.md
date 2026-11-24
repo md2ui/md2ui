@@ -20,8 +20,10 @@ decided alone, so one long title or label broke the run.
 
 # B. A task with an amount
 
-<!-- Three tasks of two pieces after the box; two labels are long enough to
-     wrap under the box, so the short one does too. -->
+<!-- Three tasks of two pieces after the box. At 480 two labels are too long to
+     sit beside the box even wrapped to their floor, so they go under it, and
+     the short one does too. At 1200 the long label wraps beside its box and
+     every card keeps one line (ADR-305). -->
 
 - [ ] Review the quarterly numbers with finance before Friday - $1,200
 - [ ] Call the bank about the card limit - $40

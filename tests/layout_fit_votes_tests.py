@@ -169,7 +169,8 @@ def _row_shapes(width: float) -> tuple[list[str], list[str]]:
 
 
 def test_a_row_that_wraps_its_cells_stacks_every_row_of_its_run():
-    voted, alone = _row_shapes(500.0)
+    # At 400 the long name cannot share its card even wrapped to its floor (ADR-305).
+    voted, alone = _row_shapes(400.0)
     assert alone == ["row", "col"], "only the long name wraps on its own"
     assert voted == ["col", "col"]
 
@@ -232,9 +233,14 @@ def _line_shapes(text: str, width: float) -> tuple[list[str], list[str]]:
     return shapes(), _without_votes(shapes)
 
 
+# A "medium" text (10 words or more) wraps no narrower than 320 px before its line
+# gives up a piece (ADR-305), so a line holding it still wraps here.
+TEN_WORDS = "Beta gamma delta epsilon zeta eta theta iota kappa lambda"
+
+
 def test_sibling_lines_wrap_together():
     # Three stacked lines of one kind; alone, only the long third one wraps.
-    text = "Alpha - Beta\nAlpha - Beta\nAlpha - Beta gamma delta epsilon\n"
+    text = "Alpha - Beta\nAlpha - Beta\nAlpha - " + TEN_WORDS + "\n"
     voted, alone = _line_shapes(text, 200.0)
     assert alone == ["row", "row", "col"], "alone only the long line wraps"
     assert voted == ["col"] * 3
@@ -252,7 +258,7 @@ def test_a_line_in_a_grid_card_votes_in_both_runs():
     # Its card's other line follows it, and so do the twin card's lines.
     text = "\n\n".join(
         f"**Card {i}**\nAlpha - Beta\nAlpha - {tail}"
-        for i, tail in enumerate(("Beta", "Beta gamma delta epsilon"))
+        for i, tail in enumerate(("Beta", TEN_WORDS))
     )
     voted, alone = _line_shapes(text, 450.0)
     assert alone == ["row", "row", "row", "col"], "alone only one line wraps"

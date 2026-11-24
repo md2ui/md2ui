@@ -26,8 +26,9 @@ from layout_align_tests import _box_for, _boxes
 from md2ui.pipeline.generator_spring_wrap import left_when_alone
 from md2ui.pipeline.layout_script_parser import LayoutNode
 
-# Too long to share a 320 px line with a price.
-LONG = "A charred double smash burger with fries"
+# Too long to share a 320 px line with a price: a "medium" text (10 words or more)
+# wraps no narrower than 320 px before its line gives up a piece (ADR-305).
+LONG = "A charred double smash burger with fries and a pickle on the side"
 
 
 def _align(boxes, idx, content: str) -> str | None:
@@ -63,9 +64,11 @@ def test_a_centred_piece_stays_centred():
 
 
 def test_the_end_wraps_first():
-    src = "Charred Double Smash ... Lisbon, Portugal ... $14.50"
+    # A "short" text (its floor 200 px) and a "very short" one (100 px) share a
+    # 320 px line at their floors; the price does not fit beside them (ADR-305).
+    src = "Charred Double Smash with fries ... Lisbon, Portugal ... $14.50"
     boxes, idx, _w, _ = _boxes(src, 320)
-    first = _y(boxes, idx, "Charred Double Smash")
+    first = _y(boxes, idx, "Charred Double Smash with fries")
     assert _y(boxes, idx, "Lisbon, Portugal") == first, "A and B keep one line"
     assert _y(boxes, idx, "$14.50") > first, "the end wraps"
     assert _align(boxes, idx, "Lisbon, Portugal") == "center"
