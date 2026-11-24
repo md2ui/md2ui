@@ -526,9 +526,9 @@ class MarkdownGroupNode:
         # On the ROOT only: the shallowest heading-section level anywhere in the
         # document, its own top rank (a page of ``## `` bands has 2).
         self.top_heading_level: int | None = None
-        # On a LEAF written as a heading inside another block (`- # Title`): the
-        # ATX level, its `#` marker dropped from ``content`` (Phase 6.18). 0 when
-        # the leaf is not one.
+        # On a LEAF written as a heading inside another block (`- # Title`) or as
+        # a heading-style line (`= # Title`): the ATX level, its marker dropped
+        # from ``content`` (Phase 6.18). 0 when the leaf is not one.
         self.atx_level: int = 0
         # A standard trailing heading attribute (``{#id}``) belongs to the
         # whole section, not its visible title leaf.  ``fixed_style_key`` is

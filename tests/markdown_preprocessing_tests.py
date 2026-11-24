@@ -610,6 +610,98 @@ def test_a_heading_inside_a_list_item_keeps_its_level():
     print("  ✓  - # Title keeps atx_level 1")
 
 
+def test_a_heading_style_line_is_text_at_that_level():
+    """``= #`` … ``= ######`` and a space before text is a leaf styled as that
+    heading level: it opens no section, so the line is text, its marker gone."""
+    from markdown_datapoint_split_tests import _processed_with_criteria
+
+    leaves = _leaves(_processed_with_criteria("Intro\n\n= # Big\n\nAfter"))
+    got = [(n.type, n.content, n.atx_level) for n in leaves]
+    assert got == [
+        (NodeType.TEXT, "Intro", 0),
+        (NodeType.TEXT, "Big", 1),
+        (NodeType.TEXT, "After", 0),
+    ], got
+    print("  ✓  = # Big is a text leaf at atx_level 1, no section")
+
+
+def test_a_heading_style_line_keeps_a_card_run():
+    """A ``= ###`` line inside one card of a ``###`` run is a text leaf, so the
+    cards still repeat; a ``= ## $12`` line is still read as its CURRENCY."""
+    from md2ui.pipeline.data_point_detector import DataPointType
+    from markdown_datapoint_split_tests import _processed_with_criteria
+
+    one = (
+        "### Basic\n\n= ### Price\n\nfor one\n\n"
+        "### Pro\n\nTwelve\n\nfor teams\n\n"
+        "### Max\n\nThirty\n\nfor all\n"
+    )
+    root = _processed_with_criteria(one)
+    assert [len(r) for r in (root.repeated_children or {}).values()] == [3], (
+        root.repeated_children
+    )
+    price = root.children[0].children[1]
+    assert (price.type, price.content, price.atx_level) == (
+        NodeType.TEXT,
+        "Price",
+        3,
+    ), (
+        price.type,
+        price.content,
+        price.atx_level,
+    )
+    all_ = one.replace("= ### Price", "= ## $12")
+    all_ = all_.replace("Twelve", "= ## $24").replace("Thirty", "= ## $48")
+    root = _processed_with_criteria(all_)
+    assert [len(r) for r in (root.repeated_children or {}).values()] == [3], (
+        root.repeated_children
+    )
+    for card, want in zip(root.children, ("$12", "$24", "$48"), strict=True):
+        leaf = card.children[1]
+        assert (leaf.content, leaf.atx_level) == (want, 2), (
+            leaf.content,
+            leaf.atx_level,
+        )
+        assert [p["type"] for p in leaf.data_points] == [DataPointType.CURRENCY], (
+            leaf.data_points
+        )
+    print("  ✓  = ### in a card run keeps the run; = ## $12 keeps its CURRENCY")
+
+
+def test_a_heading_style_line_inside_a_list_item_or_quote():
+    """``- = # x`` and ``> = # x`` take the style inside the block, as ``- # x`` does."""
+    from markdown_datapoint_split_tests import _processed_with_criteria
+
+    for text, kind in (
+        ("- = # x\n- y", NodeType.LIST_ITEM),
+        ("> = # x", NodeType.BLOCKQUOTE),
+    ):
+        first = _leaves(_processed_with_criteria(text))[0]
+        assert (first.type, first.content, first.atx_level) == (kind, "x", 1), (
+            text,
+            first.type,
+            first.content,
+            first.atx_level,
+        )
+    print("  ✓  - = # x and > = # x keep atx_level 1")
+
+
+def test_a_near_heading_style_line_stays_text():
+    """No text after the marker, no space after ``=``, or no ``#`` at all: the
+    line is text as written."""
+    from markdown_datapoint_split_tests import _processed_with_criteria
+
+    for line in ("= #", "=# x", "= x", "= ####### x"):
+        leaves = _leaves(_processed_with_criteria(f"Text\n\n{line}\n\nMore"))
+        got = [(n.type, n.content, n.atx_level) for n in leaves]
+        assert got == [
+            (NodeType.TEXT, "Text", 0),
+            (NodeType.TEXT, line, 0),
+            (NodeType.TEXT, "More", 0),
+        ], (line, got)
+    print("  ✓  = #, =# x, = x and = ####### x stay text")
+
+
 def test_a_code_span_keeps_its_backslashes():
     """A code span is literal, as in CommonMark: neither an early escape
     (`` `\\` ``, `` `\\*` ``) nor a late one (`` `a\\-b` ``) works inside it,
@@ -684,6 +776,10 @@ TESTS = [
     test_an_escaped_hash_is_text_not_a_heading,
     test_an_escaped_angle_is_text_not_a_quote,
     test_a_heading_inside_a_list_item_keeps_its_level,
+    test_a_heading_style_line_is_text_at_that_level,
+    test_a_heading_style_line_keeps_a_card_run,
+    test_a_heading_style_line_inside_a_list_item_or_quote,
+    test_a_near_heading_style_line_stays_text,
     test_a_code_span_keeps_its_backslashes,
 ]
 

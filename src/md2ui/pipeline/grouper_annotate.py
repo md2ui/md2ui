@@ -51,8 +51,9 @@ from md2ui.pipeline.grouper_types import (
 _STAR_RUN_RE = re.compile(r"^[⭐★☆]+$")
 
 # An ATX heading marker still on a leaf's text: a heading written inside another
-# block (`- # Title`, `> # Title`), which the block parse keeps as the block's text.
-_ATX_PREFIX_RE = re.compile(r"^(#{1,6}) (?=.)")
+# block (`- # Title`, `> # Title`), which the block parse keeps as the block's text,
+# or a heading-style line (`= # Title`, in any block), which opens no section.
+_ATX_PREFIX_RE = re.compile(r"^(?:= )?(#{1,6}) (?=.)")
 
 
 def _wrap_date_chip_groups(node: "MarkdownGroupNode") -> None:
@@ -291,8 +292,10 @@ def _stamp_finished_tree(
     """
     # 6.15 — one glue per STACKED block.
     child_glued, child_in_heading = _glue_stacked_block(node, in_glued, in_heading)
-    # 6.18 — a heading written inside another block keeps its level, not its marker,
-    # so no later stage parses it. Code is literal; ``\# x`` (6.17 not yet run) is text.
+    # 6.18 — a heading written inside another block, or a ``= #`` heading-style line,
+    # keeps its level, not its marker, so no later stage parses it: a text style only,
+    # never a section or its box (ADR-409). Code is literal; ``\# x`` (6.17 not yet
+    # run) is text.
     if (
         node.content
         and not node.children
