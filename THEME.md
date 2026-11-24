@@ -41,11 +41,11 @@ Stroke color: #FFFFFF
 Outer shadow:
 - Offset y: 3
 - Radius: 7
-- Color: #26263308
+- Color: #26262B08
 Outer shadow:
 - Offset y: 16
 - Radius: 30
-- Color: #26263312
+- Color: #26262B12
 
 #### Marker
 Number format: 1.
@@ -135,7 +135,7 @@ Background color: #47474714
 Inner shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 Outer shadow:
 - Offset x: 1
@@ -160,18 +160,20 @@ Padding: 22
 Spacing: 14
 Corner radius: 22
 Background color: #A3F86A
+<!-- The gradient ends in #7AFC00, not the page green: a stop in #00E700 would be turned
+dark by the green rule under ## Color Replacements. -->
 Background gradient:
 - Type: Linear
 - Colors:
-  - #00E70000
-  - #00E700
+  - #7AFC0000
+  - #7AFC00
 - Parameters:
   - Start: 0.5, 0.0
   - End: 0.5, 1.0
 Outer shadow:
 - Offset y: 6
 - Radius: 18
-- Color: #26263312
+- Color: #26262B12
 
 #### Dark
 Mode: override
@@ -191,11 +193,11 @@ Spacing: 14
 Background image: https://images.unsplash.com/photo-1679193559712-ec99ae6a74b9
 Outer shadow:
 - Offset y: 1
-- Color: #1C1C1E0A
+- Color: #26262B0A
 - Radius: 2
 Outer shadow:
 - Offset y: 12
-- Color: #1C1C1E12
+- Color: #26262B12
 - Radius: 36
 Background gradient:
 - Type: Linear
@@ -277,7 +279,7 @@ Heading1
 - Font Name: Inter 18pt
 - Font size: 48
 - Font weight: 600
-- Font color: #202025
+- Font color: #26262B
 
 
 Heading2
@@ -334,7 +336,7 @@ Display
 - Font Name: Inter 18pt
 - Font size: 42
 - Font weight: 900
-- Font color: #202025
+- Font color: #26262B
 
 Key
 - Font size: 12
@@ -390,7 +392,7 @@ Links Text
 Inline Code
 - Font Name: Inter 18pt
 - Font size: 11
-- Font color: #1A1A1A
+- Font color: #26262B
 
 Inline Code Secondary
 - Font color: #FFFFFF
@@ -399,7 +401,7 @@ Inline Code Tertiary
 - Font color: #FFFFFF
 
 Inline Code Quaternary
-- Font color: #1A1A1A
+- Font color: #26262B
 
 Inline Code Quinary
 - Font size: 9
@@ -434,14 +436,14 @@ Disabled stroke color: #E2E2E7
 <!-- Every button variant inherits this Primary shadow and may add more layers. -->
 Outer shadow:
 - Offset y: 2
-- Color: #26263312
+- Color: #26262B12
 - Radius: 6
 
 ### Secondary
-Fill color: #1F1F1F00
+Fill color: #26262B00
 Stroke width: 2
 Stroke color: #26262B
-Disabled fill color: #1F1F1F00
+Disabled fill color: #26262B00
 
 <!-- Sizes follow MEANINGS.md: bare and * are the large main and second
 action, ** and *** the medium ones. -->
@@ -458,10 +460,10 @@ Padding bottom: 10
 Padding left: 14
 Padding right: 14
 Emoji gap: 4
-Fill color: #1F1F1F00
+Fill color: #26262B00
 Stroke width: 2
 Stroke color: #26262B
-Disabled fill color: #1F1F1F00
+Disabled fill color: #26262B00
 
 <!-- The small ladder (MEANINGS.md): _ the main action small, __ a second
 action small, ___ an extra-small action. -->
@@ -481,10 +483,10 @@ Padding top: 7
 Padding bottom: 7
 Padding left: 11
 Padding right: 11
-Fill color: #1F1F1F00
+Fill color: #26262B00
 Stroke width: 1.5
 Stroke color: #474747
-Disabled fill color: #1F1F1F00
+Disabled fill color: #26262B00
 
 <!--Extra small-->
 
@@ -495,10 +497,10 @@ Padding top: 4
 Padding bottom: 4
 Padding left: 8
 Padding right: 8
-Fill color: #1F1F1F00
+Fill color: #26262B00
 Stroke width: 1.5
 Stroke color: #474747
-Disabled fill color: #1F1F1F00
+Disabled fill color: #26262B00
 
 ### Text
 Fill color: #00000000
@@ -613,13 +615,13 @@ Icon color: #FFFFFF
 Background color: #474747
 
 ### Text
-Color: #1A1A1A
+Color: #26262B
 
 ### Link
 Color: #474747
 
 ### Inline
-Color: #1A1A1A
+Color: #26262B
 
 ## Fixed colors
 
@@ -747,7 +749,7 @@ Background color: #00E700
 Inner shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 
 ### Checked inner
@@ -755,7 +757,7 @@ Background color: #FDFDFD
 Outer shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 
 ### Unchecked outer
@@ -763,7 +765,7 @@ Background color: #C9C9C9
 Inner shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 
 ### Unchecked inner
@@ -771,7 +773,7 @@ Background color: #FDFDFD
 Outer shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 
 ### Sliders
@@ -790,7 +792,7 @@ Background color: #47474714
 Inner shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E1F
+- Color: #26262B1F
 - Radius: 0
 
 ### Slider Bar
@@ -798,7 +800,7 @@ Background color: #FFFFFFBF
 Inner shadow:
 - Offset x: 1
 - Offset y: 1
-- Color: #1C1C1E19
+- Color: #26262B19
 - Radius: 0
 - 
 ### Slider Handle
@@ -845,7 +847,7 @@ Spacing: 3
 ### Date Day
 - Font size: 28
 - Font weight: 600
-- Font color: #1A1A1A
+- Font color: #26262B
 
 ## Charts
 Bar thickness: 18
@@ -916,17 +918,13 @@ Key spacing: 6
 - Font color: #7C7C84
 
 ## Color Replacements
-<!-- Solid green panels: text takes the default black. Anything filled the panel's own
-green (a Primary emoji, a Primary chip) turns black, and its glyph or label turns
-green on it. #1A1A1A is that black alone, so the #26262B rules (white) never reach it. -->
+<!-- Green and dark are one pair. On green, text takes the dark, and anything filled the
+green itself (a Primary emoji, a Primary chip, a green card inside a green one) turns
+dark: it then reads as a dark surface, below. -->
 On background color: #00E700
 - Replacement: #26262B
-- Fill color: #00E700, Replacement: #1A1A1A
-- Fill color: #00E7007F, Replacement: #1A1A1A
-
-On background color: #1A1A1A
-- Replacement: #00E700
-<!--- Fill color: #26262B, Replacement: #FFFFFF-->
+- Fill color: #00E700, Replacement: #26262B
+- Fill color: #00E7007F, Replacement: #26262B
 
 <!-- A black button turned white keeps a black label. -->
 On background color: #FFFFFF
@@ -980,16 +978,16 @@ On background color: #FF003F
 - Text color: #00E700, Replacement: #26262B
 - Text color: #FFFFFF, Replacement: #26262B
 
-On background color: #26262B
-- Text color: #474747, Replacement: #FFFFFF
-
 On background color : #FF003F
 - Text color: 7C7C84, Replacement: #FFFFFF
 
-<!-- Dark cards: a `###` inside one keeps a translucent white fill instead of the grey
-one, and its text turns white with it; primary buttons become white, as on green. -->
+<!-- Dark surfaces (a Dark card, or green turned dark on green): text is green, the
+muted grey too, while text already white (a button's label, an icon) stays white; a `###` inside keeps a translucent white fill with green text; a dark
+button turns white with a dark label, and dark outlines turn white. -->
 On background color: #26262B
-- Replacement: #FFFFFF
+- Replacement: #00E700
+- Text color: #474747, Replacement: #00E700
+- Text color: #FFFFFF, Replacement: #FFFFFF
 - Fill color: #47474714, Replacement: #FFFFFF14
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
@@ -1001,12 +999,12 @@ white and green, and their text white, through the surfaces below. -->
 - Fill color: #00E7007F, Replacement: #00E70033
 
 On background color: #FFFFFF14
-- Replacement: #FFFFFF
+- Replacement: #00E700
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
 
 On background color: #FFFFFF0A
-- Replacement: #FFFFFF
+- Replacement: #00E700
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
 
