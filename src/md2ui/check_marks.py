@@ -6,6 +6,10 @@ not mean what it was written for.
 - **An unmatched bracket**: a `[` line nothing closes, or a `]` line that closes
   nothing (ADR-2xx, brackets hold a group). It prints as text, and the group it
   was written for is not made.
+- **A line before the next section**: in a group whose top rank holds several
+  headings, a line written right above one of them, after the section before
+  and with no ``***`` closing it, draws at the end of that section, not above
+  the next heading. One group per card (``][``) was likely meant.
 
 Read off the lines, not the tree: a mark is gone by the time the tree exists.
 Fenced code is skipped, where a line is only text.
@@ -13,7 +17,9 @@ Fenced code is skipped, where a line is only text.
 
 from __future__ import annotations
 
-from md2ui.pipeline.grouper_block_splits import divider_fell_back
+import re
+
+from md2ui.pipeline.grouper_block_splits import SECTION_STOP_RE, divider_fell_back
 from md2ui.pipeline.grouper_cards import _scan_links
 from md2ui.pipeline.grouper_groups import scan_groups
 
@@ -43,10 +49,55 @@ def _unmatched_brackets(markdown: str) -> list[tuple[int, str]]:
     ]
 
 
-def problems(markdown: str) -> list[tuple[str, str, str]]:
+_HEADING_RE = re.compile(r"^(#{1,6})\s")
+
+
+def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
+    """``(line number, line)`` for each line right above a top-rank heading of
+    a group holding several, after the section before and no ``***``."""
+    lines = markdown.splitlines()
+    shown = {number for number, _ in prose_lines(markdown)}
+    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
+    found: list[tuple[int, str]] = []
+
+    def walk(body_start: int, body: str) -> None:
+        groups, _ = scan_groups(body, _scan_links(body))
+        inner = [(g.start, g.end) for g in groups]
+        at, own = 0, []
+        for i, line in enumerate(body.split("\n")):
+            if not any(a <= at < b for a, b in inner):
+                own.append((i, line))
+            at += len(line) + 1
+        heads = [
+            (i, len(m.group(1))) for i, line in own if (m := _HEADING_RE.match(line))
+        ]
+        top = [
+            i for i, level in heads if level == min((lv for _, lv in heads), default=0)
+        ]
+        rows = dict(own)
+        for prev, head in zip(top, top[1:]):
+            above = rows.get(head - 1, "")
+            between = [rows.get(k, "") for k in range(prev + 1, head - 1)]
+            if (
+                above.strip()
+                and not _HEADING_RE.match(above)
+                and not any(SECTION_STOP_RE.match(x) for x in between + [above])
+            ):
+                found.append((body_start + head - 1, above))
+        for g in groups:
+            opened = body.count("\n", 0, g.start) + 1
+            walk(body_start + opened, g.inner)
+
+    for g in scan_groups(text, _scan_links(text))[0]:
+        walk(text.count("\n", 0, g.start) + 2, g.inner)
+    return found
+
+
+def problems(markdown: str) -> list[tuple]:
     """``(level, code, message)`` for each whole-line mark that does not do what
-    it was written for."""
-    found = [
+    it was written for, followed by ``(x, fix)`` where a fix is offered (the
+    arguments of ``check._issue``)."""
+    found: list[tuple] = [
         (
             "warning",
             "divider-fallback",
@@ -71,6 +122,20 @@ def problems(markdown: str) -> list[tuple[str, str, str]]:
                 )
                 + ", so it prints as text and groups nothing. A group is a `[` "
                 "line and a `]` line, each alone in column 0.",
+            )
+        )
+    for number, line in _lines_before_sections(markdown):
+        found.append(
+            (
+                "warning",
+                "line-before-next-section",
+                f"`{line.strip()}` on line {number} stands right above the next "
+                "section's heading, but the section before has not ended, so it "
+                "draws at the end of that one: did you mean `][`? One group per "
+                "card puts it above its heading (`***` first also ends the one "
+                "before).",
+                None,
+                (number, line, ["][\n" + line]),
             )
         )
     return found

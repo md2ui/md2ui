@@ -240,7 +240,34 @@ def test_a_group_of_groups_survives_the_collapse():
     assert root.children == [outer] and outer.children == inner
 
 
+_BETWEEN = (
+    "# Page\n\n[\n### A\nThe first card.\n\n![B](b.png)\n### B\nThe second card.\n]\n"
+)
+
+
+def test_check_offers_a_closer_for_a_picture_above_the_next_section():
+    # In a group of several top-rank sections, a line right above the next
+    # heading draws at the end of the section before: `][` was likely meant.
+    issues = check_markdown(_BETWEEN, _kit())
+    named = [i for i in issues if i["code"] == "line-before-next-section"]
+    assert len(named) == 1, issues
+    assert "did you mean `][`?" in named[0]["message"]
+    assert named[0]["line"] == 7 and named[0]["text"] == "![B](b.png)"
+    assert named[0]["replacements"] == ["][\n![B](b.png)"]
+    quiet = [
+        _BETWEEN.replace("card.\n\n![B]", "card.\n***\n![B]"),  # closed first
+        _BETWEEN.replace("card.\n\n![B]", "card.\n][\n![B]"),  # one group each
+        _BETWEEN.replace("### A", "Intro.").replace("The first card.", "x"),
+        _BETWEEN.replace("![B](b.png)\n", ""),  # nothing above B
+        _BETWEEN.replace("![B](b.png)\n###", "![B](b.png)\n\n###"),  # not right above
+    ]
+    for doc in quiet:
+        codes = [i["code"] for i in check_markdown(doc, _kit())]
+        assert "line-before-next-section" not in codes, doc
+
+
 TESTS = [
+    test_check_offers_a_closer_for_a_picture_above_the_next_section,
     test_the_scanner_matches_a_stack_and_names_the_rest,
     test_a_group_of_groups_survives_the_collapse,
     test_a_newline_does_not_group,
