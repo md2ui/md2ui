@@ -6,6 +6,10 @@ consumed at Phase 2.16, before any cut, reading or peel, so nothing sees it
 (``grouper_line_flow.consume_heading_style_prefixes``). Phase 6.18 then gives
 the level to EVERY piece of that source line, except the key of a display,
 which keeps the display's label style as it does under ``## ``.
+
+A trailing ``{#id}`` on such a line is consumed too and makes the line a jump
+target, as a section opener's id does: ``[x](#id)`` scrolls to it. The line
+opens no section, so a ``{#name-N}`` id styles nothing.
 Run with: uv run python tests/heading_style_line_tests.py
 """
 
@@ -17,6 +21,7 @@ sys.path.insert(0, "tests")
 
 from md2ui import session
 from md2ui.pipeline.grouper_types import NodeType
+from md2ui.pipeline.layout_generator import LayoutGenerator
 
 _KIT = None
 
@@ -109,12 +114,38 @@ def test_a_tier_wrapper_is_kept_as_under_a_heading():
     print("  ✓  `= ## ___Big___` keeps its markers, no tier")
 
 
+def test_an_id_is_a_jump_target_not_a_section():
+    """``= ## Plans {#plans}``: the id is consumed, the line opens no section,
+    and ``[Go](#plans)`` scrolls to it. A ``-N`` id styles nothing."""
+    md = "[Go](#plans)\n\n" + "Filler\n\n" * 30 + "= ## Plans {#plans}"
+    ast = _ast(md)
+    plans = _leaves(ast)[-1]
+    assert (plans.content, plans.atx_level, plans.heading_id) == ("Plans", 2, "plans")
+    assert not any(n.heading_group for n in [ast, *ast.children]), (
+        "a `= ##` line must open no section"
+    )
+    with contextlib.redirect_stdout(io.StringIO()):
+        theme = session.load_theme(None)
+        fonts = session.load_fonts(theme)
+        root, node_index = session.prepare(ast, theme)
+        scene = session.build_scene(
+            LayoutGenerator(), root, node_index, theme, fonts, 900.0
+        )
+    assert "plans" in scene.anchors, scene.anchors
+    assert scene.anchors["plans"] > scene.height / 2, (scene.anchors, scene.height)
+    styled = _leaves(_ast("= ## Plans {#plans-1}"))[0]
+    assert (styled.content, styled.heading_id) == ("Plans", "plans-1")
+    assert styled.section_style_key is None, styled.section_style_key
+    print("  ✓  `= ## Plans {#plans}` is a jump target and opens no section")
+
+
 TESTS = [
     test_every_piece_of_a_cut_line_takes_the_level,
     test_a_link_is_a_button,
     test_an_image_or_a_control_leaves_no_marker,
     test_a_display_reads_the_clean_line,
     test_a_tier_wrapper_is_kept_as_under_a_heading,
+    test_an_id_is_a_jump_target_not_a_section,
 ]
 
 

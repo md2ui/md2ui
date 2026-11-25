@@ -11,13 +11,15 @@ are read together, which is why they live together.
 
 Two per-line marks are read the same way, consumed from the whole line at
 Phase 2.16 and applied by its id once the line is in pieces: the end-of-line
-valign, and the level of a heading-style line (``= ## x``, ``- # x``).
+valign, and the level and ``{#id}`` of a heading-style line (``= ## x``, ``- # x``).
 
 Runs over a FINISHED tree, and only from ``process``.
 """
 
 import re
+from dataclasses import dataclass, field
 
+from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN
 from md2ui.pipeline.grouper_content_edits import edit_content
 from md2ui.pipeline.grouper_column_rows import mark_row_pieces, row_flows
 from md2ui.pipeline.grouper_glue import _clear_false_glue
@@ -108,9 +110,18 @@ def consume_line_valigns(node: "MarkdownGroupNode") -> dict[int, str]:
 _ATX_PREFIX_RE = re.compile(r"^(?:= )?(#{1,6}) (?=.)")
 
 
-def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> dict[int, int]:
-    """Strip the ATX marker of every heading-style line, returning
-    ``{source_line_id: level}``.
+@dataclass
+class HeadingStyleLines:
+    """The heading-style lines of one document, by ``source_line_id``: each
+    one's level, and the ``{#id}`` of those that wrote one."""
+
+    levels: dict[int, int] = field(default_factory=dict)
+    anchors: dict[int, str] = field(default_factory=dict)
+
+
+def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> HeadingStyleLines:
+    """Strip the ATX marker of every heading-style line, and its trailing
+    ``{#id}``, recording both against the line.
 
     Runs at Phase 2.16, beside :func:`consume_line_valigns` and for the same
     reasons: every content leaf is one source line, and nothing has cut, read
@@ -122,12 +133,17 @@ def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> dict[int, int]:
     and Phase 6.18 gives it to every one of them. A leaf with no line id (a
     multi-line one) takes the level itself.
 
+    A trailing ``{#id}`` is the line's jump target, read as a section
+    opener's is (``grouper_block_ast``): ``[x](#id)`` scrolls to the line.
+    The line opens no section, so a ``{#name-N}`` id styles nothing. An id
+    with no text before it is left as written.
+
     Code is literal. ``\\# x`` still carries its backslash here (resolved at
     Phase 6.17), so it is text that starts with a hash.
 
     Time: O(N), Space: O(heading-style lines).
     """
-    found: dict[int, int] = {}
+    found = HeadingStyleLines()
 
     def walk(n: "MarkdownGroupNode") -> None:
         if (
@@ -139,8 +155,12 @@ def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> dict[int, int]:
             n.content = n.content[match.end() :]
             if n.source_line_id is None:
                 n.atx_level = len(match.group(1))
-            else:
-                found[n.source_line_id] = len(match.group(1))
+                return
+            found.levels[n.source_line_id] = len(match.group(1))
+            attr = HEADING_ID_PATTERN.search(n.content)
+            if attr is not None and n.content[: attr.start()].strip():
+                found.anchors[n.source_line_id] = attr.group(1)
+                n.content = n.content[: attr.start()].rstrip()
         for child in n.children:
             walk(child)
 
@@ -148,25 +168,32 @@ def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> dict[int, int]:
     return found
 
 
-def stamp_line_levels(node: "MarkdownGroupNode", levels: dict[int, int]) -> None:
-    """Phase 6.18 — give each leaf child of *node* its line's heading level.
+def stamp_heading_lines(node: "MarkdownGroupNode", lines: HeadingStyleLines) -> None:
+    """Phase 6.18 — give each leaf child of *node* its line's heading level,
+    and the line's ``{#id}`` to the first of them as its ``heading_id``.
 
-    *levels* is ``{source_line_id: level}`` from
-    :func:`consume_heading_style_prefixes`; called from the one walk over the
-    finished tree (``grouper_annotate._stamp_finished_tree``). Code opts out, as it
-    does on a ``## `` line, and so does a display's key: under ``## `` it is
-    drawn in the display's own label style, never the heading's.
+    *lines* is what :func:`consume_heading_style_prefixes` recorded; called
+    from the one walk over the finished tree
+    (``grouper_annotate._stamp_finished_tree``). Code opts out, as it does on a
+    ``## `` line, and so does a display's key: under ``## `` it is drawn in the
+    display's own label style, never the heading's. The id is popped, so one
+    leaf carries it: an anchor, never a section.
 
     A piece that only a cut left starting with a marker — the middle region of
     ``... ## Title ...`` — is not a heading-style line, but its marker is still
     read here, as Phase 6.18 always read it, so the region keeps the level.
     """
     for child in node.children:
-        if child.children or child.type in (NodeType.CODE_BLOCK, NodeType.INLINE_CODE):
+        if child.children:
             continue
-        if child.source_line_id in levels:
+        line = child.source_line_id
+        if line in lines.anchors:
+            child.heading_id = lines.anchors.pop(line)
+        if child.type in (NodeType.CODE_BLOCK, NodeType.INLINE_CODE):
+            continue
+        if line in lines.levels:
             if not (child.type == NodeType.KEY and node.datapoint_display):
-                child.atx_level = levels[child.source_line_id]
+                child.atx_level = lines.levels[line]
         elif child.content and (match := _ATX_PREFIX_RE.match(child.content)):
             child.atx_level = len(match.group(1))
             edit_content(child, [(0, match.end(), "")])

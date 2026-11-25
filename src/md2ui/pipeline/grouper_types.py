@@ -530,10 +530,10 @@ class MarkdownGroupNode:
         # a heading-style line (`= # Title`): the line's ATX level, on each piece
         # (Phase 6.18); its marker left ``content`` at Phase 2.16. 0 otherwise.
         self.atx_level: int = 0
-        # A standard trailing heading attribute (``{#id}``) belongs to the
-        # whole section, not its visible title leaf.  ``fixed_style_key`` is
-        # the lowercase kebab id with its final positive numeric suffix removed;
-        # it is only a candidate until the Theme resolves it.
+        # A trailing ``{#id}`` belongs to the whole section, not its title leaf;
+        # on a ``= ## x`` line, to its first leaf, a jump target with no section.
+        # ``fixed_style_key`` is the lowercase kebab id with its final positive
+        # numeric suffix removed; only a candidate until the Theme resolves it.
         self.heading_id: str | None = None
         self.fixed_style_key: str | None = None
         # The nearest heading section's fixed-style candidate, reset by every
@@ -846,10 +846,10 @@ class MarkdownGroupNode:
         if self.heading_group:
             d["heading_group"] = True
             d["heading_level"] = self.heading_level
-            if self.heading_id is not None:
-                d["heading_id"] = self.heading_id
-            if self.fixed_style_key is not None:
-                d["fixed_style_key"] = self.fixed_style_key
+        if self.heading_id is not None:
+            d["heading_id"] = self.heading_id
+        if self.heading_group and self.fixed_style_key is not None:
+            d["fixed_style_key"] = self.fixed_style_key
         if self.pure_element:
             d["pure_element"] = True
         if self.key_side:

@@ -522,7 +522,7 @@ class MarkdownGrouper:
         #         ancestry for local text-role inheritance.
         # Later stages consume these annotations; they never infer them from
         # text or layout.
-        _stamp_finished_tree(self.ast, line_levels=self._tiers.heading_style_lines)
+        _stamp_finished_tree(self.ast, heading_lines=self._tiers.heading_style_lines)
         # Any inline spacer mark no separator consumed is the author's `+++`.
         restore_inline_spacer_text(self.ast)
 

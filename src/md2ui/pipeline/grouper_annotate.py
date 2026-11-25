@@ -31,7 +31,7 @@ from md2ui.pipeline.grouper_displays import (
     _try_leaf_display,
 )
 from md2ui.pipeline.grouper_glue import _glue_stacked_block
-from md2ui.pipeline.grouper_line_flow import stamp_line_levels
+from md2ui.pipeline.grouper_line_flow import HeadingStyleLines, stamp_heading_lines
 from md2ui.pipeline.grouper_choices import is_segmented_run
 from md2ui.pipeline.grouper_content_edits import edit_content
 from md2ui.pipeline.grouper_inline_marks import quoted_element_edits
@@ -269,7 +269,7 @@ def _stamp_finished_tree(
     emoji_in_heading: bool = False,
     section_key: str | None = None,
     chain: tuple[str, ...] = ("root",),
-    line_levels: dict[int, int] | None = None,
+    heading_lines: HeadingStyleLines | None = None,
 ) -> None:
     """Phases 6.15–6.245: the stamps on the finished tree, in ONE pre-order walk.
 
@@ -292,8 +292,8 @@ def _stamp_finished_tree(
     # 6.18 — a heading written inside another block, or a ``= #`` heading-style line,
     # keeps its level, not its marker (consumed at Phase 2.16), on every piece of its
     # line: a text style only, never a section or its box (ADR-409).
-    if line_levels is not None:
-        stamp_line_levels(node, line_levels)
+    if heading_lines is not None:
+        stamp_heading_lines(node, heading_lines)
     # 6.17 — drop the separator backslashes. They were kept through the
     # splitting phases so every scan could see them (_make_is_safe); nothing
     # can split any more, so from here they are debris that would be drawn,
@@ -326,7 +326,7 @@ def _stamp_finished_tree(
             child_emoji_in_heading,
             section_key,
             chain,
-            line_levels,
+            heading_lines,
         )
 
 

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from md2ui.pipeline.grouper_block_splits import IMAGE_RE, INLINE_CODE_RE
 from md2ui.pipeline.grouper_content_edits import keep_content
 from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
+from md2ui.pipeline.grouper_line_flow import HeadingStyleLines
 from md2ui.pipeline.grouper_inline_marks import _is_lone_emoji, _wrap_is_authored
 from md2ui.pipeline.grouper_ranges import _is_intraword
 from md2ui.pipeline.grouper_split_apply import _hand_data_points
@@ -32,7 +33,7 @@ class TierContext:
 
     ids: IdMint
     unwrapped_lines: dict[int, str] = field(default_factory=dict)
-    heading_style_lines: dict[int, int] = field(default_factory=dict)
+    heading_style_lines: HeadingStyleLines = field(default_factory=HeadingStyleLines)
 
 
 # Underscore run length -> authored display tier. The whole run is read, so
@@ -225,7 +226,7 @@ def _annotate_text_style_tiers(
     if (
         node.type.startswith("heading")
         or node.atx_level
-        or node.source_line_id in ctx.heading_style_lines
+        or node.source_line_id in ctx.heading_style_lines.levels
     ):
         return
     hit = _detect_underscore_wrap(node.content)

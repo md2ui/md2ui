@@ -3823,10 +3823,10 @@ class LayoutGenerator:
             content_id=node.node_id,
             # A bare-heading section collapses to its heading leaf; the grouper moves
             # the heading_group flag onto it, so mark the section from the flag (not
-            # guessed from the node type).
+            # guessed from the node type). A `= ## x {#id}` leaf has an id, no section.
             section_level=(node.heading_level if node.heading_group else None),
             section_style_key=node.section_style_key,
-            heading_id=node.heading_id if node.heading_group else None,
+            heading_id=node.heading_id,
             rotation_index=(
                 node.fixed_rotation_index
                 if self._theme is not None

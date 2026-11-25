@@ -4,9 +4,11 @@
      Expected: "Plans" and "Pricing" both large; "Head"
      and "Tail" both large; "Get started" a button; a task box with no
      "= ##" before it; the ring labelled "Done"; the bar's key and value sized
-     as under `## Progress: 60%`.
+     as under `## Progress: 60%`. The `{#plans}` is not drawn: "Go to plans"
+     scrolls to that line, which opens no section and takes no `-N` style.
      Before the fix only "Plans" and "Head" were large, the link was a text
-     link, "= ##" was drawn before the task box, the ring read "= ## Done". -->
+     link, "= ##" was drawn before the task box, the ring read "= ## Done",
+     and `{#plans}` was drawn as text. -->
 ### Cuts
 
 = ## Plans | Pricing
@@ -24,3 +26,9 @@
 = ## Done: 3/4
 
 = ## Progress: 60%
+
+### Anchor
+
+[Go to plans](#plans)
+
+= ## Plans {#plans}
