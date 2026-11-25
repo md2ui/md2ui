@@ -9,8 +9,8 @@ that a row's extra words or units kept from drawing (``check_charts``).
 An issue's ``level`` is ``error`` or ``warning`` for a defect, and ``note`` for
 advice: a fact of the tree an author may have meant — one offer shown twice, a
 run whose cards are not all tappable, a sentence a spaced colon cut into a label,
-a ` - ` beside an element where ` | ` was likely meant, a main button whose one-line
-label widens its card,
+an element beside words where ` | ` was likely meant (``check_cuts``), a main
+button whose one-line label widens its card,
 task boxes no button commits —
 which never holds a page back.
 Each issue names the target's ordinal ``x`` — the number the wire uses (ADR-601) —
@@ -25,14 +25,20 @@ imports it.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable
 
 from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE, divider_fell_back
 from md2ui.pipeline.grouper_code_blocks import extract_code_blocks
 from md2ui.pipeline.grouper_escapes import DEFERRED_ESCAPES, EARLY_ESCAPES
-from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS, _is_lone_element
-from md2ui import check_charts, check_choices, check_feeds, check_placeholders, session
+from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS
+from md2ui import (
+    check_charts,
+    check_choices,
+    check_cuts,
+    check_feeds,
+    check_placeholders,
+    session,
+)
 from md2ui.meanings import Contract, undeclared
 from md2ui.pipeline.render_hints import (
     poll_render,
@@ -122,41 +128,6 @@ def _node_text(node: dict) -> str:
             text += f" {separator} {piece}"
         return text
     return " ".join(pieces)
-
-
-# A line's block marker (quote, heading, list item), which no piece holds; the
-# cuts a line is written with, and a spaced dash between two words.
-_LINE_PREFIX_RE = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)?")
-_PIECE_GAP_RE = re.compile(r"(?<=\S) (?:\|\|?|-) (?=\S)")
-
-
-def _dashes_between_elements(markdown: str) -> list[tuple[int, str, list[str]]]:
-    """``(line, text, [fix])`` for each line holding a ` - ` with an element (an
-    emoji, a chip, a link) whole on one side of it, where a cut was likely
-    meant: ` - ` is a dash (ADR-205), so `⭐ - Popular` draws its dash between
-    the badge and its words. The fix writes ` | ` at each such dash. A table
-    row is left alone, where ` | ` divides cells."""
-    found: list[tuple[int, str, list[str]]] = []
-    for number, line in _prose_lines(markdown):
-        if line.lstrip().startswith("|"):
-            continue
-        start = _LINE_PREFIX_RE.match(line).end()  # type: ignore[union-attr]
-        bare = INLINE_CODE_RE.sub(lambda m: "x" * len(m.group()), line)
-        gaps = list(_PIECE_GAP_RE.finditer(bare, start))
-        edges = [start] + [e for g in gaps for e in g.span()] + [len(line)]
-        pieces = [
-            line[a:b].strip().strip("*_~^") for a, b in zip(edges[::2], edges[1::2])
-        ]
-        dashes = [
-            g.start() + 1
-            for i, g in enumerate(gaps)
-            if g.group() == " - "
-            and (_is_lone_element(pieces[i]) or _is_lone_element(pieces[i + 1]))
-        ]
-        if dashes:
-            fixed = "".join("|" if i in dashes else ch for i, ch in enumerate(line))
-            found.append((number, line, [fixed]))
-    return found
 
 
 def _fallen_back_dividers(markdown: str) -> list[str]:
@@ -611,16 +582,7 @@ def check_grouped(
                 "write them as another kind.",
             )
         )
-    for fix in _dashes_between_elements(markdown):
-        issues.append(
-            _issue(
-                "note",
-                "dash-between-elements",
-                f"`{fix[1].strip()}` holds a ` - ` beside an element: it draws as a "
-                "dash, and divides nothing. To cut the line there, did you mean ` | `?",
-                fix=fix,
-            )
-        )
+    issues.extend(_issue(*p) for p in check_cuts.problems(_prose_lines(markdown)))
     for row, advice in check_charts.rows_left_out(ast):
         issues.append(
             _issue(

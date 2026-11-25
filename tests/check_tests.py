@@ -22,7 +22,11 @@ Pinned here:
   * plain task boxes no ``?md2ui.commit=1`` button commits are a note; with one,
     or linked to their own action, they are not;
   * a link's ``md2ui.*`` param that nothing reads is a warning: any one on a
-    non-``agent:`` link, anything but ``commit`` on an ``agent:`` one.
+    non-``agent:`` link, anything but ``commit`` on an ``agent:`` one;
+  * a badge chip glued to words with a space (``check_cuts``: ``Name `Verified` ``, ``- `Love`
+    Text``) is a note offering ` | `; a chip of code in a sentence, a chip already
+    cut off (` | `, ` ... `), a chip beside a ` - ` (the dash note's) and an emoji
+    leading words are not.
 
 The other codes are pinned in ``mcp_server_tests.py``.
 
@@ -33,7 +37,7 @@ import contextlib
 import io
 import sys
 
-from md2ui import session
+from md2ui import check_cuts, session
 from md2ui.check import check_markdown
 
 _MODELS = None
@@ -305,7 +309,52 @@ def test_a_link_param_nothing_reads_is_named():
     print("  ✓  check: a link param nothing reads is named; agent: commit is not")
 
 
+def test_a_chip_glued_to_words_is_a_note():
+    doc = (
+        "## Reviews\n\n### Jennifer Martinez `Verified`\n\n"
+        "- `Love` Excellent build quality\n\n"
+        "**Frost Denim Jacket** `Sale 12%` | ⭐ 4.9\n\n"
+        "Mobile Lead · `91% match`\n"
+    )
+    issues = _coded(_check(doc), "glued-badge")
+    assert [i["line"] for i in issues] == [3, 5, 7, 9], issues
+    assert issues[0]["level"] == "note" and "` | `" in issues[0]["message"], issues[0]
+    assert [i["replacements"] for i in issues] == [
+        ["### Jennifer Martinez | `Verified`"],
+        ["- `Love` | Excellent build quality"],
+        ["**Frost Denim Jacket** | `Sale 12%` | ⭐ 4.9"],
+        ["Mobile Lead | `91% match`"],
+    ], issues
+    # The lines as `check` hands them over, numbered as sent.
+    [note] = check_cuts.problems([(4, "Ann `New`")])
+    assert note == (
+        "note",
+        "glued-badge",
+        note[2],
+        None,
+        (4, "Ann `New`", ["Ann | `New`"]),
+    )
+    fixed = "\n".join(r for i in issues for r in i["replacements"])
+    assert not _coded(_check("## A\n\n" + fixed + "\n"), "glued-badge"), fixed
+    for silent in (
+        "## Setup\n\nRun `npm install` to fetch the packages.\n",
+        "## Setup\n\nThen install with `npm install`\n",
+        "## API\n\n- `GET /items` lists them\n- `SchemaSyncer` logic:\n",
+        "## Docs\n\nThis is the `Label`\n",
+        "## Row\n\n`Chip` ... Word\n",
+        "## Dash\n\n**Frost Denim Jacket** - `Sale 12%`\n",
+        "## Steps\n\n- ⭐ Popular\n\n🚀 Getting started\n",
+        "## Table\n\n| A | B |\n|---|---|\n| Ann `New` | y |\n",
+        "## Code\n\n```\nAnn `New`\n```\n",
+    ):
+        assert not _coded(_check(silent), "glued-badge"), silent
+    print(
+        "  ✓  check: a chip glued to words offers ` | `; code chips and emoji are silent"
+    )
+
+
 TESTS = [
+    test_a_chip_glued_to_words_is_a_note,
     test_a_link_param_nothing_reads_is_named,
     test_task_boxes_no_button_commits_are_a_note,
     test_an_empty_picture_keeps_its_run,
