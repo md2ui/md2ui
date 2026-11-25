@@ -31,6 +31,7 @@ from md2ui.pipeline.grouper_displays import (
     _try_leaf_display,
 )
 from md2ui.pipeline.grouper_glue import _glue_stacked_block
+from md2ui.pipeline.grouper_line_flow import stamp_line_levels
 from md2ui.pipeline.grouper_choices import is_segmented_run
 from md2ui.pipeline.grouper_content_edits import edit_content
 from md2ui.pipeline.grouper_inline_marks import quoted_element_edits
@@ -49,11 +50,6 @@ from md2ui.pipeline.grouper_types import (
 # A leaf that is nothing but star-rating glyphs — its ratio/score siblings are
 # a star rating, not a progress ratio, so the drawn-bar families skip them.
 _STAR_RUN_RE = re.compile(r"^[⭐★☆]+$")
-
-# An ATX heading marker still on a leaf's text: a heading written inside another
-# block (`- # Title`, `> # Title`), which the block parse keeps as the block's text,
-# or a heading-style line (`= # Title`, in any block), which opens no section.
-_ATX_PREFIX_RE = re.compile(r"^(?:= )?(#{1,6}) (?=.)")
 
 
 def _wrap_date_chip_groups(node: "MarkdownGroupNode") -> None:
@@ -273,6 +269,7 @@ def _stamp_finished_tree(
     emoji_in_heading: bool = False,
     section_key: str | None = None,
     chain: tuple[str, ...] = ("root",),
+    line_levels: dict[int, int] | None = None,
 ) -> None:
     """Phases 6.15–6.245: the stamps on the finished tree, in ONE pre-order walk.
 
@@ -293,17 +290,10 @@ def _stamp_finished_tree(
     # 6.15 — one glue per STACKED block.
     child_glued, child_in_heading = _glue_stacked_block(node, in_glued, in_heading)
     # 6.18 — a heading written inside another block, or a ``= #`` heading-style line,
-    # keeps its level, not its marker, so no later stage parses it: a text style only,
-    # never a section or its box (ADR-409). Code is literal; ``\# x`` (6.17 not yet
-    # run) is text.
-    if (
-        node.content
-        and not node.children
-        and node.type not in (NodeType.CODE_BLOCK, NodeType.INLINE_CODE)
-        and (m := _ATX_PREFIX_RE.match(node.content))
-    ):
-        node.atx_level = len(m.group(1))
-        edit_content(node, [(0, m.end(), "")])
+    # keeps its level, not its marker (consumed at Phase 2.16), on every piece of its
+    # line: a text style only, never a section or its box (ADR-409).
+    if line_levels is not None:
+        stamp_line_levels(node, line_levels)
     # 6.17 — drop the separator backslashes. They were kept through the
     # splitting phases so every scan could see them (_make_is_safe); nothing
     # can split any more, so from here they are debris that would be drawn,
@@ -336,6 +326,7 @@ def _stamp_finished_tree(
             child_emoji_in_heading,
             section_key,
             chain,
+            line_levels,
         )
 
 

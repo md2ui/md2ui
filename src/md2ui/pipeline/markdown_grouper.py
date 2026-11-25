@@ -1,9 +1,6 @@
 import re
 
-from md2ui.pipeline.grouper_types import (
-    MarkdownGroupNode,
-    NodeType,
-)
+from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 from md2ui.pipeline.grouper_split_criteria import SplitCriteria
 from md2ui.pipeline.grouper_spacers import (
     mark_inline_spacers,
@@ -77,11 +74,10 @@ from md2ui.pipeline.grouper_escapes import BACKSLASH_ESCAPE_RE
 from md2ui.pipeline.grouper_memo import memoized
 from md2ui.pipeline.grouper_line_flow import (
     _derive_line_split_groups,
+    consume_heading_style_prefixes,
     consume_line_valigns,
 )
-from md2ui.pipeline.data_point_detector import (
-    DataPointDetector,
-)
+from md2ui.pipeline.data_point_detector import DataPointDetector
 
 
 class MarkdownGrouper:
@@ -377,6 +373,9 @@ class MarkdownGrouper:
         # clean content. Whole-SEGMENT wraps can't be seen yet (segments don't
         # exist until Phase 4+5), so Phase 6.055 runs the same pass again — it
         # is idempotent, the first pass having already stripped what it stamped.
+        # First the `= #` / `- #` heading-style markers go, for the same reason;
+        # both runs skip those lines, as they skip headings (6.18 stamps them).
+        self._tiers.heading_style_lines = consume_heading_style_prefixes(self.ast)
         _annotate_text_style_tiers(self.ast, self._tiers, record=True)
 
         # Phase 2.165 — consume the end-of-line VERTICAL ALIGN tokens
@@ -523,7 +522,7 @@ class MarkdownGrouper:
         #         ancestry for local text-role inheritance.
         # Later stages consume these annotations; they never infer them from
         # text or layout.
-        _stamp_finished_tree(self.ast)
+        _stamp_finished_tree(self.ast, line_levels=self._tiers.heading_style_lines)
         # Any inline spacer mark no separator consumed is the author's `+++`.
         restore_inline_spacer_text(self.ast)
 

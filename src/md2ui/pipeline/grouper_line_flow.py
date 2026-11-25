@@ -9,11 +9,16 @@ line, so it lays out as a ROW rather than a stack, and it is flagged
 still stack (a key-value, an image card, a heading among its siblings). The two
 are read together, which is why they live together.
 
+Two per-line marks are read the same way, consumed from the whole line at
+Phase 2.16 and applied by its id once the line is in pieces: the end-of-line
+valign, and the level of a heading-style line (``= ## x``, ``- # x``).
+
 Runs over a FINISHED tree, and only from ``process``.
 """
 
 import re
 
+from md2ui.pipeline.grouper_content_edits import edit_content
 from md2ui.pipeline.grouper_column_rows import mark_row_pieces, row_flows
 from md2ui.pipeline.grouper_glue import _clear_false_glue
 from md2ui.pipeline.grouper_types import (
@@ -94,6 +99,77 @@ def consume_line_valigns(node: "MarkdownGroupNode") -> dict[int, str]:
 
     walk(node)
     return found
+
+
+# An ATX heading marker at the start of a line that is not a section opener: a
+# heading written inside another block (`- # Title`, `> # Title`), which the
+# block parse keeps as the block's text, or a heading-style line (`= # Title`,
+# in any block), which opens no section.
+_ATX_PREFIX_RE = re.compile(r"^(?:= )?(#{1,6}) (?=.)")
+
+
+def consume_heading_style_prefixes(node: "MarkdownGroupNode") -> dict[int, int]:
+    """Strip the ATX marker of every heading-style line, returning
+    ``{source_line_id: level}``.
+
+    Runs at Phase 2.16, beside :func:`consume_line_valigns` and for the same
+    reasons: every content leaf is one source line, and nothing has cut, read
+    or peeled it yet. So the cuts, the detector, the boundary peel and the
+    drawing elements all see the line the author meant — ``= ## [Go](/x)`` is
+    a link and peels to a button, ``= ## Done: 3/4`` is a ring labelled
+    ``Done`` — exactly as under ``## ``. The level is keyed on the line for
+    the same reason as a valign: the splits replace the leaf with its pieces,
+    and Phase 6.18 gives it to every one of them. A leaf with no line id (a
+    multi-line one) takes the level itself.
+
+    Code is literal. ``\\# x`` still carries its backslash here (resolved at
+    Phase 6.17), so it is text that starts with a hash.
+
+    Time: O(N), Space: O(heading-style lines).
+    """
+    found: dict[int, int] = {}
+
+    def walk(n: "MarkdownGroupNode") -> None:
+        if (
+            n.content
+            and not n.children
+            and n.type not in (NodeType.CODE_BLOCK, NodeType.INLINE_CODE)
+            and (match := _ATX_PREFIX_RE.match(n.content))
+        ):
+            n.content = n.content[match.end() :]
+            if n.source_line_id is None:
+                n.atx_level = len(match.group(1))
+            else:
+                found[n.source_line_id] = len(match.group(1))
+        for child in n.children:
+            walk(child)
+
+    walk(node)
+    return found
+
+
+def stamp_line_levels(node: "MarkdownGroupNode", levels: dict[int, int]) -> None:
+    """Phase 6.18 — give each leaf child of *node* its line's heading level.
+
+    *levels* is ``{source_line_id: level}`` from
+    :func:`consume_heading_style_prefixes`; called from the one walk over the
+    finished tree (``grouper_annotate._stamp_finished_tree``). Code opts out, as it
+    does on a ``## `` line, and so does a display's key: under ``## `` it is
+    drawn in the display's own label style, never the heading's.
+
+    A piece that only a cut left starting with a marker — the middle region of
+    ``... ## Title ...`` — is not a heading-style line, but its marker is still
+    read here, as Phase 6.18 always read it, so the region keeps the level.
+    """
+    for child in node.children:
+        if child.children or child.type in (NodeType.CODE_BLOCK, NodeType.INLINE_CODE):
+            continue
+        if child.source_line_id in levels:
+            if not (child.type == NodeType.KEY and node.datapoint_display):
+                child.atx_level = levels[child.source_line_id]
+        elif child.content and (match := _ATX_PREFIX_RE.match(child.content)):
+            child.atx_level = len(match.group(1))
+            edit_content(child, [(0, match.end(), "")])
 
 
 def line_stacks(node: "MarkdownGroupNode") -> bool:

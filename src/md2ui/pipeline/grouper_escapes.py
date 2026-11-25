@@ -77,7 +77,7 @@ VALUE_ESCAPES = "/%$"
 #
 # ``+`` is the ``+++`` spacer (ADR-203): ``\+++`` is three plus signs of text.
 # ``#`` is the heading marker, read twice: by the block parse and, for a heading
-# written inside another block (``- # Title``), by Phase 6.18 — so ``\# x`` is
+# written inside another block (``- # Title``), by Phase 2.16 — so ``\# x`` is
 # text that starts with a hash, in a paragraph and in a list item alike.
 # ``>`` is the blockquote marker, read by the block parse: ``\> x`` is text that
 # starts with an angle, not a quote.

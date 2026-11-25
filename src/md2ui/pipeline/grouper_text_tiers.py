@@ -25,12 +25,14 @@ from md2ui.pipeline.grouper_types import (
 
 @dataclass
 class TierContext:
-    """What the two tier runs share: the id mint, and each line Phase 2.16 left
+    """What the two tier runs share: the id mint, each line Phase 2.16 left
     unstamped, by ``source_line_id`` -- what Phase 6.055 checks a piece's
-    wrapper against."""
+    wrapper against -- and the heading-style lines, whose level by line id
+    ``consume_heading_style_prefixes`` records just before the first run."""
 
     ids: IdMint
     unwrapped_lines: dict[int, str] = field(default_factory=dict)
+    heading_style_lines: dict[int, int] = field(default_factory=dict)
 
 
 # Underscore run length -> authored display tier. The whole run is read, so
@@ -218,7 +220,13 @@ def _annotate_text_style_tiers(
     # A heading is a heading first — `# ___x___` keeps its markers and paints
     # bold-italic in the heading's own family, exactly as `# ***x***` does.
     # Stamping here would record a tier the renderer is required to ignore.
-    if node.type.startswith("heading"):
+    # A heading-style line (`= ## ___x___`) is in a heading's style too, and
+    # keeps its markers the same way.
+    if (
+        node.type.startswith("heading")
+        or node.atx_level
+        or node.source_line_id in ctx.heading_style_lines
+    ):
         return
     hit = _detect_underscore_wrap(node.content)
     if record and hit is None and node.source_line_id is not None:
