@@ -98,34 +98,40 @@ def scan_groups(
 
 
 def heading_level(body: str) -> int | None:
-    """The level of the first heading in a group's *body* (its nested groups
-    already sentinels), or ``None``: the section the group is."""
-    m = _HEADING_LINE_RE.search(body)
-    return len(m.group(1)) if m else None
+    """The rank of the highest-ranking heading (fewest ``#``) in a group's
+    *body*, its nested groups already sentinels, or ``None``: the level of the
+    section or sections the group is, among its siblings outside."""
+    levels = [len(m.group(1)) for m in _HEADING_LINE_RE.finditer(body)]
+    return min(levels) if levels else None
 
 
 def mark_group(
     card: MarkdownGroupNode,
     is_group: Callable[[str], bool],
     ids: IdMint,
-    section_card: bool = True,
 ) -> None:
-    """Give a group's built body the meaning a group has: a heading's section
-    starts at the group's first line, and a group holding content is a card.
+    """Give a group's built body the meaning a group has. A group is owned by
+    its highest-ranking heading: with one at that rank, the group is that
+    heading's section card (lines above the heading join it, deeper headings
+    nest in it); with several, none owns it: they are sibling sections, each
+    its heading's card, that may run by kind, bounded by the brackets. A line
+    between two belongs to the one before, as on a page, unless a ``***``
+    closed it. A group of other content is a card.
 
     Runs on the card's direct children while each nested group is still its
     sentinel line, the one moment "a group of groups" can be read off them:
     *is_group* says whether a child's content is a bracket group's sentinel.
-    *section_card* false keeps a lone section a section of the card around it
-    rather than the card itself: an image card's label written in blocks, whose
-    picture paints behind the card, not the section.
     """
     kids = card.children
-    first = next((i for i, c in enumerate(kids) if c.heading_group), None)
-    if first:
-        kids[first].children[:0] = kids[:first]
-        del kids[:first]
-    if len(kids) == 1 and kids[0].heading_group and section_card:
+    # What stands above a section and in none (the group's first lines, or the
+    # lines after a `***` closed the section before) opens it.
+    loose: list[MarkdownGroupNode] = []
+    for child in list(kids):
+        if child.heading_group and loose:
+            child.children[:0] = loose
+            kids[:] = [k for k in kids if all(k is not x for x in loose)]
+        loose = [] if child.heading_group else [*loose, child]
+    if len(kids) == 1 and kids[0].heading_group:
         # The group is that section: its lines are the card's members, unless
         # it holds sections of its own, which are members of nothing.
         card, kids = kids[0], kids[0].children

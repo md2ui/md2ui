@@ -143,6 +143,26 @@ def test_a_group_holding_a_heading_is_its_section():
     assert two.children[0].type == "image"
 
 
+def test_the_highest_ranking_heading_owns_the_group():
+    root = _group("[\n![p](p.png)\n## Owner\ntext\n### Deeper\ndeep\n]\n")
+    owner = root.children[0]
+    assert owner.heading_group and owner.heading_level == 2, _shape(root)
+    assert owner.children[0].type == "image" and owner.children[-1].heading_group
+
+
+def test_sections_at_one_rank_split_a_group():
+    page = "## Page\n[\n### A\na\n\n![b](b.png)\n### B\nb\n]\nafter\n"
+    section = _group(page).children[0]
+    box = section.children[1]
+    assert not box.heading_group, _shape(box)
+    a, b = box.children
+    assert a.heading_group and b.heading_group, "each section is its heading's card"
+    assert a.children[-1].type == "image", "a line between two is the one before's"
+    assert section.children[-1].content == "after"
+    closed = _group(page.replace("a\n\n![b]", "a\n***\n![b]")).children[0]
+    assert closed.children[1].children[1].children[0].type == "image"
+
+
 def test_a_group_of_groups_is_no_card_but_bounds_its_run():
     root = _group(f"[\n{_TILES}]\n\n[\n{_TILES}]\n")
     assert [c.glued_content_group for c in root.children] == [False, False]
@@ -230,6 +250,8 @@ TESTS = [
     test_a_blank_line_inside_never_splits_a_group,
     test_a_rule_inside_a_group_is_a_member,
     test_a_group_holding_a_heading_is_its_section,
+    test_the_highest_ranking_heading_owns_the_group,
+    test_sections_at_one_rank_split_a_group,
     test_a_group_of_groups_is_no_card_but_bounds_its_run,
     test_groups_nest_past_the_card_depth_limit,
     test_a_link_label_with_a_blank_line_is_a_card,

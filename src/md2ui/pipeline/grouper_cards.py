@@ -456,13 +456,7 @@ def _build_card(spec: _CardSpec, ctx: CardContext) -> "MarkdownGroupNode":
     _prune_empty(card)
     _restructure_list_bodies(card, ctx.ids)
     _stamp_list_ordinals(card)
-    blocks = "\n\n" in spec.inner.strip("\n").replace(" ", "")
-    mark_group(
-        card,
-        lambda line: _is_group_sentinel(line, ctx),
-        ctx.ids,
-        section_card=not (spec.is_image and blocks),
-    )
+    mark_group(card, lambda line: _is_group_sentinel(line, ctx), ctx.ids)
     # A body may itself hold a card (a link card wrapping an image card).
     _expand_cards_walk(card, ctx)
     return card
