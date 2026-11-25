@@ -6,20 +6,26 @@
 ***
 
 ### {#nearby-1}
+[
 **Mexico City** ... 🌥️ | ___57°___
 _Cloudy/Wind_
+]
 
 ### {#nearby-2}
+[
 **Cuauhtémoc** ... 🌥️ | ___57°___
 _Cloudy_
+]
 
 ***
 
 ![
 ___83°___ ... **🌤️** : __Fair__
 
+[
 Feels Like **83°** | High **85°** | Low **53°**
 Chance of Rain **0%** | **0 in**
+]
 ](https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1600)
 
 ## Today's Outlook
@@ -34,6 +40,7 @@ Temperature (°F): 83 (3 pm) → 83 (Now) → 83 (4 pm) → 82 (5 pm) → 80 (6 
 
 **Outlook\:** Occasional rain likely to end around 1:00 AM.
 
+[
 Rain intensity:
 - 11p: 4%
 - 11.15p: 4%
@@ -63,6 +70,7 @@ Rain intensity:
 - 5.15a: 0%
 - 5.30a: 0%
 - 5.45a: 0%
+]
 
 ## Hourly Forecast
 
@@ -91,18 +99,24 @@ Rain intensity:
 
 ### Tonight
 
+[
 _Night_
 ___51°___ | 🌧️ ... "💧" 50\% : "🌬️" N 18 mph
+]
 
 Rain showers this evening with overcast skies overnight. Low 51F. Winds N at 15 to 25 mph. Chance of rain 50%. Higher wind gusts possible.
 
 #### 
 
+[
 "⏲️" Record Low: --
 "📉" Average Low: **54°**
+]
 
+[
 "🌙" Moonrise: **11:50 am**
 "🌘" Moonset: **10:45 pm**
+]
 
 🌒 | Waxing Crescent
 
@@ -125,43 +139,59 @@ Ecatepec, Mexico, Mexico
 ___
 Air Quality Index: 69/500
 :::0
+[
 __Moderate__
 _Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution._
+]
 :::2
+[
 **Primary Pollutant\:**
 PM2.5 (Particulate matter less than 2.5 microns)
+]
 ___
 
 ### All Pollutants
 
+[
 AQI: 69/500
 PM2.5 (Particulate matter less than 2.5 microns)
 __Moderate__
 _13.99 µg/m3_
+]
 
+[
 AQI: 2/500
 CO (Carbon Monoxide)
 __Good__
 _148.89 µg/m3_
+]
 
+[
 AQI: 8/500
 NO2 (Nitrogen Dioxide)
 __Good__
 _13.32 µg/m3_
+]
 
+[
 AQI: 19/500
 O3 (Ozone)
 __Good__
 _41.1 µg/m3_
+]
 
+[
 AQI: 15/500
 PM10 (Particulate matter less than 10 microns)
 __Good__
 _9.89 µg/m3_
+]
 
+[
 AQI: 3/500
 SO2 (Sulfur Dioxide)
 __Good__
 _5.49 µg/m3_
+]
 
 "ⓘ" | Air Quality Index

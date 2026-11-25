@@ -5,8 +5,10 @@
 ___
 ![The dome's lounge](https://a0.muscache.com/im/pictures/09dba4c5-d694-481e-90bc-a2ff5d963858.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ::: 1 >
+[
 ![Domes among the trees](https://a0.muscache.com/im/pictures/00e745ed-1e10-4184-98e7-29aec5f726f8.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Bedroom in the dome](https://a0.muscache.com/im/pictures/3283cffe-e789-4c12-ab80-cbee78c01273.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ![Pool with mountain view](https://a0.muscache.com/im/pictures/4d09fb4b-3c24-41cf-af7e-8bb9acff94bd.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Outdoor bathroom](https://a0.muscache.com/im/pictures/f4da0c15-ef3e-48ff-922d-33c24996932f.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
+]
 :::1
 ___
 
@@ -19,16 +21,22 @@ ___
 ___
 ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=20&md2ui.aspect_ratio=1:2&md2ui.fit=contain)
 :::0
+[
 ... **Guest** ...
 ... **favorite** ...
+]
 :::0
 One of the most loved homes on Airbnb, according to guests
 :::1
+[
 ... **4.88** ...
 ... ★★★★★ ...
+]
 :::0
+[
 ... **354** ...
 ... Reviews ...
+]
 :::0
 ___
 ***
@@ -36,27 +44,35 @@ ___
 ___
 ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 :::0
+[
 **Hosted by Aldea Makaua**
 _Superhost · 3 years hosting_
+]
 ___
 
 ---
 
+[
 🏊
 **Outdoor entertainment**
 _The outdoor kitchen, pool, alfresco dining, and outdoor seating are great for summer trips._
+]
 
 ___
 
+[
 🖼️
 **Mountain and valley views**
 _Soak up the views during your stay._
+]
 
 ___
 
+[
 🛏️
 **Room in a dome**
 _Your own room in a home, plus access to shared spaces._
+]
 
 ---
 
@@ -76,9 +92,11 @@ A romantic, relaxing and memorable place....
 
 ## Where you’ll sleep
 
+[
 ![Bedroom](https://a0.muscache.com/im/pictures/3283cffe-e789-4c12-ab80-cbee78c01273.jpg?im_w=720&md2ui.max_width=312&md2ui.aspect_ratio=3:2&md2ui.corner_radius=12)
 **Bedroom**
 _1 queen bed_
+]
 
 ---
 
@@ -130,42 +148,58 @@ ___
 
 ## {#rating-1}
 
+[
 ... ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=64&md2ui.aspect_ratio=1:2&md2ui.fit=contain) | ___4.88___ ...
 ... **Guest favorite** ...
 ... _This home is a guest favorite based on ratings, reviews, and reliability_ ...
 ... "[How reviews work](/how-reviews-work)" ...
+]
 
 ___
+[
 **Overall rating**
 5: 89%
 4: 10%
 3: 1%
 2: 0%
 1: 0%
+]
 :::1
+[
 **Cleanliness**
 **4.9**
 🧹
+]
 :::1
+[
 **Accuracy**
 **4.9**
 ✅
+]
 :::1
+[
 **Check-in**
 **4.8**
 🔑
+]
 :::1
+[
 **Communication**
 **4.9**
 💬
+]
 :::1
+[
 **Location**
 **4.8**
 🗺️
+]
 :::1
+[
 **Value**
 **4.8**
 🏷️
+]
 :::1
 ___
 
@@ -173,40 +207,52 @@ _`🏊 Pool`_ _`🎁 Hospitality`_ _`📍 Location`_ _`🧽 Cleanliness`_ _`🛋
 ***
 
 ### 
+[
 ![Angelica](https://a0.muscache.com/im/pictures/user/261ffc5b-0961-46f6-bfb6-5b6212552688.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Angelica** : _Chicago, Illinois_
 ★★★★★ | _February 2026 · Stayed a few nights_
 PERFECTION! I've never stayed in a place with a shared kitchen and bathroom so I was a little unsure of what to expect but everything was so clean and quiet! The location was just steps away…
 "[Show more](/Show-more/838363)"
+]
 
 ### 
+[
 ![Dalia](https://a0.muscache.com/im/pictures/user/User/original/3e90aa2e-8396-46f8-af5f-15c0d9753b51.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Dalia** : _New York, New York_
 ★★★★★ | _November 2025_
 Aldea Makaua is an oasis in Tepoztlán, I enjoyed my stay very much! The view to the mountains is mind blowing. I loved staying in a dome, it felt cozy and I rested amazingly. Thank you!
 "[Show more](/Show-more/823827)"
+]
 
 ### 
+[
 ![Hugo](https://a0.muscache.com/im/pictures/user/36fac24a-4aee-43e9-98ff-6403d3e45f24.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Hugo** : _El Paso, Texas_
 ★★★★★ | _June 2025 · Stayed a few nights_
 This place is perfect!!!! I loved everything about it. The staff is super attentive, Mariana is awesome!! 10 min walk from the bus station and 10 min walk to downtown. It’s safe to walk a…
 "[Show more](/Show-more/1723672)"
+]
 
 ### 
+[
 ![Hanna](https://a0.muscache.com/im/pictures/user/3adef560-ed70-4c7a-b6cc-cf3547821ded.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Hanna** : _10 years on Airbnb_
 ★★★★★ | _November 2025 · Stayed a few nights_
 We loved to stay in Aldea Makaua, since we could cook ourselves, we had a very big space to BE and to BREATH OUT. The small huts are simple but cozy ;) …
 "[Show more](/Show-more/1723673)"
+]
 
 ### 
+[
 ![Rodrigo](https://a0.muscache.com/im/pictures/user/User/original/a3b188c7-2d1d-4031-af7e-02d62b6f68b0.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Rodrigo** : _Mexico City, Mexico_
 ★★★★☆ | _3 weeks ago · Stayed one night_
 A very friendly, nice place; you feel like you're in someone else's home. The domes look great; they're cool, and the shower area and the shower itself are wonderful. The paint …
 "[Show more](/Show-more/1723674)"
+]
 
 ### 
+[
 ![Angel](https://a0.muscache.com/im/Portrait/Avatars/v2/magenta?im_w=720&im_t=A&im_s=259&im_f=AirbnbCerealLatinMedium.ttf&im_c=901e7c&script=latin&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Angel** : _1 month on Airbnb_
 ★★★★★ | _April 2026 · Stayed one night_
 Excellent place, the host gave us a tour of the place, and there was no doubt about the amenities. Everything was very practical; it was very comfortable to be enjoying the s…
 "[Show more](/Show-more/1723675)"
+]
 
 ***
 
@@ -235,10 +281,13 @@ Tepoztlán is a magical Mexican town south of Mexico City. It is known for being
 ___
 ## {#host-card-1}
 ___
+[
 ... ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=104&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ...
 ... ___Aldea Makaua___ ...
 ... _🏆 Superhost_ ...
+]
 :::1
+[
 **3591**
 _Reviews_
 ---
@@ -247,12 +296,15 @@ _Rating_
 ---
 **3**
 _Years hosting_
+]
 :::0
 ___
 ***
 
+[
 💼 | My work: Hospitality, administration and design
 🌐 | Speaks English and Spanish
+]
 
 Aldea Makaua is a project of four friends who love Nature and who are looking for ways of life in harmony with it. It is a place to stay very close to downtown Tepoztlán that promotes the concept of community and self-management thanks to its many shared areas. Five rooms in the Villa and 6 Eco Domos form this unique accommodation in the area. A quiet space. Ideal to rest and enjoy all the good that Tepoztlán has to offer.
 :::1
@@ -278,25 +330,31 @@ ___
 
 ## Things to know
 
+[
 📅
 **Cancellation policy**
 _Free cancellation before May 31. Cancel before check-in on June 5 for a partial refund._
 _Review this host's full policy for details._
 "[Learn more](/learn-more/cancellation)"
+]
 
+[
 🔑
 **House rules**
 _Check-in: 3:00 PM \- 8:00 PM_
 _Checkout before 11:00 AM_
 _2 guests maximum_
 "[Learn more](/learn-more/house-rules)"
+]
 
+[
 🛡️
 **Safety & property**
 _Exterior security cameras on property_
 _Pool/hot tub without a gate or lock_
 _Carbon monoxide alarm_
 "[Learn more](/learn-more/safety)"
+]
 
 ---
 

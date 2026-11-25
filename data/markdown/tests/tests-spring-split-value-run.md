@@ -6,8 +6,10 @@
 ## Stats
 
 <!-- A stat card: it stays a unique group of its own. -->
+[
 _Accuracy_
 ___94%___
+]
 
 <!-- Two values cut apart by a spring, and below it one unsplit value. They
      are one run, and it stacks: at 1280 the card spans the width, the spring

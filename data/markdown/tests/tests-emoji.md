@@ -59,8 +59,10 @@ Add a passkey to log in instantly using your fingerprint, face or screen lock. |
 ↗️ +3 points
 
 <!-- At the end -->
+[
 Rocket launch 🚀
 See link 📎
+]
 
 [See link 📎](/link)
 

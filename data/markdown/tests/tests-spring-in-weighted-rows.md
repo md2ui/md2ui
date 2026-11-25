@@ -18,8 +18,10 @@ ___
 ![Plate](https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&md2ui.aspect_ratio=4:3)
 ::: 1.5 >
 ...
+[
 The tasting menu, reimagined
 Pujol reopens with a menu built around its mole madre.
+]
 ...
 ___
 
@@ -27,9 +29,11 @@ ___
 ![Plate](https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&md2ui.aspect_ratio=4:3)
 ::: 1
 ...
+[
 **The tasting menu, reimagined**
 Pujol reopens with a menu built around its mole madre.
 [Book a table](/book)
+]
 ...
 ___
 
@@ -46,8 +50,10 @@ ___
 ![Plate](https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&md2ui.aspect_ratio=4:3)
 :::
 ...
+[
 **The tasting menu, reimagined**
 Pujol reopens with a menu built around its mole madre.
 [Book a table](/book)
+]
 ...
 ___

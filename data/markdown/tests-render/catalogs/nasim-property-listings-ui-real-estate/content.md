@@ -10,6 +10,7 @@
 [All 34](agent:filter?status=all) __[Active 26](agent:filter?status=active)__ __[Pending 6](agent:filter?status=pending)__ __[Coming soon 2](agent:filter?status=coming-soon)__ __[Price 🔽](agent:filter?by=price)__ __[Property type 🔽](agent:filter?by=type)__ ___[Area: Westside ✕](agent:filter?clear=area)___ ... Sort by\: **Newest** 🔽
 
 ### 
+[
 ![
 `New` ... _`🤍 21`_
 +++++
@@ -18,8 +19,10 @@ __7 Marina Gate #1204__ ... ___$689k___
 _Condo · 2 bd · 2 ba · 1,140 sf · $604/sf_
 ---
 🟢 4 DOM || 3 tour requests ... [`7 matched buyers →`](agent:matched-buyers?id=1204)
+]
 
 ### 
+[
 ![
 *`Open house Sat`* ... _`🤍 21`_
 +++++
@@ -28,8 +31,10 @@ __4128 Alder Court__ ... ___$1.24M___
 _Single family · 4 bd · 3 ba · 2,680 sf · $463/sf_
 ---
 🟢 9 DOM || 1 offer in ... [`9 matched buyers →`](agent:matched-buyers?id=4128)
+]
 
 ### 
+[
 ![
 `Active` ... _`🤍 21`_
 +++++
@@ -38,8 +43,10 @@ __212 Fern Ave__ ... ___$975k___
 _Single family · 4 bd · 3 ba · 2,240 sf · $435/sf_
 ---
 🟢 12 DOM || Showing today 9:30 ... [`6 matched buyers →`](agent:matched-buyers?id=212)
+]
 
 ### 
+[
 ![
 **`Pending`**
 +++++
@@ -48,8 +55,10 @@ __310 Crescent Way__ ... ___$895k___
 _Single family · 3 bd · 2.5 ba · 2,010 sf · sold in 11 days_
 ---
 ⚪ Closes Aug 12 ... [`7 matched buyers →`](agent:matched-buyers?id=310)
+]
 
 ### 
+[
 ![
 ***`Expires in 3 days`***
 +++++
@@ -58,8 +67,10 @@ __17 Bellamy Road__ ... ___$438k___
 _Single family · 3 bd · 1.5 ba · 1,610 sf · $272/sf_
 ---
 🔴 61 DOM || Views down 40% wk/wk ... [`Renew / reprice →`](agent:renew?id=17)
+]
 
 ### 
+[
 ![
 *`Commercial · lease`*
 +++++
@@ -68,8 +79,10 @@ __1400 Mercantile Blvd__ ... ___$38/sf___
 _Retail · 2,400 sf · corner unit · NNN_
 ---
 🟢 LOI signed || Arbor Coffee Co. ... [`Lease terms →`](agent:lease-terms?id=1400)
+]
 
 ### 
+[
 ![
 **`Pending`**
 +++++
@@ -78,8 +91,10 @@ __88 Timber Ridge Ln__ ... ___$1.05M___
 _Single family · 5 bd · 4 ba · 3,420 sf · $307/sf_
 ---
 ⚪ Closes Sep 3 ... [`5 matched buyers →`](agent:matched-buyers?id=88)
+]
 
 ### 
+[
 ![
 ***`Expires in 3 days`***
 +++++
@@ -88,8 +103,10 @@ __5 Mesa Vista Dr__ ... ___$1.62M___
 _Single family · 3 bd · 3 ba · 2,950 sf · $549/sf_
 ---
 🔴 47 DOM || 2 showings this week ... [`Renew / reprice →`](agent:renew?id=5)
+]
 
 ### 
+[
 ![
 *`Commercial · lease`*
 +++++
@@ -98,3 +115,4 @@ __220 Foundry Lofts__ ... ___$42/sf___
 _Office · 3,100 sf · open plan · NNN_
 ---
 🟢 Tour booked || Northwind Studio ... [`Lease terms →`](agent:lease-terms?id=220)
+]

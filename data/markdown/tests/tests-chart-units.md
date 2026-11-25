@@ -26,12 +26,14 @@
 
 ## Storage, declared
 
+[
 Storage (GB):
 - Photos: 61
 - Backups: 128
 - Mail: 4
 - Music: 22
 - Documents: 9
+]
 
 ## Ports
 
@@ -56,17 +58,21 @@ Storage (GB):
 
 ## Weights, declared
 
+[
 Weight (kg):
 - Flour: 12
 - Sugar: 4.5
 - Rice: 8
+]
 
 ## Counts, declared
 
+[
 Followers (count):
 - Video: 12K
 - Photos: 4,800
 - Posts: 900K
+]
 
 ## Followers
 
@@ -94,10 +100,12 @@ Followers (count):
 
 ## Revenue and costs
 
+[
 Revenue, Costs:
 - Q1: $120, $80
 - Q2: $150, $95
 - Q3: $170, $90
+]
 
 ## Daily moves
 
@@ -115,22 +123,28 @@ Revenue, Costs:
 
 ## Declared
 
+[
 Temperature (°C):
 - Wed: 24
 - Thu: 23
 - Fri: 21
 - Sat: 15
+]
 
 ## Declared series
 
+[
 High, Low (°C):
 - Wed: 24, 13
 - Thu: 23, 13
 - Fri: 21, 12
+]
 
 ## Not a unit
 
+[
 Results (2025):
 - North: 24
 - South: 23
 - East: 21
+]

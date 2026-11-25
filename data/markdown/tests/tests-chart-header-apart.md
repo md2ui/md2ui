@@ -22,7 +22,9 @@ Sales, Net income:
 
 ## Touching
 
+[
 Volume (M shares):
 - NVDA: 90.3
 - INTC: 82.3
 - MU: 24.7
+]

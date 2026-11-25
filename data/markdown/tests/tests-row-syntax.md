@@ -1,16 +1,22 @@
 
+[
 **Row 1**
 Text                                                                             
+]
 
 :::3 <!--Divides and turns prev and next slice in row-->
                                                                               
+[
 **Row 2**
 Text                                                                             
+]
 
 :::2 <!--Divides and turns prev and next slice in row-->
 
+[
 **Row 3**                                                              
 Text                                                                            
+]
                                                                                    
 <!-- A ::: here is optional for setting the row-3 ratio, but if is not divided by ___ can eat the following content.-->
 
@@ -21,27 +27,39 @@ Extra content.
 
 <!--Natural gridding at root level-->
 
+[
 **Row 1**
 Text
+]
 
+[
 **Row 2**
 Text
+]
 
+[
 **Row 3**                                                              
 Text
+]
 
 ## 
 
 <!--Natural gridding-->
 
+[
 **Row 1**
 Text
+]
 
+[
 **Row 2**
 Text
+]
 
+[
 **Row 3**                                                              
 Text
+]
 
 ___
 <!-- Group end -->
@@ -57,14 +75,18 @@ ___
 
 ⭐
 :::0
+[
 **Fast delivery**
 In under 30 minutes.
+]
 ;;;
 
 ⭐
 :::0
+[
 **Free returns**
 Within 30 days.
+]
 
 ## Indented list
 
@@ -82,11 +104,13 @@ Text
 
 ___
 
+[
 <!-- The image and the Heading text leaf should be moved aside of the Text-->
 ![This is an image](https://example.com/image.jpg) <!--this image belongs to the next heading since it's glued. - OK-->
 ## Heading 2 context
 :::
 Text
+]
 
 ___
 
@@ -112,8 +136,10 @@ Text
 :::
 
 ...
+[
 [Link](/link) 
 [Link](/link)
+]
 
 ___
 
@@ -169,20 +195,26 @@ Glued text
 ___ 
 ⭐
 :::0
+[
 **Root level group with emoji**
 Glued text
+]
 
 ___ 
 ⭐
 :::0
+[
 **Root level group with emoji**
 Glued text
+]
 
 ___ 
 ⭐
 :::0
+[
 **Root level group with emoji**
 Glued text
+]
 
 ## List groups
 ___ 
@@ -236,8 +268,10 @@ Coda is familiar like a doc and engaging like an app, so your team can jump in q
 
 [Explore Zoom's decision doc](https://coda.io/@ross/root-cause-reasoning)
 
+[
 _Replaces_
 ![What Writeups replaces](https://sanity-images.imgix.net/production/dc6ecafdbf551e8b69d9ff2c721a5642b271fd08-360x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::1
 

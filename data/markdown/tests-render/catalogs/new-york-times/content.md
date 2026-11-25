@@ -30,8 +30,10 @@ See more updates ›
 _2 min read_
 ](https://www.nytimes.com/2026/05/20/us/politics/rubio-cuba-us-trump.html)
 ::: 1 >
+[
 ![Video]()
 ... _Michael Crowley, Nikolay Nikolov, Alexandra Ostasiewicz, Jon Miller and Whitney Shefte_
+]
 :::1.1
 [
 #### Cuba Says It’s Ready to Negotiate
@@ -133,8 +135,10 @@ _2 min read_
 _5 min read_
 ](https://www.nytimes.com/2026/05/20/us/politics/jan-6-rioters-trump-fund-payouts.html)
 ::: 1 >
+[
 ![](https://static01.nyt.com/images/2026/05/20/multimedia/20dc-trump-legal-HP-lgzj/20dc-trump-legal-HP-lgzj-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Doug Mills/The New York Times_
+]
 :::1.8
 ***
 ---
@@ -155,8 +159,10 @@ _5 min read_
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/business/china-boeing-planes-summit.html)
 ::: 1 >
+[
 ![Video]()
 ... _Shawn Paik_
+]
 :::1.8
 ***
 ---
@@ -181,8 +187,10 @@ David Handley was going for a swim in Sydney when he found himself walking on an
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/world/australia/swimmer-david-handley-australia-fashion-week-show.html)
 ::: 1.8 >
+[
 ![Video]()
 ... _Jorge Mitssunaga_
+]
 :::1
 ***
 ---
@@ -197,8 +205,10 @@ Photos from the South of France, where Ruth Negga, Sharon Stone, John Travolta a
 _2 min read_
 ](https://www.nytimes.com/article/cannes-red-carpet-photos.html)
 ::: 1 >
+[
 ![A woman with blond short hair pulled back blows a kiss with a sheer black glove on her hand and diamond rings. She wears a black dress with a pale blue bodice and flowers.](https://static01.nyt.com/images/2026/06/18/multimedia/18CANNES-LOOKS-stone-bfpj/18CANNES-LOOKS-stone-bfpj-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Sameer Al-Doumy/Agence France-Presse — Getty Images_
+]
 :::1.8
 ___
 
@@ -265,8 +275,10 @@ _Michal Leibowitz_ ... ![](https://static01.nyt.com/images/2026/05/20/opinion/20
 _10 min read_
 ](https://www.nytimes.com/2026/05/20/opinion/deep-springs-college-ivy-league-education.html)
 ::: 1 >
+[
 ![E. Jean Carroll sits in a chair in the woods, with a manuscript on her lap.](https://static01.nyt.com/images/2026/05/21/multimedia/19meeropol1-kzlb/19meeropol1-kzlb-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Justine Kurland for The New York Times_
+]
 :::1.2
 ___
 
@@ -359,8 +371,10 @@ Prosecutors have long accused Christian Nègre, once a senior official, of slipp
 _6 min read_
 ](https://www.nytimes.com/2026/05/20/world/europe/french-civil-servant-accused-drugging-women.html)
 ::: 1 >
+[
 ![River flowing past a paved path, grassy bank, and brick wall. Trees, buildings and an arched bridge line the waterway.](https://static01.nyt.com/images/2026/05/12/multimedia/00int-france-chemical-06-pvmf/00int-france-chemical-06-pvmf-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Juliette Pavy for The New York Times_
+]
 :::1.8
 ***
 ---
@@ -381,8 +395,10 @@ _4 min read_
 _6 min read_
 ](https://www.nytimes.com/2026/05/20/business/economy/1991-graduates-job-hunting-advice-children.html)
 ::: 1 >
+[
 ![Sam Altman, wearing a suit, is seen through a glass window.](https://static01.nyt.com/images/2026/05/20/multimedia/20biz-openai-ipo-Sam-Altman-jzpm/20biz-openai-ipo-Sam-Altman-jzpm-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Jason Henry for The New York Times_
+]
 :::1.8
 ___
 
@@ -410,8 +426,10 @@ The influential panel of experts determines what medical screenings and procedur
 _2 min read_
 ](https://www.nytimes.com/2026/05/20/well/rfk-jr-firings-preventative-services-task-force.html)
 ::: 1 >
+[
 ![Secretary of Health and Human Services Robert F. Kennedy Jr. sits in front of a desk and looks to his left while wearing a striped navy suit and a red and blue tie.](https://static01.nyt.com/images/2026/05/20/multimedia/WELL-USPSTF-FIRINGS1-lftz/WELL-USPSTF-FIRINGS1-lftz-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Demetrius Freeman for The New York Times_
+]
 :::1.8
 ___
 
@@ -445,8 +463,10 @@ _4 min read_
 _4 min read_
 ](https://www.nytimes.com/2026/05/20/world/africa/ebola-congo-tedros-rubio.html)
 ::: 1 >
+[
 ![Five people in yellow hazmat suits carry a coffin past green plants. A person in a red head covering observes from behind red and white caution tape.](https://static01.nyt.com/images/2026/05/20/multimedia/20int-congo-ebola-trust-2-gvzt/20int-congo-ebola-trust-2-gvzt-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Moses Sawasawa/Associated Press_
+]
 :::1.8
 ***
 ---
@@ -468,8 +488,10 @@ _11 min read_
 _4 min read_
 ](https://www.nytimes.com/2026/05/12/us/barney-frank-congress-democrats-advice.html)
 ::: 1 >
+[
 ![A black-and-white photo of a young Mr. Frank on a street holding a sign reading “Barney.”](https://static01.nyt.com/images/2026/05/01/multimedia/00Frank-ADV-lhmb/00Frank-ADV-lhmb-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Ted Dully/The Boston Globe, via Getty Images_
+]
 :::1.8
 ***
 ---
@@ -484,8 +506,10 @@ Politics isn’t supposed to influence the international song contest, but more 
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/arts/music/eurovision-poland-israel-ukraine.html)
 ::: 1 >
+[
 ![A female singer, dressed in a futuristic black costume, performs onstage.](https://static01.nyt.com/images/2026/05/20/multimedia/20cul-eurovision-fallout-gmtj/20cul-eurovision-fallout-gmtj-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Martin Meissner/Associated Press, via Ap Photo/Martin Meissner_
+]
 :::1.8
 ***
 ---
@@ -500,8 +524,10 @@ A humpback that became stuck in the Baltic Sea seemed to unite a nation in hope.
 _9 min read_
 ](https://www.nytimes.com/2026/05/20/world/europe/timmy-whale-dead-denmark-rescue.html)
 ::: 1 >
+[
 ![A whale’s fluke emerging from gray water.](https://static01.nyt.com/images/2026/05/19/multimedia/19timmy-whale-01-vwfq/19timmy-whale-01-vwfq-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _Jens Büttner/DPA, via Associated Press_
+]
 :::1.8
 ***
 ---
@@ -515,8 +541,10 @@ A mystical encounter led Scott Vincent Borba, a founder of E.L.F. Beauty, on a j
 _4 min read_
 ](https://www.nytimes.com/2026/05/20/us/scott-vincent-borba-elf-cosmetics-priest.html)
 ::: 1.8 >
+[
 ![Two men in white robes standing with their hands pressed together in front of them in a church, with people sitting in pews behind them.](https://static01.nyt.com/images/2026/05/20/multimedia/20xp-priest-03-tkcl/20xp-priest-03-tkcl-verticalTwoByThree735.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=2:3)
 ... _Samantha Mejia/Diocese of Fresno_
+]
 :::1
 ***
 ---
@@ -530,8 +558,10 @@ Ava Pickett just opened her play “1536” in London. Next up\: a TV adaptation
 _4 min read_
 ](https://www.nytimes.com/2026/05/20/theater/ava-pickett-1536.html)
 ::: 1.8 >
+[
 ![A person wearing a long tan trench coat stands beside a black railing with her arms folded at her chest.](https://static01.nyt.com/images/2026/05/20/multimedia/-20cul-british-playwright-mfcl/-20cul-british-playwright-mfcl-verticalTwoByThree735.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=2:3)
 ... _Tom Jamieson for The New York Times_
+]
 :::1
 ***
 ___
@@ -555,8 +585,10 @@ The two-time Wimbledon champion will miss this year’s tournament. A complex jo
 _From The Athletic_
 ](https://www.nytimes.com/athletic/7263807/2026/05/20/tennis-worst-injury-wrist-recovery-treatment/)
 ::: 1 >
+[
 ![Two people embrace in the middle of a street. One person, wearing a light blue pattern, comforts another whose face appears distressed, eyes closed.](https://static01.nyt.com/images/2026/05/19/multimedia/19nat-islamophobia-1-vgkw/19nat-islamophobia-1-vgkw-threeByTwoMediumAt2X.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.aspect_ratio=3:2)
 ... _John Francis Peters for The New York Times_
+]
 :::1.8
 ___
 

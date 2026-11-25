@@ -18,23 +18,31 @@ ___
 
 ___$299.00___ | ~~$320.00~~
 
+[
 **Available Color**
 ***[🟤](agent:pick-color?color=beige)*** ***[⚫](agent:pick-color?color=black)***
+]
 
+[
 **Quantity**
 _[➖](agent:quantity?change=-1)_ | __1__ | _[➕](agent:quantity?change=1)_
+]
 
 ___
+[
 **Available Size**
 _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick-size?size=m)__ __[L](agent:pick-size?size=l)__ __[XL](agent:pick-size?size=xl)__ __[XLL](agent:pick-size?size=xll)__
+]
 
 [BUY IT NOW](agent:buy-now) *[ADD TO CART](agent:add-to-cart)*
 
 ---
 
+[
 **SKU\:** GHFT95245AAA
 **Tags\:** Men, Coat, Fashion, Jacket
 **Share\:** | _[📘](https://facebook.com)_ _[🐦](https://twitter.com)_ _[📷](https://instagram.com)_ _[💼](https://linkedin.com)_
+]
 :::2.4
 ___
 
@@ -68,65 +76,82 @@ ___
 ### Add your review
 _Your email address will not be published. Required fields are marked\*_
 
+[
 **Name \***
 #### 
 _Your name_
+]
 
+[
 **Email \***
 #### 
 _example gmail.com_
+]
 
+[
 **Your Review \***
 #### 
 _Write your review_
-***
+]
 
 [Submit](agent:submit-review)
 ***
 ::: 2 >
 ### {#rating-1}
+[
 ... ___4.8___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (107 Reviews) ...
+]
 
 ### {#brands-1}
+[
 __Our top brands\
 20% Off__
 ![Puma](https://upload.wikimedia.org/wikipedia/en/d/da/Puma_complete_logo.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Amazon](https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Slack](https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Nike](https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
 __[View details ➡️](agent:open-brands)__
+]
 :::1
 ___
 
 ## You may also like ... ~~_[⬅️](agent:products-page?page=prev)_~~ _[➡️](agent:products-page?page=next)_
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=classic-blazer)***
 +++++
 ](https://images.unsplash.com/photo-1594938298603-c8148c4dae35?md2ui.aspect_ratio=3:4)
 **Classic blazer-blue** ... $175
 ***[🟤](agent:pick-color?id=classic-blazer&color=grey)*** ***[🔴](agent:pick-color?id=classic-blazer&color=red)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=jackjones)***
 +++++
 ](https://images.unsplash.com/photo-1593030761757-71fae45fa0e7)
 **jackjones-Blezer** ... $230
 ***[🟤](agent:pick-color?id=jackjones&color=sand)*** ***[🔴](agent:pick-color?id=jackjones&color=maroon)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=slimfit-black)***
 +++++
 ](https://images.unsplash.com/photo-1617127365659-c47fa864d8bc)
 **Slimfit blazer-black** ... $123
 ***[⚫](agent:pick-color?id=slimfit-black&color=black)*** ***[🔵](agent:pick-color?id=slimfit-black&color=blue)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=super-slimfit)***
 +++++
 ](https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0)
 **Super slimfit blazer** ... $214
 ***[🟤](agent:pick-color?id=super-slimfit&color=taupe)*** ***[🟠](agent:pick-color?id=super-slimfit&color=rust)***
+]

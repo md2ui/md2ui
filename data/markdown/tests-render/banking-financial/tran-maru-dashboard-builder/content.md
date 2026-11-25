@@ -20,36 +20,54 @@
 ### {#kpi-panel-1} 
 
 #### {#selected-tile-1}
+[
 👤 Customers
 ___1,293___ | `↓ 36.8%` : _vs last month_
+]
 
 #### 
+[
 👛 Balance
 ___256k___ | `↑ 36.8%` : _vs last month_
+]
 
 ### 
+[
 __857 new customers today!__
 _Send a welcome message to all new customers._
+]
 
 +++
 
+[
 ![Gladyce](https://images.unsplash.com/photo-1534528741775-53994a69daeb?md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Gladyce ...
+]
 
+[
 ![Elbert](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Elbert ...
+]
 
+[
 ![Dash](https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Dash ...
+]
 
+[
 ![Joyce](https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Joyce ...
+]
 
+[
 ![Marina](https://images.unsplash.com/photo-1438761681033-6461ffad8d80?md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Marina ...
+]
 
+[
 ![View all](?md2ui.placeholder=more:→&md2ui.max_width=92&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... View all ...
+]
 
 ## Product view ... **[Last 7 days 🔽](/range?product)** @ct {#product-card-1}
 

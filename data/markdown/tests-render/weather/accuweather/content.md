@@ -12,17 +12,23 @@
 ---
 
 ___
+[
 *☁️* | ___15°___ | C
 RealFeel® 11°
+]
 
+[
 __Cloudy__
 **[`MORE DETAILS ›`](agent:open?view=current-details)**
+]
 :::
+[
 Wind ... **NNE 37 km/h**
 ---
 Wind Gusts ... **37 km/h**
 ---
 Air Quality ... _`Fair`_
+]
 ___
 
 ## 4-DAY WEATHER FORECAST {#night-1}
@@ -72,8 +78,10 @@ ___
 ;;;
 **SAT** : 10\/17 | 🌧️ | __16°__ | _11°_
 :::1
+[
 **Cloudy, cooler; a p.m. shower**
 _☁️ Night\: Cloudy_
+]
 :::2
 ... 💧 55\%
 :::1
@@ -81,8 +89,10 @@ _☁️ Night\: Cloudy_
 ;;;
 **SUN** : 10\/18 | 🌧️ | __21°__ | _11°_
 :::1
+[
 **A couple of afternoon showers**
 _🌧️ Showers around early; cloudy_
+]
 :::2
 ... 💧 60\%
 :::1
@@ -90,8 +100,10 @@ _🌧️ Showers around early; cloudy_
 ;;;
 **MON** : 10\/19 | 🌧️ | __23°__ | _11°_
 :::1
+[
 **A little afternoon rain**
 _🌙 A shower early; mostly cloudy_
+]
 :::2
 ... 💧 75\%
 :::1
@@ -99,8 +111,10 @@ _🌙 A shower early; mostly cloudy_
 ;;;
 **TUE** : 10\/20 | 🌧️ | __24°__ | _12°_
 :::1
+[
 **A little afternoon rain**
 _🌧️ Mostly cloudy, a little rain_
+]
 :::2
 ... 💧 59\%
 :::1
@@ -108,8 +122,10 @@ _🌧️ Mostly cloudy, a little rain_
 ;;;
 **WED** : 10\/21 | 🌧️ | __22°__ | _13°_
 :::1
+[
 **Mostly cloudy, afternoon rain**
 _🌧️ A little evening rain_
+]
 :::2
 ... 💧 71\%
 :::1
@@ -117,8 +133,10 @@ _🌧️ A little evening rain_
 ;;;
 **THU** : 10\/22 | 🌧️ | __23°__ | _11°_
 :::1
+[
 **A little afternoon rain**
 _🌙 Partly cloudy_
+]
 :::2
 ... 💧 60\%
 :::1
@@ -126,8 +144,10 @@ _🌙 Partly cloudy_
 ;;;
 **FRI** : 10\/23 | 🌦️ | __25°__ | _11°_
 :::1
+[
 **Mostly cloudy, p.m. showers**
 _🌙 Partly cloudy_
+]
 :::2
 ... 💧 69\%
 :::1

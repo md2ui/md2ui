@@ -3,10 +3,14 @@
      (tests/fixed_color_tests.py). -->
 ## Revenue
 
+[
 $129,201.40
 +$22,910
+]
 
 ## Users
 
+[
 24,104
 +2,588
+]

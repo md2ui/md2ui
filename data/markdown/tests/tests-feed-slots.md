@@ -14,8 +14,10 @@
 
 Placed: [3:41 PM](feed:placed)
 
+[
 _Arrives_
 ___[3:53 PM](feed:arrives)___
+]
 
 _Ready_ : ___[3:48 PM](feed:ready)___
 

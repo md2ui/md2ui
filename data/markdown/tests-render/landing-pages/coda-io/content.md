@@ -27,9 +27,11 @@ ___
 ___
 ![Coda replaces your stack](https://sanity-images.imgix.net/production/ba1fef0e9b9c755400ed40cb40139d30931debbd-1525x612.png?auto=format%2Ccompress&md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 :::1
+[
 __"It's more powerful than Google Docs and more flexible than Airtable or Notion."__
 _\- Fast Company_
 [Compare Coda](/compare)
+]
 :::2
 
 
@@ -46,8 +48,10 @@ Coda is familiar like a doc and engaging like an app, so your team can jump in q
 [Explore Zoom's decision doc](https://coda.io/@ross/root-cause-reasoning)
 
 
+[
 _Replaces_
 ![What Writeups replaces](https://sanity-images.imgix.net/production/dc6ecafdbf551e8b69d9ff2c721a5642b271fd08-360x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -71,8 +75,10 @@ Teams move quicker together. So give them a place to get on the same page while 
 
 [Explore Coda's team hub](https://coda.io/@codatemplates/engineering-team-hub)
 
+[
 _Replaces_
 ![What Hubs replaces](https://sanity-images.imgix.net/production/8de1d8cc679b2103c09a3ddc78558a0f1d22f9b6-246x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -96,8 +102,10 @@ Tables talk to each other, edits sync everywhere, views are personalized, and yo
 
 [Explore Figma's product roadmap](https://coda.io/@yuhki/figma-product-roadmap)
 
+[
 _Replaces_
 ![What Trackers replaces](https://sanity-images.imgix.net/production/1edc9caac27582d93440c85423c3aae5d5c502b8-702x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -121,8 +129,10 @@ With Coda, anyone can design a time-saving solution with a formula, button, or a
 
 [Explore Google's LaunchCal](https://coda.io/@shivar/rethinking-googles-famous-launchcal)
 
+[
 _Replaces_
 ![What Applications replaces](https://sanity-images.imgix.net/production/4e5ccd63d1c9fca2af7ae56bb4fe06e086591f77-468x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -145,8 +155,10 @@ ___
 ___
 ![Coda Gallery](https://sanity-images.imgix.net/production/7b7ee2ff6b75cc45c5c3d69ccfffcce87382599a-320x280.svg?auto=format%2Ccompress&md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
 :::1
+[
 Our Gallery is full of solutions published by teams who use Coda to supercharge their work, create a feeling of organization, and foster collaborative workflows.
 *[Explore the Gallery](/gallery)*
+]
 :::2
 
 
@@ -154,17 +166,23 @@ Our Gallery is full of solutions published by teams who use Coda to supercharge 
 
 The connected work assistant that knows your team, and can take action for you.
 
+[
 ![Get answers faster with AI chat.](https://sanity-images.imgix.net/production/790addddeddb4b254864c57b547c780765f28232-1096x720.png?auto=format%2Ccompress&md2ui.aspect_ratio=16:9)
 ### Get answers faster with AI chat.
 Spark dynamic dialogue with Coda AI to brainstorm, create content, or ask questions.
+]
 
+[
 ![Create more with AI assistant.](https://sanity-images.imgix.net/production/05fc311fc36487383ebee7ee405574a283e408f4-1644x1080.png?auto=format%2Ccompress&md2ui.aspect_ratio=16:9)
 ### Create more with AI assistant.
 Let Coda AI start from scratch, summarize, or generate tables, so you can share your work faster.
+]
 
+[
 ![Save time with AI column.](https://sanity-images.imgix.net/production/7acca19bc630587b7316556738ba95689d1d0802-1096x720.png?auto=format%2Ccompress&md2ui.aspect_ratio=16:9)
 ### Save time with AI column.
 Turn data into insights, or tedious tasks into auto-generated content with the ability to use AI at scale.
+]
 
 
 # 
@@ -174,8 +192,10 @@ Turn data into insights, or tedious tasks into auto-generated content with the a
 ___
 ![Packs and integrations](https://sanity-images.imgix.net/production/981eb8b0b4337b78aacb25fc8bb72a9c512ac6c0-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 :::1
+[
 Pull Google Calendars into the team wiki, push updates into Slack automatically, embed Figma files into a project brief, create Jira tickets from feedback tables, and more with our 600+ integrations.
 [Browse](/gallery?filter=Packs)
+]
 :::2
 
 
@@ -183,23 +203,35 @@ Pull Google Calendars into the team wiki, push updates into Slack automatically,
 
 With customizable solutions and templates for every team.
 
+[
 ![Product](https://sanity-images.imgix.net/production/5c6bb8fa35aae9d3fb55da9c99e77c732d36de16-64x64.svg?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Product ...
+]
 
+[
 ![Sales](https://sanity-images.imgix.net/production/fea62911081a250e8e072dfa412e548d8b33d204-64x64.svg?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Sales ...
+]
 
+[
 ![Engineering](https://sanity-images.imgix.net/production/e0be03688ba510c1c9dbdc471f0e2667ea9e6247-64x64.svg?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Engineering ...
+]
 
+[
 ![Design](https://sanity-images.imgix.net/production/a65629077b90f7bbc26d52058620997155255bb0-64x64.svg?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Design ...
+]
 
+[
 ![Marketing](https://sanity-images.imgix.net/production/60e74f53b6ed653516ea8ac02c326b45b0cd479b-64x64.svg?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Marketing ...
+]
 
+[
 ![HR](https://sanity-images.imgix.net/production/496361bb910d0da18174129049b577919915efc1-128x128.png?auto=format%2Ccompress&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... HR ...
+]
 
 ## For product teams
 
@@ -248,8 +280,10 @@ ___"Having a single source of truth immediately eliminated three to four hours o
 ___
 ![Spencer Swan](https://sanity-images.imgix.net/production/3b875c8c96ea1cb3dafbcac1b29182f2a3417ffc-200x200.png?auto=format%2Ccompress&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 :::0
+[
 **Spencer Swan**
 _Assoc Dir of Product Management\, Huge_
+]
 
 
 # 
@@ -263,8 +297,10 @@ Charging per seat doesn't sit well with us. We price Coda differently to erase t
 
 # 
 
+[
 __coda__
 _A doc as powerful as an app._
+]
 
 ###### Company
 [`About us`](/about)

@@ -70,8 +70,10 @@ Group line 1 : Group line 2 | ✅ | Group line 1 : Group line 2 | `Chip` | Group
 
 ___
 
+[
 Group line 1
 Group line 2
+]
 
 :::
 
@@ -79,8 +81,10 @@ Group line 2
 
 :::
 
+[
 Group line 1
 Group line 2
+]
 
 :::
 
@@ -88,8 +92,10 @@ Group line 2
 
 :::
 
+[
 Group line 1
 Group line 2
+]
 
 :::
 
@@ -105,8 +111,10 @@ Group line 2
 
 :::
 
+[
 Group line 1
 Group line 2
+]
 
 :::
 

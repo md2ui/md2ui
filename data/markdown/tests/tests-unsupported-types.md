@@ -34,8 +34,10 @@ This is another code block
 
 This is a test
 
+[
 [] This is a list item
 [] This is another list item
+]
 
 * This is another list item
 * This is a third list item

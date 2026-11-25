@@ -3,5 +3,7 @@
      (tests/fixed_color_tests.py). -->
 ## Page views
 
+[
 Unique views: ___192.1k___
 32k increase | ↗️
+]

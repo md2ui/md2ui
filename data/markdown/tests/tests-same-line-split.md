@@ -75,8 +75,10 @@ Server-side language: `cURL` | Stripe CLI | Ruby | Python | PHP | Java | Node.js
 
 👤 Customers: 1,293 | `⬇ +36.8%` : vs last month
 
+[
 _👤 Customers_
 ___1,293___ | `⬇ +36.8%` : vs last month
+]
 
 <!-- Emoji aside -->
 - 💲 | _Monthly Budget_ : ___$2,450___

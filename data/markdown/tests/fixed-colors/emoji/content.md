@@ -2,5 +2,7 @@
      temperature under it keeps its color (tests/fixed_color_tests.py). -->
 # Today
 
+[
 ☀️
 ___75°___
+]

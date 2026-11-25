@@ -1,9 +1,11 @@
 
 <!-- Glued content -->
+[
 **Glued content** | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
 <!-- Image card -> glued content -->
 ![
@@ -50,10 +52,12 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 
 <!-- Heading 2 -> Heading 3 -> Glued content -->
 ## 
+[
 ### Heading 2 -> Heading 3 -> Glued content | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
 <!-- Empty Heading 2 -> Heading 3 -->
 ## 

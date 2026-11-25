@@ -18,10 +18,12 @@ ___
 # {#hero-1}
 
 ___
+[
 ___Google Play Console___
 Publish your apps and games with Google Play Console and grow your business on Google Play. Benefit from features that help you improve your app’s quality, engage your audience, earn revenue, and more.
 +++++
 [Sign in](//play.google.com/console/) ***[Learn More](//play.google.com/console/about/)***
+]
 :::1.3
 +++++
 ...
@@ -35,6 +37,7 @@ ___
 
 # {#features-1}
 
+[
 ![](https://developer.android.com/static/images/picto-icons/badge.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Build a high-quality app or game
@@ -42,7 +45,9 @@ Drive long term success by improving key app quality components including conten
 ++++
 ...
 *[Discover how](//play.google.com/console/about/guides/build-a-high-quality-app-or-game/)*
+]
 
+[
 ![](https://developer.android.com/static/images/spot-icons/tools-update.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Release with confidence
@@ -50,9 +55,10 @@ Make your app launch a success with tools and strategies to help you publish, ma
 ++++
 ...
 *[Discover how](//play.google.com/console/about/guides/releasewithconfidence/)*
-***
+]
 ___
 
+[
 ![](https://developer.android.com/static/images/picto-icons/grow.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Grow your audience
@@ -60,7 +66,9 @@ Accelerate your user growth with our reporting and optimization tools, including
 ++++
 ...
 *[Discover how](//play.google.com/console/about/guides/growyouraudience/)*
+]
 
+[
 ![](https://developer.android.com/static/images/picto-icons/monetize.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Monetize with ease
@@ -68,7 +76,9 @@ Create a revenue stream by launching a paid app or offering digital content or s
 ++++
 ...
 *[Discover how](//play.google.com/console/about/guides/play-commerce/)*
+]
 
+[
 ![](https://developer.android.com/static/images/spot-icons/engagement-2.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Engage and retain your users
@@ -76,18 +86,20 @@ Our engagement tools and insights keep users coming back for more. Explore these
 ++++
 ...
 *[Discover how](//play.google.com/console/about/guides/engage-and-retain-your-users/)*
-***
+]
 ***
 ___
 
 # {#cta-1}
 
+[
 ![](https://developer.android.com/static/distribute/console/images/play-console-blue.png?md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.fit=contain&md2ui.content_align=center)
 ++++
 ___Get started with Play Console\
 today___
 +++++
 ... [Sign in](//play.google.com/console/) ...
+]
 ***
 ___
 
@@ -96,25 +108,33 @@ ___
 
 # {#social-1}
 
+[
 ![X](https://developer.android.com/static/images/logos/x.svg?hl=es-419&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **X**
 Follow @GooglePlayBiz for news and support
+]
 
+[
 ![Medium](https://developer.android.com/static/images/logos/medium.svg?hl=es-419&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Medium**
 Read articles and industry thoughts from the Play team
+]
 
+[
 ![LinkedIn](https://developer.android.com/static/images/logos/linkedin.svg?hl=es-419&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **LinkedIn**
 Connect with Google Play business community
+]
 
+[
 ![Developer Help](https://developer.android.com/static/images/logos/google-play.svg?hl=es-419&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Developer Help**
 Get help from the Google Play Developer Help Community
+]
 ***
 ___
 

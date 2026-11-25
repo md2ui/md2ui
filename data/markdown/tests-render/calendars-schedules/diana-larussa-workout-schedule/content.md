@@ -40,11 +40,15 @@
 
 +++
 
+[
 ... 🏋️ ...
 ... ___Nothing planned yet___ ...
 ... Your Friday is wide open. Add a workout or invite a buddy to train together. ...
+]
 
 +++
 
+[
 Weekly goal ... 4 / 7 workouts
 Workouts: 57%
+]

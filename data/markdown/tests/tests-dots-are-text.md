@@ -4,6 +4,8 @@ divide uses ` | ` or ` - `. -->
 
 ## Tonight's wine
 
+[
 **Concha y Toro · Vino tinto reservado**
 750 ml • 13% ABV
 Red · Chile · 2021
+]

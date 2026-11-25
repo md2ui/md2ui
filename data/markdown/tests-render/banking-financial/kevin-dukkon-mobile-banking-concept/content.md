@@ -5,10 +5,12 @@
 ## Your Cards ... [See all](agent:see-all-cards)
 
 ### {#card-1}
+[
 ___7.720,49 €___ ... [🙈](agent:toggle-balance)
 +++++
 _Magnet Black_
 __4756 •••• •••• 9018__1
+]
 
 ***
 

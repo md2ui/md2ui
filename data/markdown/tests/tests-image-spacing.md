@@ -27,8 +27,10 @@ and not one gap. C1 is left uncapped on purpose, as the full-bleed contrast to C
 <!-- A1 -> IMAGE SPACING. The base case: two bare images, col axis. -->
 ## A1 image to image stacked
 
+[
 ![First](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 ![Second](https://example.com/two.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
+]
 
 <!-- A2 -> IMAGE SPACING on the ROW axis. Two images on ONE source line ARE a row: the
      grouper flags the line line_split_group and the generator flows it, exactly as it
@@ -61,15 +63,19 @@ Words before the picture ![Middle](https://example.com/one.jpg?md2ui.max_width=1
 <!-- A3 -> element + IMAGE DISTANCE on both boundaries. -->
 ## A3 image to text
 
+[
 Text above the image.
 ![Middle](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 Text below the image.
+]
 
 <!-- A4 -> element + IMAGE DISTANCE. A link is a pill, but still a leaf. -->
 ## A4 image to link
 
+[
 ![Above the button](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 [Get started](https://example.com/start)
+]
 
 <!-- A5 -> element + IMAGE DISTANCE on both sides. A rule normally forces the GROUP gap
      whatever it separates; an image neighbour is deliberately excluded from that clause,
@@ -109,8 +115,10 @@ First thing in the next section.
 <!-- B1 -> GROUP. ` : ` stacks its pieces into a group, so the image sees a container. -->
 ## B1 image to colon column
 
+[
 ![Above a column](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 94% : Accuracy
+]
 
 <!-- B2 -> GROUP. The same two pictures as A1, one level of nesting apart. A group holding
      only pictures would take the image gap, but this list paints its own background, and a
@@ -127,9 +135,11 @@ First thing in the next section.
 
 ![Above the card](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 
+[
 **Card title**
 A line of card body copy.
 A second line, so the block glues.
+]
 
 <!-- B4 -> SECTION, not group: putting a heading in the alt slot is what makes the URL a
      card background, and that heading also makes the card a SECTION OWNER. So a picture
@@ -184,18 +194,24 @@ Body copy only, no heading, so this stays an image leaf.
      in render_spacing.py ever looks at it. -->
 ## C1 hero to text
 
+[
 ![Hero](https://example.com/hero.jpg)
 Body copy under a full-width photograph.
+]
 
 ## C2 icon to text
 
+[
 ![Icon](https://example.com/icon.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1)
 Body copy under a 24px icon.
+]
 
 ## C3 circle avatar to text
 
+[
 ![Avatar](https://example.com/avatar.jpg?md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 Body copy under a circular avatar.
+]
 
 # D. Which axis each key can actually be reached on
 
@@ -204,10 +220,12 @@ Body copy under a circular avatar.
      twin of A2: the same four images, the only difference being where the newlines are. -->
 ## D1 logo strip written down the page
 
+[
 ![Logo one](https://example.com/logo1.svg?md2ui.max_width=96&md2ui.aspect_ratio=1:1)
 ![Logo two](https://example.com/logo2.svg?md2ui.max_width=96&md2ui.aspect_ratio=1:1)
 ![Logo three](https://example.com/logo3.svg?md2ui.max_width=96&md2ui.aspect_ratio=1:1)
 ![Logo four](https://example.com/logo4.svg?md2ui.max_width=96&md2ui.aspect_ratio=1:1)
+]
 
 <!-- D2 -> IMAGE SPACING, col axis again. Blank lines between bare images leave them as
      plain stacked children of the section, not a grid. -->

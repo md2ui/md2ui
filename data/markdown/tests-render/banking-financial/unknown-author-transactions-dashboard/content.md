@@ -79,6 +79,7 @@ Overview of your monthly expenses at a glance.
 
 ---
 
+[
 ___$15,830.32___ | ⮋ 5.9% : vs. Last week ... `This Week 🔽`
 - Mon: $1.95K
 - Tue: $3.21K
@@ -87,6 +88,7 @@ ___$15,830.32___ | ⮋ 5.9% : vs. Last week ... `This Week 🔽`
 - Fri: $1.94K
 - Sat: $2.79K
 - Sun: $3.55K
+]
 
 <!--TODO: Wrap -->
 <!--- [

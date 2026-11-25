@@ -4,12 +4,16 @@ figures and theme left out. Served to agents as `pages/hours-ahead`. -->
 
 ## 📍 Harbor Point
 
+[
 ___🌧️ 12°___
 _Light rain showers, Friday 11 PM_
+]
 
+[
 Precipitation: 43%
 Humidity: 86%
 _Wind_ : 11 km/h
+]
 
 **[Temperature](agent:show-graph?tab=temperature)** *[Rain](agent:show-graph?tab=rain)* *[Wind](agent:show-graph?tab=wind)*
 

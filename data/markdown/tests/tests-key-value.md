@@ -58,12 +58,16 @@ Top left: a photo by someone, here cropped, is public domain. Bottom left: anoth
 Model: Samsung The Frame (LS03H) & The Frame Pro (LS03HW)
 
 <!-- Data points -->
+[
 **Release Date:** January 2026 (Announced at CES 2026)  
 **Review Date:** February 2026
+]
 
+[
 **Date:** February 4, 2026 at 2:32 PM  
 **Store:** Downtown Supermarket | Mexico City  
 **Pickup Time:** February 4, 2026 at 6:00 PM
+]
 
 **Order ID:** ORD-2026-02-04-78923
 

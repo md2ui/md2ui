@@ -146,18 +146,22 @@ Markdown applications don’t agree on how to handle spaces in the middle of a U
 
 <!-- Heading -->
 <!-- Group -->
+[
 [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
+]
 
+[
 Links:
 - [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 - [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 - [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 - [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
 - [`Markdown`](https://www.markdownguide.org/basic-syntax/#html)
+]
 
 <!-- Segmented, remove separators -->
 [Link 1](/link) | [Link 2](/link) | [Link 3](/link)
@@ -185,11 +189,13 @@ Text and multiple links [Link 1](/link) [Link 2](/link) [Link 3](/link)
 
 Key text and value links: [Link 1](/link) [Link 2](/link) [Link 3](/link)
 
+[
 This list was compiled from:
 - [Good Housekeeping - Best Gadgets on Amazon 2026](https://www.goodhousekeeping.com/electronics/g69991216/best-gadgets-on-amazon-2026/)
 - [Amazon Best Sellers - Electronics](https://www.amazon.com/Best-Sellers-Electronics/zgbs/electronics)
 - [Esquire - Best Tech of 2026](https://www.esquire.com/lifestyle/tech/g69977558/best-tech-of-2026/)
 - [AMZScout - Top Trending Gadgets](https://amzscout.net/blog/top-trending-gadgets/)
+]
 
 
 -   [

@@ -27,9 +27,11 @@ ___
 ___
 ![Weave replaces your stack](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1525&h=612&fit=crop&md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 :::1
+[
 __"It writes like a document and works like a database, without the tangle of either."__
 _\- Workplace Weekly_
 [Compare Weave](/compare)
+]
 :::2
 
 
@@ -46,8 +48,10 @@ Weave reads like a document and responds like an app, so people start without tr
 [Explore a decision doc](https://weave.example.com/gallery/sample)
 
 
+[
 _Replaces_
 ![What Writeups replaces](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=360&h=96&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -71,8 +75,10 @@ Teams work faster from one page. Keep the goals, the schedule and the open quest
 
 [Explore a team hub](https://weave.example.com/gallery/sample)
 
+[
 _Replaces_
 ![What Hubs replaces](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=246&h=96&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -96,8 +102,10 @@ Linked tables stay in step, every view updates at once, each person filters thei
 
 [Explore a product roadmap](https://weave.example.com/gallery/sample)
 
+[
 _Replaces_
 ![What Trackers replaces](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=702&h=98&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -121,8 +129,10 @@ In Weave, anyone can build a small tool from a formula, a button or a rule. And 
 
 [Explore a launch calendar](https://weave.example.com/gallery/sample)
 
+[
 _Replaces_
 ![What Applications replaces](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=468&h=98&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -145,8 +155,10 @@ ___
 ___
 ![Weave Gallery](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=320&h=280&fit=crop&md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
 :::1
+[
 The Gallery holds hundreds of setups shared by teams who run their week in Weave — planning boards, rituals, trackers and handbooks to copy and adapt.
 *[Explore the Gallery](/gallery)*
+]
 :::2
 
 
@@ -154,17 +166,23 @@ The Gallery holds hundreds of setups shared by teams who run their week in Weave
 
 An assistant that reads what your team has written and can act on it.
 
+[
 ![Ask instead of searching.](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=1096&h=720&fit=crop&md2ui.aspect_ratio=16:9)
 ### Ask instead of searching.
 Chat with Weave AI to sketch ideas, draft a page or find what was decided.
+]
 
+[
 ![Start from a draft, not a blank page.](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1644&h=1080&fit=crop&md2ui.aspect_ratio=16:9)
 ### Start from a draft, not a blank page.
 Weave AI writes a first version, sums up a thread or builds a table, so you share sooner.
+]
 
+[
 ![Fill a whole column at once.](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1096&h=720&fit=crop&md2ui.aspect_ratio=16:9)
 ### Fill a whole column at once.
 Classify feedback, tag rows or write summaries across hundreds of entries in one step.
+]
 
 
 # 
@@ -174,8 +192,10 @@ Classify feedback, tag rows or write summaries across hundreds of entries in one
 ___
 ![Packs and integrations](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 :::1
+[
 Pull calendars into the team wiki, post updates to your chat automatically, embed design files in a project brief, open tickets from feedback tables, and more with our 600+ integrations.
 [Browse](/gallery?filter=Packs)
+]
 :::2
 
 
@@ -183,23 +203,35 @@ Pull calendars into the team wiki, post updates to your chat automatically, embe
 
 Pick a starting point made for your kind of team.
 
+[
 ![Product](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=64&h=64&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Product ...
+]
 
+[
 ![Sales](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=64&h=64&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Sales ...
+]
 
+[
 ![Engineering](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=64&h=64&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Engineering ...
+]
 
+[
 ![Design](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=64&h=64&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Design ...
+]
 
+[
 ![Marketing](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=64&h=64&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Marketing ...
+]
 
+[
 ![HR](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=128&h=128&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... HR ...
+]
 
 ## For product teams
 
@@ -248,8 +280,10 @@ ___"Once everything lived on one page, we dropped about three hours of status me
 ___
 ![Noor Haddad](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=200&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 :::0
+[
 **Noor Haddad**
 _Head of Product Operations\, Brightline_
+]
 
 
 # 
@@ -263,8 +297,10 @@ Paying for every seat slows teams down. We price Weave so a growing team never h
 
 # 
 
+[
 __weave__
 _Documents that do the work._
+]
 
 ###### Company
 [`About us`](/about)

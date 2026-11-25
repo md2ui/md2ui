@@ -9,15 +9,21 @@
 ## Albums
 
 ### 
+[
 ![Abbey Road](https://example.invalid/abbey-road.jpg?md2ui.aspect_ratio=1:1)
 **Abbey Road**
 The Beatles
+]
 
 ### 
+[
 **Blue**
 Joni Mitchell
+]
 
 ### 
+[
 ![Kind of Blue](https://example.invalid/kind-of-blue.jpg?md2ui.aspect_ratio=1:1)
 **Kind of Blue**
 Miles Davis
+]

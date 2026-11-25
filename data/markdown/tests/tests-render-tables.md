@@ -201,11 +201,13 @@ Google has fully transitioned from "Assistant" to **Gemini**. It is currently th
 
 # 🛒 Shopping Cart Summary
 
+[
 **Customer Name:** Jordan Rivera  
 **Customer ID:** CUST-903482  
 **Session ID:** sess_7f3a9c2e  
 **Date:** March 26, 2026  
 **Currency:** USD  
+]
 
 ---
 
@@ -243,12 +245,14 @@ Google has fully transitioned from "Assistant" to **Gemini**. It is currently th
 
 ## 🚚 Shipping Details
 
+[
 **Shipping Method:** Standard Delivery (3–5 business days)  
 **Shipping Address:**  
 1234 Elm Street  
 Apt 5B  
 San Diego, CA 92103  
 United States  
+]
 
 ---
 

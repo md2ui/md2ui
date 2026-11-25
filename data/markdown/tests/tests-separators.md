@@ -181,8 +181,10 @@ _A_ | _B_
 key:value | plain text | plain text
 
 <!-- Simply remove the colon : -->
+[
 _Intro_:
 Simply text, not key-value pattern
+]
 
 <!-- Block and text, segment by `|` -->
 `⬇ +36.8%` | vs last month
@@ -201,10 +203,12 @@ A : B • C : D
 ### **8:00 AM - 9:00 AM | Registration & Breakfast**
 
 <!-- Mixed k-v, datapoint, comma-list and text, all separated  -->
+[
 **8. Tacos El Güero**
 - **Rating:** 4.5/5
 - **Location:** República de Brasil, Centro
 - **Cuisine:** Street-style tacos
+]
 
 
 February 03, 10:26 AM

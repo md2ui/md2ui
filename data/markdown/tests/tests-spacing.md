@@ -8,21 +8,25 @@
 
 # Heading
 
+[
 This list was compiled from:
 - [Good Housekeeping - Best Gadgets on Amazon 2026](https://www.goodhousekeeping.com/electronics/g69991216/best-gadgets-on-amazon-2026/)
 - [Amazon Best Sellers - Electronics](https://www.amazon.com/Best-Sellers-Electronics/zgbs/electronics)
 - [Esquire - Best Tech of 2026](https://www.esquire.com/lifestyle/tech/g69977558/best-tech-of-2026/)
 - [AMZScout - Top Trending Gadgets](https://amzscout.net/blog/top-trending-gadgets/)
+]
 
 ## Sign up to dash and get paid
 Deliver with the #1 Food and Drink App in the U.S. As a delivery driver, you'll make money and work on your schedule. Sign up in minutes.
 [Become a Dasher](https://dasher.doordash.com/en-us/)
 ![Sign up to dash and get paid](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/become_a_dasher_desktop.png)
 
+[
 ![Grow your business with DoorDash](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/work_with_doordash_desktop.png)
 ## Grow your business with DoorDash
 Businesses large and small partner with DoorDash to reach new customers, increase order volume, and drive more sales.
 [Become a Partner](https://get.doordash.com/en-us/)
+]
 
 ## Get more from your neighborhood
 Top Cities
@@ -52,8 +56,10 @@ Top Cities
 
 [Become a Dasher](https://dasher.doordash.com/en-us?utm_source=dx_signup_text_cx_home)[DoorDash Merchant](https://merchants.doordash.com/en-us?utm_source=footer_v2)[Get Dashers for Deliveries](https://merchants.doordash.com/en-us/products/drive?utm_source=footer_v2)[Get DoorDash for Business](https://work.doordash.com/en-us)
 
+[
 [DoorDash](/home)[Terms of Service](https://help.doordash.com/legal/document?type=cx-terms-and-conditions&region=US&locale=en-US)[Privacy](https://help.doordash.com/legal/document?type=cx-privacy-policy&region=US&locale=en-US)[Delivery Locations](https://www.doordash.com/food-delivery/)[Do Not Sell or Share My Personal Information](/consumer/personalize)
 © 2026 DoorDash
+]
 
 [English (US)](/en) [Español (US)](/es-us) [English (CA)](/en-ca) [Français (CA)](/fr-ca) [English (AU)](/en-au) [English (NZ)](/en-nz)
 

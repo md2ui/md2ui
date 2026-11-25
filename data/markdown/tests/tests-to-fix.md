@@ -41,9 +41,11 @@ up 8% YoY
 200M+ streams
 
 <!-- This should be separated, by emoji first, as segment by - , and as kv by Fastest 5K: with a datapoint type as value. -->
+[
 ⚽ FIFA World Cup 2026: Tournament Overview
 - ✅ **Personal Record** | Fastest 5K: 23:45
 ✅ **Personal Record** | Fastest 5K: 23:45
+]
 
 <!-- Fixed -->
 Netflix, Disney+, Prime Video, Hulu
@@ -81,8 +83,10 @@ Free cancellation until March 8, 2024. Cancellations after this date are subject
 - Gold: $2,048/oz
 - Crude Oil (WTI): $73.45/barrel
 
+[
 **Dimensions:** 24 cm × 33 cm (9.5 in × 13 in)
 73.7 cm × 92.1 cm (29 in × 36 in)
+]
 
 <!--TIP: Use siblings to adjust the probability to be segmented-->
 - **Nude Descending a Staircase, No. 2** (1912) by Marcel Duchamp - Futurism meets Cubism
@@ -141,8 +145,10 @@ Free cancellation until March 8, 2024. Cancellations after this date are subject
 
 **Revenue Breakdown:**
 
+[
 **Revenue Breakdown:**
 - Wealth Management: $412M (49% of total)
+]
 
 <!-- Strip segments first -->
 <!-- Strip icons only, since the rest of text is prose, keep them and don't split `# people` data points -->

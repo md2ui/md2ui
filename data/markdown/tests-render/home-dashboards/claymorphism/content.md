@@ -28,38 +28,49 @@
 ## {#hero-1}
 ![Mia listening](https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D&md2ui.max_width=180&md2ui.aspect_ratio=172:186)
 :::0
+[
 ___Good Morning, Mia! ☀️___
 _Let's enjoy some music today!_
 [▶️ Play Something](/play)
+]
 
 ## {#tiles-1}
 
 ### 
+[
 🎵
 Songs Played
 __1,248__
 +18% | _this week_
+]
 
 ### 
+[
 ❤️
 Favorites
 __128__
 +8 | _this week_
+]
 
 ### 
+[
 🕒
 Hours Listened
 __34.6__
 +6.2 | _this week_
+]
 
 ### 
+[
 🔥
 Current Streak
 __7__
 _days in a row_
+]
 
 ## Listening Overview ... `This Week 🔽`
 
+[
 _Hours listened (h):_
 - Mon: 3.1
 - Tue: 4.4
@@ -68,6 +79,7 @@ _Hours listened (h):_
 - Fri: 3.1
 - Sat: 4.4
 - Sun: 3.4
+]
 
 ## Top Genres
 
@@ -93,8 +105,10 @@ _Hours listened (h):_
 
 ### {#mix-cover-1}
 +++++
+[
 **Chill Mibes** ... *[▶️](/play?mix=daily)*
 _80 songs_
+]
 
 ## {#banner-1}
 ![Star](https://images.unsplash.com/photo-1543962704-740f9931811d?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=76&md2ui.aspect_ratio=80:76) | __Discover new music__ : _Play songs we think you'll love ✨_ ... [Explore Now](/explore) @ct

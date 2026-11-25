@@ -4,8 +4,10 @@
 ___
 ![The cabin's lounge](https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ::: 1 >
+[
 ![Cabins in the woods](https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Loft bedroom](https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ![Deck over the river](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Stone shower](https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
+]
 :::1
 ___
 
@@ -15,16 +17,20 @@ ___
 ## Cabin in Alder Falls
 1 double bed · Private bathroom
 
+[
 `Guest favorite`
 One of the most loved stays on this site, guests say.
 4.91 ⭐⭐⭐⭐⭐ | 218 Reviews
+]
 
 ___
 ![Willow Hollow](https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=720&h=673&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 :::0
 ...
+[
 **Hosted by Willow Hollow**
 _Superhost · 5 years hosting_
+]
 ...
 ___
 
@@ -45,6 +51,7 @@ Part of this listing was translated automatically. [Show original](/show-origina
 
 A quiet place to slow down, listen to the river and switch off, ten minutes on foot from the village square.  
 
+[
 Built for SLOW TRAVEL. (No television)  
   
 The hot tub is wood-fired. (Light it an hour ahead)  
@@ -68,6 +75,7 @@ Other things to note:
 The river is cold until July.  
 Please keep music inside the cabin.  
 Quiet hours begin at ten.
+]
 
 [Show more](/show-more)
 
@@ -82,6 +90,7 @@ ___
 
 ## What this place offers
 
+[
 🔒 Lock on cabin door
 🏞️ River view
 🏞️ Forest view
@@ -93,6 +102,7 @@ ___
 🪴 Shared meadow – Fully fenced
 📹 Camera at the parking gate
 [Show all 38 amenities](/show-all)
+]
 
 ## 2 nights in Alder Falls
 Jun 5, 2026 - Jun 7, 2026
@@ -113,19 +123,23 @@ ___
 
 ## Rated 4.91 out of 5 from 218 reviews.
 
+[
 4.91
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=720&h=1096&fit=crop&md2ui.max_width=64&md2ui.aspect_ratio=1:2&md2ui.fit=contain)
 **Guest favorite**
 This home is a guest favorite based on ratings, reviews, and reliability
 [How reviews work](/how-reviews-work)
+]
 
 ### Overall rating
 
+[
 5: 92%
 4: 7%
 3: 1%
 2: 0% 
 1: 0%
+]
 
 ### Cleanliness
 *5.0* 🧽
@@ -147,6 +161,7 @@ This home is a guest favorite based on ratings, reviews, and reliability
 
 ## Guest reviews mention
 
+[
 ![River](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain) River
 ![Hospitality](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain) Hospitality
 ![Location](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain) Location
@@ -157,6 +172,7 @@ This home is a guest favorite based on ratings, reviews, and reliability
 ![Sleep quality](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain) Sleep quality
 ![Bathroom](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
 ![Amenities](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=720&h=720&fit=crop&md2ui.max_width=24&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
+]
 
 ### [ ![Imogen](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=720&h=720&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ](/users/profile/guest)
 *Imogen*
@@ -211,8 +227,10 @@ Exact location will be provided after booking.
 
 ## Neighborhood highlights
 
+[
 Alder Falls is a small river village at the edge of a long valley. It is known for its stone bridge, built in 1790, and for a Saturday market of local cheese and bread. A steep trail climbs to an old watchtower above the falls, with views over the whole valley. The former mill by the bridge now holds a small museum of village history. Next to it, a converted barn shows work by painters from the region.
 [Show more](/show-more)
+]
 
 ## Meet your host
 
@@ -220,23 +238,29 @@ Alder Falls is a small river village at the edge of a long valley. It is known f
   *Willow Hollow*
   🏆 Superhost
   
+[
   1204 Reviews
   ---
   4.88 Rating
   ---
   5 Years hosting
+]
 
+[
 💼 My work: Carpentry, gardening and guiding
 💬 Speaks English and German
+]
 
 Willow Hollow was built by two brothers who grew up on this stretch of river and wanted to share it. It sits a short walk from the village and keeps a relaxed, shared feel with its fire pit, sauna and garden. Three cabins and a small farmhouse make up the place. A quiet spot. Ideal to rest and explore everything the valley has to offer.
 
 ### Willow Hollow is a Superhost
 
+[
 Superhosts are experienced, highly rated hosts who are committed to providing great stays for guests.
 ### *Co-hosts*
 - [`Elias`](/users/profile/guest)
 - [`Hollow`](/users/profile/guest)
+]
 
 ### *Host details*
 Response rate: 100%
@@ -247,22 +271,28 @@ To keep your payment protected, pay and message hosts through this site only.
 
 ## Things to know
 
+[
 *Cancellation policy*
 Free cancellation before May 31. Cancel before check-in on June 5 for a partial refund.
 Review this host's full policy for details.
 [Learn more](/learn-more)
+]
 
+[
 *House rules*
 Check-in: 3:00 PM - 8:00 PM
 Checkout before 11:00 AM
 2 guests maximum
 [Learn more](/learn-more)
+]
 
+[
 *Safety & property*
 Exterior security cameras on property
 River access without a gate
 Carbon monoxide alarm
 [Learn more](/learn-more)
+]
 
 ___
 

@@ -299,6 +299,11 @@ scripts/check_conventions.py = 508
 # 2026-11-14: +5, that question hooked where `_text_ink` reads it too, so a
 # list marker's or quote character's outline is recorded as a ring label's is.
 scripts/ts_fixture_layout.py = 553
+# rewrite_bracket_groups.py: the glue-to-brackets corpus rewrite (proposal 9, change 2),
+# one concept: ask the old grouper what it glued, find those lines in the source, write
+# the brackets, prove each document groups as before. 2026-11-25, owner-approved: over the
+# default because it is reused for the md2ui-ts samples and the burger-shop patterns.
+scripts/rewrite_bracket_groups.py = 530
 
 # render_actions.py: what a click reports, as data -- the Action contract and what
 # the author wrote about a target, the hit regions built per width, and the

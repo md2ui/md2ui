@@ -2,8 +2,10 @@
 
 [🔍](/search) ... [▙](/qr)
 
+[
 ... ![Alex](https://fake-content-delivery.co/id/8272621?md2ui.placeholder=avatar:A&md2ui.max_width=136&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ...
 ... ___Alex___ ...
+]
 
 ## Settings
 

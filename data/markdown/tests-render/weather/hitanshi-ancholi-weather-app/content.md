@@ -7,22 +7,30 @@ _Mostly Sunny_
 
 **⛅**
 
+[
 ___23°___
 _Friday, 26 August 2022 \| 10:00_
+]
 
 ## {#conditions-1}
 
+[
 ☂️
 __30%__
 _Precipitation_
+]
 
+[
 💧
 __20%__
 _Humidity_
+]
 
+[
 🌬️
 __9km/h__
 _Wind Speed_
+]
 
 ***
 
@@ -73,17 +81,23 @@ __23°__
 
 ___
 
+[
 ☂️
 __30%__
 _Precipitation_
+]
 
+[
 💧
 __20%__
 _Humidity_
+]
 
+[
 🌬️
 __9km/h__
 _Wind Speed_
+]
 
 ***
 

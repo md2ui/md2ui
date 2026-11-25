@@ -59,15 +59,18 @@ Text inside the `first` level heading
 ![Orphaned image](https://www.fakeimageurlsource.pic/img)
 <!--Section spacing here-->
 
+[
 🔑
 ## 1.  Second level heading
 Lorem ipsum
 
+[
 **Type:** Microsoft Word Document  
 **Size:** 2.35 MB  
 **Created:** January 20, 2026  
 **Last Modified:** February 3, 2026 at 4:45 PM  
 **Modified By:** Alejandro Rodriguez
+]
 
 ---
 
@@ -85,16 +88,20 @@ Lorem ipsum
 
 ### 
 [link](/link)
+]
 
+[
 🔑
 ## 1.  Second level heading
 Lorem ipsum
 
+[
 **Type:** Microsoft Word Document  
 **Size:** 2.35 MB  
 **Created:** January 20, 2026  
 **Last Modified:** February 3, 2026 at 4:45 PM  
 **Modified By:** Alejandro Rodriguez
+]
 
 ---
 
@@ -112,17 +119,21 @@ Lorem ipsum
 
 ### 
 [link](/link)
+]
 
 
+[
 🔑
 ## 1.  Second level heading
 Lorem ipsum
 
+[
 **Type:** Microsoft Word Document  
 **Size:** 2.35 MB  
 **Created:** January 20, 2026  
 **Last Modified:** February 3, 2026 at 4:45 PM  
 **Modified By:** Alejandro Rodriguez
+]
 
 ---
 
@@ -140,21 +151,26 @@ Lorem ipsum
 
 ### 
 [link](/link)
+]
 
 
 <!--![Image](https://www.fakeimageurlsource.pic/img)-->
 ## Second level heading 1
 
+[
 Text inside the `second` level heading
 [Link 1](/link) [Link more longer 2](/link)
+]
 
 Orphaned text
 
 <!--![Image](https://www.fakeimageurlsource.pic/img)-->
 ## Second level heading 2
 
+[
 Text inside the `second` level heading
 [Link more longer 1](/link) [Link 2](/link)
+]
 
 Orphaned text
 
@@ -167,6 +183,7 @@ Orphaned text-->
 
 ## Second level heading 4
 
+[
 🗓
 ### Third level heading 1
 **Bold text inside the `third` level heading**
@@ -174,7 +191,9 @@ Text inside `the third level` heading
 2026-03-12
 
 `Orphaned label`
+]
 
+[
 🗓
 ### Third level heading 2
 **Bold text inside the `third` level heading**
@@ -182,87 +201,128 @@ Text inside `the third level` heading
 2026-03-12
 
 `Orphaned label`
+]
 
 ## Second level heading 5
 
+[
 ![Image](https://www.fakeimageurlsource.pic/img)
 ![Image](https://www.fakeimageurlsource.pic/img)
+]
 
+[
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod purus sed justo iaculis, quis ultricies urna elementum. Phasellus dapibus odio id rutrum scelerisque. Vivamus vestibulum, massa et lacinia egestas, est erat maximus nisi, nec tincidunt.
 ---
 Short text
+]
 
 ## Second level heading 6
 
+[
 ![Image](https://www.fakeimageurlsource.pic/img)
 ![Image](https://www.fakeimageurlsource.pic/img)
+]
 
+[
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod purus sed justo iaculis, quis ultricies urna elementum. Phasellus dapibus odio id rutrum scelerisque. Vivamus vestibulum, massa et lacinia egestas, est erat maximus nisi, nec tincidunt.
 ---
 Short text
+]
 
 ## Second level heading 7
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
+[
 **Bold**
 Regular 
 *Italic*
+]
 
+[
 **Bold**
 Regular
 *Italic*
+]
 
 ## Second level heading 8
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod purus sed justo iaculis, quis ultricies urna elementum. Phasellus dapibus odio id rutrum scelerisque. Vivamus vestibulum, massa et lacinia egestas, est erat maximus nisi, nec tincidunt.
 
+[
 **Key:**
 200 M
+]
 
+[
 **Key:**
 100%
+]
 
+[
 **Key:**
 4 K
+]
 
+[
 **Key:**
 15 Points
+]
 
+[
 **Key:**
 800 Likes
+]
 
+[
 **Key:**
 42+
+]
 
 ## Second level heading 9
 
@@ -272,8 +332,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod purus sed j
 
 Rocket launch 🚀
 
+[
 **🗓 Calendar**
 Jan • Feb • Mar
+]
 
 **9:00 AM - 9:15 AM | Opening Remarks**
 
@@ -313,12 +375,16 @@ A | [Link](/link) | ⭐ | 5/5 | **Bold**
 
 ![Image](https://www.fakeimageurlsource.pic/img)
 
+[
 ![Image](https://www.fakeimageurlsource.pic/img)
 ![Image](https://www.fakeimageurlsource.pic/img)
+]
 
+[
 ![Image](https://www.fakeimageurlsource.pic/img)
 ![Image](https://www.fakeimageurlsource.pic/img)
 ![Image](https://www.fakeimageurlsource.pic/img)
+]
 
 ## Second level heading 11
 
@@ -362,8 +428,10 @@ Text inside the fifth level heading
 ###### Sixth level heading
 Text inside the sixth level heading
 
+[
 **Element**
 Text glued to another inside the last level of headings
+]
 
 <!--Section spacing here-->
 # First level, second heading

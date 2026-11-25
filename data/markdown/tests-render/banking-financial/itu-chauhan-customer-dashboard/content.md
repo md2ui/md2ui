@@ -4,6 +4,7 @@
 
 ___🧾 352___
 
+[
 Sent (count):
 - W1: 41
 - W2: 52
@@ -12,11 +13,13 @@ Sent (count):
 - W5: 47
 - W6: 58
 - W7: 52
+]
 
 ## Credited From Accounts ... [`ⓘ`](agent:info?kpi=credited)
 
 ___💵 $37k___
 
+[
 Credited ($K):
 - W1: 4.1
 - W2: 5.2
@@ -25,11 +28,13 @@ Credited ($K):
 - W5: 4.6
 - W6: 5.8
 - W7: 6.6
+]
 
 ## AVG Employee Costs ... [`ⓘ`](agent:info?kpi=employee-costs)
 
 ___🧪 32%___
 
+[
 Costs (%):
 - W1: 24
 - W2: 28
@@ -38,11 +43,13 @@ Costs (%):
 - W5: 26
 - W6: 38
 - W7: 32
+]
 
 ## Average payment delay ... [`ⓘ`](agent:info?kpi=payment-delay)
 
 ___💱 27h___
 
+[
 Delay (h):
 - W1: 22
 - W2: 30
@@ -51,6 +58,7 @@ Delay (h):
 - W5: 21
 - W6: 35
 - W7: 27
+]
 
 ___
 

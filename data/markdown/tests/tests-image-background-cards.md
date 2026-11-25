@@ -17,8 +17,10 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 
+[
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
 
@@ -27,23 +29,29 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 
 ![
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
 
@@ -51,23 +59,29 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 
 # 
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
+[
 [🔖](/save)
 ## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 `→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
+]
 
 <!-- Test image background per card -->
 
@@ -156,9 +170,11 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 <!-- Link with markdown content inside. -->
 [
 <!-- Image with button inside -->
+[
 ![[`❤️`]('like/125)](https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1480)
 Denim Jacket
 **$34.90**
+]
 ](/detail/282)
 
 # 
@@ -181,6 +197,7 @@ Get paid one business day early, and the chance to double your salary, if you're
 ](https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1974&auto=format&fit=crop)
 
 
+[
 [❤️]('like/125)
 ## New York
 
@@ -192,6 +209,7 @@ Economy
 [Search Flight]()
 
 ](https://images.unsplash.com/flagged/photo-1575597255483-55f2afb6f42c?w=900&auto=format&fit=crop)
+]
 
 <!-- Cut -->
 # 

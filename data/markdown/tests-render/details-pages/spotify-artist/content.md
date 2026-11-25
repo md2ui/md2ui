@@ -1,9 +1,11 @@
 <!--Source: https://open.spotify.com/artist/0k17h0D3J5VfsdmQ1iZtE9-->
 ![
 +++++
+[
 `Verified account`
 # Pink Floyd
 27,672,438 monthly listeners
+]
 ](https://i.scdn.co/image/ab67ba6900002ea680d88022ae526c6da110ee8c)
 
 [▶️](agent:play?artist=0k17h0D3J5VfsdmQ1iZtE9) *[Following](agent:unfollow?artist=0k17h0D3J5VfsdmQ1iZtE9)*
@@ -24,8 +26,10 @@ ___
 ![merch](https://image-cdn-ak.spotifycdn.com/image/ab6761700000591004d21c8fc8f19c3f5d3687f8?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
 ::: 1 >
 ...
+[
 ![Pink Floyd](https://i.scdn.co/image/ab6761610000101f3c9e8c67b087ba0cb5923b78?md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **8-Tracks Out Now!** @ct
 ![PINK FLOYD GREATEST HITS PLAYLIST](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421c02ca12ad841713aea0eb2?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **[`PINK FLOYD GREATEST HITS PLAYLIST`](/playlist/4u1ILGXxbdgbqysxCj8IB8)** : _Playlist_ @ct
+]
 ...
 ___
 
@@ -156,111 +160,153 @@ _Grandes temas del rock de ayer y de hoy._
 ## Music videos ... [`Show all`](/artist/0k17h0D3J5VfsdmQ1iZtE9/related-videos)
 
 #### 
+[
 ![Wish You Were Here](https://i.scdn.co/image/ab6742d3000053b7f597e6404f9e2f3d6cc4c8e2?md2ui.aspect_ratio=16:9&md2ui.max_width=360)
 **Wish You Were Here**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![One of These Days - Live at Pompeii - MCMLXXII - 2025 Mix](https://i.scdn.co/image/ab6742d3000053b714cbd488166b8d242d7501b0)
 **One of These Days \- Live at Pompeii \- MCMLXXII \- 2025 Mix**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Echoes - Part 1 - Edit - Live at Pompeii - MCMLXXII - 2025 Mix](https://i.scdn.co/image/ab6742d3000053b79b157f4a2954d0d6faa41cce)
 **Echoes \- Part 1 \- Edit \- Live at Pompeii \- MCMLXXII \- 2025 Mix**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Money](https://i.scdn.co/image/ab6742d3000053b71ddbe054c299e35d60d3d77f)
 **Money**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![The Gunner's Dream](https://i.scdn.co/image/ab6742d3000053b70f172020021ad5a659f510d5)
 **The Gunner's Dream**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Another Brick in the Wall, Pt. 2](https://i.scdn.co/image/ab6742d3000053b705fe4dba4083b20b24c949ae)
 **Another Brick in the Wall, Pt. 2**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Green is the Colour - Live BBC Radio Session, 12 May 1969](https://i.scdn.co/image/ab6742d3000053b76a43c4ffbf3e438aaa220c4b)
 **Green is the Colour \- Live BBC Radio Session, 12 May 1969**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Grantchester Meadows - Live BBC Radio Session, 12 May 1969](https://i.scdn.co/image/ab6742d3000053b738b78a66534569385d665834)
 **Grantchester Meadows \- Live BBC Radio Session, 12 May 1969**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Childhood's End - 2016 Remix](https://i.scdn.co/image/ab6742d3000053b7bcc320d5a49274b98cb7e9e4)
 **Childhood's End \- 2016 Remix**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 #### 
+[
 ![Wot's Uh the Deal...](https://i.scdn.co/image/ab6742d3000053b785195267cb76efb5c8e4f8d8)
 **Wot's Uh the Deal\...**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9), [`Andy Jackson`](/artist/1tp8pSJhe9TZBljqdCIH42), [`Damon Iddins`](/artist/59A6cSnQQuSGqCbCCar9V8)
+]
 
 ## Watch more from Pink Floyd ... [`Show all`](/artist/0k17h0D3J5VfsdmQ1iZtE9/related-other-videos)
 
 ##### 
+[
 ![Nothing, Pt. 14](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b6cf7a9fc5bf10021d6ee837f2?md2ui.aspect_ratio=16:9&md2ui.max_width=360)
 **Nothing, Pt. 14**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Shine On You Crazy Diamond (Parts 1-5) - Live in Venice](https://image-cdn-fa.spotifycdn.com/image/ab6742d3000052b697fb0c294dbb49b7731eda74)
 **Shine On You Crazy Diamond (Parts 1-5) \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Money - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b625c993eed58dc059d7c9bcd1)
 **Money \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![On the Turning Away - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b69f404d11bfcd0f7bbbda1316)
 **On the Turning Away \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Run Like Hell - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b68645c8adc723e095f9fe89c9)
 **Run Like Hell \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Learning to Fly - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b690c115d91ad683866962c179)
 **Learning to Fly \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Comfortably Numb - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b629e47db0b0160efd09ebc5ab)
 **Comfortably Numb \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![The Dogs of War - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b6e485fd1d95cdf6b56a70f40a)
 **The Dogs of War \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Yet Another Movie - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b6d754453703f69256e67a9bd7)
 **Yet Another Movie \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ##### 
+[
 ![Sorrow - Live in Venice](https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b6b677ae6efb41d06c9bcde9b0)
 **Sorrow \- Live in Venice**
 [`Pink Floyd`](/artist/0k17h0D3J5VfsdmQ1iZtE9)
+]
 
 ## About
 
+[
 ___#266___
 _in the world_
+]
 
 __27,672,438 monthly listeners__
 
@@ -349,34 +395,46 @@ _By DJENTASAUR_
 ## Artist Playlists ... [`Show all`](/artist/0k17h0D3J5VfsdmQ1iZtE9/playlists)
 
 ### 
+[
 ![Syd, Roger, Richard, Nick and David](https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f39d9223767b856ec23daab5?md2ui.aspect_ratio=1:1&md2ui.max_width=200)
 **[`Syd, Roger, Richard, Nick and David`](/playlist/1xPDemQjAgKGtXSGtGdq6f)**
 _An evolving Pink Floyd playlist_
+]
 
 ### 
+[
 ![PINK FLOYD GREATEST HITS PLAYLIST](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421c02ca12ad841713aea0eb2)
 **[`PINK FLOYD GREATEST HITS PLAYLIST`](/playlist/4u1ILGXxbdgbqysxCj8IB8)**
 _Classic hits from Pink Floyd including Brain Damage, Comfortably Numb, Money, Dogs, Time, Wish You Were Here, Shine On You Crazy Diamond and more._
+]
 
 ### 
+[
 ![Pink Floyd – Rock](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c38b0908a03562196094d140e)
 **[`Pink Floyd – Rock`](/playlist/5cabP3ZRoA0fqLjgrVn8hi)**
 Rock leaning material for those who prefer this sound of Pink Floyd. Including Money, Another Brick In the Wall, Pt. 2, Shine On You Crazy Diamond (Pts. 1-5), Hey You, Intersteller Overdrive and more. For the more mellow side of the Pink Floyd sound check out the [`Acoustic playlist`](/user/pink_floyd_/playlist/3JezoRWrtGQIqDq1uaBDT2).
+]
 
 ### 
+[
 ![Pink Floyd - Acoustic](https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72ce4e8ecf8de822fa6f6075146)
 **[`Pink Floyd - Acoustic`](/playlist/6Ntiaq4Aa4wTk1HlYO3jpY)**
 Acoustic favourites from Pink Floyd including Wish You Were Here, Fat Old Sun, Cymbaline, Mother, Granchester Meadows and many more. Click here for [`Essential`](/user/pink_floyd_/playlist/4u1ILGXxbdgbqysxCj8IB8) Pink Floyd songs.
+]
 
 ### 
+[
 ![Pink Floyd - The Later Years](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c769e658f61fc8e4041a935a7)
 **[`Pink Floyd - The Later Years`](/playlist/33IN7jBi93wx1sklbtNuQx)**
 This playlist focuses on Pink Floyd's Later Years, marked in November 2019 with a deluxe box set\: [`pinkfloyd.lnk.to/TheLaterYears`](https://pinkfloyd.lnk.to/TheLaterYears). Live At Knebworth 1990 is out April 2021\: [`pinkfloyd.lnk.to/knebworth`](https://pinkfloyd.lnk.to/knebworth)
+]
 
 ### 
+[
 ![Pink Floyd - Complete](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c8ca2d159dd593702e727d890)
 **[`Pink Floyd - Complete`](/playlist/4jMzb2XJsyeDyAvalesdcn)**
 _The complete experience from The Piper at the Gates Of Dawn to The Endless River taking in The Dark Side of the Moon, The Wall, Wish You Were Here, Animals, Atom Heart Mother, The Division Bell and many more classic albums and collections on the way…every Pink Floyd album and track on Spotify._
+]
 
 ## Fans also like ... [`Show all`](/artist/0k17h0D3J5VfsdmQ1iZtE9/related)
 

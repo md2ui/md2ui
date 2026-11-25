@@ -17,10 +17,12 @@ ___
 # 
 
 ___
+[
 ___Shelf Publisher Console___
 List your apps and games in Shelf Publisher Console and build a following across the Shelf store. Use tools that help you test each release, reach new players, sell what you make, and more.
 +++++
 [Sign in](//shelf.example.com/console/) ***[Learn More](//shelf.example.com/console/about/)***
+]
 :::1.3
 +++++
 ...
@@ -34,6 +36,7 @@ ___
 
 # 
 
+[
 ![](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=96&h=96&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Ship an app people keep
@@ -41,7 +44,9 @@ Earn lasting installs by tightening what matters most — what the app offers, h
 ++++
 ...
 *[Discover how](//shelf.example.com/console/about/guides/build-a-high-quality-app-or-game/)*
+]
 
+[
 ![](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=240&h=241&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Launch without surprises
@@ -49,9 +54,10 @@ Plan each release with staged rollouts, review checklists and country-by-country
 ++++
 ...
 *[Discover how](//shelf.example.com/console/about/guides/releasewithconfidence/)*
-***
+]
 ___
 
+[
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=96&h=96&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Find more players
@@ -59,7 +65,9 @@ See where installs come from with clear reports, store listing tests and insight
 ++++
 ...
 *[Discover how](//shelf.example.com/console/about/guides/growyouraudience/)*
+]
 
+[
 ![](https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=96&h=96&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Earn from your work
@@ -67,7 +75,9 @@ Charge for the app, or sell add-ons and memberships inside it
 ++++
 ...
 *[Discover how](//shelf.example.com/console/about/guides/commerce/)*
+]
 
+[
 ![](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=240&h=241&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Keep players coming back
@@ -75,18 +85,20 @@ Events, offers and reminders bring people back between updates. Read the guides 
 ++++
 ...
 *[Discover how](//shelf.example.com/console/about/guides/engage-and-retain-your-users/)*
-***
+]
 ***
 ___
 
 # 
 
+[
 ![](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=288&h=288&fit=crop&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.fit=contain&md2ui.content_align=center)
 ++++
 ___Start publishing on Shelf\
 today___
 +++++
 ... [Sign in](//shelf.example.com/console/) ...
+]
 ***
 ___
 
@@ -95,25 +107,33 @@ ___
 
 # 
 
+[
 ![Microblog](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=480&h=480&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Microblog**
 Follow @ShelfPublishers for news and support
+]
 
+[
 ![Journal](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=96&h=96&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Journal**
 Read essays and release notes from the Shelf team
+]
 
+[
 ![Network](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=96&h=96&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Network**
 Meet other studios that publish on Shelf
+]
 
+[
 ![Developer Help](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=96&h=96&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Developer Help**
 Ask the Shelf publisher community
+]
 ***
 ___
 

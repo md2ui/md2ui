@@ -13,20 +13,26 @@ _Monday, October 19 · market closed_
 
 ## HBR
 
+[
 ___$342.94___ | `-0.52`
 _Harbor Industries, past 6 months_
+]
 
 *[1D](agent:range?r=1D)* *[1M](agent:range?r=1M)* **[6M](agent:range?r=6M)** *[1Y](agent:range?r=1Y)*
 
 HBR (USD): 301 (Apr) → 312 → 318 (Jun) → 326 → 331 (Jul) → 322 → 338 (Aug) → 333 → 347 (Sep) → 339 → 336 → 342.94 (Oct)
 
+[
 _Open_ ... $343.10
 _High_ ... $345.62
 _Low_ ... $341.20
+]
 
+[
 _Volume_ ... 34.5M
 _52-week high_ ... $348.15
 _52-week low_ ... $243.42
+]
 
 ### Harbor Industries beats forecasts on strong service revenue
 

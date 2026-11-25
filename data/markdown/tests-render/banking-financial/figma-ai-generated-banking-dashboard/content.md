@@ -4,8 +4,10 @@ __Welcome Back!__ : _Sarah Anderson_ ... [🔔](#notifications) [👩](#profile)
 ## 
 
 ### {#balance-1}
+[
 _Total Balance_
 ___$24,582.50___ | [👁](#visibility) ... `↗ +12.5%`
+]
 
 _Income_ : `+$8,450.00` | _Expenses_ : `-$2,340.50`
 
@@ -13,8 +15,10 @@ _Income_ : `+$8,450.00` | _Expenses_ : `-$2,340.50`
 
 
 ### {#premium-1}
+[
 Premium Card ... 📶
 ___$12,458.75___
+]
 
 `**** **** **** 9012`
 
@@ -28,26 +32,34 @@ _Card Holder_ : SARAH ANDERSON ... _Expires 12/26_ | "💳"
 
 [
 #### 
+[
 ✈️
 Send
+]
 ](#send)
 
 [
 #### 
+[
 ↙️
 Receive
+]
 ](#receive)
 
 [
 #### 
+[
 ↗️
 Withdraw
+]
 ](#withdraw)
 
 [
 #### 
+[
 💳
 Top Up
+]
 ](#top-up)
 
 ### Spending Overview {#spending-1}
@@ -77,24 +89,32 @@ ___
 ## 
 
 ### {#loans-1}
+[
 Active Loans
 ___$8,500___
 _2 active loans_
+]
 
 ### {#investments-1}
+[
 Investments
 ___$15,240___
 _+8.2% this month_
+]
 
 ### {#savings-1}
+[
 Savings Goal
 ___68%___
 _$13,600 of $20,000_
+]
 
 ### {#rewards-1}
+[
 Rewards Points
 ___8,450___
 _Redeem for $84.50_
+]
 ***
 
 ... [`❔`](#help)

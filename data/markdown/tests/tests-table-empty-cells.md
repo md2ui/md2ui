@@ -1,8 +1,10 @@
 # Empty table cells hold their column
 
+[
 An empty cell is not an absent cell: a row is laid out by cell order, so a dropped
 one renumbers every column after it. These tables all have three columns in every
 row, and the headers must stay over the values beneath them.
+]
 
 ## Empty corner header
 

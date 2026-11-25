@@ -4,25 +4,35 @@
 
 +++++
 
+[
 ... Personal · GBP ...
 ... ___£1,905___ ...
 ... *[Accounts](agent:open?tab=accounts)* ...
+]
 
 +++
 ... "●○○○" ...
 +++
 
+[
 ... *[➕](agent:add-money)* ...
 ... Add money ...
+]
 
+[
 ... *[🔀](agent:move-money)* ...
 ... Move ...
+]
 
+[
 ... *[🏛️](agent:account-details)* ...
 ... Details ...
+]
 
+[
 ... *[🕄](agent:more-actions)* ...
 ... More ...
+]
 
 ## {#activity-1}
 
@@ -34,16 +44,20 @@
 ___
 
 ## {#tile-1}
+[
 *💳*
 `COMPARTIDA`
 Joint · Original
 _··4656_
+]
 
 ## {#panel-3}
+[
 _Spent this month_
 __M$50,389__
 ▲ M$4,706
 Daily (M$): 2,100 → 9,800 → 10,400 → 12,600 → 13,000 → 30,500 → 30,500 → 50,389 (Today)
+]
 
 ___
 
@@ -56,9 +70,11 @@ _Upcoming payments ›_
 ___
 
 ## {#panel-2}
+[
 _Total wealth ›_
 ___M$0.39___
 ▼ M$700 · Past month
+]
 
 - 💰 | **Cash** ... M$0.39 : ▼ M$700
 - 📷 | **Savings** ... M$0

@@ -5,6 +5,7 @@
      grid's axis labels and horizontal lines turned on. -->
 # Week in °C
 
+[
 Temperature (°C):
 - Wed: 24
 - Thu: 23
@@ -12,20 +13,25 @@ Temperature (°C):
 - Sat: 15
 - Sun: 19
 - Mon: 20
+]
 
 # Rain
 
+[
 Rainfall (mm):
 - Wed: 4
 - Thu: 0.5
 - Fri: 12
+]
 
 # Highs and lows
 
+[
 High, Low (°C):
 - Wed: 24, 13
 - Thu: 23, 13
 - Fri: 21, 12
+]
 
 # Trend
 

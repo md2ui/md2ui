@@ -6,17 +6,21 @@ Jun-5 | Jun-6 | `Jun-7` | Jun-8
 
 Jun-5, Jun-6, `Jun-7`, Jun-8
 
+[
 Sat-12
 Sun-13
 `Mon-14`
 Wed-14
+]
 
 <!-- ...and the two spellings that decline the chip. -->
 
 Jun 5 | Jun 6 | Jun 8
 
+[
 Sat 12
 Sun\-13
+]
 
 
 <!-- Circular bars -->

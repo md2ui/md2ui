@@ -18,8 +18,10 @@ different range at each width.
      a gap beside it; it now fills its cell at 4:3. -->
 ![Plate](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.aspect_ratio=4:3)
 ::: 2 >
+[
 **The tasting menu, reimagined**
 Begin at any neighborhood taquería, where the pastor has been perfected since 1959.
+]
 
 ___
 

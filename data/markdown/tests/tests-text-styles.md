@@ -1,8 +1,10 @@
 <!--Texts alone-->
+[
 ***ItalicBold:***
 **Bold:**
 *Italic:*
 ~~Strikethrough~~
+]
 
 <!--Paragraph with text style inside-->
 Text with a **bold** word in the middle
@@ -149,8 +151,10 @@ _`a`_ _`b`_
 _[Muted link](/x)_ _[Other](/y)_
 
 <!-- Muted overline above a display metric -->
+[
 _Available balance_
 ___$12,480.55___
+]
 
 <!-- NOT a tier: mid-sentence underscores stay plain italic / bold -->
 Text with an _italic_ word in the middle

@@ -1,19 +1,25 @@
+[
 **Ordered List**
 1. First item
 2. Second item
 3. Third item
 4. Fourth item
+]
 
+[
 **Unordered List**
 - First item
 - Second item
 - Third item
 - Fourth item
+]
 
+[
 **Task Lists**
 - [x] Write the press release
 - [ ] Update the website
 - [ ] Contact the media
+]
 
 <!-- TODO: Support  Nested & Multiline -->
 1. First item
@@ -54,8 +60,10 @@
   [This is the third line](/list)
 
 <!---->
+[
 \- This is not a list
 \* This is not a list either
+]
 
 <!---->
 - First item

@@ -2,6 +2,7 @@
 _Showing 1–9 of 180 dishes_
 
 ### 
+[
 ![
 `Chef's Pick` ... *[🤍](agent:favourite?dish=charred-double-smash)*
 +++++
@@ -10,8 +11,10 @@ __Charred Double Smash__ ... ___$14.50___
 _🕒 18 min_ | _🔥 Mild_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=charred-double-smash)
+]
 
 ### 
+[
 ![
 *`New`* ... *[🤍](agent:favourite?dish=vegetable-with-egg)*
 +++++
@@ -20,8 +23,10 @@ __Vegetable with egg__ ... ___$11.00___
 _🕒 12 min_ | _🔥 Veg_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=vegetable-with-egg)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=slow-butter-curry)*
 +++++
@@ -30,8 +35,10 @@ __Slow Butter Curry__ ... ___$16.00___
 _🕒 25 min_ | _🔥 Medium_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=slow-butter-curry)
+]
 
 ### 
+[
 ![
 `Limited` ... *[🤍](agent:favourite?dish=wood-fired-margherita)*
 +++++
@@ -40,8 +47,10 @@ __Wood-Fired Margherita__ ... ___$13.50___
 _🕒 16 min_ | _🔥 Veg_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=wood-fired-margherita)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=tikka-grain-bowl)*
 +++++
@@ -50,8 +59,10 @@ __Tikka Grain Bowl__ ... ___$12.50___
 _🕒 20 min_ | _🔥 Medium_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=tikka-grain-bowl)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=ember-classic-cheeseburger)*
 +++++
@@ -60,3 +71,4 @@ __Ember Classic Cheeseburger__ ... ___$13.00___
 _🕒 18 min_ | _🔥 Mild_
 ---
 **⭐ 4.9** ... [+ Add](agent:add-to-order?dish=ember-classic-cheeseburger)
+]

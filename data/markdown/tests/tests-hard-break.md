@@ -23,16 +23,22 @@ Line two\
 Line three
 
 <!-- An escaped backslash draws one backslash and breaks nothing. -->
+[
 Ends in a backslash \\
 The next line is its own text.
+]
 
 <!-- No line to join: the backslash is drawn as written. -->
+[
 Before a list\
 - a list item
+]
 
 <!-- Two trailing spaces do nothing: these stay two rows. -->
+[
 **Order:** 114-9283746  
 **Placed:** March 26, 2026  
+]
 
 <!-- A heading continues as a text does: three lines, one level-2 heading. The last line, with nothing to join, draws its backslash. -->
 ## Heading line 1\

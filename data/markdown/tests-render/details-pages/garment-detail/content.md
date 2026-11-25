@@ -18,23 +18,31 @@ ___
 
 ___$248.00___ | ~~$290.00~~
 
+[
 **Available Color**
 ***[🟤](agent:pick-color?color=beige)*** ***[⚫](agent:pick-color?color=black)***
+]
 
+[
 **Quantity**
 _[➖](agent:quantity?change=-1)_ | __1__ | _[➕](agent:quantity?change=1)_
+]
 
 ___
+[
 **Available Size**
 _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick-size?size=m)__ __[L](agent:pick-size?size=l)__ __[XL](agent:pick-size?size=xl)__ __[XLL](agent:pick-size?size=xll)__
+]
 
 [BUY IT NOW](agent:buy-now) *[ADD TO CART](agent:add-to-cart)*
 
 ---
 
+[
 **SKU\:** LW-20417-SND
 **Tags\:** Women, Blazer, Wool, Tailoring
 **Share\:** | _[📘](https://share.example.com/a)_ _[🐦](https://share.example.com/b)_ _[📷](https://share.example.com/c)_ _[💼](https://share.example.com/d)_
+]
 :::2.4
 ___
 
@@ -68,65 +76,82 @@ ___
 ### Add your review
 _Your email address will not be published. Required fields are marked\*_
 
+[
 **Name \***
 #### 
 _Your name_
+]
 
+[
 **Email \***
 #### 
 _name example.com_
+]
 
+[
 **Your Review \***
 #### 
 _Write your review_
-***
+]
 
 [Submit](agent:submit-review)
 ***
 ::: 2 >
 ### 
+[
 ... ___4.6___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (212 Reviews) ...
+]
 
 ### 
+[
 __Our partner labels\
 15% Off__
 ![Fern](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=446&h=223&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Quill](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=603&h=182&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Ridge](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=127&h=127&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Atlas](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1000&h=356&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
 __[View details ➡️](agent:open-brands)__
+]
 :::1
 ___
 
 ## You may also like ... ~~_[⬅️](agent:products-page?page=prev)_~~ _[➡️](agent:products-page?page=next)_
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=classic-blazer)***
 +++++
 ](https://images.unsplash.com/photo-1594938298603-c8148c4dae35?md2ui.aspect_ratio=3:4)
 **Linen blazer-sky** ... $160
 ***[🟤](agent:pick-color?id=classic-blazer&color=grey)*** ***[🔴](agent:pick-color?id=classic-blazer&color=red)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=tweed-moss)***
 +++++
 ](https://images.unsplash.com/photo-1593030761757-71fae45fa0e7)
 **Tweed blazer-moss** ... $215
 ***[🟤](agent:pick-color?id=tweed-moss&color=sand)*** ***[🔴](agent:pick-color?id=tweed-moss&color=maroon)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=slimfit-black)***
 +++++
 ](https://images.unsplash.com/photo-1617127365659-c47fa864d8bc)
 **Tailored blazer-ink** ... $139
 ***[⚫](agent:pick-color?id=slimfit-black&color=black)*** ***[🔵](agent:pick-color?id=slimfit-black&color=blue)***
+]
 
 ### 
+[
 ![
 ... ***[🤍](agent:save?id=super-slimfit)***
 +++++
 ](https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0)
 **Cropped blazer-rust** ... $198
 ***[🟤](agent:pick-color?id=super-slimfit&color=taupe)*** ***[🟠](agent:pick-color?id=super-slimfit&color=rust)***
+]

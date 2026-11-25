@@ -10,9 +10,11 @@
 
 +++++
 
+[
 ![DoorDash logo](https://upload.wikimedia.org/wikipedia/commons/6/6a/DoorDash_Logo.svg?md2ui.max_width=220&md2ui.aspect_ratio=2.35:1)
 ___$0 DELIVERY FEE ON FIRST ORDER___
 _Other fees apply_
+]
 
 +++
 
@@ -26,22 +28,27 @@ _Other fees apply_
 
 # {#plain-1}
 
+[
 ![Become a Dasher](https://cdn.doordash.com/media/consumer/home/landing/new/ScootScoot.svg?md2ui.max_width=160&md2ui.aspect_ratio=1:1)
 #### Become a Dasher
 As a delivery driver, make money and work on your schedule. Sign up in minutes.
 [`Start earning ➡️`](https://dasher.doordash.com/en-us/)
+]
 
+[
 ![Become a Merchant](https://cdn.doordash.com/media/consumer/home/landing/new/Storefront.svg?md2ui.max_width=160&md2ui.aspect_ratio=1:1)
 #### Become a Merchant
 Attract new customers and grow sales, starting with 0% commissions for up to 30 days.
 [`Sign up for DoorDash ➡️`](https://get.doordash.com/en-us/)
+]
 
+[
 ![Get the best DoorDash experience](https://cdn.doordash.com/media/consumer/home/landing/new/iphone.svg?md2ui.max_width=160&md2ui.aspect_ratio=1:1)
 #### Get the best DoorDash experience
 Experience the best your neighborhood has to offer, all in one app.
 [`Get the app ➡️`](https://www.doordash.com/apps/)
+]
 
-***
 
 # {#split-1}
 
@@ -73,10 +80,12 @@ ___
 
 ![
 +++++
+[
 ___Get grocery and convenience store essentials___
 __Grocery delivery, exactly how you want it.__
 Shop from home and fill your cart with fresh produce, frozen entrees, deli delights and more.
 [Shop Groceries](https://www.doordash.com/p/grocery-delivery/)
+]
 +++++
 ](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/grocery_desktop.png)
 
@@ -97,27 +106,34 @@ ___
 
 ## Helping you with to-dos and gifting
 
+[
 ![Beauty essentials from top brands](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/beauty_desktop.png?md2ui.aspect_ratio=9:8&md2ui.max_width=420&md2ui.content_align=center)
 ### Beauty essentials from top brands
 Get all your beauty and self-care needs delivered at home or on-the-go
 [Shop beauty](https://www.doordash.com/p/beauty-supply)
+]
 
+[
 ![Flowers for any occasion](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/flowers_desktop.png?md2ui.aspect_ratio=9:8&md2ui.max_width=420&md2ui.content_align=center)
 ### Flowers for any occasion
 Shop hand-picked and thoughtfully-arranged blooms from florists near you.
 [Send Flowers](https://www.doordash.com/p/flower-delivery)
+]
 
+[
 ![Restock the minibar](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/alcohol_desktop.png?md2ui.aspect_ratio=9:8&md2ui.max_width=420&md2ui.content_align=center)
 ### Restock the minibar
 Hosting a get-together or need a special cocktail ingredient? Get liquor, beer, mixers, champagne and wine delivered fast.\*
 [Shop Alcohol](https://www.doordash.com/p/alcohol-delivery)
 _\*Must be 21+. Enjoy responsibly._
+]
 
+[
 ![What your pets need, and want](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/pet_supplies_desktop.png?md2ui.aspect_ratio=9:8&md2ui.max_width=420&md2ui.content_align=center)
 ### What your pets need, and want
 Finally, something cat people and dog people agree on — pet supplies delivery. Shop pet food, chew toys, and even costumes.
 [Get Pet Supplies](https://www.doordash.com/p/pet-store-near-me)
-***
+]
 ***
 
 # {#plain-2}
@@ -168,6 +184,7 @@ ___
 ---
 ___
 
+[
 **[New York](https://www.doordash.com/food-delivery/new-york-city-ny-restaurants/)**
 **[Los Angeles](https://www.doordash.com/food-delivery/los-angeles-ca-restaurants/)**
 **[Toronto](https://www.doordash.com/food-delivery/toronto-on-restaurants/)**
@@ -178,7 +195,9 @@ ___
 **[Las Vegas](https://www.doordash.com/food-delivery/las-vegas-nv-restaurants/)**
 **[San Francisco](https://www.doordash.com/food-delivery/san-francisco-ca-restaurants/)**
 **[Seattle](https://www.doordash.com/food-delivery/seattle-wa-restaurants/)**
+]
 :::1
+[
 **[Atlanta](https://www.doordash.com/food-delivery/atlanta-ga-restaurants/)**
 **[Queens](https://www.doordash.com/food-delivery/queens-ny-restaurants/)**
 **[Vancouver, BC](https://www.doordash.com/food-delivery/vancouver-bc-restaurants/)**
@@ -189,7 +208,9 @@ ___
 **[Kamloops](https://www.doordash.com/food-delivery/kamloops-bc-restaurants/)**
 **[Tulsa](https://www.doordash.com/food-delivery/tulsa-ok-restaurants/)**
 **[Austin](https://www.doordash.com/food-delivery/austin-tx-restaurants/)**
+]
 :::1
+[
 **[Salt Lake City](https://www.doordash.com/food-delivery/salt-lake-city-ut-restaurants/)**
 **[Jacksonville](https://www.doordash.com/food-delivery/jacksonville-fl-restaurants/)**
 **[Colorado Springs](https://www.doordash.com/food-delivery/colorado-springs-co-restaurants/)**
@@ -200,7 +221,9 @@ ___
 **[Orlando](https://www.doordash.com/food-delivery/orlando-fl-restaurants/)**
 **[Victoria](https://www.doordash.com/food-delivery/victoria-bc-restaurants/)**
 **[Columbia](https://www.doordash.com/food-delivery/columbia-sc-restaurants/)**
+]
 :::1
+[
 **[Scottsdale](https://www.doordash.com/food-delivery/scottsdale-az-restaurants/)**
 **[Augusta](https://www.doordash.com/food-delivery/augusta-ga-restaurants/)**
 **[Christchurch](https://www.doordash.com/food-delivery/christchurch-nz-restaurants/)**
@@ -211,6 +234,7 @@ ___
 **[Des Moines](https://www.doordash.com/food-delivery/des-moines-ia-restaurants/)**
 **[Quebec City](https://www.doordash.com/food-delivery/quebec-city-qc-restaurants/)**
 **[All Cities](https://www.doordash.com/food-delivery/)**
+]
 :::1
 
 ___
@@ -223,6 +247,7 @@ ___
 
 ###### Popular Categories
 
+[
 **[Alcohol Australia](/p/alcohol-australia/)**
 **[Alcohol Delivery Australia](/p/alcohol-delivery-australia/)**
 **[Aldi Australia](/p/aldi-australia/)**
@@ -234,7 +259,9 @@ ___
 **[Chips Ahoy Big Cookie](/p/chips-ahoy-big-cookie/)**
 **[Coca Cola](/p/coca-cola/)**
 **[Convenience Stores Canada](/p/convenience-stores-canada/)**
+]
 
+[
 **[Dashmart Near Me](/p/dashmart-near-me/)**
 **[Deck The Doorstep](/p/deck-the-doorstep/)**
 **[Diageo Holiday](/p/diageo-holiday/)**
@@ -246,7 +273,9 @@ ___
 **[Haleon Well Within Reach](/p/haleon-well-within-reach/)**
 **[Halloween](/p/halloween/)**
 **[Holiday Hosting](/p/holiday-hosting/)**
+]
 
+[
 **[Hsa Bank](/p/hsa-bank/)**
 **[Hsa Fsa Store](/p/hsa-fsa-store/)**
 **[Kraft Heinz](/p/kraft-heinz/)**
@@ -258,7 +287,9 @@ ___
 **[New Years Eve](/p/new-years-eve/)**
 **[Pepsico](/p/pepsico/)**
 **[Pet Store Near Me](/p/pet-store-near-me/)**
+]
 
+[
 **[Pickleball](/p/pickleball/)**
 **[Play For An Ultra](/p/play-for-an-ultra/)**
 **[Procter Gamble](/p/procter-gamble/)**
@@ -269,6 +300,7 @@ ___
 **[Thanksgiving](/p/thanksgiving/)**
 **[Valentines Day](/p/valentines-day/)**
 **[Winter Holidays](/p/winter-holidays/)**
+]
 
 ***
 

@@ -5,8 +5,10 @@
      that box whatever its fit: a picture left out has nothing to fit. -->
 ## Bay
 
+[
 ![Cacaluta Bay]()
 Secluded, by boat or a 20-minute hike.
+]
 
 ## Beaches and bays
 
@@ -30,10 +32,14 @@ Secluded, by boat or a 20-minute hike.
 
 ## Cove
 
+[
 ![Tangolunda Cove]( )
 Written with a space, and drawn the same.
+]
 
 ## Logo
 
+[
 ![Logo](?md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 Fitted whole, and still filling its box.
+]

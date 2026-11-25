@@ -9,11 +9,13 @@
 
 # {#page-1}
 ___
+[
 [... *📅* ...
 ... Meetings ...](agent:meetings)
 +++
 [... 📞 ...
 ... Calls ...](agent:calls)
+]
 :::0
 ## {#main-1}
 ___Mon, Nov 9___ | 📅
@@ -28,11 +30,13 @@ ___Mon, Nov 9___ | 📅
 
 +++++
 
+[
 ... ![Nothing on the calendar](?md2ui.placeholder=illustration&md2ui.max_width=420&md2ui.aspect_ratio=2:1) ...
 ... ___No meetings scheduled for today___ ...
 ... Schedule a meeting or enjoy the free time ...
 +++
 ... [📹 New](agent:new-meeting?from=empty-state) ...
+]
 
 +++++
 

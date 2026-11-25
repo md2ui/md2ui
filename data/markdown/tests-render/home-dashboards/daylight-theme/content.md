@@ -3,8 +3,10 @@
 
 _YOUR DAY\, A LITTLE CLEARER_ ... `Tuesday · September 8`
 
+[
 __Good morning\, Alex.__
 Room for good work. Time for yourself.
+]
 
 [Overview](#overview) **[Studio](#studio)** **[Personal](#personal)** ... *[+ New note](#new-note)*
 
@@ -25,8 +27,10 @@ Tue-8 ... `3 plans`
 ## Clear skies
 <!-- Exercises: emoji, triple-underscore Display, double-underscore Lead, muted text, and a chip.
 Tip: underscore count selects an authored text tier; it is different from inline bold. The sun tint is pinned under Fixed colors. -->
+[
 ☀️ | ___24°___
 __A good day to step outside.__
+]
 
 _San Francisco · High 26° · Low 18°_
 
@@ -35,8 +39,10 @@ _San Francisco · High 26° · Low 18°_
 ## Studio balance
 <!-- Exercises: currency Display, change chip, horizontal divider, and inferred key/value amounts.
 Tip: Income: $4,250 uses Key and Value styles; it does not use Display merely because it is a large number. Styling & Spacing / Heading 2 / Display changes only the triple-underscore line in this section. -->
+[
 ___$12,480___
 _Available this month_
+]
 
 *`+12.8%`* ... _vs. last month_
 
@@ -45,21 +51,27 @@ inside a nested Heading 3 would add that level's amber color while retaining
 Heading 2's width, because omitted properties inherit. -->
 ---
 
+[
 Income: $4,250
 Expenses: $1,180
+]
 
 ## Community
 <!-- Exercises: count Display, secondary chip, muted comparison, and Lead summary.
 Tip: use the same tier structure as Studio balance to compare how a theme treats counts and currency. -->
+[
 ___1,293___
 _People following your work_
+]
 
 *`+8.2%`* ... _this month_
 
 ---
 
+[
 __48 new conversations.__
 Small connections become great collaborations.
+]
 
 ## Focus this week
 <!-- Exercises: a seven-item percentage chart and a Display summary.
@@ -98,22 +110,28 @@ _A lunchtime walk makes all the difference._
 
 ---
 
+[
 Sleep: 7.5 hours
 Water: 1.6 liters
+]
 
 ## In the studio
 <!-- Exercises: Lead and Muted tiers, a key/value percentage bar, and a nested section.
 Tip: Key Value Bars controls Release ready; the nested H3 uses its own surface and color-replacement context. -->
+[
 __Daylight mobile app__
 _Making space for a calmer routine._
+]
 
 Release ready: 72%
 
 ### Next milestone
 <!-- Exercises: a green H3 card inside a white H2 card, with white text and a separately filled chip.
 Tip: the chip keeps its own text colors because its visible fill is nearer than the green card background. -->
+[
 **Prototype review** ... **`Thursday`**
 Twelve screens. One simpler morning.
+]
 
 <!-- Heading 3 changes this rule to amber and inherits Heading 2's width. -->
 ---
@@ -127,10 +145,12 @@ Twelve screens. One simpler morning.
 Tip: the photo below exercises a bookmark action, H4 title, prose, and secondary action. Heading 4 owns the photo styling; the enclosing Calm style supplies the outer frame. -->
 ![
 +++++
+[
 ... *[🔖](#save-inspiration)*
 #### Take the scenic route
 A change of view can change your whole day.
 *[Save for later](#saved)*
+]
 ](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85)
 
 ## Now playing
@@ -138,9 +158,11 @@ A change of view can change your whole day.
 Tip: springs on both sides center the action group. These links are demonstration targets, not a working audio player. -->
 🎵 | `Afternoon focus`
 
+[
 ___Soft edges___
 __Daylight Sessions__
 _Instrumental · 32-minute mix_
+]
 
 ... *[⏮️](#previous)* [⏸️](#pause) *[⏭️](#next)* ...
 
@@ -160,9 +182,11 @@ _A note to carry into the afternoon._
 ### A small reset {#reset-1}
 <!-- Exercises: Reset fixed style inside Reflection, with light green fill, dark green text, and a green button.
 Tip: this visible nested fill establishes a new replacement context; the parent white-text rule does not pass through it. -->
+[
 __Step away for five minutes.__
 Leave your phone on the desk, stretch, and look outside.
 _Come back when you feel ready._
+]
 
 [Start a quiet break](#quiet-break)
 
@@ -171,8 +195,10 @@ _Come back when you feel ready._
 Tip: Dates, Date Key, and Date Day style the date; emoji and button variants are selected independently by their Markdown markers. -->
 Fri-11 ... `With friends`
 
+[
 __Dinner at home__
 _Good food. Nothing on the agenda._
+]
 
 ---
 
@@ -207,8 +233,10 @@ _Small details make a calmer product._
 ## Make `first impressions` count
 <!-- Exercises: heading marker, inline bold/italic/code, long prose, nested numbered list, and ordinary bullets.
 Tip: inline emphasis belongs inside prose; underscore-only lines select larger authored tiers. The spaced colon and springs in Review packet exercise row grouping. -->
+[
 The welcome flow should feel **clear**, *friendly*, and easy to leave and return to.
 Use the `welcome_message` field to greet each person without asking them to do everything at once.
+]
 
 The team has agreed on one promise. Let people finish their first useful action before asking them to personalize the rest. The review below keeps that promise visible as the release approaches.
 
@@ -255,8 +283,10 @@ ___
 
 _Publishing and scheduling become available when all checks pass._
 
+[
 Send review reminders ... [x]
 Share publicly ... [ ]
+]
 
 ___
 
@@ -285,9 +315,11 @@ _People and practices behind the work._
 Tip: :::0 ends the natural-width column. Keep the message copy on consecutive lines so it forms one group beside the portrait. -->
 ![Maya](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=85&md2ui.shape=circle&md2ui.max_width=72)
 :::0
+[
 __Make the next step obvious.__
 Maya is reviewing the first-run experience today.
 [💬 Message Maya](#message-maya)
+]
 
 ___
 
@@ -326,5 +358,7 @@ ___
 ## {#reflection-2}
 <!-- Exercises: reuse of Reflection on an ID-only card and centered text rows.
 Tip: keep the reflection prefix to reuse the green surface and replacement rules; use a distinct suffix for this instance. -->
+[
 ... __You have done enough for today.__ ...
 ... _Leave a little energy for tomorrow._ ...
+]

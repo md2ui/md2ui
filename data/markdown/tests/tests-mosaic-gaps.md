@@ -14,17 +14,21 @@ same everywhere with no network.
 
 A paragraph long enough to ask the section for the full reading width of a wide screen, as an answer would.
 
+[
 ![Tacos](https://example.com/tacos.jpg?md2ui.aspect_ratio=16:9)
 ![Mole](https://example.com/mole.jpg?md2ui.aspect_ratio=3:2) ![Lobby](https://example.com/lobby.jpg?md2ui.aspect_ratio=3:2)
 ![Street](https://example.com/street.jpg?md2ui.aspect_ratio=3:2) ![Guitar](https://example.com/guitar.jpg?md2ui.aspect_ratio=3:2) ![Tee](https://example.com/tee.jpg?md2ui.aspect_ratio=3:2)
 ![Pozole](https://example.com/pozole.jpg?md2ui.aspect_ratio=16:9)
+]
 
 ___
 
 ___
 ![Mole](https://example.com/mole.jpg?md2ui.aspect_ratio=4:3)
 ::: 1.5
+[
 ![Lobby](https://example.com/lobby.jpg?md2ui.aspect_ratio=3:2)
 ![Street](https://example.com/street.jpg?md2ui.aspect_ratio=3:2)
+]
 :::1
 ___

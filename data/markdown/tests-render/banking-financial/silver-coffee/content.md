@@ -6,13 +6,18 @@
 
 [`⬅️`](agent:back) ... **BATCH #941** ... [`🕃`](agent:batch-menu?id=941)
 
+[
 _● LIVE / DEVELOPMENT_
 ___Ethiopia Guji___ ... _26 LB_
+]
 
 ### {#lime-1}
+[
 ___396___ ... `↗️ +4°`
 _°F BEAN TEMP_
+]
 
+[
 Bean temp (°F):
 - 0:00: 210
 - 0:45: 238
@@ -26,21 +31,28 @@ Bean temp (°F):
 - 6:45: 378
 - 7:30: 388
 - 8:15: 396
+]
 
 *[DRY](agent:phase?batch=941&p=dry)* *[MAILLARD](agent:phase?batch=941&p=maillard)* [DEV](agent:phase?batch=941&p=dev)
 ***
 
 #### {#tile-1}
+[
 __8:42__
 _ROAST TIME_
+]
 
 #### {#tile-2}
+[
 __78%__
 _FAN_
+]
 
 #### {#tile-3}
+[
 __64%__
 _GAS_
+]
 ***
 
 - ● 0:00 ... CHARGE
@@ -75,29 +87,41 @@ _BATCHES_
 
 ;;;
 
+[
 __547__
 _LB Roasted_
+]
 
+[
 __21__
 _Accounts_
+]
 
+[
 __$8.2k__
 _Revenue_
+]
 
 ### ROASTING ... 🔥 {#lime-2}
 _Batch 17_
 
+[
 __396__ | _°F_
 __8:42__ | _Min_
 __26__ | _lb_
+]
 
 ### {#card-1}
+[
 __2,120__ ... 🍩
 **STOCK** _/ LB_
+]
 
 ### {#card-2}
+[
 __18__ ... 📦
 **ORDERS** _/ 6 DUE_
+]
 
 ### ROAST CURVE ... 🌡️ {#card-3}
 _Live_
@@ -115,24 +139,33 @@ __38__ | _orders_
 
 🫘 ... *`SILVER COFFEE`* ... [`☰`](agent:menu)
 
+[
 _PERFORMANCE_
 ___Reports___ ... [30 DAYS 🔽](agent:range?days=30)
+]
 
 #### {#lime-3}
+[
 __$8.2k__
 _REVENUE_
+]
 
 #### {#tile-4}
+[
 __941__
 _BATCHES_
+]
 
 #### {#tile-5}
+[
 __12.4%__
 _GROWTH_
+]
 
 ### WEEKLY PRODUCTION ... `+8.6%` {#dark-1}
 ___547 lb___
 
+[
 Production (lb):
 - M: 62
 - T: 78
@@ -141,6 +174,7 @@ Production (lb):
 - F: 112
 - S: 74
 - S: 58
+]
 
 ### CONSISTENCY ... ⛚ {#card-4}
 __96.8%__

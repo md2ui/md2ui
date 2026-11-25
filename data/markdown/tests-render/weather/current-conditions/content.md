@@ -1,9 +1,11 @@
 <!--Source: LLM generated-->
 # 
+[
 __Harbor Point__
 ___9°___
 _Overcast_
 H\:15°  L\:8°
+]
 
 ***
 
@@ -33,15 +35,19 @@ Stays low until tomorrow.
 
 ## 💨 WIND
 ___
+[
 Wind ... 19 km/h
 ---
 Gusts ... 37 km/h
 ---
 Direction ... 240° SW
+]
 :::
+[
 🧭
 ___19___
 _km/h_
+]
 ___
 
 ## 🌅 SUNRISE
@@ -61,11 +67,13 @@ The dew point is 7° right now.
 
 ## 🌓 WAXING CRESCENT
 ___
+[
 Illumination ... 58%
 ---
 Next Moonrise ... 2:10 P.M.
 ---
 Next Full Moon ... 6 DAYS
+]
 :::
 🌒
 ___
@@ -86,5 +94,7 @@ Low ... High
 
 Open in Maps ... [↗️](https://maps.example.com/?q=Harbor+Point)
 
+[
 __Weather for Harbor Point__
 _Learn more about [weather data](https://weather.example.com/sources) and [map data](https://maps.example.com/legal)_
+]

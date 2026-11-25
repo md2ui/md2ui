@@ -17,9 +17,11 @@
 
 ## Temperatures
 
+[
 Madrid (°C):
 - High: 27 (Wed) → 26 → 27 → 20 → 18 (Sun)
 - Low: 16 → 15 → 15 → 9 → 6
+]
 
 ## Sectors
 

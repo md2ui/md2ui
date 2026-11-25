@@ -5,21 +5,29 @@
      holds the run, nothing was pinned and Motion Tokens, the card with the
      longest caption, stacked its icon alone. -->
 ### 
+[
 ↙️
 __Tiny__
 file format but mighty
+]
 
 ### 
+[
 🖽
 __Motion Tokens__
 bind properties to real data
+]
 
 ### 
+[
 ⬚
 __Interactive__
 for delightful experiences
+]
 
 ### 
+[
 ❴
 __Dev ready__
 and easy to implement
+]

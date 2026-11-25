@@ -34,26 +34,40 @@ https://api.stripe.com
 #### CLIENT LIBRARIES
 
 ___
+[
 ... ![Ruby](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
+]
 :::
+[
 ... ![Python](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Python ...
+]
 :::
+[
 ... ![PHP](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... PHP ...
+]
 :::
+[
 ... ![Java](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Java ...
+]
 :::
+[
 ... ![Node.js](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Node.js ...
+]
 :::
+[
 ... ![Go](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Go ...
+]
 :::
+[
 ... ![.NET](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
+]
 ___
 
 ---
@@ -130,33 +144,45 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)**
 
 ---
 
+[
 ***`code`*** | _nullable string_
 For some errors that could be handled programmatically, a short string indicating the [error code](/error-codes) reported.
+]
 
 ---
 
+[
 ***`decline_code`*** | _nullable string_
 For card errors resulting from a card issuer decline, a short string indicating the [card issuer’s reason for the decline](/declines#issuer-declines) if they provide one.
+]
 
 ---
 
+[
 ***`message`*** | _nullable string_
 A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+]
 
 ---
 
+[
 ***`param`*** | _nullable string_
 If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.
+]
 
 ---
 
+[
 ***`payment_intent`*** | _nullable hash_
 The [PaymentIntent object](/api/payment_intents/object) for errors returned on a request involving a PaymentIntent.
+]
 
 ---
 
+[
 ***`type`*** | _enum_
 The type of error returned. One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`
+]
 
 | Possible enum values |
 | --- |

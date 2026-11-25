@@ -8,23 +8,33 @@
 
 # Your order
 
+[
 _Size_
 [S](agent:size?v=s&md2ui.choice=size) | *[M](agent:size?v=m&md2ui.choice=size)* | *[L](agent:size?v=l&md2ui.choice=size)*
+]
 
+[
 _Milk_
 *[Whole](agent:milk?m=whole&md2ui.choice=milk)* [Oat](agent:milk?m=oat&md2ui.choice=milk) *[Soy](agent:milk?m=soy&md2ui.choice=milk)*
+]
 
+[
 _Cabin_
 [Economy](agent:cabin?c=y&md2ui.choice=cabin) | *[Premium economy](agent:cabin?c=w&md2ui.choice=cabin)* | *[Business](agent:cabin?c=j&md2ui.choice=cabin)* | *[First](agent:cabin?c=f&md2ui.choice=cabin)*
+]
 
 Quantity: ➖ [2/9] ➕
 
 ___
+[
 _Adults_
 ➖ [2/9] ➕
+]
 :::
+[
 _Children_
 ➖ [0/6] ➕
+]
 ___
 
 | Item | Qty |

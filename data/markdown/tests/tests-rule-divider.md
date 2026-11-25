@@ -7,18 +7,22 @@ Text
 
 :::
 
+[
 Key: ... value
 ---
 Key: ... value
 ---
 Key: ... value
+]
 
 <!-- The same run with no `:::`: one card, divided by its rules. -->
 ## 
 
+[
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 ---
 Short text
+]
 
 <!-- A `---` with a blank line on a side is a block of its own, and it no
      longer ends a `:::` row: the rule and the line after it stay in cell 2. -->

@@ -2,6 +2,7 @@
 _Showing 1–9 of 96 plates_
 
 ### 
+[
 ![
 `House Favourite` ... *[🤍](agent:favourite?dish=smoky-stack)*
 +++++
@@ -10,8 +11,10 @@ __Smoky Stack Burger__ ... ___$13.75___
 _🕒 15 min_ | _🔥 Mild_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=smoky-stack)
+]
 
 ### 
+[
 ![
 *`New`* ... *[🤍](agent:favourite?dish=garden-hash)*
 +++++
@@ -20,8 +23,10 @@ __Garden hash__ ... ___$10.50___
 _🕒 12 min_ | _🔥 Veg_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=garden-hash)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=coconut-curry)*
 +++++
@@ -30,8 +35,10 @@ __Coconut Curry__ ... ___$15.25___
 _🕒 22 min_ | _🔥 Medium_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=coconut-curry)
+]
 
 ### 
+[
 ![
 `Seasonal` ... *[🤍](agent:favourite?dish=stone-oven-pie)*
 +++++
@@ -40,8 +47,10 @@ __Stone-Oven Tomato Pie__ ... ___$12.00___
 _🕒 16 min_ | _🔥 Veg_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=stone-oven-pie)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=harvest-bowl)*
 +++++
@@ -50,8 +59,10 @@ __Harvest Grain Bowl__ ... ___$11.75___
 _🕒 20 min_ | _🔥 Medium_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=harvest-bowl)
+]
 
 ### 
+[
 ![
 ... *[🤍](agent:favourite?dish=diner-cheeseburger)*
 +++++
@@ -60,3 +71,4 @@ __Diner Cheeseburger__ ... ___$12.25___
 _🕒 15 min_ | _🔥 Mild_
 ---
 **⭐ 4.7** ... [+ Add](agent:add-to-order?dish=diner-cheeseburger)
+]

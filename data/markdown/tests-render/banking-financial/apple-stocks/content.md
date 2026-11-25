@@ -30,9 +30,11 @@ ___Dow Jones___ | _Dow Jones Industrial Average_
 
 ---
 
+[
 **51,966.03** | +2,523
 _Past 6 Months_
 _Dow Jones · USD_
+]
 
 ---
 
@@ -40,17 +42,23 @@ _Dow Jones · USD_
 
 Dow Jones (pts): 49,443 (Apr) → 49,900 → 50,600 (Jun) → 52,400 → 53,300 (Jul) → 52,300 → 54,459 (Aug) → 53,600 → 53,900 (Sep) → 51,700 → 51,300 → 51,966 (Oct)
 
+[
 _Open_ ... 51,978.58
 _High_ ... 52,134.58
 _Low_ ... 51,863.80
+]
 
+[
 _Vol_ ... 394.1M
 _P/E_ ... –
 _Mkt Cap_ ... –
+]
 
+[
 _52W H_ ... 54,744.11
 _52W L_ ... 45,057.53
 _Avg Vol_ ... 450.2M
+]
 
 [`More Data from Yahoo Finance`](https://finance.yahoo.com/quote/%5EDJI/)
 

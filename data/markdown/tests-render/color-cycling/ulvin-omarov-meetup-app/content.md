@@ -6,20 +6,26 @@
 
 ## Upcoming meetups
 
+[
 🪝
 23 meetups
 ### Webhook
 [→](/see)
+]
 
+[
 🧠
 4 meetups
 ### Al scrums
 [→](/see)
+]
 
+[
 💻
 30 meetups
 ### Code
 [→](/see)
+]
 
 ## Interested meetups
 - 🔴 

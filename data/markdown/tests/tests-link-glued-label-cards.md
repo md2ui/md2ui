@@ -37,6 +37,16 @@ _Edited Sep 22_
   ](/files/gastos)
 - [Open Drive](/drive)
 
+## A blank line inside
+
+<!-- A blank line inside a label never splits it (2026-11-25, brackets hold a
+     group; this was one pill before): a card of its two lines. -->
+[
+Shared with me
+
+Recent
+](/shared)
+
 ## Still pills
 
 <!-- A one-line label stays a pill, however it is spelled. -->
@@ -45,13 +55,6 @@ _Edited Sep 22_
 [
 Preview
 ](/preview)
-
-<!-- Lines separated by a blank line are not glued: still one pill. -->
-[
-Shared with me
-
-Recent
-](/shared)
 
 <!-- A link wrapped inside a sentence is prose, not a card: still a pill
      inside the paragraph. -->

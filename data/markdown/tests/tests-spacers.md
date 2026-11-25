@@ -62,14 +62,18 @@ Large space above this line, and a small one below it.
 # Groups
 
 <!-- A glued block keeps its glue across the spacer: it is still ONE card. -->
+[
 **Glued card**
 First line of the card.
 +++
 Second line, one small step further down.
+]
 
+[
 **Glued card**
 First line of the card.
 Second line, with no spacer — the same card shape as the one above.
+]
 
 # Image cards
 
@@ -128,16 +132,20 @@ Third cell
 ___
 
 <!-- With the vertical spring: the spacer stays fixed, the spring takes the rest. -->
+[
 Top
 +++
 Under the top
 ...
 Bottom
+]
 
 <!-- Between two colon-column lines: space between the lines, the columns intact. -->
+[
 94% : Accuracy
 +++++
 88% : Recall
+]
 
 # Mixed
 

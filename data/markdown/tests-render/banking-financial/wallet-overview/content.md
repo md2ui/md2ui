@@ -2,13 +2,17 @@
 
 ![Profile photo](https://randomuser.me/api/portraits/women/44.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ... **Wallet** ... *[🔔](agent:notifications)* @ct
 
+[
 My Balance
 ___$18,604.12___
+]
 
 ## 
+[
 🛜 | _`**** **** **** 5521`_
 +++++
 _Total due_ : **$212.40** ... [Pay now](agent:pay-now?card=5521)
+]
 
 ## Accounts ❯
 
@@ -28,8 +32,10 @@ _Total due_ : **$212.40** ... [Pay now](agent:pay-now?card=5521)
 
 ## 📈 Portfolio growth ... _Last 7 days_
 
+[
 _Total growth_
 __$6003.57__ | `+3.8%`
+]
 
 - T: $210
 - W: -$180

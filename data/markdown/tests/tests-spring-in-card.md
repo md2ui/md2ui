@@ -7,19 +7,25 @@
      caption below its card, on the page background. -->
 
 ## 
+[
 🎯
 __Authorized transactions promptly__
 ...
 _Contributing to a well-managed financial system_
+]
 
 ## 
+[
 🛡️
 __Secure__
 ...
 _Short caption_
+]
 
 ## 
+[
 💳
 __Cards that work everywhere you shop__
 ...
 _A caption that is a good deal longer than the others in this row_
+]

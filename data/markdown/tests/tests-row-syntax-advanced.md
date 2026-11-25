@@ -50,8 +50,10 @@ Coda is familiar like a doc and engaging like an app, so your team can jump in q
 [Explore Zoom's decision doc](https://coda.io/@ross/root-cause-reasoning)
 
 <!-- Blank line above = a new glued segment, and that is what gives group spacing. -->
+[
 _Replaces_
 ![What Writeups replaces](https://sanity-images.imgix.net/production/dc6ecafdbf551e8b69d9ff2c721a5642b271fd08-360x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -75,8 +77,10 @@ Teams move quicker together. So give them a place to get on the same page while 
 
 [Explore Coda's team hub](https://coda.io/@codatemplates/engineering-team-hub)
 
+[
 _Replaces_
 ![What Hubs replaces](https://sanity-images.imgix.net/production/8de1d8cc679b2103c09a3ddc78558a0f1d22f9b6-246x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -100,8 +104,10 @@ Tables talk to each other, edits sync everywhere, views are personalized, and yo
 
 [Explore Figma's product roadmap](https://coda.io/@yuhki/figma-product-roadmap)
 
+[
 _Replaces_
 ![What Trackers replaces](https://sanity-images.imgix.net/production/1edc9caac27582d93440c85423c3aae5d5c502b8-702x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -125,8 +131,10 @@ With Coda, anyone can design a time-saving solution with a formula, button, or a
 
 [Explore Google's LaunchCal](https://coda.io/@shivar/rethinking-googles-famous-launchcal)
 
+[
 _Replaces_
 ![What Applications replaces](https://sanity-images.imgix.net/production/4e5ccd63d1c9fca2af7ae56bb4fe06e086591f77-468x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -151,21 +159,27 @@ ___
 #### 
 
 - ![Product team hub](https://sanity-images.imgix.net/production/28ef7164271ac6b83023f3a604e17f39968ff527-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
+[
   <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
   :::0
   **Product team hub**
+]
 ___
 
 - ![Decision doc](https://sanity-images.imgix.net/production/94b940aa7e28314ab9f8a0eb2b3387ff275ac06b-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
+[
   <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
   :::0
   **Decision doc**
+]
 ___
 
 - ![$100 voting exercise](https://sanity-images.imgix.net/production/9809fea622ebe88c3d400d958c8d39cd35897fc8-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
+[
   <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
   :::0
   **$100 voting exercise**
+]
 ___
 
 - ![Meeting forum](https://sanity-images.imgix.net/production/9089cf6533f1a9e52319d25d8d0a603c4aaafaac-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)

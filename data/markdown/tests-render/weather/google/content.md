@@ -5,13 +5,17 @@ ___
 
 ___🌧️ 12___ +++ | _[°C](agent:set-unit?unit=c)_ || __[°F](agent:set-unit?unit=f)__
 :::
+[
 _Precipitation\: 43%_
 _Humidity\: 86%_
 _Wind\: 11 km/h_
+]
 :::0
+[
 ... __Weather__
 ... _Friday 11\:00 PM_
 ... _Light rain showers_
+]
 ___
 
 

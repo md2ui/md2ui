@@ -11,12 +11,16 @@ Text and an image ![This is an image](https://example.com/image.jpg) inside of t
 ![This is an image](https://example.com/image.jpg)
 
 <!--And is not the same as this:-->
+[
 ![This is an image](https://example.com/image.jpg)
 Image footer.
+]
 
 <!-- key-value with image -->
+[
 Image description:
 ![This is an image](https://example.com/image.jpg)
+]
 
 <!-- Image alone, followed by paragraph -->
 ![This is an image](https://example.com/image.jpg)
@@ -49,27 +53,33 @@ Mexico City pulses with an energy that's impossible to ignore. As one of the lar
 ![This is an image](https://example.com/image.jpg)
 
 <!--Nor this:-->
+[
 **Image title**
 ![This is an image](https://example.com/image.jpg)
+]
 
 <!-- KV -->
 **Cover:** ![This is an image](https://example.com/image.jpg)
 
 <!--This is an image group (Fix layouts with a classifier)-->
+[
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
+]
 
 
 <!--This is a mixed content group with images (Fix layouts with a classifier)-->
+[
 Text before images
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
 ![This is an image](https://example.com/image.jpg)
+]
 
 <!--Images alone followed by images-->
 
@@ -84,8 +94,10 @@ Text before images
 Three
 
 <!-- KV followed by an image -->
+[
 Note: Text
 ![This is an image](https://example.com/image.jpg)
+]
 
 
 <!--Mixed content, complex group-->
@@ -96,19 +108,25 @@ Note: Text
 - **Cover:** ![This is an image](https://example.com/image.jpg)
 
 
+[
 Text at start of an image.
 ![This is an image](https://example.com/image.jpg)
 Text at the end of an image.
+]
 
 
+[
 ![Image at start](https://example.com/image.jpg)
 Text in the middle
 Text at the end
+]
 
 
+[
 Text at start
 Text in the middle
 ![Image at the end](https://example.com/image.jpg)
+]
 
 
 <!--Headings with images-->

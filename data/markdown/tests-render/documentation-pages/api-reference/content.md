@@ -34,26 +34,40 @@ https://api.parcel.example
 #### CLIENT LIBRARIES
 
 ___
+[
 ... ![Ruby](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
+]
 :::
+[
 ... ![Python](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Python ...
+]
 :::
+[
 ... ![PHP](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... PHP ...
+]
 :::
+[
 ... ![Java](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Java ...
+]
 :::
+[
 ... ![Node.js](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Node.js ...
+]
 :::
+[
 ... ![Go](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Go ...
+]
 :::
+[
 ... ![.NET](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
+]
 ___
 
 ---
@@ -130,33 +144,45 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)**
 
 ---
 
+[
 ***`code`*** | _nullable string_
 For errors your code can handle, a short string naming the [error code](/error-codes).
+]
 
 ---
 
+[
 ***`carrier_code`*** | _nullable string_
 For label errors a courier rejected, a short string giving the [courier’s reason](/carriers#rejections) when it sends one.
+]
 
 ---
 
+[
 ***`message`*** | _nullable string_
 A readable message with more detail about the error. For address errors, you can show it to your customers.
+]
 
 ---
 
+[
 ***`param`*** | _nullable string_
 When the error concerns one parameter, the name of that parameter. You can use it to show the message beside the right form field.
+]
 
 ---
 
+[
 ***`shipment`*** | _nullable hash_
 The [Shipment object](/api/shipments/object) for errors returned on a request that involves a shipment.
+]
 
 ---
 
+[
 ***`type`*** | _enum_
 The kind of error returned. One of `api_error`, `address_error`, `idempotency_error`, or `invalid_request_error`
+]
 
 | Possible enum values |
 | --- |

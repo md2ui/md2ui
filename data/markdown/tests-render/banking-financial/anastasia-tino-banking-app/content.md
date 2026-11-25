@@ -8,9 +8,11 @@
 ### My cards
 
 #### {#bank-card-1}
+[
 *💳* ... *🛜*
 +++++
 3482 8384 8283 4833 ... ![Mastercard](https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg?md2ui.max_width=44&md2ui.aspect_ratio=3:2)
+]
 ***
 
 ... **[●](agent:card?n=1)** **[○](agent:card?n=2)** **[○](agent:card?n=3)** ...
@@ -30,8 +32,10 @@ ___
 
 ### Overview
 
+[
 ... _Total balance_ ...
 ... ___$12,326___ ...
+]
 
 ... [Incomes](agent:tab?view=incomes) *[Expenses](agent:tab?view=expenses)* ...
 
@@ -40,16 +44,22 @@ Balance: $10,480 (Mar) → $11,960 (Apr) → $10,720 (May) → $11,240 (Jun) →
 ... `+15%` ...
 
 #### 
+[
 ❤️
 +++
 Health: 45%
+]
 
 #### 
+[
 ⚡
 +++
 Utilities: 52%
+]
 
 #### 
+[
 🌶️
 +++
 Entertainment: 30%
+]

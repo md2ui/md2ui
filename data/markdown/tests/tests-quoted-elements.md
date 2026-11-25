@@ -1,8 +1,10 @@
 # Quoted elements read as text
 
+[
 A quote pair around a bare emoji, link or code span declines the element reading.
 The quotes are consumed, and the style comes from the context — so the bare and the
 quoted form of the same element sit side by side below.
+]
 
 ## Declined beside the element it declines
 
@@ -18,8 +20,10 @@ The glyph above is drawn in the heading's size and family, not as a badge.
 
 ## The text ladder still applies
 
+[
 A tier needs the wrapper to span the whole leaf, so these go one per line —
 text size, then Muted, Lead and Display.
+]
 
 "📞"
 
