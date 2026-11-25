@@ -5,7 +5,7 @@ Search ... "🎙️"
 ***
 ___
 
-# *🌤️* - Weather ... _2_ {#sheet-1}
+# *🌤️* | Weather ... _2_ {#sheet-1}
 
 ## Current weather and forecast
 
@@ -24,7 +24,7 @@ _2x1_
 
 #### {#tall-widget-1}
 
-**⛅** - ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
+**⛅** | ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
 
 
 ***
@@ -36,7 +36,7 @@ ___
 
 #### {#slim-widget-2}
 
-⛅ - ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
+⛅ | ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
 
 ***
 _4x1_

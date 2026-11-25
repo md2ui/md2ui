@@ -13,7 +13,7 @@ _Monday, October 19 · market closed_
 
 ## HBR
 
-___$342.94___ - `-0.52`
+___$342.94___ | `-0.52`
 _Harbor Industries, past 6 months_
 
 *[1D](agent:range?r=1D)* *[1M](agent:range?r=1M)* **[6M](agent:range?r=6M)** *[1Y](agent:range?r=1Y)*

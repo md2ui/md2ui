@@ -33,10 +33,10 @@
   `Third line`
 
 <!-- List with segments -->
-- a - b
-- d - e - f
-- g - h - i - j
-- k - l - m - n - o
+- a | b
+- d | e | f
+- g | h | i | j
+- k | l | m | n | o
 
 <!--Lists with K-V-->
 - **A**: value

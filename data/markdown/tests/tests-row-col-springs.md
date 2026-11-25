@@ -18,7 +18,7 @@ ___
 
 ...
 
-... ___"👋"___ - ___Thank you___ : See you later ...
+... ___"👋"___ | ___Thank you___ : See you later ...
 
 ...
 
@@ -32,7 +32,7 @@ TOP
 
 ...
 
-... ___"👋"___ - ___Thank you___ : See you later ...
+... ___"👋"___ | ___Thank you___ : See you later ...
 
 ...
 
@@ -90,11 +90,11 @@ ___
 
 :::
 
-- List item - [Link](/x) ... ***➡️***
+- List item | [Link](/x) ... ***➡️***
 
 ;;;
 
-- ***⬅️*** ... List item - [Link](/x)
+- ***⬅️*** ... List item | [Link](/x)
 
 :::
 

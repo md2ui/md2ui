@@ -215,7 +215,7 @@ Dash: hide
 Pipe: hide
 
 ## Vertical Rule
-Draw: yes
+Draw: no
 Stroke color: #DDDDDD
 Stroke width: 1
 

@@ -21,11 +21,11 @@
 
 #### {#selected-tile-1}
 👤 Customers
-___1,293___ - `↓ 36.8%` : _vs last month_
+___1,293___ | `↓ 36.8%` : _vs last month_
 
 #### 
 👛 Balance
-___256k___ - `↑ 36.8%` : _vs last month_
+___256k___ | `↑ 36.8%` : _vs last month_
 
 ### 
 __857 new customers today!__

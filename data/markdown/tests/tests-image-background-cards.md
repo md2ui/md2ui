@@ -3,9 +3,9 @@
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -13,11 +13,11 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
 
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -28,21 +28,21 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -52,21 +52,21 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 # 
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 <!-- Test image background per card -->
@@ -78,9 +78,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -90,9 +90,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -102,9 +102,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -120,9 +120,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
@@ -132,9 +132,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://images.unsplash.com/flagged/photo-1575597255483-55f2afb6f42c?w=900&auto=format&fit=crop)
@@ -144,9 +144,9 @@ Experience a cliffside loft with iconic white walls, blue domes, and magical sun
 ![
 
 [🔖](/save)
-## Santorini Sunset Loft - `$890`
+## Santorini Sunset Loft | `$890`
 Experience a cliffside loft with iconic white walls, blue domes, and magical sunset views.
-`→ 4.8` - `Romantic Stay` - `2 Night Trip`
+`→ 4.8` | `Romantic Stay` | `2 Night Trip`
 [Book now](/book/78727)
 
 ](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)

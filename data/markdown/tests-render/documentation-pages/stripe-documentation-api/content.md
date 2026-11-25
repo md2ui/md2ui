@@ -1,7 +1,7 @@
 <!-- Source: https://docs.stripe.com/api/ -->
 # API Reference
 
-[`✨ Ask about this section`](agent:ask-about-section?section=api-reference) | [`📋 Copy for LLM`](agent:copy-for-llm?section=api-reference) | [`📄 View as Markdown`](/api.md)
+[`✨ Ask about this section`](agent:ask-about-section?section=api-reference) || [`📋 Copy for LLM`](agent:copy-for-llm?section=api-reference) || [`📄 View as Markdown`](/api.md)
 
 The Stripe API is organized around [REST](http://en.wikipedia.org/wiki/Representational_State_Transfer). Our API has predictable resource-oriented URLs, accepts [form-encoded](https://en.wikipedia.org/wiki/POST_%28HTTP%29#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes, authentication, and verbs.
 
@@ -11,7 +11,7 @@ The Stripe API doesn’t support bulk updates. You can work on only one object p
 
 The Stripe API differs for every account as we release new [versions](/api/versioning) and tailor functionality. [Log in](https://dashboard.stripe.com/login?redirect=https%3A%2F%2Fdocs.stripe.com%2Fapi) to see docs with your test key and data.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
 
 ## Just getting started?
 
@@ -72,7 +72,7 @@ ___
 
 # Authentication
 
-[`✨ Ask about this section`](agent:ask-about-section?section=authentication) | [`📋 Copy for LLM`](agent:copy-for-llm?section=authentication) | [`📄 View as Markdown`](/api/authentication.md)
+[`✨ Ask about this section`](agent:ask-about-section?section=authentication) || [`📋 Copy for LLM`](agent:copy-for-llm?section=authentication) || [`📄 View as Markdown`](/api/authentication.md)
 
 The Stripe API uses [API keys](/keys) to authenticate requests. You can view and manage your API keys in [the Stripe Dashboard](https://dashboard.stripe.com/login?redirect=/apikeys).
 
@@ -86,7 +86,7 @@ You can also set a per-request key with an option. This is often useful for Conn
 
 Make all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP fail. API requests without authentication also fail.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
 
 #### INITIALIZE STRIPECLIENT ... *[Ruby ↕](agent:choose-language?block=initialize-client)* [📋](agent:copy?block=initialize-client) [✨](agent:ask?block=initialize-client)
 
@@ -118,44 +118,44 @@ ___
 
 # Errors
 
-[`✨ Ask about this section`](agent:ask-about-section?section=errors) | [`📋 Copy for LLM`](agent:copy-for-llm?section=errors) | [`📄 View as Markdown`](/api/errors.md)
+[`✨ Ask about this section`](agent:ask-about-section?section=errors) || [`📋 Copy for LLM`](agent:copy-for-llm?section=errors) || [`📄 View as Markdown`](/api/errors.md)
 
 Stripe uses conventional HTTP response codes to indicate the success or failure of an API request. In general\: Codes in the `2xx` range indicate success. Codes in the `4xx` range indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.). Codes in the `5xx` range indicate an error with Stripe’s servers (these are rare).
 
 Some `4xx` errors that could be handled programmatically (e.g., a card is [declined](/declines)) include an [error code](/error-codes) that briefly explains the error reported.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
 
 ### Attributes
 
 ---
 
-***`code`*** - _nullable string_
+***`code`*** | _nullable string_
 For some errors that could be handled programmatically, a short string indicating the [error code](/error-codes) reported.
 
 ---
 
-***`decline_code`*** - _nullable string_
+***`decline_code`*** | _nullable string_
 For card errors resulting from a card issuer decline, a short string indicating the [card issuer’s reason for the decline](/declines#issuer-declines) if they provide one.
 
 ---
 
-***`message`*** - _nullable string_
+***`message`*** | _nullable string_
 A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
 
 ---
 
-***`param`*** - _nullable string_
+***`param`*** | _nullable string_
 If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.
 
 ---
 
-***`payment_intent`*** - _nullable hash_
+***`payment_intent`*** | _nullable hash_
 The [PaymentIntent object](/api/payment_intents/object) for errors returned on a request involving a PaymentIntent.
 
 ---
 
-***`type`*** - _enum_
+***`type`*** | _enum_
 The type of error returned. One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`
 
 | Possible enum values |
@@ -167,25 +167,25 @@ The type of error returned. One of `api_error`, `card_error`, `idempotency_error
 
 ### More ... [`Expand all`](agent:expand-all?section=errors)
 
-- ***`advice_code`*** - _nullable string_
+- ***`advice_code`*** | _nullable string_
 - ---
-- ***`charge`*** - _nullable string_
+- ***`charge`*** | _nullable string_
 - ---
-- ***`doc_url`*** - _nullable string_
+- ***`doc_url`*** | _nullable string_
 - ---
-- ***`network_advice_code`*** - _nullable string_
+- ***`network_advice_code`*** | _nullable string_
 - ---
-- ***`network_decline_code`*** - _nullable string_
+- ***`network_decline_code`*** | _nullable string_
 - ---
-- ***`payment_method`*** - _nullable hash_
+- ***`payment_method`*** | _nullable hash_
 - ---
-- ***`payment_method_type`*** - _nullable string_
+- ***`payment_method_type`*** | _nullable string_
 - ---
-- ***`request_log_url`*** - _nullable string_
+- ***`request_log_url`*** | _nullable string_
 - ---
-- ***`setup_intent`*** - _nullable hash_
+- ***`setup_intent`*** | _nullable hash_
 - ---
-- ***`source`*** - _nullable hash_
+- ***`source`*** | _nullable hash_
 ***
 
 #### HTTP STATUS CODE SUMMARY {#panel-2}
@@ -217,7 +217,7 @@ ___
 
 # Handling errors
 
-[`✨ Ask about this section`](agent:ask-about-section?section=handling-errors) | [`📋 Copy for LLM`](agent:copy-for-llm?section=handling-errors) | [`📄 View as Markdown`](/api/errors/handling.md)
+[`✨ Ask about this section`](agent:ask-about-section?section=handling-errors) || [`📋 Copy for LLM`](agent:copy-for-llm?section=handling-errors) || [`📄 View as Markdown`](/api/errors/handling.md)
 
 Our Client libraries raise exceptions for many reasons, such as a failed charge, invalid parameters, authentication errors, and network unavailability. We recommend writing code that gracefully handles all possible API exceptions.
 
@@ -264,7 +264,7 @@ ___
 
 # Expanding Responses
 
-[`✨ Ask about this section`](agent:ask-about-section?section=expanding) | [`📋 Copy for LLM`](agent:copy-for-llm?section=expanding) | [`📄 View as Markdown`](/api/expanding_objects.md)
+[`✨ Ask about this section`](agent:ask-about-section?section=expanding) || [`📋 Copy for LLM`](agent:copy-for-llm?section=expanding) || [`📄 View as Markdown`](/api/expanding_objects.md)
 
 Many objects allow you to request additional information as an expanded response by using the `expand` request parameter. This parameter is available on all API requests, and applies to the response of that request only. You can expand responses in two ways.
 
@@ -285,4 +285,4 @@ You can expand multiple objects at the same time by identifying multiple items i
 - Related guide\: [Expanding responses](/expand)
 - Related video\: [Expand](https://www.youtube.com/watch?v=m8Vj_CEWyQc)
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**

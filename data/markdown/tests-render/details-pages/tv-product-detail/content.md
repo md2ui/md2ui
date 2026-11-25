@@ -35,9 +35,9 @@ Availability\: Only 2 in Stock
 ---
 
 _USD (incl. of all taxes)_
-___$600.72___ - ~~$800.00~~
+___$600.72___ | ~~$800.00~~
 
-**[−](agent:quantity?step=-1)** - 1 - **[+](agent:quantity?step=1)** - [Buy Now](agent:buy-now?id=OLED42C2PSA) *[Add to Cart](agent:add-to-cart?id=OLED42C2PSA)*
+**[−](agent:quantity?step=-1)** | 1 | **[+](agent:quantity?step=1)** | [Buy Now](agent:buy-now?id=OLED42C2PSA) *[Add to Cart](agent:add-to-cart?id=OLED42C2PSA)*
 :::1.4
 ___
 ***
@@ -68,7 +68,7 @@ ___
 ![Sony BRAVIA XR Android TV](https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&md2ui.aspect_ratio=1:1)
 **[🛒 Add to cart](agent:add-to-cart?id=sony-bravia-xr)**
 **Sony BRAVIA XR Android Tv**
-**$800.22** - ~~$1000.66~~
+**$800.22** | ~~$1000.66~~
 
 ### 
 `-10%` ... __[🤍](agent:wishlist?id=mi-p1)__

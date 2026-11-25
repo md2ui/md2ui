@@ -12,9 +12,9 @@ decided alone, so one long title or label broke the run.
      beside its cover, every title goes under its cover; where all fit, all
      stay beside. -->
 
-- ![Alpha](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) - **Alpha** @ct
-- ![Bravo](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) - **The Song of Achilles\: A Novel** @ct
-- ![Charlie](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) - **Charlie** @ct
+- ![Alpha](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **Alpha** @ct
+- ![Bravo](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **The Song of Achilles\: A Novel** @ct
+- ![Charlie](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **Charlie** @ct
 
 ***
 
@@ -25,9 +25,9 @@ decided alone, so one long title or label broke the run.
      the short one does too. At 1200 the long label wraps beside its box and
      every card keeps one line (ADR-305). -->
 
-- [ ] Review the quarterly numbers with finance before Friday - $1,200
-- [ ] Call the bank about the card limit - $40
-- [x] Send the invoice - $9
+- [ ] Review the quarterly numbers with finance before Friday | $1,200
+- [ ] Call the bank about the card limit | $40
+- [x] Send the invoice | $9
 
 ***
 

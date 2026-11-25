@@ -75,10 +75,10 @@ ___
 
 ## Example, this is fine.
 
-- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **The Weeknd**
-- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **The Weeknd**
-- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **The Weeknd**
-- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **The Weeknd**
+- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **The Weeknd**
+- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **The Weeknd**
+- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **The Weeknd**
+- ![The Weeknd](https://kgo.googleusercontent.com/profile_vrt_raw_bytes_1587515396_10843.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **The Weeknd**
 
 ___
 

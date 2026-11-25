@@ -11,4 +11,4 @@ Draft words here \- `Label`
 
 Read more \| [docs](/d)
 
-Draft words here - `Label`
+Draft words here | `Label`

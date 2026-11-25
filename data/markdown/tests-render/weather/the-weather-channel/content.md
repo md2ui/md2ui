@@ -6,11 +6,11 @@
 ***
 
 ### {#nearby-1}
-**Mexico City** ... 🌥️ - ___57°___
+**Mexico City** ... 🌥️ | ___57°___
 _Cloudy/Wind_
 
 ### {#nearby-2}
-**Cuauhtémoc** ... 🌥️ - ___57°___
+**Cuauhtémoc** ... 🌥️ | ___57°___
 _Cloudy_
 
 ***
@@ -92,7 +92,7 @@ Rain intensity:
 ### Tonight
 
 _Night_
-___51°___ - 🌧️ ... "💧" 50\% : "🌬️" N 18 mph
+___51°___ | 🌧️ ... "💧" 50\% : "🌬️" N 18 mph
 
 Rain showers this evening with overcast skies overnight. Low 51F. Winds N at 15 to 25 mph. Chance of rain 50%. Higher wind gusts possible.
 
@@ -104,7 +104,7 @@ Rain showers this evening with overcast skies overnight. Low 51F. Winds N at 15 
 "🌙" Moonrise: **11:50 am**
 "🌘" Moonset: **10:45 pm**
 
-🌒 - Waxing Crescent
+🌒 | Waxing Crescent
 
 ## Monthly Weather - Ecatepec, Mexico, Mexico
 
@@ -164,4 +164,4 @@ SO2 (Sulfur Dioxide)
 __Good__
 _5.49 µg/m3_
 
-"ⓘ" - Air Quality Index
+"ⓘ" | Air Quality Index

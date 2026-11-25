@@ -6,7 +6,7 @@
 
 <!-- Heading badges: ⭐ is the emoji face's own and stays as it was; ↑ is
      not, and draws from the body face. -->
-## ⭐ - ↑ - Ratings
+## ⭐ | ↑ | Ratings
 
 <!-- Emojis a table cell styles as text: the emoji face lacks ↑ and ↓. -->
 | Trend | Share |

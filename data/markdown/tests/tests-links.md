@@ -163,7 +163,7 @@ Links:
 [Link 1](/link) | [Link 2](/link) | [Link 3](/link)
 
 <!-- Segmented, remove separators -->
-[Link 1](/link) - [Link 2](/link) - [Link 3](/link)
+[Link 1](/link) | [Link 2](/link) | [Link 3](/link)
 
 [Primary](/link) [❤️ Primary](/link) [❤️](/link)
 

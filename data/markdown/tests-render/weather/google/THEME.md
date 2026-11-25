@@ -133,7 +133,7 @@ Bar: hide
 Bullet: show
 
 ## Vertical Rule
-Draw: yes
+Draw: no
 Stroke color: #5F6368
 Stroke width: 1
 

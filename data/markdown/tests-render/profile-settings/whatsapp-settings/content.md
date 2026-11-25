@@ -7,23 +7,23 @@
 
 ## Settings
 
-- [👥 - Invite a friend ... **❯**](/settings/invite-a-friend)
-- [📇 - Lists ... **❯**](/settings/lists)
-- [📢 - Broadcast messages ... **❯**](/settings/broadcast-messages)
-- [☆ - Starred ... **❯**](/settings/starred)
-- [💻 - Linked devices ... **❯**](/settings/linked-devices)
+- [👥 | Invite a friend ... **❯**](/settings/invite-a-friend)
+- [📇 | Lists ... **❯**](/settings/lists)
+- [📢 | Broadcast messages ... **❯**](/settings/broadcast-messages)
+- [☆ | Starred ... **❯**](/settings/starred)
+- [💻 | Linked devices ... **❯**](/settings/linked-devices)
 
 ## 
 
-- [🔑 - Account ... **❯**](/settings/account)
-- [🔒 - Privacy ... **❯**](/settings/privacy)
-- [💬 - Chats ... **❯**](/settings/chats)
-- [🔔 - Notifications ... **❯**](/settings/notifications)
-- [↕️ - Storage and data ... **❯**](/settings/storage-and-data)
+- [🔑 | Account ... **❯**](/settings/account)
+- [🔒 | Privacy ... **❯**](/settings/privacy)
+- [💬 | Chats ... **❯**](/settings/chats)
+- [🔔 | Notifications ... **❯**](/settings/notifications)
+- [↕️ | Storage and data ... **❯**](/settings/storage-and-data)
 
 ## 
 
-- [❓ - Help and feedback ... **❯**](/settings/help-and-feedback)
+- [❓ | Help and feedback ... **❯**](/settings/help-and-feedback)
 
 ## {#card-1}
 ___

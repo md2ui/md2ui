@@ -1,6 +1,6 @@
 <!-- Source: https://www.airbnb.com/, Airbnb home: two carousels of stays and one of experiences. Sample data. -->
 
-## Alojamientos en Playa del Carmen - [➡️](agent:open?section=playa-del-carmen) ... *[❮](agent:prev?section=playa-del-carmen)* *[❯](agent:next?section=playa-del-carmen)*
+## Alojamientos en Playa del Carmen | [➡️](agent:open?section=playa-del-carmen) ... *[❮](agent:prev?section=playa-del-carmen)* *[❯](agent:next?section=playa-del-carmen)*
 
 ### 
 ![
@@ -72,7 +72,7 @@ _$2,440 MXN en total_ · _★ 4.77_
 
 ***
 
-## Descubre experiencias cercanas - [➡️](agent:open?section=experiencias) ... *[❮](agent:prev?section=experiencias)* *[❯](agent:next?section=experiencias)*
+## Descubre experiencias cercanas | [➡️](agent:open?section=experiencias) ... *[❮](agent:prev?section=experiencias)* *[❯](agent:next?section=experiencias)*
 
 ![Recorridos culturales](https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=600&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16)
 Recorridos culturales
@@ -106,7 +106,7 @@ Espectáculos
 
 ***
 
-## Hospédate en Acapulco - [➡️](agent:open?section=acapulco) ... *[❮](agent:prev?section=acapulco)* *[❯](agent:next?section=acapulco)*
+## Hospédate en Acapulco | [➡️](agent:open?section=acapulco) ... *[❮](agent:prev?section=acapulco)* *[❯](agent:next?section=acapulco)*
 
 ### 
 ![

@@ -10,10 +10,10 @@
 
 ## In a column
 
-- [ ![Sofi zapatos](?md2ui.placeholder=avatar:SZ&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - __Sofi zapatos__ : Sofía Montes Herrera : _Scotiabank • 9890 2983 8273 8763_ ... “❯” ](agent:pick-recipient?id=11)
-- [ ![Ana López](?md2ui.placeholder=avatar:AL&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - __Ana López__ : Ana María Guadalupe Fernández de la Concepción Rodríguez y Montenegro Castellanos : _BBVA • 1234 5678 9012 3456_ ... “❯” ](agent:pick-recipient?id=12)
+- [ ![Sofi zapatos](?md2ui.placeholder=avatar:SZ&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | __Sofi zapatos__ : Sofía Montes Herrera : _Scotiabank • 9890 2983 8273 8763_ ... “❯” ](agent:pick-recipient?id=11)
+- [ ![Ana López](?md2ui.placeholder=avatar:AL&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | __Ana López__ : Ana María Guadalupe Fernández de la Concepción Rodríguez y Montenegro Castellanos : _BBVA • 1234 5678 9012 3456_ ... “❯” ](agent:pick-recipient?id=12)
 
 ## On the line
 
-- [ ![Sofi zapatos](?md2ui.placeholder=avatar:SZ&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Sofía Montes Herrera ... “❯” ](agent:pick-recipient?id=11)
-- [ ![Ana López](?md2ui.placeholder=avatar:AL&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Ana María Guadalupe Fernández de la Concepción Rodríguez y Montenegro Castellanos ... “❯” ](agent:pick-recipient?id=12)
+- [ ![Sofi zapatos](?md2ui.placeholder=avatar:SZ&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Sofía Montes Herrera ... “❯” ](agent:pick-recipient?id=11)
+- [ ![Ana López](?md2ui.placeholder=avatar:AL&md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Ana María Guadalupe Fernández de la Concepción Rodríguez y Montenegro Castellanos ... “❯” ](agent:pick-recipient?id=12)

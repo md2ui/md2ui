@@ -4,10 +4,10 @@ words, the number and the button, 🌙 `emojis` only the ⭐, and 📈 `datapoin
 link and the ⭐ (emojis and links are datapoints). Everything else keeps its own color. -->
 # Pins by kind
 
-🔥 - Hot deal - ⭐ - `Chip` - [Buy](agent:buy) - 42%
+🔥 | Hot deal | ⭐ | `Chip` | [Buy](agent:buy) | 42%
 
-✅ - Paid - ⭐ - `Chip` - [Receipt](agent:receipt) - $20
+✅ | Paid | ⭐ | `Chip` | [Receipt](agent:receipt) | $20
 
-🌙 - Quiet hours - ⭐ - `Chip` - [Mute](agent:mute)
+🌙 | Quiet hours | ⭐ | `Chip` | [Mute](agent:mute)
 
-📈 - Growth - ⭐ - `Chip` - [Report](agent:report) - 5.1%
+📈 | Growth | ⭐ | `Chip` | [Report](agent:report) | 5.1%

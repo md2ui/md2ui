@@ -5,17 +5,17 @@
 
 <!-- One spring: everything before it goes left, everything after it right.
      The `-` still separates B from C, and still draws per ## Separators. -->
-A ... B - C
+A ... B | C
 
 <!-- A spring on each side: the content between them centres. -->
 ... A ...
 
 <!-- A leading spring: the whole line is pushed right. -->
-... A - B - C
+... A | B | C
 
 <!-- A trailing spring: the whole line is pushed left (visible when the theme
      aligns centre or right). -->
-A - B ...
+A | B ...
 
 <!-- Two springs, three regions: left, centre, right. -->
 A ... B ... C
@@ -37,7 +37,7 @@ Subtotal ... $42.50
 <!-- This does not produce chip/pill and second explicit separator ` - ` is redundant-->
 **Home in Raito** ... `* New`
 
-**Home in Raito** - `* New`
+**Home in Raito** | `* New`
 
 **Home in Raito** ... *[Rent](/rent)*
 
@@ -88,7 +88,7 @@ Discount: ... -$10.80 : _(10% off on 5+ avocados)_
 <!-- List -->
 ___
 
-## 5. **Fresh Avocados** - Local Farm  
+## 5. **Fresh Avocados** | Local Farm  
    - Quantity: ... 6 pieces 
    - ---
    - Price: ... $18.00 each  
@@ -101,7 +101,7 @@ ___
 
 ***
 
-## 5. **Fresh Avocados** - Local Farm  
+## 5. **Fresh Avocados** | Local Farm  
    - ---
    - __Quantity__ ... **6 pieces**
    - ---

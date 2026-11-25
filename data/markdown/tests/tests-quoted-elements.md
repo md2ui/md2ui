@@ -6,11 +6,11 @@ quoted form of the same element sit side by side below.
 
 ## Declined beside the element it declines
 
-📞 - "📞"
+📞 | "📞"
 
-[Docs](/docs) - "[Docs](/docs)"
+[Docs](/docs) | "[Docs](/docs)"
 
-`code` - "`code`"
+`code` | "`code`"
 
 ## "📞" A heading keeps its own font
 
@@ -57,12 +57,12 @@ Alice's 📞 and don't panic
 
 "⭐" "❤️" "💬" "✉" "📞" "⭐" "❤️" "👤" "➡️"
 
-`a` `b` `c` - "`a`" "`b`" "`c`"
+`a` `b` `c` | "`a`" "`b`" "`c`"
 
 ## Single quotes do the same job
 
-'📞' - '[Docs](/docs)'
+'📞' | '[Docs](/docs)'
 
 ## Disabled, declined
 
-~~[Docs](/docs)~~ - ~~"[Docs](/docs)"~~
+~~[Docs](/docs)~~ | ~~"[Docs](/docs)"~~

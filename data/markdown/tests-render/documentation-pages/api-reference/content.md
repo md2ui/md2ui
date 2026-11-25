@@ -11,7 +11,7 @@ The Parcel API has no bulk updates. Each request changes one object.
 
 The Parcel API varies by account as we ship new [versions](/api/versioning) and features. [Sign in](https://console.parcel.example/login?next=%2Fapi) to see these pages with your own test key and data.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer=yes)** **[No](agent:helpful?section=api-reference&answer=no)**
 
 ## Just getting started?
 
@@ -86,7 +86,7 @@ You can also pass a key for a single request. This helps marketplace apps that h
 
 Send every API request over [HTTPS](https://example.com/https). Calls over plain HTTP fail, and so do calls without authentication.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=authentication&answer=yes)** **[No](agent:helpful?section=authentication&answer=no)**
 
 #### INITIALIZE PARCELCLIENT ... *[Ruby ↕](agent:choose-language?block=initialize-client)* [📋](agent:copy?block=initialize-client) [✨](agent:ask?block=initialize-client)
 
@@ -124,38 +124,38 @@ Parcel answers with ordinary HTTP status codes to say whether a request worked. 
 
 Some `4xx` errors your code can handle on its own (e.g., an address is [undeliverable](/addresses)) carry an [error code](/error-codes) that names the problem briefly.
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)** **[No](agent:helpful?section=errors&answer=no)**
 
 ### Attributes
 
 ---
 
-***`code`*** - _nullable string_
+***`code`*** | _nullable string_
 For errors your code can handle, a short string naming the [error code](/error-codes).
 
 ---
 
-***`carrier_code`*** - _nullable string_
+***`carrier_code`*** | _nullable string_
 For label errors a courier rejected, a short string giving the [courier’s reason](/carriers#rejections) when it sends one.
 
 ---
 
-***`message`*** - _nullable string_
+***`message`*** | _nullable string_
 A readable message with more detail about the error. For address errors, you can show it to your customers.
 
 ---
 
-***`param`*** - _nullable string_
+***`param`*** | _nullable string_
 When the error concerns one parameter, the name of that parameter. You can use it to show the message beside the right form field.
 
 ---
 
-***`shipment`*** - _nullable hash_
+***`shipment`*** | _nullable hash_
 The [Shipment object](/api/shipments/object) for errors returned on a request that involves a shipment.
 
 ---
 
-***`type`*** - _enum_
+***`type`*** | _enum_
 The kind of error returned. One of `api_error`, `address_error`, `idempotency_error`, or `invalid_request_error`
 
 | Possible enum values |
@@ -167,25 +167,25 @@ The kind of error returned. One of `api_error`, `address_error`, `idempotency_er
 
 ### More ... [`Expand all`](agent:expand-all?section=errors)
 
-- ***`advice_code`*** - _nullable string_
+- ***`advice_code`*** | _nullable string_
 - ---
-- ***`label`*** - _nullable string_
+- ***`label`*** | _nullable string_
 - ---
-- ***`doc_url`*** - _nullable string_
+- ***`doc_url`*** | _nullable string_
 - ---
-- ***`carrier_advice_code`*** - _nullable string_
+- ***`carrier_advice_code`*** | _nullable string_
 - ---
-- ***`carrier_reject_code`*** - _nullable string_
+- ***`carrier_reject_code`*** | _nullable string_
 - ---
-- ***`rate`*** - _nullable hash_
+- ***`rate`*** | _nullable hash_
 - ---
-- ***`rate_service_level`*** - _nullable string_
+- ***`rate_service_level`*** | _nullable string_
 - ---
-- ***`request_log_url`*** - _nullable string_
+- ***`request_log_url`*** | _nullable string_
 - ---
-- ***`pickup`*** - _nullable hash_
+- ***`pickup`*** | _nullable hash_
 - ---
-- ***`return_label`*** - _nullable hash_
+- ***`return_label`*** | _nullable hash_
 ***
 
 #### HTTP STATUS CODE SUMMARY
@@ -285,4 +285,4 @@ You can expand several objects at once by listing them in the `expand` array.
 - Related guide: [Expanding responses](/expand)
 - Related video: [Expand](https://video.example.com/watch?v=expand-101)
 
-_Was this section helpful?_ - **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**
+_Was this section helpful?_ | **[Yes](agent:helpful?section=expanding&answer=yes)** **[No](agent:helpful?section=expanding&answer=no)**

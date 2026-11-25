@@ -3,10 +3,10 @@
      pieces. At 400 only the second line below is too long for one row; all
      four put the description under the name. -->
 
-🏆 **Power User** - Completed 1,000+ tasks  
-⭐ **Top Contributor** - Most helpful team member (Q4 2025)  
-🎯 **Project Champion** - Led 10+ successful projects  
-🚀 **Early Adopter** - Beta tester for new features
+🏆 **Power User** | Completed 1,000+ tasks  
+⭐ **Top Contributor** | Most helpful team member (Q4 2025)  
+🎯 **Project Champion** | Led 10+ successful projects  
+🚀 **Early Adopter** | Beta tester for new features
 
 ---
 

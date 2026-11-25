@@ -3,10 +3,10 @@
      is measured once (tests/layout_auto_tests.py). -->
 # Team stats
 
-## 🏃 **42** - Runs
+## 🏃 **42** | Runs
 
-## ✅ **88%** - On time
+## ✅ **88%** | On time
 
-## 🏆 **\#2** - Rank
+## 🏆 **\#2** | Rank
 
-## ⭐ **12000** - Points
+## ⭐ **12000** | Points

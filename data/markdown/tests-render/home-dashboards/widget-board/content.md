@@ -20,7 +20,7 @@ ___3.4km___ ... 41/100 km
 
 ---
 
-_Duration_ : 11:05 - _Avg. speed_ : 16.2 km/h - _Calories_ : 182 kcal
+_Duration_ : 11:05 | _Avg. speed_ : 16.2 km/h | _Calories_ : 182 kcal
 
 ## 
 _Habits_
@@ -40,14 +40,14 @@ _3.4.25_
 00:47:10 ... *[⏸️](/pause)*
 
 ## 
-↩️ - ___450m___ ... 72/100 km
+↩️ | ___450m___ ... 72/100 km
 
 ---
 
-_ETA_ : 18:40 - _Time left_ : 12 min - _Distance left_ : 2.1 km
+_ETA_ : 18:40 | _Time left_ : 12 min | _Distance left_ : 2.1 km
 
 ## 
-⚡ - ___63%___
+⚡ | ___63%___
 
 - Mon: 80%
 - Tue: 72%
@@ -89,7 +89,7 @@ ___09:40___ ... `~2H`
 
 ## 
 Old Quarter\, Southport
-GMT +2 - Apr 3
+GMT +2 | Apr 3
 
 Elapsed: 45%
 
@@ -103,10 +103,10 @@ ___
 ![Silver sedan](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 :::0
 __Meet at the pickup point__
-_Silver sedan_ - _KT 4471_
+_Silver sedan_ | _KT 4471_
 
 ## 
-⚡ - __Charging...__
+⚡ | __Charging...__
 74% · 22 min left
 
 74/100
@@ -119,10 +119,10 @@ _3 Apr 2025_
 :::4
 ___
 
-_Distance_ : 4.6km - _Average speed_ : 15.1km/h - _Energy_ : 160kcal
+_Distance_ : 4.6km | _Average speed_ : 15.1km/h | _Energy_ : 160kcal
 
 ## 
-__Daily Activity__ ... 📅 - `April` `2025`
+__Daily Activity__ ... 📅 | `April` `2025`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -133,7 +133,7 @@ __Daily Activity__ ... 📅 - `April` `2025`
 | `26` | `27` | `28` | `29` | `30` | `31` | `1` |
 
 ## 
-__Next Month__ ... 📅 - `May` `2025`
+__Next Month__ ... 📅 | `May` `2025`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|

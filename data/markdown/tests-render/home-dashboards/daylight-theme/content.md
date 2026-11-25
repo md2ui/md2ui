@@ -13,19 +13,19 @@ Room for good work. Time for yourself.
 Tip: keep each time and its muted description on consecutive quote lines; a blank line separates appointments. Quotes / Marker places the short bars above these rows. -->
 Tue-8 ... `3 plans`
 
-> 09:00 - **Studio catch-up**
+> 09:00 | **Studio catch-up**
 > _Align on the next release._
 
-> 11:30 - **Design review**
+> 11:30 | **Design review**
 > _A fresh look at the onboarding flow._
 
-> 16:00 - **A little outside time**
+> 16:00 | **A little outside time**
 > _Walk home through the park._
 
 ## Clear skies
 <!-- Exercises: emoji, triple-underscore Display, double-underscore Lead, muted text, and a chip.
 Tip: underscore count selects an authored text tier; it is different from inline bold. The sun tint is pinned under Fixed colors. -->
-☀️ - ___24°___
+☀️ | ___24°___
 __A good day to step outside.__
 
 _San Francisco · High 26° · Low 18°_
@@ -64,7 +64,7 @@ Small connections become great collaborations.
 ## Focus this week
 <!-- Exercises: a seven-item percentage chart and a Display summary.
 Tip: Charts sets the 18px bars and green fill; Chart Track sets the pale track. Seven days give the thicker bars a useful, coherent series. -->
-___24.9___ - _hours of focused work_
+___24.9___ | _hours of focused work_
 
 _Daily progress toward a six-hour focus goal._
 
@@ -90,7 +90,7 @@ ___
 ## Daily movement
 <!-- Exercises: unit ratio ring, emoji/Lead row, muted caption, and key/value measurements.
 Tip: the unit in 6240/8000 steps distinguishes this from the unitless ratio bar in Release desk. Ring and Ring Track control its paint. -->
-🚶 - __A little further.__
+🚶 | __A little further.__
 
 6240/8000 steps
 
@@ -136,7 +136,7 @@ A change of view can change your whole day.
 ## Now playing
 <!-- Exercises: Display/Lead/Muted hierarchy, chip, centered media actions, and a percentage bar.
 Tip: springs on both sides center the action group. These links are demonstration targets, not a working audio player. -->
-🎵 - `Afternoon focus`
+🎵 | `Afternoon focus`
 
 ___Soft edges___
 __Daylight Sessions__
@@ -176,7 +176,7 @@ _Good food. Nothing on the agenda._
 
 ---
 
-*🍽️* - **Bring something to share**
+*🍽️* | **Bring something to share**
 
 *[Open plans](#plans)*
 
@@ -309,9 +309,9 @@ ___
 ## Little rituals
 <!-- Exercises: emoji variants, Lead text, inline emoji, an emoji chip, and dot/pipe separators.
 Tip: Primary emoji badges demonstrate the shared inner-shadow layer while preserving their circle shape; Text, Link, and Inline emojis remain unbadged. -->
-**☕** - __Coffee before notifications.__
+**☕** | __Coffee before notifications.__
 ___
-***🌱*** - __A few minutes with the plants.__
+***🌱*** | __A few minutes with the plants.__
 
 🌤️ A quiet morning is a good beginning.
 

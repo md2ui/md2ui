@@ -152,6 +152,6 @@ Bar: hide
 Bullet: show
 
 ## Vertical Rule
-Draw: yes
+Draw: no
 Stroke color: #DADAD5
 Stroke width: 1

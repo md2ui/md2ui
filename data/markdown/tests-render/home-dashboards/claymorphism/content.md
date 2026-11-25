@@ -38,19 +38,19 @@ _Let's enjoy some music today!_
 🎵
 Songs Played
 __1,248__
-+18% - _this week_
++18% | _this week_
 
 ### 
 ❤️
 Favorites
 __128__
-+8 - _this week_
++8 | _this week_
 
 ### 
 🕒
 Hours Listened
 __34.6__
-+6.2 - _this week_
++6.2 | _this week_
 
 ### 
 🔥
@@ -79,15 +79,15 @@ _Hours listened (h):_
 
 ## Recently Played ... `See All`
 
-![Sunset Drive](https://images.unsplash.com/photo-1751810838977-3c800658158c?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **Sunset Drive** : _Lofi Chill_ ... *[▶️](/play?track=sunset-drive)* @ct
+![Sunset Drive](https://images.unsplash.com/photo-1751810838977-3c800658158c?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **Sunset Drive** : _Lofi Chill_ ... *[▶️](/play?track=sunset-drive)* @ct
 
 ---
 
-![Golden Hour](https://images.unsplash.com/photo-1561069933-3323a3203b4f?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **Golden Hour** : _JVKE_ ... *[▶️](/play?track=golden-hour)* @ct
+![Golden Hour](https://images.unsplash.com/photo-1561069933-3323a3203b4f?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **Golden Hour** : _JVKE_ ... *[▶️](/play?track=golden-hour)* @ct
 
 ---
 
-![Coffee Shop](https://images.unsplash.com/photo-1448316998199-a2aaf2b5d4a6?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) - **Coffee Shop** : _Beabadoobee_ ... *[▶️](/play?track=coffee-shop)* @ct
+![Coffee Shop](https://images.unsplash.com/photo-1448316998199-a2aaf2b5d4a6?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1) | **Coffee Shop** : _Beabadoobee_ ... *[▶️](/play?track=coffee-shop)* @ct
 
 ## Daily Mix ... `See All`
 
@@ -97,4 +97,4 @@ _Hours listened (h):_
 _80 songs_
 
 ## {#banner-1}
-![Star](https://images.unsplash.com/photo-1543962704-740f9931811d?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=76&md2ui.aspect_ratio=80:76) - __Discover new music__ : _Play songs we think you'll love ✨_ ... [Explore Now](/explore) @ct
+![Star](https://images.unsplash.com/photo-1543962704-740f9931811d?w=600&q=80&fm=jpg&fit=crop&md2ui.max_width=76&md2ui.aspect_ratio=80:76) | __Discover new music__ : _Play songs we think you'll love ✨_ ... [Explore Now](/explore) @ct

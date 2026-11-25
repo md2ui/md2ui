@@ -3,16 +3,16 @@
 
 ---
 
-🌧️ - Windy this evening with rain; cloudy **Lo\: 12°**
+🌧️ | Windy this evening with rain; cloudy **Lo\: 12°**
 
-🌧️ - Tomorrow\: Cloudy and cooler; an afternoon shower in spots **Hi\: 16°**
+🌧️ | Tomorrow\: Cloudy and cooler; an afternoon shower in spots **Hi\: 16°**
 
 ## CURRENT WEATHER ... 11:02 PM {#current-1}
 
 ---
 
 ___
-*☁️* - ___15°___ - C
+*☁️* | ___15°___ | C
 RealFeel® 11°
 
 __Cloudy__
@@ -30,25 +30,25 @@ ___
 ---
 
 ___
-**TONIGHT** : 10\/13 - 🌙 - __26°__ - _13°_
+**TONIGHT** : 10\/13 | 🌙 | __26°__ | _13°_
 :::
 ... 💧 49\% : 0.3 mm
 :::
 ---
 ___
-**WED** : 10\/14 - 🌦️ - __24°__ - _13°_
+**WED** : 10\/14 | 🌦️ | __24°__ | _13°_
 :::
 ... 💧 56\% : 0.6 mm
 :::
 ---
 ___
-**THU** : 10\/15 - ⛅ - __23°__ - _13°_
+**THU** : 10\/15 | ⛅ | __23°__ | _13°_
 :::
 ... 💧 17\%
 :::
 ---
 ___
-**FRI** : 10\/16 - 🌧️ - __21°__ - _12°_
+**FRI** : 10\/16 | 🌧️ | __21°__ | _12°_
 :::
 ... 💧 75\% : 5.6 mm
 :::
@@ -62,7 +62,7 @@ ___
 ---
 
 ;;;
-**TONIGHT** : 10\/16 - 🌧️ - __12°__ - _Lo_
+**TONIGHT** : 10\/16 | 🌧️ | __12°__ | _Lo_
 :::1
 **Early rain, windy; cloudy**
 :::2
@@ -70,7 +70,7 @@ ___
 :::1
 ---
 ;;;
-**SAT** : 10\/17 - 🌧️ - __16°__ - _11°_
+**SAT** : 10\/17 | 🌧️ | __16°__ | _11°_
 :::1
 **Cloudy, cooler; a p.m. shower**
 _☁️ Night\: Cloudy_
@@ -79,7 +79,7 @@ _☁️ Night\: Cloudy_
 :::1
 ---
 ;;;
-**SUN** : 10\/18 - 🌧️ - __21°__ - _11°_
+**SUN** : 10\/18 | 🌧️ | __21°__ | _11°_
 :::1
 **A couple of afternoon showers**
 _🌧️ Showers around early; cloudy_
@@ -88,7 +88,7 @@ _🌧️ Showers around early; cloudy_
 :::1
 ---
 ;;;
-**MON** : 10\/19 - 🌧️ - __23°__ - _11°_
+**MON** : 10\/19 | 🌧️ | __23°__ | _11°_
 :::1
 **A little afternoon rain**
 _🌙 A shower early; mostly cloudy_
@@ -97,7 +97,7 @@ _🌙 A shower early; mostly cloudy_
 :::1
 ---
 ;;;
-**TUE** : 10\/20 - 🌧️ - __24°__ - _12°_
+**TUE** : 10\/20 | 🌧️ | __24°__ | _12°_
 :::1
 **A little afternoon rain**
 _🌧️ Mostly cloudy, a little rain_
@@ -106,7 +106,7 @@ _🌧️ Mostly cloudy, a little rain_
 :::1
 ---
 ;;;
-**WED** : 10\/21 - 🌧️ - __22°__ - _13°_
+**WED** : 10\/21 | 🌧️ | __22°__ | _13°_
 :::1
 **Mostly cloudy, afternoon rain**
 _🌧️ A little evening rain_
@@ -115,7 +115,7 @@ _🌧️ A little evening rain_
 :::1
 ---
 ;;;
-**THU** : 10\/22 - 🌧️ - __23°__ - _11°_
+**THU** : 10\/22 | 🌧️ | __23°__ | _11°_
 :::1
 **A little afternoon rain**
 _🌙 Partly cloudy_
@@ -124,7 +124,7 @@ _🌙 Partly cloudy_
 :::1
 ---
 ;;;
-**FRI** : 10\/23 - 🌦️ - __25°__ - _11°_
+**FRI** : 10\/23 | 🌦️ | __25°__ | _11°_
 :::1
 **Mostly cloudy, p.m. showers**
 _🌙 Partly cloudy_
@@ -135,7 +135,7 @@ _🌙 Partly cloudy_
 
 ## HOURLY WEATHER
 
-**12 AM** - 🌧️ - ___14°___ ... RealFeel® 11° ... _💧 79\%_ - [`⌃`](agent:collapse?hour=0)
+**12 AM** | 🌧️ | ___14°___ ... RealFeel® 11° ... _💧 79\%_ | [`⌃`](agent:collapse?hour=0)
 
 __Rain__
 

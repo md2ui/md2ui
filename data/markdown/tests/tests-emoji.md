@@ -37,16 +37,16 @@
 <!-- After text-->
 🔑 Add a passkey to log in instantly using your fingerprint, face or screen lock.
 
-Add a passkey to log in instantly using your fingerprint, face or screen lock. - 🔑
+Add a passkey to log in instantly using your fingerprint, face or screen lock. | 🔑
 
-🔑 - Add a passkey to log in instantly using your fingerprint, face or screen lock. - 🔑 
+🔑 | Add a passkey to log in instantly using your fingerprint, face or screen lock. | 🔑 
 
 📂 Folder name
 
 ↗️ Send
 
 <!--Separated-->
-↗️ - Send
+↗️ | Send
 
 <!-- Protected -->
 `↗️ - Send`
@@ -111,22 +111,22 @@ This text contains ✂️ an icon, please don't split.
 <!-- Segments -->
 ⭐ Popular | 🚀 entrepreneurship | ⚛️ science | 🍎 food | 🪴 lifestyle
 
-⭐ - Popular | 🚀 - entrepreneurship | ⚛️ - science | 🍎 - food | 🪴 - lifestyle
+⭐ | Popular | 🚀 | entrepreneurship | ⚛️ | science | 🍎 | food | 🪴 | lifestyle
 
 <!-- Separated -->
-⭐ - 🚀 - ⚛️ - 🍎 - 🪴
+⭐ | 🚀 | ⚛️ | 🍎 | 🪴
 
 <!-- Single run-->
 ⭐ 🚀 ⚛️ 🍎 🪴
 
 <!-- Single run-->
-Text - ⭐ 🚀 ⚛️ 🍎 🪴
+Text | ⭐ 🚀 ⚛️ 🍎 🪴
 
 <!-- Mixed run -->
-Text - ⭐ [Buy](/b) `Sale`
+Text | ⭐ [Buy](/b) `Sale`
 
 <!-- Segmented links with emojis -->
-[↗️ text](/text-link) - [↗️ text](/text-link) - [↗️ text](/text-link) - [↗️ text](/text-link)
+[↗️ text](/text-link) | [↗️ text](/text-link) | [↗️ text](/text-link) | [↗️ text](/text-link)
 
 <!-- Bullets -->
 ⭐ • 🚀 • ⚛️ • 🍎 • 🪴
@@ -134,19 +134,19 @@ Text - ⭐ [Buy](/b) `Sale`
 
 ⬇ ⬇
 
-⬇ - ⬇
+⬇ | ⬇
 
-⬇ - days
+⬇ | days
 
 ⬇ days
 
 ⬇
 
 <!-- Mixed, same line -->
-**Sundown café** - ⭐ 4.9
+**Sundown café** | ⭐ 4.9
 
 <!-- Mixed with segment and KV -->
-✅ - **Personal Record** - Fastest 5K: 23:45
+✅ | **Personal Record** | Fastest 5K: 23:45
 
 ↗️ Send
 
@@ -154,7 +154,7 @@ Received ↙️
 
 Received ↙️ | Received ↙️ | | Received ↙️
 
-Received - ↙️ | Received - ↙️ | | Received - ↙️
+Received | ↙️ | Received | ↙️ | | Received | ↙️
 
 
 ^❤️
@@ -164,6 +164,6 @@ Received - ↙️ | Received - ↙️ | | Received - ↙️
  Text and multiple emojis right ❤️ ❤️ ❤️
 
 
- ❤️ ❤️ ❤️ - Text and multiple emojis left
+ ❤️ ❤️ ❤️ | Text and multiple emojis left
 
- Text and multiple emojis right - ❤️ ❤️ ❤️
+ Text and multiple emojis right | ❤️ ❤️ ❤️

@@ -64,7 +64,7 @@ A ... B
 <!-- `@` joined the deferred set when the line valign token was added, so this
      is the newest member of this section rather than of the last one. -->
 
-Subtotal - 92 \@ct
+Subtotal | 92 \@ct
 
 ## Non-ASCII characters after a backslash
 

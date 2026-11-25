@@ -1,4 +1,4 @@
-# 🗓 - Datapoint tests | `inline code` | [link](/link)
+# 🗓 | Datapoint tests | `inline code` | [link](/link)
 
 # 🗓 Datapoint tests | `inline code` | [link](/link)
 
@@ -12,29 +12,29 @@ Plain text
 
 Latte [+](/add)
 
-Latte - [+](/add)
+Latte | [+](/add)
 
-Latte - [`+`](/add)
+Latte | [`+`](/add)
 
-Latte - *[+](/add)*
+Latte | *[+](/add)*
 
-Latte - **[+](/add)**
+Latte | **[+](/add)**
 
-Latte - ***[+](/add)***
+Latte | ***[+](/add)***
 
-🟢 Gained - 🔴 Lost
+🟢 Gained | 🔴 Lost
 
 Rio de Janeiro `⭐ 5.0`
 
-Rio de Janeiro - `⭐ 5.0`
+Rio de Janeiro | `⭐ 5.0`
 
 [⬅️](/prev) [➡️](/next)
 
-*[⬅️](/prev)* - *[➡️](/next)*
+*[⬅️](/prev)* | *[➡️](/next)*
 
-**[⬅️](/prev)** - **[➡️](/next)**
+**[⬅️](/prev)** | **[➡️](/next)**
 
-[`⬅️`](/prev) - [`➡️`](/next)
+[`⬅️`](/prev) | [`➡️`](/next)
 
 **Widths:** 480, 768,  1024
 
@@ -45,11 +45,11 @@ Rio de Janeiro - `⭐ 5.0`
 [`➖`](/decrease) 1 [`➕`](/increase)
 
 <!-- Segments -->
-A - [Link](/link) - ⭐ - 5/5 - **Bold**
+A | [Link](/link) | ⭐ | 5/5 | **Bold**
 
-- **⚛️** - Acme industries - `Contacted`
+- **⚛️** | Acme industries | `Contacted`
 
-**$5.60** - [➖](/decrease) - 1 - [➕](/increase)
+**$5.60** | [➖](/decrease) | 1 | [➕](/increase)
 
 **Sarah Johnson** • Verified Purchase • December 28, 2025
 
@@ -61,11 +61,11 @@ A - [Link](/link) - ⭐ - 5/5 - **Bold**
 
 👤 Customers: 1,293 `⬇ +36.8%` vs last month
 
-Key: value - Key: value - Key: value
+Key: value | Key: value | Key: value
 
-`inline text` - Key: value - Key: value - Key: value
+`inline text` | Key: value | Key: value | Key: value
 
-Text - - Key: value - Key: value - Key: value
+Text | | Key: value | Key: value | Key: value
 
 🗒️ Make my website after asking three questions [↗️]()
 
@@ -79,13 +79,13 @@ _👤 Customers_
 ___1,293___ | `⬇ +36.8%` : vs last month
 
 <!-- Emoji aside -->
-- 💲 - _Monthly Budget_ : ___$2,450___
+- 💲 | _Monthly Budget_ : ___$2,450___
 
 <!-- | splits into 3 columns; the middle one stacks, `---` drawing a rule -->
 A | B : --- : C | D
 
 <!-- - splits into 2 columns, each stacking -->
-A : B - C : D
+A : B | C : D
 
 <!-- Key-value keeps the colon TIGHT to the key — this is still a k-v -->
 Key: value
@@ -93,9 +93,9 @@ Key: value
 <!-- ...and this one is a column split, not a k-v -->
 Key : value
 
-92 : days - ⬇
+92 : days | ⬇
 
-days - ⬇
+days | ⬇
 
 ⬇
 
@@ -119,11 +119,11 @@ days - ⬇
 
 # Key: Value heading
 
-# ⚡ - **55** Quizzes
+# ⚡ | **55** Quizzes
 
-# ⚡ **55** - Quizzes•
+# ⚡ **55** | Quizzes•
 
-# ⚡ - **55** - Quizzes
+# ⚡ | **55** | Quizzes
 
 ## Overview `Last month`
 
@@ -133,15 +133,15 @@ days - ⬇
 
 ## `💲 Monthly Budget`: **$2,450**
 
-## 2. **Windowlicker** - Aphex Twin
+## 2. **Windowlicker** | Aphex Twin
 
 ## Attendees (14) [`See all`](/see-all)
 
-## Attendees (14) - [`See all`](/see-all)
+## Attendees (14) | [`See all`](/see-all)
 
 ## Dashboard [Create](/create) [💬](/chat) 
 
-### My schedule - [<](/prev) **Today** [>](/next)
+### My schedule | [<](/prev) **Today** [>](/next)
 
 ### My schedule [<](/prev) **Today** [>](/next)
 
@@ -149,13 +149,13 @@ days - ⬇
 
 ### 🗓 Datapoint tests `inline code` [link](/link)
 
-### 🗓 Datapoint tests - `inline code` [link](/link)
+### 🗓 Datapoint tests | `inline code` [link](/link)
 
-#### 🗓 - Datapoint tests - `inline code` - [link](/link)
+#### 🗓 | Datapoint tests | `inline code` | [link](/link)
 
 #### **8:00 AM - 9:00 AM | Registration & Breakfast**
 
-#### Reviews from Amazon - *[Write a Review](/write-review)*
+#### Reviews from Amazon | *[Write a Review](/write-review)*
 
 #### 🍴 Discovering Mexico City: A Journey Through Culture, Cuisine, and Colonial Charm 
 

@@ -16,20 +16,20 @@ __4756 •••• •••• 9018__1
 
 ## Recent Transactions ... [See all](agent:see-all-transactions)
 
-- ![Fintory GmbH](https://ui-avatars.com/api/?name=F&background=17141f&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Fintory GmbH : _Finance Landing Page_ ... `-5.720,30 €` - [❯](agent:open-transaction?id=1) @ct
-- ![Dominik Schmidt](https://ui-avatars.com/api/?name=D&background=f0645a&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Dominik Schmidt : _Mykonos Hotel Booking_ ... `-620,30 €` - [❯](agent:open-transaction?id=2) @ct
-- ![Evolt.io](https://ui-avatars.com/api/?name=E&background=1f3fa8&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Evolt.io : _Software Subscription_ ... `-59,99 €` - [❯](agent:open-transaction?id=3) @ct
+- ![Fintory GmbH](https://ui-avatars.com/api/?name=F&background=17141f&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Fintory GmbH : _Finance Landing Page_ ... `-5.720,30 €` | [❯](agent:open-transaction?id=1) @ct
+- ![Dominik Schmidt](https://ui-avatars.com/api/?name=D&background=f0645a&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Dominik Schmidt : _Mykonos Hotel Booking_ ... `-620,30 €` | [❯](agent:open-transaction?id=2) @ct
+- ![Evolt.io](https://ui-avatars.com/api/?name=E&background=1f3fa8&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Evolt.io : _Software Subscription_ ... `-59,99 €` | [❯](agent:open-transaction?id=3) @ct
 
 # 
 [←](agent:back) ... **Sent** ...
 
 ## Outgoing Transaction
 
-![Fintory GmbH](https://ui-avatars.com/api/?name=F&background=17141f&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Fintory GmbH : _Finance Landing Page_ ... `-5.720,30 €` @ct
+![Fintory GmbH](https://ui-avatars.com/api/?name=F&background=17141f&color=ffffff&size=128&font-size=0.55&bold=true&format=png&md2ui.max_width=46&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Fintory GmbH : _Finance Landing Page_ ... `-5.720,30 €` @ct
 
 ## Details
 
-*⇄* - Bank transfer
+*⇄* | Bank transfer
 
 ---
 

@@ -14,4 +14,4 @@ The guide is *in [the docs](https://example.com/docs) for now* and moves soon.
 
 This step is ~~done in [the old app](https://example.com/old) only~~ retired.
 
-**see - [the docs](https://example.com/docs) - for more**
+**see | [the docs](https://example.com/docs) | for more**

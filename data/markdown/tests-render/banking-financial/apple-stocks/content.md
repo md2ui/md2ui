@@ -26,11 +26,11 @@ ___
 
 *[✖️](agent:close)* ... *[⬆️](agent:share?symbol=DJI)* *[⋯](agent:more?symbol=DJI)*
 
-___Dow Jones___ - _Dow Jones Industrial Average_
+___Dow Jones___ | _Dow Jones Industrial Average_
 
 ---
 
-**51,966.03** - +2,523
+**51,966.03** | +2,523
 _Past 6 Months_
 _Dow Jones · USD_
 

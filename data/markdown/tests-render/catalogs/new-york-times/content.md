@@ -12,7 +12,7 @@ ___
 ## 
 
 [
-`LIVE` - _Just now_
+`LIVE` | _Just now_
 ### U.S. Charges Raúl Castro With Murder in Downing of Planes
 The former president of Cuba, along with five others, was indicted on murder and conspiracy charges in the deaths of four people in 1996.
 ](https://www.nytimes.com/live/2026/05/20/us/trump-news)
@@ -72,7 +72,7 @@ _2 min read_
 ---
 ___
 
-## War in the Middle East - [`U.S.-Iran Talks`](https://www.nytimes.com/2026/05/19/world/middleeast/iran-trump-tension.html) [`Iran’s Options`](https://www.nytimes.com/2026/05/18/world/middleeast/iran-war-retaliation-options.html) [`Strikes in Lebanon`](https://www.nytimes.com/2026/05/09/world/middleeast/israel-strikes-lebanon-ceasefire.html) [`Strait of Hormuz`](https://www.nytimes.com/2026/05/12/world/middleeast/strait-of-hormuz-conrol.html) [`Timeline of War`](https://www.nytimes.com/article/iran-war-trump-us-oil-hormuz-key-dates-events.html)
+## War in the Middle East | [`U.S.-Iran Talks`](https://www.nytimes.com/2026/05/19/world/middleeast/iran-trump-tension.html) [`Iran’s Options`](https://www.nytimes.com/2026/05/18/world/middleeast/iran-war-retaliation-options.html) [`Strikes in Lebanon`](https://www.nytimes.com/2026/05/09/world/middleeast/israel-strikes-lebanon-ceasefire.html) [`Strait of Hormuz`](https://www.nytimes.com/2026/05/12/world/middleeast/strait-of-hormuz-conrol.html) [`Timeline of War`](https://www.nytimes.com/article/iran-war-trump-us-oil-hormuz-key-dates-events.html)
 ___
 
 [
@@ -401,7 +401,7 @@ _3 min read_
 ---
 ___
 
-## Trump Administration - [`Fund for Trump’s Allies`](https://www.nytimes.com/2026/05/20/us/politics/jan-6-rioters-trump-fund-payouts.html) [`Abortion Pill Lawsuit`](https://www.nytimes.com/2026/05/18/us/politics/abortion-pill-trump-politics.html) [`Gas Prices`](https://www.nytimes.com/interactive/2026/business/energy-environment/gas-prices-map-iran-war-oil.html) [`Approval Rating`](https://www.nytimes.com/interactive/polls/donald-trump-approval-rating-polls.html)
+## Trump Administration | [`Fund for Trump’s Allies`](https://www.nytimes.com/2026/05/20/us/politics/jan-6-rioters-trump-fund-payouts.html) [`Abortion Pill Lawsuit`](https://www.nytimes.com/2026/05/18/us/politics/abortion-pill-trump-politics.html) [`Gas Prices`](https://www.nytimes.com/interactive/2026/business/energy-environment/gas-prices-map-iran-war-oil.html) [`Approval Rating`](https://www.nytimes.com/interactive/polls/donald-trump-approval-rating-polls.html)
 ___
 
 [
@@ -452,7 +452,7 @@ _4 min read_
 ---
 ___
 
-## Barney Frank (1940-2026) - [`Advice to Democrats`](https://www.nytimes.com/2026/05/12/us/barney-frank-congress-democrats-advice.html) [`2010: Financial Regulation`](https://www.nytimes.com/2010/07/22/business/22regulate.html) [`1987: Openly Gay Congressman`](https://www.nytimes.com/1987/06/03/us/washington-talk-public-man-private-life-why-congressman-told-his-homosexuality.html)
+## Barney Frank (1940-2026) | [`Advice to Democrats`](https://www.nytimes.com/2026/05/12/us/barney-frank-congress-democrats-advice.html) [`2010: Financial Regulation`](https://www.nytimes.com/2010/07/22/business/22regulate.html) [`1987: Openly Gay Congressman`](https://www.nytimes.com/1987/06/03/us/washington-talk-public-man-private-life-why-congressman-told-his-homosexuality.html)
 ___
 
 [
@@ -475,7 +475,7 @@ _4 min read_
 ---
 ___
 
-## Eurovision 2026 - [`The Contest`](https://www.nytimes.com/live/2026/05/16/arts/eurovision-2026-final-winner) [`Glitz and Boycotts`](https://www.nytimes.com/2026/05/14/world/eurovision-israel-boycotts-china.html) [`Israel’s Influence`](https://www.nytimes.com/2026/05/11/world/europe/eurovision-israel-gaza-netanyahu.html)
+## Eurovision 2026 | [`The Contest`](https://www.nytimes.com/live/2026/05/16/arts/eurovision-2026-final-winner) [`Glitz and Boycotts`](https://www.nytimes.com/2026/05/14/world/eurovision-israel-boycotts-china.html) [`Israel’s Influence`](https://www.nytimes.com/2026/05/11/world/europe/eurovision-israel-gaza-netanyahu.html)
 ___
 
 [

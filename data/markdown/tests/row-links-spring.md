@@ -6,11 +6,11 @@
      mark, a spaced colon or pipe, and a spring inside a sentence. -->
 ## Settings
 
-- [👥 - Invite a friend ... **❯**](/settings/invite-a-friend)
-- [📇 - Lists ... **❯**](/settings/lists)
+- [👥 | Invite a friend ... **❯**](/settings/invite-a-friend)
+- [📇 | Lists ... **❯**](/settings/lists)
 - [**Pro plan** : _Best for teams_ ... **❯**](/settings/plan)
 
-[📷 - Instagram ... **❯**](/settings/instagram)
+[📷 | Instagram ... **❯**](/settings/instagram)
 
 ## Pills, as before
 

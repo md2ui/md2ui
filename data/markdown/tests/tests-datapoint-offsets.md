@@ -7,7 +7,7 @@ Each value must still name its own characters afterwards.
 
 _Accuracy_: ___94%___
 
-___📖 543___ - Out of 1,225 pages
+___📖 543___ | Out of 1,225 pages
 
 _Nov 17\, 2:15 PM_
 
@@ -33,4 +33,4 @@ Done \[x] for $5 on Jan 5, 2026
 
 ## A run of tiered spans becomes one piece each
 
-🌡️ - ___27°C___ _/31_
+🌡️ | ___27°C___ _/31_

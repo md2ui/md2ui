@@ -4,6 +4,6 @@
 
 _Sign-ups_
 ___1,240___
-📈 5.1% - from last month
+📈 5.1% | from last month
 
 This plain-text should not be painted in green.

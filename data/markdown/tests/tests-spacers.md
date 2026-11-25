@@ -141,7 +141,7 @@ Bottom
 
 # Mixed
 
-- 👤 Customers: ___1,293___ - `⬇ +36.8%` : _vs last month_
+- 👤 Customers: ___1,293___ | `⬇ +36.8%` : _vs last month_
 
 # Not spacers
 

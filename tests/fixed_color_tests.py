@@ -222,7 +222,7 @@ def test_datapoints_scope_reaches_the_value_beside_it():
 def test_line_scope_needs_a_peeled_emoji():
     """`line` scope keys on an EMOJI NODE, so the emoji has to be peeled.
 
-    `32k increase - ↗️` peels at its separator, so the ↗️ becomes an EMOJI node
+    `32k increase | ↗️` peels at its separator, so the ↗️ becomes an EMOJI node
     and `line` scope spreads its green across the whole run.
     """
     leaves = _stamped("metrics", _theme())

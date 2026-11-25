@@ -1,7 +1,7 @@
 <!--Source: LLM generated-->
 # 
 
-__Developers__ - [`Build ▾`](https://shelf.example.com/develop) [`More ▾`](https://shelf.example.com/more) ... **[🔍 Search](https://shelf.example.com/s/results)** - ☀️ - [`🌐 English ▾`](https://shelf.example.com/distribute/console) ***[Shelf Studio](https://shelf.example.com/studio)***
+__Developers__ | [`Build ▾`](https://shelf.example.com/develop) [`More ▾`](https://shelf.example.com/more) ... **[🔍 Search](https://shelf.example.com/s/results)** | ☀️ | [`🌐 English ▾`](https://shelf.example.com/distribute/console) ***[Shelf Studio](https://shelf.example.com/studio)***
 ***
 ___
 
@@ -183,5 +183,5 @@ ___
 
 ---
 +++
-[`Privacy`](https://shelf.example.com/privacy) | [`License`](https://shelf.example.com/license) | [`Brand guidelines`](https://shelf.example.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email - [Subscribe](https://shelf.example.com/newsletter) - [`🌐 English ▾`](https://shelf.example.com/distribute/console)
+[`Privacy`](https://shelf.example.com/privacy) | [`License`](https://shelf.example.com/license) | [`Brand guidelines`](https://shelf.example.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email | [Subscribe](https://shelf.example.com/newsletter) | [`🌐 English ▾`](https://shelf.example.com/distribute/console)
 ***

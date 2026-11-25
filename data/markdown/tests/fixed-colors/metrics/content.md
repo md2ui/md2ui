@@ -4,4 +4,4 @@
 ## Page views
 
 Unique views: ___192.1k___
-32k increase - ↗️
+32k increase | ↗️

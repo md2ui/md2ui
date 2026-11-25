@@ -20,7 +20,7 @@ ___2.8km___ ... 64/100 km
 
 ---
 
-Duration: 08:21 - Avg. speed: 18.4 km/h - Calories: 134 kcal
+Duration: 08:21 | Avg. speed: 18.4 km/h | Calories: 134 kcal
 
 ## 
 _Habits_
@@ -40,14 +40,14 @@ _12.8.24_
 01:12:25 ... *[⏸️](/pause)*
 
 ## 
-↩️ - ___300m___ ... 64/100 km
+↩️ | ___300m___ ... 64/100 km
 
 ---
 
-ETA: 10:21 - Time left: 18.4 km/h - Distance left: 134 kcal
+ETA: 10:21 | Time left: 18.4 km/h | Distance left: 134 kcal
 
 ## 
-⚡ - ___57%___
+⚡ | ___57%___
 
 - Mon: 90%
 - Tue: 85%
@@ -89,7 +89,7 @@ ___10:25___ ... `~4H`
 
 ## 
 Shibuya\, Tokyo
-GMT +9 - Aug 12
+GMT +9 | Aug 12
 
 Elapsed: 45%
 
@@ -103,10 +103,10 @@ ___
 ![Mercedes-Benz](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 :::0
 __Meet at the pickup point__
-_Mercedes-Benz_ - _S00121_
+_Mercedes-Benz_ | _S00121_
 
 ## 
-⚡ - __Charging...__
+⚡ | __Charging...__
 68% · 37 min left
 
 68/100
@@ -119,10 +119,10 @@ _12 Aug 2024_
 :::4
 ___
 
-Distance: 3.2km - Vitesse moyenne: 18.4km/h - Duree: 134kcal
+Distance: 3.2km | Vitesse moyenne: 18.4km/h | Duree: 134kcal
 
 ## 
-__Daily Activity__ ... 📅 - `August` `2024`
+__Daily Activity__ ... 📅 | `August` `2024`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -133,7 +133,7 @@ __Daily Activity__ ... 📅 - `August` `2024`
 | `26` | `27` | `28` | `29` | `30` | `31` | `1` |
 
 ## 
-__Next Month__ ... 📅 - `September` `2024`
+__Next Month__ ... 📅 | `September` `2024`
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|

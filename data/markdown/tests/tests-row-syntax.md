@@ -203,11 +203,11 @@ ___
 
 ## List groups
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
 
 ## Mixed syntax
@@ -216,15 +216,15 @@ Text
 <!-- This separates the heading from the row cols scope.-->
 ___ 
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
 :::
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
 :::
 
-- ⭐ - **Root level group with emoji** : Glued text
+- ⭐ | **Root level group with emoji** : Glued text
 
 # 
 

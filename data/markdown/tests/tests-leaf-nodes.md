@@ -16,9 +16,9 @@ Word
 
 ## Separated run leaves
 
-Word - ✅ - `Chip` - [Button](/x) - [ ] - [65%]
+Word | ✅ | `Chip` | [Button](/x) | [ ] | [65%]
 
-Word - ✅ - `Chip` - [Button](/x) - ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50) - [ ] - [65%]
+Word | ✅ | `Chip` | [Button](/x) | ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50) | [ ] | [65%]
 
 
 ## Row syntax leaves
@@ -56,15 +56,15 @@ ___
 
 ## Separated mixed leaves & groups
 
-Group line 1 : Group line 2 - ✅ - Group line 1 : Group line 2 - `Chip` - Group line 1 : Group line 2 - [Button](/x) - Group line 1 : Group line 2 - [ ] - Group line 1 : Group line 2 - [65%]
+Group line 1 : Group line 2 | ✅ | Group line 1 : Group line 2 | `Chip` | Group line 1 : Group line 2 | [Button](/x) | Group line 1 : Group line 2 | [ ] | Group line 1 : Group line 2 | [65%]
 
-Group line 1 : Group line 2 - ✅ - Group line 1 : Group line 2 - `Chip` - Group line 1 : Group line 2 - [Button](/x) - Group line 1 : Group line 2 - ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50) - Group line 1 : Group line 2 - [ ] - Group line 1 : Group line 2 - [65%]
+Group line 1 : Group line 2 | ✅ | Group line 1 : Group line 2 | `Chip` | Group line 1 : Group line 2 | [Button](/x) | Group line 1 : Group line 2 | ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50) | Group line 1 : Group line 2 | [ ] | Group line 1 : Group line 2 | [65%]
 
 ## Separated mixed leaves & groups, 2 lines
 
-Group line 1 : Group line 2 - ✅ - Group line 1 : Group line 2 - `Chip` - Group line 1 : Group line 2 
+Group line 1 : Group line 2 | ✅ | Group line 1 : Group line 2 | `Chip` | Group line 1 : Group line 2 
 
-[Button](/x) - Group line 1 : Group line 2 - [ ] - Group line 1 : Group line 2 - [65%]
+[Button](/x) | Group line 1 : Group line 2 | [ ] | Group line 1 : Group line 2 | [65%]
 
 ## Row syntax leaves, mixed with groups
 

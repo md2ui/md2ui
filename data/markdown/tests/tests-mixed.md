@@ -1,4 +1,4 @@
-# 🗓 Datapoint tests `inline code` - [link](/link)
+# 🗓 Datapoint tests `inline code` | [link](/link)
 
 ## Key-value datapoints
 
@@ -32,20 +32,20 @@ ___
 
 ___
 
-- Wealth Management: $412M - (49% of total)
-- Corporate Banking: $268M - (32%)
-- Investment Services: $167M - (19%)
+- Wealth Management: $412M | (49% of total)
+- Corporate Banking: $268M | (32%)
+- Investment Services: $167M | (19%)
 
 
-👤 Customers: 1,293 - `⬇ +36.8%` - vs last month
+👤 Customers: 1,293 | `⬇ +36.8%` | vs last month
 
-💳 Balance: 256k - `⬆ -36.8%` - vs last month
+💳 Balance: 256k | `⬆ -36.8%` | vs last month
 
 👤 Customers: 1,293
-`⬇ +36.8%` - vs last month
+`⬇ +36.8%` | vs last month
 
 💳 Balance: 256k
-`⬆ -36.8%` - vs last month
+`⬆ -36.8%` | vs last month
 
 <!-- target this: -->
 **3.9**
@@ -56,9 +56,9 @@ ___
 
 ## Top Hit
 - 🔺**LCMSX**: 10.08
-  +0.03 (0.30%) - `Market Closed`
+  +0.03 (0.30%) | `Market Closed`
 - 🔻**SIVEF**: 4.83
-  -0.45 (8.52%) - `Market Closed`
+  -0.45 (8.52%) | `Market Closed`
 
 ## Top Hit 2
 - 🔺**LCMSX**
@@ -73,10 +73,10 @@ ___
 ## Top Hit 3
 
 🔺**LCMSX**: 10.08
-+0.03 (0.30%) - `Market Closed`
++0.03 (0.30%) | `Market Closed`
 
 🔻**SIVEF**: 4.83
--0.45 (8.52%) - `Market Closed`
+-0.45 (8.52%) | `Market Closed`
 
 # 🔖 Emojis
 
@@ -299,9 +299,9 @@ Wed 14
 
 ## Buttons
 [Primary](/link) [❤️ Primary](/link) [❤️](/link)
-**[Secondary](/link)** - **[❤️ Secondary](/link)** - **[❤️](/link)**
-*[Tertiary](/link)* - *[❤️ Tertiary](/link)* - *[❤️](/link)*
-***[Quaternary](/link)*** - ***[❤️ Quaternary](/link)*** - ***[❤️](/link)***
+**[Secondary](/link)** | **[❤️ Secondary](/link)** | **[❤️](/link)**
+*[Tertiary](/link)* | *[❤️ Tertiary](/link)* | *[❤️](/link)*
+***[Quaternary](/link)*** | ***[❤️ Quaternary](/link)*** | ***[❤️](/link)***
 
 [`Pill`](/link) [`❤️ Pill`](/link) [`❤️`](/link)
 

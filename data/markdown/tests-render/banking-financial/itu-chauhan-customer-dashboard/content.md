@@ -66,10 +66,10 @@ ___
 
 ---
 
-- ✅ - **Camelun iOS Development** : _17 paid month out of 23_ ... **$12,434.00** : _per month_
-- ⏳ - **ReactDT Motions** : _Late payment 12 week — [Pay invoce](agent:pay?client=reactdt)_ ... **$1,500.00** : _per month_
-- ✅ - **EnterPress Project** : _23 paid days out of 112_ ... **$525.75** : _per month_
-- ❗ - **Arocca Store** : _Error sending payment — [Detail information](agent:details?client=arocca)_ ... **$4,000.95** : _per month_
+- ✅ | **Camelun iOS Development** : _17 paid month out of 23_ ... **$12,434.00** : _per month_
+- ⏳ | **ReactDT Motions** : _Late payment 12 week — [Pay invoce](agent:pay?client=reactdt)_ ... **$1,500.00** : _per month_
+- ✅ | **EnterPress Project** : _23 paid days out of 112_ ... **$525.75** : _per month_
+- ❗ | **Arocca Store** : _Error sending payment — [Detail information](agent:details?client=arocca)_ ... **$4,000.95** : _per month_
 
 [`➕ Add Project`](agent:add-project) ... __$52,583.24__ : _per month_
 
@@ -88,6 +88,6 @@ ___
 
 ---
 
-- `RQ` - **Rebecca Quest** : _Game Illustrator_ ... ✅ - **Warsaw, PL** : $2,500.00
-- `JG` - **Jery Grondon** : _Product Designer_ ... ✅ - **New York, USA** : $7,800.50
-- `RQ` - **Rebecca Quest** : _Android Developer_ ... ❌ - **LA, USA** : $2,500.00
+- `RQ` | **Rebecca Quest** : _Game Illustrator_ ... ✅ | **Warsaw, PL** : $2,500.00
+- `JG` | **Jery Grondon** : _Product Designer_ ... ✅ | **New York, USA** : $7,800.50
+- `RQ` | **Rebecca Quest** : _Android Developer_ ... ❌ | **LA, USA** : $2,500.00

@@ -84,16 +84,16 @@ _1 queen bed_
 
 ## What this place offers
 
-- 🔒 - Lock on bedroom door
-- 🖼️ - Valley view
-- 🖼️ - Mountain view
-- 🍽️ - Kitchen
-- 🛜 - Wifi
-- 🚗 - Free parking on premises
-- 🏊 - Shared outdoor pool \- available all year, open specific hours, heated
-- 🏢 - Shared patio or balcony
-- 🪴 - Shared backyard – Fully fenced
-- 📹 - Exterior security cameras on property
+- 🔒 | Lock on bedroom door
+- 🖼️ | Valley view
+- 🖼️ | Mountain view
+- 🍽️ | Kitchen
+- 🛜 | Wifi
+- 🚗 | Free parking on premises
+- 🏊 | Shared outdoor pool \- available all year, open specific hours, heated
+- 🏢 | Shared patio or balcony
+- 🪴 | Shared backyard – Fully fenced
+- 📹 | Exterior security cameras on property
 
 [Show all 51 amenities](/show-all)
 
@@ -130,7 +130,7 @@ ___
 
 ## {#rating-1}
 
-... ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=64&md2ui.aspect_ratio=1:2&md2ui.fit=contain) - ___4.88___ ...
+... ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=64&md2ui.aspect_ratio=1:2&md2ui.fit=contain) | ___4.88___ ...
 ... **Guest favorite** ...
 ... _This home is a guest favorite based on ratings, reviews, and reliability_ ...
 ... "[How reviews work](/how-reviews-work)" ...
@@ -173,38 +173,38 @@ _`🏊 Pool`_ _`🎁 Hospitality`_ _`📍 Location`_ _`🧽 Cleanliness`_ _`🛋
 ***
 
 ### 
-![Angelica](https://a0.muscache.com/im/pictures/user/261ffc5b-0961-46f6-bfb6-5b6212552688.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Angelica** : _Chicago, Illinois_
-★★★★★ - _February 2026 · Stayed a few nights_
+![Angelica](https://a0.muscache.com/im/pictures/user/261ffc5b-0961-46f6-bfb6-5b6212552688.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Angelica** : _Chicago, Illinois_
+★★★★★ | _February 2026 · Stayed a few nights_
 PERFECTION! I've never stayed in a place with a shared kitchen and bathroom so I was a little unsure of what to expect but everything was so clean and quiet! The location was just steps away…
 "[Show more](/Show-more/838363)"
 
 ### 
-![Dalia](https://a0.muscache.com/im/pictures/user/User/original/3e90aa2e-8396-46f8-af5f-15c0d9753b51.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Dalia** : _New York, New York_
-★★★★★ - _November 2025_
+![Dalia](https://a0.muscache.com/im/pictures/user/User/original/3e90aa2e-8396-46f8-af5f-15c0d9753b51.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Dalia** : _New York, New York_
+★★★★★ | _November 2025_
 Aldea Makaua is an oasis in Tepoztlán, I enjoyed my stay very much! The view to the mountains is mind blowing. I loved staying in a dome, it felt cozy and I rested amazingly. Thank you!
 "[Show more](/Show-more/823827)"
 
 ### 
-![Hugo](https://a0.muscache.com/im/pictures/user/36fac24a-4aee-43e9-98ff-6403d3e45f24.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Hugo** : _El Paso, Texas_
-★★★★★ - _June 2025 · Stayed a few nights_
+![Hugo](https://a0.muscache.com/im/pictures/user/36fac24a-4aee-43e9-98ff-6403d3e45f24.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Hugo** : _El Paso, Texas_
+★★★★★ | _June 2025 · Stayed a few nights_
 This place is perfect!!!! I loved everything about it. The staff is super attentive, Mariana is awesome!! 10 min walk from the bus station and 10 min walk to downtown. It’s safe to walk a…
 "[Show more](/Show-more/1723672)"
 
 ### 
-![Hanna](https://a0.muscache.com/im/pictures/user/3adef560-ed70-4c7a-b6cc-cf3547821ded.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Hanna** : _10 years on Airbnb_
-★★★★★ - _November 2025 · Stayed a few nights_
+![Hanna](https://a0.muscache.com/im/pictures/user/3adef560-ed70-4c7a-b6cc-cf3547821ded.jpg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Hanna** : _10 years on Airbnb_
+★★★★★ | _November 2025 · Stayed a few nights_
 We loved to stay in Aldea Makaua, since we could cook ourselves, we had a very big space to BE and to BREATH OUT. The small huts are simple but cozy ;) …
 "[Show more](/Show-more/1723673)"
 
 ### 
-![Rodrigo](https://a0.muscache.com/im/pictures/user/User/original/a3b188c7-2d1d-4031-af7e-02d62b6f68b0.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Rodrigo** : _Mexico City, Mexico_
-★★★★☆ - _3 weeks ago · Stayed one night_
+![Rodrigo](https://a0.muscache.com/im/pictures/user/User/original/a3b188c7-2d1d-4031-af7e-02d62b6f68b0.jpeg?im_w=720&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Rodrigo** : _Mexico City, Mexico_
+★★★★☆ | _3 weeks ago · Stayed one night_
 A very friendly, nice place; you feel like you're in someone else's home. The domes look great; they're cool, and the shower area and the shower itself are wonderful. The paint …
 "[Show more](/Show-more/1723674)"
 
 ### 
-![Angel](https://a0.muscache.com/im/Portrait/Avatars/v2/magenta?im_w=720&im_t=A&im_s=259&im_f=AirbnbCerealLatinMedium.ttf&im_c=901e7c&script=latin&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - **Angel** : _1 month on Airbnb_
-★★★★★ - _April 2026 · Stayed one night_
+![Angel](https://a0.muscache.com/im/Portrait/Avatars/v2/magenta?im_w=720&im_t=A&im_s=259&im_f=AirbnbCerealLatinMedium.ttf&im_c=901e7c&script=latin&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Angel** : _1 month on Airbnb_
+★★★★★ | _April 2026 · Stayed one night_
 Excellent place, the host gave us a tour of the place, and there was no doubt about the amenities. Everything was very practical; it was very comfortable to be enjoying the s…
 "[Show more](/Show-more/1723675)"
 
@@ -251,8 +251,8 @@ _Years hosting_
 ___
 ***
 
-💼 - My work: Hospitality, administration and design
-🌐 - Speaks English and Spanish
+💼 | My work: Hospitality, administration and design
+🌐 | Speaks English and Spanish
 
 Aldea Makaua is a project of four friends who love Nature and who are looking for ways of life in harmony with it. It is a place to stay very close to downtown Tepoztlán that promotes the concept of community and self-management thanks to its many shared areas. Five rooms in the Villa and 6 Eco Domos form this unique accommodation in the area. A quiet space. Ideal to rest and enjoy all the good that Tepoztlán has to offer.
 :::1
@@ -260,7 +260,7 @@ Aldea Makaua is a project of four friends who love Nature and who are looking fo
 Superhosts are experienced, highly rated hosts who are committed to providing great stays for guests.
 
 ### Co-hosts
-![Ramon](?md2ui.placeholder=avatar:R&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Ramon](/users/profile/1462650308376391904?previous_page_name=PdpHomeMarketplace)" - ![Aldea](?md2ui.placeholder=avatar:A&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Aldea](/users/profile/1599265859822959672?previous_page_name=PdpHomeMarketplace)"
+![Ramon](?md2ui.placeholder=avatar:R&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Ramon](/users/profile/1462650308376391904?previous_page_name=PdpHomeMarketplace)" | ![Aldea](?md2ui.placeholder=avatar:A&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Aldea](/users/profile/1599265859822959672?previous_page_name=PdpHomeMarketplace)"
 
 ### Host details
 Response rate\: 100%
@@ -270,7 +270,7 @@ Responds within an hour
 
 ---
 
-🛡️ - _To help protect your payment, always use Airbnb to send money and communicate with hosts._
+🛡️ | _To help protect your payment, always use Airbnb to send money and communicate with hosts._
 :::1.4
 ___
 

@@ -5,15 +5,15 @@
      a 1 with a stray mark -- and be measured one emoji wide. -->
 
 <!-- Badges: each line peels ONE badge before its label. -->
-👨‍💻 - Technologist
+👨‍💻 | Technologist
 
-👩‍🔬 - Scientist
+👩‍🔬 | Scientist
 
-🇺🇸 - Flag
+🇺🇸 | Flag
 
-👍🏽 - Skin tone
+👍🏽 | Skin tone
 
-1️⃣ - Keycap
+1️⃣ | Keycap
 
 <!-- Two sequences side by side: two badges, not five. -->
 👨‍👩‍👧 #️⃣

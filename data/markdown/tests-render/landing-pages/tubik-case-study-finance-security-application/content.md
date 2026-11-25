@@ -126,13 +126,13 @@ _checks total_
 Perfomance ... *[➕](agent:add-performance)*
 _Source on stats_
 ++++
-___88\%___ - `+524k`
+___88\%___ | `+524k`
 
 ## 
 Prevention ... *[➕](agent:add-prevention)*
 _Source on stats_
 ++++
-___99\%___ - `+17,4k`
+___99\%___ | `+17,4k`
 
 ## {#wide-card-1}
 __Recommandations transactions__

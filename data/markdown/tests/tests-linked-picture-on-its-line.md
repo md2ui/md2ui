@@ -9,4 +9,4 @@
 
 [![md2ui on GitHub](https://example.com/github.svg?md2ui.max_width=28&md2ui.aspect_ratio=1:1)](https://github.com/md2ui/md2ui) ... Try the samples
 
-[![md2ui on GitHub](https://example.com/github.svg?md2ui.max_width=28&md2ui.aspect_ratio=1:1)](https://github.com/md2ui/md2ui) - md2ui
+[![md2ui on GitHub](https://example.com/github.svg?md2ui.max_width=28&md2ui.aspect_ratio=1:1)](https://github.com/md2ui/md2ui) | md2ui

@@ -1,7 +1,7 @@
 <!-- Source: https://apps.apple.com/mx/app/plata/id6443932656-->
 ... `PLATA` ...
 
-![Alejandro](https://randomuser.me/api/portraits/men/32.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - __Alejandro ➕__ : 1 year 5 months with Plata
+![Alejandro](https://randomuser.me/api/portraits/men/32.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | __Alejandro ➕__ : 1 year 5 months with Plata
 
 ## {#glass-1}
 [
@@ -44,7 +44,7 @@ ___$0___ : Cuenta ... $0 earned : ![Mastercard](https://upload.wikimedia.org/wik
 ## {#nav-1}
 ___
 [
-... 🏠 - *`1`* ...
+... 🏠 | *`1`* ...
 ... Home ...
 ](agent:open?tab=home)
 :::

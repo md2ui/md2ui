@@ -1,7 +1,7 @@
 <!--Source: https://dribbble.com/shots/24847182-Product-detail-page-design-->
 **B BAZAR** ... [`HOME`](/home) [`SHOP 🔽`](/shop) [`ABOUT`](/about) [`CONTACT`](/contact) ... *[🔍](agent:search)* *[🔔](agent:notifications)* __[MY CART 🛒](agent:open-cart)__ ![Your profile](https://images.unsplash.com/photo-1494790108377-be9c29b29330?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) @ct
 
-[`Woman Fashion`](/women) - › - [`Nadetta Coat Beige`](/women/nadetta) - › - [`Jackets`](/jackets) - › - Coats
+[`Woman Fashion`](/women) | › | [`Nadetta Coat Beige`](/women/nadetta) | › | [`Jackets`](/jackets) | › | Coats
 
 ___
 ![Jorpeche Oversize Fit Blazer, front](https://images.unsplash.com/photo-1555069519-127aadedf1ee?md2ui.aspect_ratio=4:5)
@@ -16,13 +16,13 @@ ___
 # Jorpeche Oversize Fit Blazer
 ⭐⭐⭐⭐⭐ _(4.8 from 350 Reviews)_
 
-___$299.00___ - ~~$320.00~~
+___$299.00___ | ~~$320.00~~
 
 **Available Color**
 ***[🟤](agent:pick-color?color=beige)*** ***[⚫](agent:pick-color?color=black)***
 
 **Quantity**
-_[➖](agent:quantity?change=-1)_ - __1__ - _[➕](agent:quantity?change=1)_
+_[➖](agent:quantity?change=-1)_ | __1__ | _[➕](agent:quantity?change=1)_
 
 ___
 **Available Size**
@@ -34,7 +34,7 @@ _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick
 
 **SKU\:** GHFT95245AAA
 **Tags\:** Men, Coat, Fashion, Jacket
-**Share\:** - _[📘](https://facebook.com)_ _[🐦](https://twitter.com)_ _[📷](https://instagram.com)_ _[💼](https://linkedin.com)_
+**Share\:** | _[📘](https://facebook.com)_ _[🐦](https://twitter.com)_ _[📷](https://instagram.com)_ _[💼](https://linkedin.com)_
 :::2.4
 ___
 
@@ -42,7 +42,7 @@ ___
 
 ___
 ## Review List
-_Showing 1-3 of 24 results_ ... _Short by_ - __[Newest 🔽](agent:sort-reviews)__
+_Showing 1-3 of 24 results_ ... _Short by_ | __[Newest 🔽](agent:sort-reviews)__
 
 - ![Alex Done](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
   :::0
@@ -85,7 +85,7 @@ _Write your review_
 ***
 ::: 2 >
 ### {#rating-1}
-... ___4.8___ - out of 5 ...
+... ___4.8___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (107 Reviews) ...
 

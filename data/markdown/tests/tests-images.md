@@ -89,7 +89,7 @@ Note: Text
 
 
 <!--Mixed content, complex group-->
-## 1. **Strobe** - Deadmau5
+## 1. **Strobe** | Deadmau5
 - **Album:** For Lack of a Better Name
 - **Plays:** 200M+ streams
 - **Listen:** [Spotify](https://open.spotify.com/track/3Bd6EsV5wbCJ6CEP6cDfC3)

@@ -9,12 +9,3 @@
 # deliberate act: it accepts a failure. Regenerate with
 #   uv run python scripts/run_tests.py --write-baseline
 
-
-# 2026-11-25, branch syntax/retire-dash-cut: these read corpus documents that still
-# write ` - ` as a cut. The corpus rewrite (the next commit) makes them pass and removes them.
-color_rotation_tests::test_a_chip_can_name_its_card_not_just_itself
-color_rotation_tests::test_the_path_survives_the_round_trip
-column_divider_tests::test_every_spelling_of_one_arrangement_is_one_kind
-fixed_color_tests::test_datapoints_scope_reaches_the_value_beside_it
-fixed_color_tests::test_line_scope_needs_a_peeled_emoji
-markdown_line_split_tests::test_heading9_ground_truth

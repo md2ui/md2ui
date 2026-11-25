@@ -55,13 +55,13 @@ __23°__
 ## Other Cities ... *[➕](agent:add-city)*
 
 ### 
-🌤️ - **Delhi** : _Sunny_ ... __9°__
+🌤️ | **Delhi** : _Sunny_ ... __9°__
 
 ### 
-🌨️ - **Kolkata** : _Snowy_ ... __9°__
+🌨️ | **Kolkata** : _Snowy_ ... __9°__
 
 ### 
-🌧️ - **Hyderabad** : _Rainy_ ... __9°__
+🌧️ | **Hyderabad** : _Rainy_ ... __9°__
 
 ***
 
@@ -87,12 +87,12 @@ _Wind Speed_
 
 ***
 
-- Monday ... 🌤️ - _Sunny_ ... +31° +51°
-- Tuesday ... 🌦️ - _Cloudy_ ... +31° +51°
-- Wednesday ... ⛈️ - _Thunder_ ... +31° +51°
-- Thursday ... ⛈️ - _Thunder_ ... +31° +51°
-- Friday ... 🌧️ - _Rain_ ... +31° +51°
-- Saturday ... 🌧️ - _Rain_ ... +31° +51°
+- Monday ... 🌤️ | _Sunny_ ... +31° +51°
+- Tuesday ... 🌦️ | _Cloudy_ ... +31° +51°
+- Wednesday ... ⛈️ | _Thunder_ ... +31° +51°
+- Thursday ... ⛈️ | _Thunder_ ... +31° +51°
+- Friday ... 🌧️ | _Rain_ ... +31° +51°
+- Saturday ... 🌧️ | _Rain_ ... +31° +51°
 
 ***
 

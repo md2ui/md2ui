@@ -42,8 +42,8 @@ up 8% YoY
 
 <!-- This should be separated, by emoji first, as segment by - , and as kv by Fastest 5K: with a datapoint type as value. -->
 ⚽ FIFA World Cup 2026: Tournament Overview
-- ✅ **Personal Record** - Fastest 5K: 23:45
-✅ **Personal Record** - Fastest 5K: 23:45
+- ✅ **Personal Record** | Fastest 5K: 23:45
+✅ **Personal Record** | Fastest 5K: 23:45
 
 <!-- Fixed -->
 Netflix, Disney+, Prime Video, Hulu
@@ -55,7 +55,7 @@ Netflix, Disney+, Prime Video, Hulu, etc.
 https://via.placeholder.com/150
 
 <!-- k:v segments problem-->
-- Check-in: 3 PM - Check-out: 11 AM
+- Check-in: 3 PM | Check-out: 11 AM
 
 <!-- Check if classifier gate are validated before split this, split emoji first-->
 ### 1. Project Proposal Q1 2026.docx ⭐
@@ -88,7 +88,7 @@ Free cancellation until March 8, 2024. Cancellations after this date are subject
 - **Nude Descending a Staircase, No. 2** (1912) by Marcel Duchamp - Futurism meets Cubism
 - **Nude Descending a Staircase\, No. 2** (1912) by Marcel Duchamp \- Futurism meets Cubism
 
-**Labrador Retriever** - Friendly, outgoing, and active companion
+**Labrador Retriever** | Friendly, outgoing, and active companion
 
 - **Total: $85.00 MXN**
 
@@ -177,4 +177,4 @@ Free cancellation until March 8, 2024. Cancellations after this date are subject
 ### ⭐ Popular
 
 <!-- Should be separated by dash first, then, split emoji-->
-🟢 Gained - 🔴 Lost
+🟢 Gained | 🔴 Lost

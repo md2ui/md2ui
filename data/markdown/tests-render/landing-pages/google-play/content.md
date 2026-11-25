@@ -2,7 +2,7 @@
 
 # {#nav-1}
 
-__Developers__ - [`Essentials ▾`](https://developer.android.com/develop) [`More ▾`](https://developer.android.com/more) ... **[🔍 Search](https://developer.android.com/s/results)** - ☀️ - [`🌐 English ▾`](https://developer.android.com/distribute/console) ***[Android Studio](https://developer.android.com/studio)***
+__Developers__ | [`Essentials ▾`](https://developer.android.com/develop) [`More ▾`](https://developer.android.com/more) ... **[🔍 Search](https://developer.android.com/s/results)** | ☀️ | [`🌐 English ▾`](https://developer.android.com/distribute/console) ***[Android Studio](https://developer.android.com/studio)***
 ***
 ___
 
@@ -184,5 +184,5 @@ ___
 
 ---
 +++
-[`Privacy`](https://policies.google.com/privacy) | [`License`](https://developer.android.com/license) | [`Brand guidelines`](https://developer.android.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email - [Subscribe](https://developer.android.com/newsletter) - [`🌐 English ▾`](https://developer.android.com/distribute/console)
+[`Privacy`](https://policies.google.com/privacy) | [`License`](https://developer.android.com/license) | [`Brand guidelines`](https://developer.android.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email | [Subscribe](https://developer.android.com/newsletter) | [`🌐 English ▾`](https://developer.android.com/distribute/console)
 ***

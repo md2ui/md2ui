@@ -7,9 +7,9 @@ placeholder; the undeclared name today's quiet grey box. -->
 
 ## Team
 
-- ![Sara Zane](?md2ui.placeholder=avatar:SZ&md2ui.shape=circle&md2ui.max_width=48) - **Sara Zane** : _Design lead_
-- ![Ravi Kumar](?md2ui.placeholder=avatar:RK&md2ui.shape=circle&md2ui.max_width=48) - **Ravi Kumar** : _Engineering_
-- ![Guest](?md2ui.placeholder=avatar:👤&md2ui.shape=circle&md2ui.max_width=48) - **Guest** : _No profile yet_
+- ![Sara Zane](?md2ui.placeholder=avatar:SZ&md2ui.shape=circle&md2ui.max_width=48) | **Sara Zane** : _Design lead_
+- ![Ravi Kumar](?md2ui.placeholder=avatar:RK&md2ui.shape=circle&md2ui.max_width=48) | **Ravi Kumar** : _Engineering_
+- ![Guest](?md2ui.placeholder=avatar:👤&md2ui.shape=circle&md2ui.max_width=48) | **Guest** : _No profile yet_
 
 ## Partners
 

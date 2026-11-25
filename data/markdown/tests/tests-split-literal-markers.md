@@ -6,7 +6,7 @@
 ... nora.vasquez_@example.com ...
 
 <!-- The row separators. -->
-Mail - nora.vasquez_@example.com - Lead
+Mail | nora.vasquez_@example.com | Lead
 
 Mail | nora.vasquez_@example.com
 
@@ -14,7 +14,7 @@ Mail | nora.vasquez_@example.com
 Email: nora.vasquez_@example.com
 
 <!-- Not only addresses: any underscore beside punctuation. -->
-Path - my_/dir - x
+Path | my_/dir | x
 
 <!-- The line unsplit, for comparison. -->
 nora.vasquez_@example.com

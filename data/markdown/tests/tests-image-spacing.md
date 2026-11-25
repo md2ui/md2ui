@@ -42,7 +42,7 @@ and not one gap. C1 is left uncapped on purpose, as the full-bleed contrast to C
      like any other line's and ## Separators decides whether the dash is drawn at all. -->
 ## A2b image to image separated on one source line
 
-![Left](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2) - ![Right](https://example.com/two.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
+![Left](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2) | ![Right](https://example.com/two.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 
 <!-- A2c -> element + IMAGE DISTANCE on the ROW axis, without an aside. An image beside a
      link is a run of elements like any other, so the two flow together. -->

@@ -34,7 +34,7 @@ ___
 
 # Inline C
 
-Alpha beta gamma - Delta epsilon zeta theta
+Alpha beta gamma | Delta epsilon zeta theta
 
 ___
 

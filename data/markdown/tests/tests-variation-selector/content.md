@@ -3,9 +3,9 @@
      extra width before the next word (owner decision 2026-10-08). -->
 
 <!-- Badges. -->
-❤️ - With the selector
+❤️ | With the selector
 
-❤ - Without the selector
+❤ | Without the selector
 
 <!-- Prose. "today" sits the same distance from the sun in both lines. -->
 Sunny ☀️ today and ▶️ next
@@ -24,15 +24,15 @@ Sunny ☀ today and ▶ next
 
 <!-- The pin is written `☀️` in THEME.md: both suns below are amber
      (#D7A139), the badge and the one in prose. -->
-☀️ - Pinned with the selector
+☀️ | Pinned with the selector
 
-☀ - Pinned without it
+☀ | Pinned without it
 
 <!-- Sequences in Noto Emoji: a joined emoji, a flag, a skin tone and a keycap
      each draw as ONE glyph, as a badge and in prose (U+200D survives grouping
      and the font's ligatures are applied). -->
-👨‍💻 - Joined
+👨‍💻 | Joined
 
-1️⃣ - Keycap
+1️⃣ | Keycap
 
 Sequences 👨‍💻 🇺🇸 👍🏽 1️⃣ end

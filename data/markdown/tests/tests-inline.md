@@ -82,13 +82,13 @@ Key with `backticks` inside: Value
 
 <!-- Segmented -->
 
-`❤️` - `Label` - `❤️ Label`
+`❤️` | `Label` | `❤️ Label`
 
-*`❤️`* - *`Label`* - *`❤️ Label`*
+*`❤️`* | *`Label`* | *`❤️ Label`*
 
-**`❤️`** - **`Label`** - **`❤️ Label`**
+**`❤️`** | **`Label`** | **`❤️ Label`**
 
-***`❤️`*** - ***`Label`*** - ***`❤️ Label`***
+***`❤️`*** | ***`Label`*** | ***`❤️ Label`***
 
 <!-- Boundaries (peel?)-->
 Label inside `text`
@@ -105,13 +105,13 @@ Lorem ipsum **dolor** sit ***amet***, `consectetur adipiscing elit`. *`Aenean at
 
 <!-- In headings, single -->
 
-# Heading 1 - `Label`
+# Heading 1 | `Label`
 
-## Heading 2 - *`Label`*
+## Heading 2 | *`Label`*
 
-### Heading 3 - **`Label`**
+### Heading 3 | **`Label`**
 
-### Heading 4 - ***`Label`***
+### Heading 4 | ***`Label`***
 
 <!-- Full style -->
 
@@ -137,8 +137,8 @@ Lorem ipsum **dolor** sit ***amet***, `consectetur adipiscing elit`. *`Aenean at
 
 # Label `inside` text
 
-## *Label* - `inside` - text
+## *Label* | `inside` | text
 
-### **Label** - `inside` - text
+### **Label** | `inside` | text
 
-### ***Label*** - `inside` - text
+### ***Label*** | `inside` | text

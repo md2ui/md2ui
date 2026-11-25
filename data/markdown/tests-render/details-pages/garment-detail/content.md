@@ -1,7 +1,7 @@
 <!--Source: LLM generated-->
 **LOOM & CO** ... [`HOME`](/home) [`SHOP 🔽`](/shop) [`ABOUT`](/about) [`CONTACT`](/contact) ... *[🔍](agent:search)* *[🔔](agent:notifications)* __[MY CART 🛒](agent:open-cart)__ ![Your profile](https://images.unsplash.com/photo-1494790108377-be9c29b29330?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) @ct
 
-[`Womenswear`](/women) - › - [`Autumn Edit`](/women/autumn) - › - [`Jackets`](/jackets) - › - Coats
+[`Womenswear`](/women) | › | [`Autumn Edit`](/women/autumn) | › | [`Jackets`](/jackets) | › | Coats
 
 ___
 ![Relaxed wool blazer, front](https://images.unsplash.com/photo-1555069519-127aadedf1ee?md2ui.aspect_ratio=4:5)
@@ -16,13 +16,13 @@ ___
 # Relaxed Wool Blazer
 ⭐⭐⭐⭐⭐ _(4.6 from 212 Reviews)_
 
-___$248.00___ - ~~$290.00~~
+___$248.00___ | ~~$290.00~~
 
 **Available Color**
 ***[🟤](agent:pick-color?color=beige)*** ***[⚫](agent:pick-color?color=black)***
 
 **Quantity**
-_[➖](agent:quantity?change=-1)_ - __1__ - _[➕](agent:quantity?change=1)_
+_[➖](agent:quantity?change=-1)_ | __1__ | _[➕](agent:quantity?change=1)_
 
 ___
 **Available Size**
@@ -34,7 +34,7 @@ _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick
 
 **SKU\:** LW-20417-SND
 **Tags\:** Women, Blazer, Wool, Tailoring
-**Share\:** - _[📘](https://share.example.com/a)_ _[🐦](https://share.example.com/b)_ _[📷](https://share.example.com/c)_ _[💼](https://share.example.com/d)_
+**Share\:** | _[📘](https://share.example.com/a)_ _[🐦](https://share.example.com/b)_ _[📷](https://share.example.com/c)_ _[💼](https://share.example.com/d)_
 :::2.4
 ___
 
@@ -42,7 +42,7 @@ ___
 
 ___
 ## Review List
-_Showing 1-3 of 18 results_ ... _Short by_ - __[Newest 🔽](agent:sort-reviews)__
+_Showing 1-3 of 18 results_ ... _Short by_ | __[Newest 🔽](agent:sort-reviews)__
 
 - ![Priya Shah](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
   :::0
@@ -85,7 +85,7 @@ _Write your review_
 ***
 ::: 2 >
 ### 
-... ___4.6___ - out of 5 ...
+... ___4.6___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (212 Reviews) ...
 

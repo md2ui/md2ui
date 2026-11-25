@@ -170,7 +170,7 @@ _A_ _B_
 <!-- Segments: each whole segment takes its own tier -->
 __Total__ | __$412M__ | __+12%__
 
-_Label one_ - _Label two_ - _Label three_
+_Label one_ | _Label two_ | _Label three_
 
 <!-- Mixed tiers across segments on one line -->
 _Overline_ | ___$4,029___ | __per night__
@@ -233,19 +233,19 @@ _[Muted-looking link](/link)_
 **Bold one | Bold two | Bold three | Bold four**
 
 <!-- This should be separated keeping the bold labels and plain text -->
-**Bold text segment** - Regular text segment
+**Bold text segment** | Regular text segment
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-**A bold segment** - B regular segment - *C italic segment* - `D code segment`
+**A bold segment** | B regular segment | *C italic segment* | `D code segment`
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-**A bold segment - B bold segment** - ***C bold italic segment*** - `D italic code segment`
+**A bold segment | B bold segment** | ***C bold italic segment*** | `D italic code segment`
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-***C bold italic segment*** - `D line code segment`
+***C bold italic segment*** | `D line code segment`
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-~~**A bold strikethrough segment**~~ - **B bold segment** - ***C bold italic segment*** - `D italic code segment`
+~~**A bold strikethrough segment**~~ | **B bold segment** | ***C bold italic segment*** | `D italic code segment`
 
 <!-- Should not be separated -->
 `**A bold code** - B code`
@@ -275,9 +275,9 @@ ___☀️___ 75°
 ***☀️*** 75°
 
 <!---->
-___☀️___ - 75°
+___☀️___ | 75°
 
-***☀️*** - 75°
+***☀️*** | 75°
 
 <!---->
 ___☀️___
@@ -290,9 +290,9 @@ ___☀️ 75°___
 ***☀️ 75°***
 
 <!---->
-___☀️ - 75°___
+___☀️ | 75°___
 
-***☀️ - 75°***
+***☀️ | 75°***
 
 <!-- Text -->
 ___☀️ Display text___
@@ -300,9 +300,9 @@ ___☀️ Display text___
 ***☀️ Bold Italic text***
 
 <!---->
-___☀️ - Display text___
+___☀️ | Display text___
 
-***☀️ - Display text***
+***☀️ | Display text***
 
 <!-- Text, Text-->
 _High 78_ _Low 56_
@@ -315,9 +315,9 @@ _High 78_ _Low 56_
 ☀️ **75°**
 
 <!---->
-☀️ - ___75°___
+☀️ | ___75°___
 
-☀️ - **75°**
+☀️ | **75°**
 
 <!---->
 ___☀️___ 75°
@@ -325,9 +325,9 @@ ___☀️___ 75°
 ***☀️*** 75°
 
 <!---->
-___☀️___ - 75°
+___☀️___ | 75°
 
-***☀️*** - 75°
+***☀️*** | 75°
 
 <!---->
 ___Display___
@@ -344,7 +344,7 @@ ___Display___ ___Display___
 
 
 <!---->
-# ☀️ - Heading text split
+# ☀️ | Heading text split
 
 <!-- All prose-->
 
@@ -360,70 +360,70 @@ Lorem ***ipsum***
 <!-- This should be separated keeping the heading context and text-styles -->
 # ***⭐ Popular `heading 1 bold` italic***
 
-# ***⭐ - Popular - `heading 1 bold` - italic***
+# ***⭐ | Popular | `heading 1 bold` | italic***
 
 # **⭐ Popular `heading 1` bold**
 
-# **⭐ - Popular - `heading 1` - bold**
+# **⭐ | Popular | `heading 1` | bold**
 
 # *⭐ Popular `heading 1` italic*
 
-# *⭐ - Popular - `heading 1` - italic*
+# *⭐ | Popular | `heading 1` | italic*
 
 # ⭐ Popular `heading 1` regular
 
-# ⭐ - Popular - `heading 1` - regular
+# ⭐ | Popular | `heading 1` | regular
 
 ***
 
 ## ***⭐ Popular `heading 2` bold italic***
 
-## ***⭐ - Popular - `heading 2` - bold italic***
+## ***⭐ | Popular | `heading 2` | bold italic***
 
 ## **⭐ Popular `heading 2` bold**
 
-## **⭐ - Popular - `heading 2` - bold**
+## **⭐ | Popular | `heading 2` | bold**
 
 ## *⭐ Popular `heading 2` italic*
 
-## *⭐ - Popular - `heading 2` - italic*
+## *⭐ | Popular | `heading 2` | italic*
 
 ## ⭐ Popular `heading 2` regular
 
-## ⭐ - Popular - `heading 2` - regular
+## ⭐ | Popular | `heading 2` | regular
 
 ***
 
 ### ***⭐ Popular `heading 3` bold italic***
 
-### ***⭐ - Popular - `heading 3` - bold italic***
+### ***⭐ | Popular | `heading 3` | bold italic***
 
 ### **⭐ Popular `heading 3` bold**
 
-### **⭐ - Popular - `heading 3` - bold**
+### **⭐ | Popular | `heading 3` | bold**
 
 ### *⭐ Popular `heading 3` italic*
 
-### *⭐ - Popular - `heading 3` - italic*
+### *⭐ | Popular | `heading 3` | italic*
 
 ### ⭐ Popular `heading 3` regular
 
-### ⭐ - Popular - `heading 3` - regular
+### ⭐ | Popular | `heading 3` | regular
 
 ***
 
 # ***⭐ Popular `bold` segment*** | 🚀 entrepreneurship | ⚛️ science
 
-# ***⭐ - Popular - `bold` - segment*** | 🚀 - entrepreneurship | ⚛️ - science
+# ***⭐ | Popular | `bold` | segment*** | 🚀 | entrepreneurship | ⚛️ | science
 
 # **⭐ Popular `bold` segment** | 🚀 entrepreneurship | ⚛️ science
 
-# **⭐ - Popular - `bold` - segment** | 🚀 - entrepreneurship | ⚛️ - science
+# **⭐ | Popular | `bold` | segment** | 🚀 | entrepreneurship | ⚛️ | science
 
 # *⭐ Popular `italic` segment* | 🚀 entrepreneurship | ⚛️ science
 
-# *⭐ - Popular - `italic` - segment* | 🚀 - entrepreneurship | ⚛️ - science
+# *⭐ | Popular | `italic` | segment* | 🚀 | entrepreneurship | ⚛️ | science
 
 # ⭐ Popular `regular` segment | 🚀 entrepreneurship | ⚛️ science
 
-# ⭐ - Popular - `regular` - segment | 🚀 - entrepreneurship | ⚛️ - science
+# ⭐ | Popular | `regular` | segment | 🚀 | entrepreneurship | ⚛️ | science

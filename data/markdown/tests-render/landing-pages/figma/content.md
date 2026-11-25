@@ -28,7 +28,7 @@ ___
 
 # {#banner-1}
 
-___CONFIG___ - Join Config June 24-25. Virtual is always free. ... [Register](https://config.figma.com/) [`✖️`](agent:close-banner)
+___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](https://config.figma.com/) [`✖️`](agent:close-banner)
 ***
 ___
 
@@ -49,7 +49,7 @@ ___
 :::2
 +++++
 ![Perplexity logo](https://cdn.sanity.io/images/599r6htc/regionalized/de3717bbf05134da0b92f1104c1027228e998fae-171x48.svg?q=75&fit=max&auto=format&md2ui.max_width=72&md2ui.aspect_ratio=3:1)
-![Henry Modisett](https://cdn.sanity.io/images/599r6htc/regionalized/4b1d8b9d27cbb85f931c4a67cbdd7abad42e06bc-600x600.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Henry Modisett : Head of Design
+![Henry Modisett](https://cdn.sanity.io/images/599r6htc/regionalized/4b1d8b9d27cbb85f931c4a67cbdd7abad42e06bc-600x600.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Henry Modisett : Head of Design
 :::1
 ___
 ***
@@ -115,7 +115,7 @@ ___
 :::2
 +++++
 ![GitHub](https://cdn.sanity.io/images/599r6htc/regionalized/a9bfb23cca986ee16b0547274bcd7461ffd373aa-67x18.svg?q=75&fit=max&auto=format&md2ui.max_width=72&md2ui.aspect_ratio=3:1)
-![Diana Mounter](https://cdn.sanity.io/images/599r6htc/regionalized/e544a94ec97a332ceed274228d79ef658b36c49f-640x640.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - Diana Mounter : Head of Design
+![Diana Mounter](https://cdn.sanity.io/images/599r6htc/regionalized/e544a94ec97a332ceed274228d79ef658b36c49f-640x640.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Diana Mounter : Head of Design
 :::1
 ___
 ***
@@ -129,49 +129,49 @@ ___
 ![Interface for a "Quantum Portal Dimensional Transport System" showing current location coordinates, transport and profile buttons, and a circular map with destination cities like London, San Francisco, Tokyo, and Sydney marked on a purple starfield background.](https://cdn.sanity.io/images/599r6htc/regionalized/338f7e43e151d04ebe935060d8e2ea8474ee9268-1024x576.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Virtual Teleportation Portal App
 ](https://humid-team-14068564.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/5edef4543f24fe5943a33ca413692df11592e653-400x400.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Masaya Takizawa](https://www.linkedin.com/in/masaya-takizawa/)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/5edef4543f24fe5943a33ca413692df11592e653-400x400.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Masaya Takizawa](https://www.linkedin.com/in/masaya-takizawa/)"
 
 [
 ![Website homepage for Bubbles Design System showing dark teal interface with navigation menu, project title, description of the experimental Figma-based design system, and decorative outlined bubble graphics in the background.](https://cdn.sanity.io/images/599r6htc/regionalized/b31915ec80db054dc18198485cfd47fcfaff823b-1792x1008.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Bubbles Design System
 ](https://plank-wafer-56551407.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/5b0a58f7347a6c39baacf5ee8103930ea1fa7db8-600x600.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Raul Marin Calleja](https://www.youtube.com/@RaulMarin_Figma)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/5b0a58f7347a6c39baacf5ee8103930ea1fa7db8-600x600.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Raul Marin Calleja](https://www.youtube.com/@RaulMarin_Figma)"
 
 [
 ![Digital graffiti application interface showing a black spray-painted signature on a white brick wall background, with control sliders for spray size and density, and a palette of colored spray paint cans at the bottom.](https://cdn.sanity.io/images/599r6htc/regionalized/d63b62eae723fa75dc120324b01f0792d08a2d32-1024x576.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Virtual Graffiti Wall
 ](https://flow-reach-66060738.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/1af5d0099060687daf86e3ad4ff298f8ad798a4e-512x511.png?rect=1,0,511,511&w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Seungmee Lee](https://x.com/smee_leee)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/1af5d0099060687daf86e3ad4ff298f8ad798a4e-512x511.png?rect=1,0,511,511&w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Seungmee Lee](https://x.com/smee_leee)"
 
 [
 ![pixel interface with a colorpicker and a pixelated flower shape](https://cdn.sanity.io/images/599r6htc/regionalized/3f2a9e44af45bbd0bc8733b3d0a2adfa9b481fbc-2048x1152.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Pixel Editor
 ](https://red-drop-56077636.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/e910f80caea5143aee54fbdcb5e9c5097580eae6-519x519.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Ayaneshu Bhardwaj](https://x.com/ayaneshu_)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/e910f80caea5143aee54fbdcb5e9c5097580eae6-519x519.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Ayaneshu Bhardwaj](https://x.com/ayaneshu_)"
 
 [
 ![four overlapping images of a person next to a car, a motorcycle, a person wearing a vr headset, and a drone](https://cdn.sanity.io/images/599r6htc/regionalized/611aa1129e41e1f0e2109d1d2787064fb920b0e6-2048x1152.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Cursor Images
 ](https://cozy-many-34862688.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/d0de79db4fd85ccd743422f44fef34bcf4da43cb-512x512.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Gui Seiz](https://x.com/guiseiz)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/d0de79db4fd85ccd743422f44fef34bcf4da43cb-512x512.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Gui Seiz](https://x.com/guiseiz)"
 
 [
 ![a pattern generator with sliders and toggles to adjust the preview of the pattern](https://cdn.sanity.io/images/599r6htc/regionalized/dfbffcccb0f0fd53c534081677b8ca12cb69fb0e-2048x1152.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Pattern Generator
 ](https://acorn-score-69235084.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/cd4e33daa93223ade35ca0f910fdcd20e90e7c59-400x400.jpg?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Benjamin Leonard](https://x.com/lenjaminbeonard)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/cd4e33daa93223ade35ca0f910fdcd20e90e7c59-400x400.jpg?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Benjamin Leonard](https://x.com/lenjaminbeonard)"
 
 [
 ![a basket catching flowers at the bottom with time and score](https://cdn.sanity.io/images/599r6htc/regionalized/fde9a78ae2f81863d7445677c4e15370ba77be63-2048x1152.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Flower Catcher
 ](https://rail-pure-70234454.figma.site)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/8d7c245d3948e55c11740eccd6771fc71b9b4901-600x600.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Nayli C. Naza](https://x.com/karyanayli)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/8d7c245d3948e55c11740eccd6771fc71b9b4901-600x600.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Nayli C. Naza](https://x.com/karyanayli)"
 
 [
 ![Screenshot of Earworm Studio drum machine interface with dark theme. Shows instrument tabs at top (Synth selected in green), volume/duration controls, a 6x16 step sequencer grid with several green activated steps forming a beat pattern, and playback controls with 120 BPM tempo setting.](https://cdn.sanity.io/images/599r6htc/regionalized/df684b90c9e887e0f9dec4ff69f75a8c6359adfa-2048x1152.png?w=1680&h=945&q=75&fit=max&auto=format&md2ui.aspect_ratio=16:9)
 #### Earworm Studio
 ](https://care-dress-83235113.figma.site/)
-![](https://cdn.sanity.io/images/599r6htc/regionalized/068ccb2b6e7b40aebe52f3e07283d1f122877031-800x800.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) - "[Holly Li](https://thisishollyli.com/)"
+![](https://cdn.sanity.io/images/599r6htc/regionalized/068ccb2b6e7b40aebe52f3e07283d1f122877031-800x800.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Holly Li](https://thisishollyli.com/)"
 ***
 
 ... "[Explore more](https://www.figma.com/gallery/)" ...

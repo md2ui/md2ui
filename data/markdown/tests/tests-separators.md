@@ -17,7 +17,7 @@ Hello, `Ask Me` Anything You Need
 A / B / C / D / 
 
 <!-- This should be separated -->
-A - B - C - D
+A | B | C | D
 
 <!-- This should be separated differently, keeping the bullets in text nodes -->
 A • B • C • D
@@ -32,13 +32,13 @@ a-b-c-d-d-f-g
 **Bold one | Bold two | Bold three | Bold four**
 
 <!-- This should be separated keeping the bold labels and plain text -->
-**Bold text** - Not bold text
+**Bold text** | Not bold text
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-**A bold** - B regular - *C italic* - `D code`
+**A bold** | B regular | *C italic* | `D code`
 
 <!-- This should be separated keeping all text-style labels and plain text -->
-**A bold - B bold** -  `*C bold code* - D regular code`
+**A bold | B bold** |  `*C bold code* - D regular code`
 
 <!-- This should be separated -->
 ⭐ Popular | 🚀 entrepreneurship | ⚛️ science | 🍎 food | 🪴 lifestyle
@@ -71,13 +71,13 @@ Alpha : Beta\, Gamma
 
 <!-- Dashes -->
 
-Alpha - Beta, Gamma
+Alpha | Beta, Gamma
 
-Alpha - Beta\, Gamma
+Alpha | Beta\, Gamma
 
-Alpha - Beta, Gamma - Delta
+Alpha | Beta, Gamma | Delta
 
-Alpha - Beta\, Gamma - Delta
+Alpha | Beta\, Gamma | Delta
 
 <!--Spring -->
 
@@ -110,30 +110,30 @@ ___
 <!-- A glued colon is text: three segments, none of them a key-value -->
 key:value 1 | key:value 2 | key:value 3
 
-3. **Meeting Notes - February 2026.pdf** - February 4, 2026 at 8:15 AM
+3. **Meeting Notes - February 2026.pdf** | February 4, 2026 at 8:15 AM
 
 ___
 
 <!-- Display value, then a pill and a muted tail. The tier must not leak into
      what follows: no literal backtick or underscore anywhere -->
-👤 Customers: ___1,293___ - `⬇ +36.8%` : _vs last month_
+👤 Customers: ___1,293___ | `⬇ +36.8%` : _vs last month_
 
-💳 Balance: ___256k___ - `⬆ -36.8%` : _vs last month_
+💳 Balance: ___256k___ | `⬆ -36.8%` : _vs last month_
 
 <!-- The same ladder without the key, so the pill and the muted tail separate -->
-1,293 - `x` : _vs last month_
+1,293 | `x` : _vs last month_
 
-___1,293___ - `x` : _vs last month_
+___1,293___ | `x` : _vs last month_
 
-K: ___1,293___ - `x` : _vs last month_
+K: ___1,293___ | `x` : _vs last month_
 
 <!-- The asterisk spelling of the same line: no tiers, but no debris either -->
-***1,293*** - `x` : *vs last month*
+***1,293*** | `x` : *vs last month*
 
 <!-- The comma belongs to the date, not to a list, so these separate on the
      separator. All three spellings must agree — the classifier used to call
      only the colon one structured -->
-🔴 - **User Research on Web** - Feb 28, 2020.7:00 pm
+🔴 | **User Research on Web** | Feb 28, 2020.7:00 pm
 
 🔴 | **User Research on Web** | Feb 28, 2020.7:00 pm
 
@@ -141,7 +141,7 @@ K: ___1,293___ - `x` : _vs last month_
 
 <!-- ...but a real comma list still wins over a stray dash: the "and" keeps it
      prose, so this stays one leaf -->
-**Labrador Retriever** - Friendly, outgoing, and active companion
+**Labrador Retriever** | Friendly, outgoing, and active companion
 
 <!-- A spaced colon stacks inside a key-value VALUE too. Here the value never
      reaches a separator split, so the colon is its only structure -->
@@ -149,11 +149,11 @@ K: A : B
 
 <!-- ...and here it does: the first segment stacks, the emoji stays alongside.
      The colon used to survive as a literal ': days' leaf -->
-K: 92 : days - ⬇
+K: 92 : days | ⬇
 
 <!-- Starts and ends with `_` but is NOT one wrap: two spans either side of a
      separator, each keeping its own tier -->
-_A_ - _B_
+_A_ | _B_
 
 <!-- Whole-line wraps that DO propagate, to every segment including the middle -->
 ***A | B | C***
@@ -165,7 +165,7 @@ _A_ - _B_
 
 <!-- Datapoint not split, ok -->
 
-- 🔴 - **User Research on Web** : _Feb 28, 2020.7:00 pm_
+- 🔴 | **User Research on Web** : _Feb 28, 2020.7:00 pm_
 
 <!-- Datapoint not split, ok-->
 - 🔴 
@@ -175,10 +175,10 @@ _A_ - _B_
 <!-- content separator -->
 ---
 
-💳 Balance: ___256k___ - `⬆ -36.8%` : _vs last month_
+💳 Balance: ___256k___ | `⬆ -36.8%` : _vs last month_
 
 <!-- This should be separated as segemnts-->
-key:value - plain text - plain text
+key:value | plain text | plain text
 
 <!-- Simply remove the colon : -->
 _Intro_:
@@ -188,7 +188,7 @@ Simply text, not key-value pattern
 `⬇ +36.8%` | vs last month
 
 <!-- Mixed segments-->
-A - B | C - D
+A | B | C | D
 
 A • B : C • D
 
@@ -224,7 +224,7 @@ Fri, Aug 14 \- Sun, Aug 16
 
 ---
 
-- 🛍️ - **Netflix Subscription** : February 04, 9:17 PM ... **-$199.00** : Subscription
+- 🛍️ | **Netflix Subscription** : February 04, 9:17 PM ... **-$199.00** : Subscription
 
 ---
 
@@ -232,7 +232,7 @@ Fri, Aug 14 \- Sun, Aug 16
 
 ---
 
-- 🛍️ - **Netflix Subscription** : February 04\, 9:17 PM ... **-$199.00** : Subscription
+- 🛍️ | **Netflix Subscription** : February 04\, 9:17 PM ... **-$199.00** : Subscription
 
 ---
 
@@ -286,13 +286,13 @@ __OAX-2024-789456__
 '**A bold code** - B code'
 
 <!-- Should be separated by dash first, then, split emoji-->
-🟢 Gained - 🔴 Lost
+🟢 Gained | 🔴 Lost
 
 <!---->
 Server-side language: `cURL` | Stripe CLI | Ruby | Python | PHP | Java | Node.js | Go | .NET
 
 <!-- Mixed content segments -->
-A - [Link](/link) - ⭐ - 5/5 - **Bold**
+A | [Link](/link) | ⭐ | 5/5 | **Bold**
 
 <!-- TODO: Include image in segment, it will fail, because the images are separated early.. -->
 
@@ -315,7 +315,7 @@ A : B
 A | B : ___ : C | D
 
 <!-- - splits into 2 columns, each stacking -->
-A : B - C : D
+A : B | C : D
 
 <!-- Key-value keeps the colon TIGHT to the key — this is still a k-v -->
 Key: value
@@ -333,21 +333,21 @@ Key : 8:00 AM - 9:00 AM
 <!-- ...and this one is a column split, not a k-v -->
 Key : value
 
-92 : days - ⬇
+92 : days | ⬇
 
-days - ⬇
+days | ⬇
 
 <!-- Metric shapes: the number stacks over its label -->
-## ✔ - 94% : Accuracy
+## ✔ | 94% : Accuracy
 
-## 92 : days - ⬇
+## 92 : days | ⬇
 
 ## Heading
-92 : days - ⬇
+92 : days | ⬇
 
 <!-- Heading separator -->
 ## 
-92 : days - ⬇
+92 : days | ⬇
 
 
 <!-- Heading separator -->

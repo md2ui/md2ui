@@ -305,9 +305,9 @@ Cat, Dog, Fish, Snake
 
 Server-side language: `cURL` | Stripe CLI | Ruby | Python | PHP | Java | Node.js | Go | .NET
 
-A - [Link](/link) - ⭐ - 5/5 - **Bold**
+A | [Link](/link) | ⭐ | 5/5 | **Bold**
 
-- *Key list italic:* Key: value - Key: value - Key: value
+- *Key list italic:* Key: value | Key: value | Key: value
 
 ## Second level heading 10
 

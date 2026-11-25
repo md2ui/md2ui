@@ -15,7 +15,7 @@
 
 <!-- Badges: Primary keeps the font as loaded (Regular), Secondary is Bold,
      Tertiary is Light. -->
-⭐ - *⭐* - **⭐**
+⭐ | *⭐* | **⭐**
 
 <!-- Chips: the base keeps Regular, Secondary draws Bold. -->
 `⭐ Star` *`⭐ Star`*

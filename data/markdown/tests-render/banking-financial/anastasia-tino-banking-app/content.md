@@ -19,10 +19,10 @@ ___
 
 ### Last transactions {#sheet-1}
 
-- ![Olivia Jones](https://randomuser.me/api/portraits/women/65.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) - **Olivia Jones** : _Sep 14, 4:10 AM_ ... __-$890.00__ @ct
-- ![Liam Smith](https://randomuser.me/api/portraits/men/32.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) - **Liam Smith** : _Sep 8, 8:14 AM_ ... __+$2,678__ @ct
-- ![Michel Korner](https://randomuser.me/api/portraits/men/75.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) - **Michel Korner** : _Sep 1, 6:45 PM_ ... __+$75.65__ @ct
-- ![Nick Tore](https://randomuser.me/api/portraits/men/46.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) - **Nick Tore** : _Aug 29, 9:07 PM_ ... __+$92.00__ @ct
+- ![Olivia Jones](https://randomuser.me/api/portraits/women/65.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) | **Olivia Jones** : _Sep 14, 4:10 AM_ ... __-$890.00__ @ct
+- ![Liam Smith](https://randomuser.me/api/portraits/men/32.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) | **Liam Smith** : _Sep 8, 8:14 AM_ ... __+$2,678__ @ct
+- ![Michel Korner](https://randomuser.me/api/portraits/men/75.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) | **Michel Korner** : _Sep 1, 6:45 PM_ ... __+$75.65__ @ct
+- ![Nick Tore](https://randomuser.me/api/portraits/men/46.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=14) | **Nick Tore** : _Aug 29, 9:07 PM_ ... __+$92.00__ @ct
 
 ## {#screen-2}
 
