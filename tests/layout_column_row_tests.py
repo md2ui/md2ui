@@ -29,7 +29,7 @@ This module covers what the layout stage does with it, which is three things:
 
 * **nothing is forced, and nothing is all-or-nothing.** When the cells cannot
   clear their minimum widths, the ones that do not fit wrap onto the next line,
-  as a piece of a `` - `` line does -- one wide cell does not stack the whole
+  as a piece of a `` | `` line does -- one wide cell does not stack the whole
   row. An author asking for a row is making a request the content may decline,
   one cell at a time.
 

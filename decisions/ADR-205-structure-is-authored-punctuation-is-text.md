@@ -11,16 +11,18 @@ or infer a pair or a run from punctuation.
 A line divides only where its **author** divided it, and md2ui never infers a pattern from
 punctuation written for other reasons.
 
-1. **The separators are ASCII ` - ` and ` | `**, spaced. Nothing else divides a line. The long
-   dashes `—` `–` and the dots `•` `·` `∙` `‧` are text and draw as written: `8 days • from $659`
-   is one text. An escape before them is not Markdown, so `\•` draws its backslash, as any
+1. **The separator is ASCII ` | `**, spaced, and its twin ` || `, which also draws a line.
+   Nothing else divides a line. A spaced ` - ` is a dash, as every other renderer draws it:
+   `The lamp is fantastic - bright and warm.` is one text. The long dashes `—` `–` and the dots
+   `•` `·` `∙` `‧` are text too and draw as written: `8 days • from $659` is one text. An escape before them is not Markdown, so `\•` draws its backslash, as any
    renderer draws it, and `check` names it.
-2. **A separator is declinable.** `\-` and `\|` keep a line whole and draw the character
-   (`ESCAPABLE_SEPARATORS` in `grouper_escapes.py`). A separator always outranks a key-value
+2. **A separator is declinable.** `\|` keeps a line whole and draws the pipe
+   (`ESCAPABLE_SEPARATORS` in `grouper_escapes.py`). `\-` still draws a dash, as CommonMark
+   escapes any ASCII punctuation; it declines nothing now, because ` - ` cuts nothing. A separator always outranks a key-value
    colon: `Key: A | B` divides at its pipe, and each piece may then pair.
 3. **A value never divides a line.** It stays in the leaf it was written in, carried as a
    `data_points` annotation, and never makes a line read as a RUN: `⭐ Q1 2026` is one leaf,
-   `⭐ - Q1 2026` is a badge and a value. A value becomes a `DATAPOINT` node only when it is the
+   `⭐ | Q1 2026` is a badge and a value. A value becomes a `DATAPOINT` node only when it is the
    whole of a piece the author already separated, or the whole line.
 4. **Elements separate under the element rule.** A line peels its emoji, links and backtick
    spans into nodes only when it is a run of nothing but elements; any ordinary word beside them
@@ -47,6 +49,15 @@ punctuation written for other reasons.
     (charts, bars, rings, chips) leaves the text the author wrote, never a substitute display.
 11. **A drawing that needs sub-structure builds it in the layout generator**, from the
     display's payload — not by asking the grouper to cut prose again.
+
+**Amended 2026-11-25 (rule 1).** A spaced ` - ` no longer cuts a line; ` | ` is the only
+inline cut. Until then ` - ` divided a line exactly as ` | ` does, and it divided the sentence
+an agent writes most often with a dash in it (`The lamp itself is fantastic - bright, warm and
+easy to set up.`) as surely as a badge from its words. ` | ` already said everything ` - ` said,
+and nobody writes it in a sentence. A value range (`Sep 10 - Sep 13`, `4:00 PM - 9:00 PM`) was
+never cut, since a value covered it, and stays as it was. `check` names a ` - ` written between
+elements, where a cut was likely meant, and offers ` | `. The fixture corpora were rewritten in
+the same change, each ` - ` the old grouper cut at becoming ` | ` (`scripts/rewrite_dash_cuts.py`).
 
 ## Reason
 

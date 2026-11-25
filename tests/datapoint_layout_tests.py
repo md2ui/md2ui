@@ -134,7 +134,7 @@ def test_date_chip_columns_are_chip_wide():
 
     t = Theme()
     t.datapoints.date_chip.chip.padding = PaddingBox(12, 12, 12, 12)
-    text = " - ".join(f"Jun-{d}" for d in range(5, 13))
+    text = " | ".join(f"Jun-{d}" for d in range(5, 13))
     layout = LayoutGenerator().generate(
         _ast(text), 652.0, theme=t, measure_width=lambda _n: 28.0
     )

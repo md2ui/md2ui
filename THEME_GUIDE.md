@@ -370,7 +370,7 @@ the same construct always looks the same:
 | Item | Gap it takes | Why |
 |---|---|---|
 | A **line block** (one source line's flowed pieces) | element, one-sided | a line reads as one element toward its neighbours. Exceptions: a glued card spaces as a card, a heading's line as a heading, and a line whose pieces are **all blocks** (colon columns, KV pairs) as a *group* — it is a group of groups, not a line of words |
-| A **row separator** (` - ` ` \| ` ` \|\| `, see `## Vertical Rule`) | element, both sides | a separator divides whatever is beside it; its spacing must not change with what that happens to be |
+| A **row separator** (` \| ` ` \|\| `, see `## Vertical Rule`) | element, both sides | a separator divides whatever is beside it; its spacing must not change with what that happens to be |
 | A **horizontal rule** (`---`) | **group**, both sides | a rule is a divider between blocks. A section boundary still wins — it describes the neighbour, not the rule |
 | A **content break** (`___`) | **none** — it is transparent | it cuts a run without occupying space; the pair either side keeps the single gap it would have had |
 | A **KV key** and its value | element | the value never detaches from its key, whatever shape it is |
@@ -379,7 +379,7 @@ the same construct always looks the same:
 Two of those are authored in the markdown, not in the theme:
 
 - a **colon column** — ` : ` with a space each side stacks the pieces either side of
-  it (`94% : Accuracy`). It binds tighter than ` | ` / ` - `, so `92 : days - ⬇` is
+  it (`94% : Accuracy`). It binds tighter than ` | `, so `92 : days | ⬇` is
   two columns, the first of which stacks. `Key: value` (colon tight to the key) is
   text, drawn as written, unless a display reads it (ADR-205);
 - a **content break** — `___` on its own line. It splits a group in two and
@@ -2054,9 +2054,9 @@ the section's next sibling, in source order:
 
 ### Web Design            <- the tinted block (## Heading 3 style)
 Crafts engaging, user-friendly websites.
-`Landing Page` - `One Page` - `Website`
+`Landing Page` | `One Page` | `Website`
 ***                       <- the tint stops here
-Explore - [➡️](/web-design)   <- beside the block, still inside the card
+Explore | [➡️](/web-design)   <- beside the block, still inside the card
 ```
 
 The rules, all of which fall out of "a stop closes the section holding it":
@@ -2078,11 +2078,11 @@ borrowing it.
 
 ### `## Vertical Rule`
 
-Row separators (` - `, ` | `, ` || `) are **consumed** by the split: the line
+Row separators (` | `, ` || `) are **consumed** by the split: the line
 becomes its pieces and the characters are gone. A cut draws nothing back, except a
-line from this section. A literal pipe or dash is written escaped (`\|`, `\-`),
-and stays text. A dot (` • ` ` · `) divides nothing: it is text, drawn where it is
-written.
+line from this section. A literal pipe is written escaped (`\|`) and stays text.
+A spaced dash (` - `) and a dot (` • ` ` · `) divide nothing: they are text, drawn where
+they are written.
 
 ```md
 Draw: no
@@ -2096,7 +2096,7 @@ gap of a cut.
 - A spaced ` || ` cuts the line like ` | ` and **always** draws a line in its gap,
   whatever `Draw` says: it is the author asking for a line at that spot, and this
   section only styles it.
-- `Draw: yes` makes every plain ` | ` draw a line too. A ` - ` never draws one.
+- `Draw: yes` makes every plain ` | ` draw a line too.
 - A ` || ` at the start or end of a line, or written with an escaped pipe
   (`\|\|`), is text; in a table row `||` is an empty cell.
 
@@ -2251,7 +2251,7 @@ puts it **inside** one, which is what a nav row, a menu item or an icon CTA
 wants:
 
 ```md
-⭐ - [Saved](/saved)          a badge, then a separate pill
+⭐ | [Saved](/saved)          a badge, then a separate pill
 [🔖 Saved](/saved)           one pill with the icon inside it
 ```
 
@@ -2389,12 +2389,12 @@ rows are three quotes and take a rule each. The second shape is the agenda /
 timeline row:
 
 ```md
-> 4:00 PM - Finish packing        one quote, ONE bar
-> 6:00 PM - Drop off keys
+> 4:00 PM | Finish packing        one quote, ONE bar
+> 6:00 PM | Drop off keys
 
-> 4:00 PM - Finish packing        two quotes, a bar EACH
+> 4:00 PM | Finish packing        two quotes, a bar EACH
 
-> 6:00 PM - Drop off keys
+> 6:00 PM | Drop off keys
 ```
 
 `Bar color` and the character marker's `Font color` accept either one color or
@@ -2664,14 +2664,14 @@ when the line is a **run** — nothing but elements and values. Any ordinary wor
 beside it makes the line prose, and prose keeps its values inline and undrawn:
 
 ```md
-GMT +9 - Aug-12        a day chip — separated, and joined by the chip's dash
-GMT +9 - Aug 12        plain text — a spaced date is how prose writes one
-GMT +9 - Aug\-12       plain text — the chip's dash is escaped
+GMT +9 | Aug-12        a day chip — separated, and joined by the chip's dash
+GMT +9 | Aug 12        plain text — a spaced date is how prose writes one
+GMT +9 | Aug\-12       plain text — the chip's dash is escaped
 This is Aug-12 here.   plain text — the sentence around it is prose
 ```
 
 So a caption is declined by *not* separating it, or by escaping the separator
-(`\-` `\|` `\:` `\,` `\.`: every character that divides a line can be escaped). Switching the family off is still
+(`\|` `\:` `\,` `\.`: every character that divides a line can be escaped). Switching the family off is still
 available, and is still document-wide; it is no longer the only answer.
 
 `###` blocks (bar families share the same keys):

@@ -54,7 +54,7 @@ def test_marker_stays_inline_in_the_ast():
         leaf = inline.children[0]
         assert not leaf.children, f"prose keeps its code span inline: {src}"
         assert "`" in leaf.content, src
-    split = _processed_with_criteria("This is the - `Label`")
+    split = _processed_with_criteria("This is the | `Label`")
     types = [c.type for c in split.children[0].children]
     assert "inline_code" in types, f"expected a split-out leaf, got {types}"
     print("  ✓  in-text `code` stays inline; a separated `code` is its own leaf")

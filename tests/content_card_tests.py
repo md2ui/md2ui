@@ -162,7 +162,7 @@ def test_card_bg_url_round_trips():
 def test_a_plain_link_inside_a_link_card_stays_a_button():
     """It has no block content, so it cannot nest further — it draws as a
     button, and the enclosing card's link_url is the click target."""
-    ast = _processed("[\n### Title\nSee - [Docs](/x)\n](/outer)")
+    ast = _processed("[\n### Title\nSee | [Docs](/x)\n](/outer)")
     (link,) = _find(ast, NodeType.LINK)
     assert link.content == "[Docs](/x)", link.content
     (card,) = [n for n in _find(ast, NodeType.GROUP) if n.link_url]
@@ -285,7 +285,7 @@ def test_a_card_costs_no_extra_detection():
     with a nested `process()` would run all three over it a second time. This
     pins that: wrapping content in a card must not add detector calls.
     """
-    body = "## Loft - `$890`\nA cliffside loft.\n[Book now](/book/1)"
+    body = "## Loft | `$890`\nA cliffside loft.\n[Book now](/book/1)"
 
     class Counting(DataPointDetector):
         calls = 0
@@ -395,9 +395,9 @@ def test_a_list_item_of_glued_label_lines_is_a_group_link():
 
 def test_a_list_item_of_a_spring_label_is_a_row_link():
     """A one-line label holding a ` ... ` spring is a card of that line: its
-    ` - ` divides, the spring pushes, and the item is the link (a settings row)."""
+    ` | ` divides, the spring pushes, and the item is the link (a settings row)."""
     ast = _processed(
-        "- [👥 - Invite a friend ... **❯**](/invite)\n"
+        "- [👥 | Invite a friend ... **❯**](/invite)\n"
         "- [**Pro plan** : _Best for teams_ ... **❯**](/pro)"
     )
     items = _find(ast, NodeType.LIST_ITEM)
@@ -415,7 +415,7 @@ def test_a_list_item_of_a_spring_label_is_a_row_link():
 
 
 def test_a_spring_label_alone_on_its_line_is_a_row_link():
-    ast = _processed("[📷 - Instagram ... **❯**](/ig)")
+    ast = _processed("[📷 | Instagram ... **❯**](/ig)")
     assert [n.link_url for n in _find(ast, NodeType.GROUP) if n.link_url] == ["/ig"], (
         _flat(ast)
     )

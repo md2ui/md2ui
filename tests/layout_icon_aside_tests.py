@@ -385,7 +385,7 @@ def test_a_line_group_is_never_aside():
     """One SOURCE LINE keeps flowing — an aside would stack what follows.
 
     An aside puts the icon beside the WHOLE GROUP, which presupposes several
-    lines. `_build_icon_aside` cols whatever is left, so `⭐ - text - 🚀` would
+    lines. `_build_icon_aside` cols whatever is left, so `⭐ | text | 🚀` would
     come back as the star beside a COLUMN of "text" over the rocket — the
     opposite of the line the author wrote, which already flows its icon inline.
     """

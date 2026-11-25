@@ -194,7 +194,7 @@ _METRIC_TILES = (
     "## \n\n"
     "... _Revenue_ ...\n... ___$129K___ ...\n\n"
     "... _Wealth Management_ ...\n... ___$412M___ ...\n\n"
-    "... _Available balance_ ...\n... ___1,204___ - tems ...\n"
+    "... _Available balance_ ...\n... ___1,204___ | tems ...\n"
 )
 
 

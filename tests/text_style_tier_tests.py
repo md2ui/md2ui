@@ -154,7 +154,7 @@ def test_run_needs_at_least_two_whole_spans():
     det = _detect_underscore_span_run
     assert det("_only one_") is None, "one span is the whole-wrap case"
     assert det("Text with a _italic_ word") is None, "text outside a span"
-    assert det("_A_ - _B_") is None, "a separator splits it, not this"
+    assert det("_A_ | _B_") is None, "a separator splits it, not this"
     assert det("_a_b_c_") is None
     print("  ✓  a run needs >= 2 whole spans and nothing else")
 

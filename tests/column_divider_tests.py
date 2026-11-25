@@ -209,7 +209,7 @@ def test_no_divider_node_survives():
 
 def test_an_unnumbered_row_records_no_weight():
     # `None` is "no number written", which the generator reads as a row that
-    # collapses and wraps like a ` - ` line -- not as three equal shares.
+    # collapses and wraps like a ` | ` line -- not as three equal shares.
     root = ast("A\n:::\nB\n:::\nC\n")
     assert the_row(root).column_weights == (None, None, None)
 
@@ -873,7 +873,7 @@ def _grouped(text: str) -> MarkdownGroupNode:
 
 
 def test_every_spelling_of_one_arrangement_is_one_kind():
-    """Each `## Group` writes ONE arrangement with `+++`, ` | `, ` - `
+    """Each `## Group` writes ONE arrangement with `+++`, ` | `
     and `:::`; every spelling must come out the same kind of node."""
     from pathlib import Path
 

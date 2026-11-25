@@ -63,11 +63,11 @@ def test_a_line_no_display_reads_is_its_escaped_twin():
 def test_a_separator_outranks_the_colon():
     # The line divides where its author divided it, then each piece is text.
     for line in (
-        "Status: open - Owner: Ana",
+        "Status: open | Owner: Ana",
         "Price: $12 | Size: M",
         "v1.0: alpha | beta",
         "**Key:** v1 | v2 | v3",
-        "K: 1,293 - `x` : vs last month",
+        "K: 1,293 | `x` : vs last month",
     ):
         twin = line.replace(":", "\\:", 1)
         assert _shape(_group(line)) == _shape(_group(twin)), line

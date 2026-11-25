@@ -152,21 +152,21 @@ def test_pq_ranges_multiple():
 
 
 def test_pq_ranges_backtick():
-    content = "`**A bold code** - B code`"
+    content = "`**A bold code** | B code`"
     result = _bracket_quote_ranges(content, [])
     assert result == [(0, 26)], f"Expected [(0, 26)], got {result!r}"
     print("  ✓  pq_ranges: backtick span → [(0, 26)]")
 
 
 def test_pq_ranges_single_quote():
-    result = _bracket_quote_ranges("'hello - world'", [])
+    result = _bracket_quote_ranges("'hello | world'", [])
     assert result == [(0, 15)], f"Expected [(0, 15)], got {result!r}"
     print("  ✓  pq_ranges: single-quote span → [(0, 15)]")
 
 
 def test_pq_ranges_apostrophe_not_protected():
     # Apostrophes inside words must NOT open a single-quote span
-    result = _bracket_quote_ranges("don't - won't", [])
+    result = _bracket_quote_ranges("don't | won't", [])
     assert result == [], f"Expected [] (apostrophes skipped), got {result!r}"
     print("  ✓  pq_ranges: apostrophes in contractions → [] (no false protection)")
 
@@ -389,25 +389,25 @@ def test_paren_size_not_split():
 
 def test_backtick_content_not_split():
     # `**A bold code** - B code` — hyphen inside backticks must not split
-    ast = _processed("`**A bold code** - B code`")
+    ast = _processed("`**A bold code** | B code`")
     segs = _find_nodes(ast, NodeType.SEGMENT)
     assert not segs, (
         f"Expected no SEGMENT nodes — hyphen inside backticks is protected, "
         f"got {[n.content for n in segs]!r}"
     )
-    print("  ✓  separator: `**A bold code** - B code` → not split (backtick protects)")
+    print("  ✓  separator: `**A bold code** | B code` → not split (backtick protects)")
 
 
 def test_single_quote_content_not_split():
     # '**A bold code** - B code' — hyphen inside single quotes must not split
-    ast = _processed("'**A bold code** - B code'")
+    ast = _processed("'**A bold code** | B code'")
     segs = _find_nodes(ast, NodeType.SEGMENT)
     assert not segs, (
         f"Expected no SEGMENT nodes — hyphen inside single quotes is protected, "
         f"got {[n.content for n in segs]!r}"
     )
     print(
-        "  ✓  separator: '**A bold code** - B code' → not split (single quote protects)"
+        "  ✓  separator: '**A bold code** | B code' → not split (single quote protects)"
     )
 
 
@@ -686,14 +686,14 @@ def test_quoted_prose_keeps_its_quotes():
 
 def test_a_declined_emoji_beside_a_badge():
     """The whole point of a per-instance spelling: the two looks mix on one line."""
-    ast = _processed('⭐ - "📞"')
+    ast = _processed('⭐ | "📞"')
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert len(emojis) == 1, (
         f"expected exactly one badge, got {[n.content for n in emojis]}"
     )
     assert emojis[0].content == "⭐"
     assert "📞" in _all_contents(ast)
-    print('  ✓  ⭐ - "📞" → one badge and one text glyph, same line')
+    print('  ✓  ⭐ | "📞" → one badge and one text glyph, same line')
 
 
 # ---------------------------------------------------------------------------
@@ -728,7 +728,7 @@ def test_kv_outside_quotes_splits():
 
 def test_emoji_outside_parens_extracted():
     # ⭐ Popular — leading emoji should still be extracted
-    ast = _processed("⭐ - Popular")
+    ast = _processed("⭐ | Popular")
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert emojis, "Expected EMOJI node for '⭐', got none"
     print("  ✓  regression: '⭐ Popular' (no parens) → emoji extracted as expected")

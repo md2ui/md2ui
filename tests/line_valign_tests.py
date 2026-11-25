@@ -24,7 +24,7 @@ from markdown_datapoint_split_tests import _processed_with_criteria
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.pipeline.theme import parse_theme
 
-_ROW = "14:30 : LHR : London - **short**"
+_ROW = "14:30 : LHR : London | **short**"
 
 
 def _walk(node):
@@ -108,7 +108,7 @@ def test_a_near_miss_is_ordinary_text():
 def test_a_spring_reads_the_line_without_the_token():
     """The scan runs at 2.165, before the Phase 4+5 spring split, so a line
     ending `... @ct` hands the trailing-spring rule the line the author meant."""
-    ast = _processed_with_criteria("... ⭐ - [Buy](/b) ... @ct")
+    ast = _processed_with_criteria("... ⭐ | [Buy](/b) ... @ct")
     aligned = [n for n in _walk(ast) if n.authored_align]
     assert aligned, "the spring did not fire"
     assert aligned[0].authored_align == "center", (

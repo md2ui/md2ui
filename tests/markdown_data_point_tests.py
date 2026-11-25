@@ -149,7 +149,7 @@ def test_partition_identical_sibling_segments():
     # Three identical "[L](u)" segments in parent content, each with its own
     # LINK dp. The partition must hand each child its own dp at child-local
     # coordinates (0..6 inside the 6-char segment).
-    parent = "[L](u) - [L](u) - [L](u)"
+    parent = "[L](u) | [L](u) | [L](u)"
 
     def _link_dp(start: int, end: int) -> dict:
         return {

@@ -6,8 +6,8 @@ Pinned here:
 
   * an issue with a mechanical fix carries ``line`` (1-based, in the document as
     sent), ``text`` (that line as written) and ``replacements`` (the line
-    rewritten, one per meaning) — two for a dash that split a heading, one for an
-    escape that draws its backslash. Nothing is applied: the author chooses;
+    rewritten, one per meaning) — one for an escape that draws its backslash.
+    Nothing is applied: the author chooses;
   * an issue with no mechanical fix carries its message alone;
   * a picture that a pictureless `;;;` row cut off from its run's ratio is named,
     and the same picture with its own params, cards and lone pictures are not;
@@ -15,9 +15,8 @@ Pinned here:
     the same cards with one button each are not;
   * a ``note`` is advice from a fact of the tree: one ``agent:`` offer (action and
     params, whatever the label) shown twice, a run of cards where some are
-    tappable and some are not, and a styled name a spaced dash cut in two (not a link, not an emoji badge), each
-    with the escape and the em dash that keep it whole — each silent on its near
-    miss;
+    tappable and some are not — each silent on its near miss (a ` - ` beside an
+    element is ``dash_is_text_tests.py``'s);
   * a main button whose label is long enough to fill a phone card is a note; the
     same words as a text link, or a short main button, are not;
   * plain task boxes no ``?md2ui.commit=1`` button commits are a note; with one,
@@ -50,22 +49,6 @@ def _check(markdown: str) -> list[dict]:
 
 def _coded(issues: list[dict], code: str) -> list[dict]:
     return [issue for issue in issues if issue["code"] == code]
-
-
-def test_a_split_heading_carries_both_replacements():
-    doc = "Intro.\n\n## Deploying - a guide\n\nText.\n"
-    [issue] = _coded(_check(doc), "split-heading")
-    assert issue["line"] == 3, issue
-    assert issue["text"] == "## Deploying - a guide", issue
-    assert issue["replacements"] == [
-        "## Deploying \\- a guide",
-        "## Deploying — a guide",
-    ], issue
-    # A numbered heading records its split one level down; it is found all the same.
-    [numbered] = _coded(_check("## 1. **Strobe** - Deadmau5\n"), "split-heading")
-    assert numbered["line"] == 1, numbered
-    assert numbered["replacements"][0] == "## 1. **Strobe** \\- Deadmau5", numbered
-    print("  ✓  check: a split heading names its line and both spellings")
 
 
 def test_a_drawn_backslash_carries_its_replacement():
@@ -132,7 +115,7 @@ def test_the_ratio_warning_counts_runs_as_the_render_polls_them():
     assert half["message"].startswith("1 of the 4 pictures"), half
     circle = "?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle"
     rows = "".join(
-        f"- ![{t}](https://example.com/{t}.jpg{circle if t == 'Eva' else ''}) - "
+        f"- ![{t}](https://example.com/{t}.jpg{circle if t == 'Eva' else ''}) | "
         f"**{t}** : _Received_ ... +$5\n"
         for t in ("Eva", "Ben", "Mo")
     )
@@ -207,54 +190,6 @@ def test_a_run_of_cards_only_partly_tappable_is_a_note():
     for same in ((True, True, True), (False, False, False)):
         assert not _coded(_check(_choices(same)), "mixed-tappable-run"), same
     print("  ✓  check: a run whose cards are only partly tappable is a note")
-
-
-def test_a_styled_name_cut_at_its_dash_is_a_note():
-    """Names copied from data, as Spotify and a file list return them, and the
-    bold spans that must stay silent."""
-    doc = (
-        "## Picks\n\n**The Chain - 2004 Remaster**\nFleetwood Mac\n\n"
-        '**"Heroes" - 2017 Remaster**\nDavid Bowie\n\n'
-        "- **Under Pressure - Remastered 2011** - Queen\n\n"
-        "3. ***Meeting Notes - February 2026.pdf*** - February 4, 2026\n"
-    )
-    issues = _coded(_check(doc), "dash-in-styled-name")
-    assert [i["line"] for i in issues] == [3, 6, 9, 11], issues
-    first = issues[0]
-    assert (
-        first["level"] == "note" and "`The Chain - 2004 Remaster`" in (first["message"])
-    ), first
-    assert first["replacements"] == [
-        "**The Chain \\- 2004 Remaster**",
-        "**The Chain — 2004 Remaster**",
-        "**The Chain** - **2004 Remaster**",
-    ], first
-    # Only the name's own dash: the one dividing the row stays.
-    assert issues[2]["replacements"][0] == (
-        "- **Under Pressure \\- Remastered 2011** - Queen"
-    ), issues[2]
-    # The escape keeps the name whole, and a piece styled on its own divides
-    # on purpose: either way, nothing left to note.
-    for choice in (0, 2):
-        fixed = doc
-        for issue in issues:
-            fixed = fixed.replace(issue["text"], issue["replacements"][choice])
-        assert not _coded(_check(fixed), "dash-in-styled-name"), fixed
-    for style in ("*", "_", "__", "___", "~~"):
-        styled = f"## T\n\n{style}The Chain - 2004 Remaster{style}\nFleetwood Mac\n"
-        assert _coded(_check(styled), "dash-in-styled-name"), style
-    for silent in (
-        "## Nav\n\n**[Back](/prev)** - **[Next](/next)**\n",
-        "## Agenda\n\n### **8:00 AM - 9:00 AM**\n\nRegistration.\n",
-        "## Badges\n\n**⭐ - Popular**\n\n***☀️ - 75°***\n",
-        "## Code\n\n**`a - b`**\n",
-        '## Quoted\n\n*"The Chain - 2004 Remaster"*\nFleetwood Mac\n',
-        "## Parens\n\n_(Live - 1980)_\nFleetwood Mac\n",
-    ):
-        assert not _coded(_check(silent), "dash-in-styled-name"), silent
-    print(
-        "  ✓  check: a styled name cut at its dash is a note; links and badges are not"
-    )
 
 
 def test_a_picture_after_a_pictureless_row_is_named():
@@ -375,11 +310,9 @@ TESTS = [
     test_task_boxes_no_button_commits_are_a_note,
     test_an_empty_picture_keeps_its_run,
     test_a_picture_after_a_pictureless_row_is_named,
-    test_a_styled_name_cut_at_its_dash_is_a_note,
     test_one_offer_shown_twice_is_a_note,
     test_a_long_main_button_is_a_note,
     test_a_run_of_cards_only_partly_tappable_is_a_note,
-    test_a_split_heading_carries_both_replacements,
     test_a_drawn_backslash_carries_its_replacement,
     test_an_escaped_dot_is_a_drawn_backslash,
     test_an_issue_without_a_mechanical_fix_keeps_its_message_alone,

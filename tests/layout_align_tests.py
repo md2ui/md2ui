@@ -115,8 +115,8 @@ def test_one_spring_pushes_the_halves_to_opposite_edges():
 
 
 def test_the_right_region_keeps_its_pieces_together():
-    """``A ... B - C``: B and C both go right, in document order."""
-    boxes, idx, w, _ = _boxes("A ... B - C")
+    """``A ... B | C``: B and C both go right, in document order."""
+    boxes, idx, w, _ = _boxes("A ... B | C")
     assert abs(_left_edge(boxes, idx, "A")) < TOL
     assert abs(_right_edge(boxes, idx, "C") - w) < TOL
     assert _left_edge(boxes, idx, "B") < _left_edge(boxes, idx, "C")
@@ -137,7 +137,7 @@ def test_a_trailing_spring_puts_the_whole_line_left():
     """``Read more ...`` is deliberately NOT this case — a lone phrase closing
     on dots reads as a truncation and is kept whole. A line with structure of
     its own is the trailing-spring case."""
-    boxes, idx, _w, _ = _boxes("Terms - Privacy - Cookies ...")
+    boxes, idx, _w, _ = _boxes("Terms | Privacy | Cookies ...")
     assert abs(_left_edge(boxes, idx, "Terms")) < TOL
     assert _left_edge(boxes, idx, "Cookies") < _w / 2
 
@@ -287,7 +287,7 @@ def test_kv_spring_stacks_when_the_row_cannot_fit():
 
 
 def test_a_line_without_a_spring_is_untouched():
-    boxes, idx, _w, layout = _boxes("A - B - C")
+    boxes, idx, _w, layout = _boxes("A | B | C")
 
     def any_spring(n):
         return getattr(n, "spring", False) or any(any_spring(c) for c in n.children)
@@ -520,7 +520,7 @@ def test_a_centered_level_moves_its_elements_too():
 # ---------------------------------------------------------------------------
 
 # One source line whose pieces are a STACKED cell (`92 : days`) and a leaf.
-_STACKED_LINE = "Discount - 92 : days - 41%"
+_STACKED_LINE = "Discount | 92 : days | 41%"
 
 
 def _stacked_row_boxes(theme, fonts, heading: str = ""):

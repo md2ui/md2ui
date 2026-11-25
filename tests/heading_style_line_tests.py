@@ -55,9 +55,9 @@ def _no_marker_left(markdown: str) -> list:
 
 
 def test_every_piece_of_a_cut_line_takes_the_level():
-    """``| ``, ``||``, `` - ``, ``...``, ``+++`` and `` : `` cut the line; every
+    """``|``, ``||``, ``...``, ``+++`` and `` : `` cut the line; every
     piece is in the heading's style, not only the first."""
-    for cut in ("|", "||", "-", "...", "+++", ":"):
+    for cut in ("|", "||", "...", "+++", ":"):
         for line, level in ((f"= ## A {cut} B", 2), (f"- # A {cut} B", 1)):
             leaves = _no_marker_left(line)
             got = [(n.content, n.atx_level) for n in leaves if n.content]

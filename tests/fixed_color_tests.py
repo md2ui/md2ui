@@ -241,8 +241,8 @@ def test_line_scope_needs_a_peeled_emoji():
 
 # Every kind on one run, cut into pieces so each is the emoji's sibling.
 _EVERY_KIND = (
-    "🔥 - Hot deal - ⭐ - `Chip` - [Button](agent:buy) - "
-    "[`Text link`](agent:more) - 42%\n"
+    "🔥 | Hot deal | ⭐ | `Chip` | [Button](agent:buy) | "
+    "[`Text link`](agent:more) | 42%\n"
 )
 _PIECES = (
     "Hot deal",

@@ -29,7 +29,7 @@ from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 AVATAR = "?md2ui.placeholder=avatar:AL&md2ui.max_width=32&md2ui.aspect_ratio=1:1"
 FULL_NAME = "Ana María Guadalupe Fernández de la Concepción Rodríguez"
 RECIPIENT = (
-    f"- [ ![Ana]({AVATAR}) - __Ana López__ : {FULL_NAME} : _BBVA • 1234 5678_ "
+    f"- [ ![Ana]({AVATAR}) | __Ana López__ : {FULL_NAME} : _BBVA • 1234 5678_ "
     "... “❯” ](agent:pick-recipient?id=12)"
 )
 

@@ -1,7 +1,7 @@
 """
 Unit tests for grouper_separator_splits._split_separators.
 
-Covers the line separators (` | `, ` - `), pins commas as punctuation, and pins
+Covers the line separator (` | `), pins the spaced ` - ` and commas as punctuation, and pins
 the dots (•, ·, ∙, ‧) as text per ADR-205.
 Every separator is CONSUMED — whether a rule is drawn in its gap is the
 generator's decision (` || `, ## Vertical Rule), fed by `separator_chars`.
@@ -76,8 +76,8 @@ def _find(node, type_):
 # A dot is text (ADR-205)
 #
 # `•` `·` `∙` `‧` are text: a line of
-# them stays whole and draws them as written, and the pieces a ` | ` or ` - `
-# makes keep their dots. The separators are the ASCII ` | ` and ` - `.
+# them stays whole and draws them as written, and the pieces a ` | `
+# makes keep their dots. The separator is the ASCII ` | `.
 # ---------------------------------------------------------------------------
 
 
@@ -94,16 +94,16 @@ def test_a_dot_stays_in_the_piece_a_separator_makes():
         (NodeType.SEGMENT, "A • B"),
         (NodeType.SEGMENT, "C"),
     ], _split("A • B | C")
-    assert _split("A · B - C") == [
+    assert _split("A · B | C") == [
         (NodeType.SEGMENT, "A · B"),
         (NodeType.SEGMENT, "C"),
-    ], _split("A · B - C")
-    assert _split("A • B | C - D") == [
+    ], _split("A · B | C")
+    assert _split("A • B | C | D") == [
         (NodeType.SEGMENT, "A • B"),
         (NodeType.SEGMENT, "C"),
         (NodeType.SEGMENT, "D"),
-    ], _split("A • B | C - D")
-    print("  ✓  a dot stays inside the piece a ` | ` or ` - ` makes")
+    ], _split("A • B | C | D")
+    print("  ✓  a dot stays inside the piece a ` | ` or ` | ` makes")
 
 
 def test_pipe_only_unchanged():
@@ -123,7 +123,7 @@ def test_em_dash_only_unchanged():
     # sit inside prose sentences.
     assert _split("A — B — C") is None, "an em dash must not split"
     assert _split("A – B – C") is None, "nor an en dash"
-    assert _split("A - B - C") == [
+    assert _split("A | B | C") == [
         (NodeType.SEGMENT, "A"),
         (NodeType.SEGMENT, "B"),
         (NodeType.SEGMENT, "C"),
@@ -242,7 +242,7 @@ def test_plain_colon_kv_rejects_a_spaced_colon():
 # Whole-line wrap propagation
 #
 # A line wrapped in ONE span hands that span to every segment it splits into.
-# A line that merely BEGINS and ENDS with a marker, like `_A_ - _B_`, is not
+# A line that merely BEGINS and ENDS with a marker, like `_A_ | _B_`, is not
 # one wrap: _detect_style_wrap applies the same-span rule.
 # ---------------------------------------------------------------------------
 
@@ -278,10 +278,10 @@ def test_code_wrap_propagates_backticks():
 
 def test_a_sequence_of_spans_is_not_a_wrap():
     """Segment 2 must not come back as `` _`x` : _vs last month__ ``."""
-    assert _split("___1,293___ - `x` : _vs last month_") == [
+    assert _split("___1,293___ | `x` : _vs last month_") == [
         (NodeType.SEGMENT, "___1,293___"),
         (NodeType.SEGMENT, "`x` : _vs last month_"),
-    ], _split("___1,293___ - `x` : _vs last month_")
+    ], _split("___1,293___ | `x` : _vs last month_")
     assert _split("*A* | **B** | ***C***") == [
         (NodeType.SEGMENT, "*A*"),
         (NodeType.SEGMENT, "**B**"),
@@ -317,16 +317,16 @@ def test_a_tight_colon_line_stacks_at_its_spaced_colon():
 
 
 def test_a_separator_segment_stacks_at_its_colon():
-    """`K: 1,293 - \\`x\\` : vs last month` — the separator splits the line, then
+    """`K: 1,293 | \\`x\\` : vs last month` — the separator splits the line, then
     the spaced colon binds tighter inside the second segment."""
-    contents = _leaf_contents("K: 1,293 - `x` : vs last month")
+    contents = _leaf_contents("K: 1,293 | `x` : vs last month")
     assert contents == ["K: 1,293", "x", "vs last month"], contents
     print("  ✓  a separator segment stacks at its colon")
 
 
 def test_kv_value_colon_leaves_no_literal_colon():
-    """`K: 92 : days - ⬇` emits no `': days'` leaf."""
-    contents = _leaf_contents("K: 92 : days - ⬇")
+    """`K: 92 : days | ⬇` emits no `': days'` leaf."""
+    contents = _leaf_contents("K: 92 : days | ⬇")
     assert "days" in contents, contents
     assert not any(c.strip().startswith(":") for c in contents), contents
     print("  ✓  a KV value colon leaves no literal colon behind")
@@ -371,7 +371,7 @@ def test_the_chip_survives_every_split_that_reaches_it():
     """Behind the separator and behind the spring alike: both hand their piece
     to the same balancer."""
     for src in (
-        "**Home in Raito** - `* New`",
+        "**Home in Raito** | `* New`",
         "**Home in Raito** ... `* New`",
         "**Home in Raito** | `* New`",
     ):
@@ -430,7 +430,7 @@ def _contents(text: str) -> list[str]:
 
 
 def test_each_escapable_separator_keeps_its_line_whole():
-    """The five characters a split consumes that CommonMark can also escape.
+    """The characters a split consumes that CommonMark can also escape, and the dash.
     The backslash itself must not survive into the text."""
     for src, whole in (
         (r"Fri, Aug 14 \- Sun, Aug 16", "Fri, Aug 14 - Sun, Aug 16"),
@@ -444,7 +444,7 @@ def test_each_escapable_separator_keeps_its_line_whole():
 
 def test_the_unescaped_twin_still_splits():
     """The escape must be the only difference — these are the same lines."""
-    assert _contents("Fri, Aug 14 - Sun, Aug 16") == [
+    assert _contents("Fri, Aug 14 | Sun, Aug 16") == [
         "Fri, Aug 14",
         "Sun, Aug 16",
     ]
@@ -508,7 +508,7 @@ def _shape(text: str):
 
 
 def test_comma_stays_inside_every_other_separator_piece():
-    for line in ("Alpha | Beta, Gamma", "Alpha - Beta, Gamma", "Alpha : Beta, Gamma"):
+    for line in ("Alpha | Beta, Gamma", "Alpha | Beta, Gamma", "Alpha : Beta, Gamma"):
         assert _shape(line) == [["Alpha", "Beta, Gamma"]], (line, _shape(line))
     print("  ✓  '|', '-' and ' : ' split; commas remain in their pieces")
 
@@ -566,7 +566,7 @@ def test_a_colon_line_keeps_its_commas():
 def test_prose_keeps_its_commas():
     for line in (
         "Method: In a small bowl, whisk together flour, baking soda, and salt.",
-        "Note - In a large bowl, beat the butter until creamy and fluffy.",
+        "Note | In a large bowl, beat the butter until creamy and fluffy.",
     ):
         leaves = _contents(line)
         assert any("," in c for c in leaves), (line, leaves)
@@ -586,26 +586,27 @@ def _walk_types(node):
         yield from _walk_types(c)
 
 
-def test_a_spaced_dash_divides_a_sentence():
-    # A spaced ` - ` divides wherever it is, like ` | `: whether a line ends as
-    # a sentence does not decide it. Prose writes `—`, or escapes `\-`.
+def test_a_pipe_divides_a_sentence_and_a_dash_does_not():
+    # A spaced ` | ` divides wherever it is: whether a line ends as a sentence
+    # does not decide it. A spaced ` - ` is a dash (ADR-205), escaped or not.
     for line in (
-        "Delivery takes 3 days - order before 5 PM.",
-        "The lamp is fantastic - bright and sleek.",
+        "Delivery takes 3 days | order before 5 PM.",
+        "The lamp is fantastic | bright and sleek.",
     ):
         got = _split(line)
         assert got is not None and len(got) == 2, (line, got)
-    assert _leaf_contents("Alpha | Beta - Gamma.") == ["Alpha", "Beta", "Gamma."]
+    assert _leaf_contents("Alpha | Beta | Gamma.") == ["Alpha", "Beta", "Gamma."]
+    assert _split("The lamp is fantastic - bright and sleek.") is None
     assert _split("The lamp is fantastic \\- bright and sleek.") is None
     assert _split("The lamp is fantastic — bright and sleek.") is None
-    print("  ✓  a spaced dash divides a sentence; an escape or an em dash does not")
+    print("  ✓  a pipe divides a sentence; a dash, escaped or not, does not")
 
 
 def test_a_separator_outranks_a_tight_colon():
     # ADR-205: the colon makes no pair, so the separator divides the line and
     # the colon stays in the piece it was written in, as when it is escaped.
     for line, pieces in (
-        ("Note: it crashed - really.", ["Note: it crashed", "really."]),
+        ("Note: it crashed | really.", ["Note: it crashed", "really."]),
         ("Key: A | B", ["Key: A", "B"]),
     ):
         assert _leaf_contents(line) == pieces, (line, _leaf_contents(line))
@@ -616,13 +617,13 @@ def test_a_separator_outranks_a_tight_colon():
 
 def test_rows_ending_in_a_stop_split():
     for line in (
-        '"Love the quality and fast shipping!" - Sarah M.',
-        "**Beagle** - Merry, friendly, and curious hound.",
-        "🚶 - A little further.",
-        "🚶 - __A little further.__",
-        "⚡ - Charging...",
-        "Wait 10 minutes - it is slow",
-        "**Labrador Retriever** - Friendly, outgoing companion",
+        '"Love the quality and fast shipping!" | Sarah M.',
+        "**Beagle** | Merry, friendly, and curious hound.",
+        "🚶 | A little further.",
+        "🚶 | __A little further.__",
+        "⚡ | Charging...",
+        "Wait 10 minutes | it is slow",
+        "**Labrador Retriever** | Friendly, outgoing companion",
     ):
         got = _split(line)
         assert got is not None and len(got) == 2, (line, got)
@@ -642,8 +643,8 @@ def test_separator_scans_never_ask_the_criteria():
             ),
         ),
     ):
-        assert _split("Alpha | Beta - Gamma.") is not None
-        assert _row_separator_chars("Alpha | Beta - Gamma.", []) == ["|", "-"]
+        assert _split("Alpha | Beta | Gamma.") is not None
+        assert _row_separator_chars("Alpha | Beta | Gamma.", []) == ["|", "|"]
 
 
 TESTS = [
@@ -686,7 +687,7 @@ TESTS = [
     test_an_escape_does_not_cost_a_datapoint,
     test_an_escaped_list_marker_is_not_a_list,
     test_a_backslash_before_a_non_escapable_char_is_untouched,
-    test_a_spaced_dash_divides_a_sentence,
+    test_a_pipe_divides_a_sentence_and_a_dash_does_not,
     test_a_separator_outranks_a_tight_colon,
     test_rows_ending_in_a_stop_split,
     test_separator_scans_never_ask_the_criteria,

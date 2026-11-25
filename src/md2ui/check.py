@@ -9,7 +9,8 @@ that a row's extra words or units kept from drawing (``check_charts``).
 An issue's ``level`` is ``error`` or ``warning`` for a defect, and ``note`` for
 advice: a fact of the tree an author may have meant — one offer shown twice, a
 run whose cards are not all tappable, a sentence a spaced colon cut into a label,
-a styled name cut at its dash, a main button whose one-line label widens its card,
+a ` - ` beside an element where ` | ` was likely meant, a main button whose one-line
+label widens its card,
 task boxes no button commits —
 which never holds a page back.
 Each issue names the target's ordinal ``x`` — the number the wire uses (ADR-601) —
@@ -30,7 +31,7 @@ from collections.abc import Callable
 from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE, divider_fell_back
 from md2ui.pipeline.grouper_code_blocks import extract_code_blocks
 from md2ui.pipeline.grouper_escapes import DEFERRED_ESCAPES, EARLY_ESCAPES
-from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS
+from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS, _is_lone_element
 from md2ui import check_charts, check_choices, check_feeds, check_placeholders, session
 from md2ui.meanings import Contract, undeclared
 from md2ui.pipeline.render_hints import (
@@ -123,126 +124,38 @@ def _node_text(node: dict) -> str:
     return " ".join(pieces)
 
 
-def _divided_at_a_dash(node: dict) -> bool:
-    """True when anything in this subtree divided its line at a ` - `.
-
-    The whole SUBTREE, because a heading does not always carry the split
-    itself: an ordinal puts it one level down, so `## 1. **Strobe** - Deadmau5`
-    records it on the `ordered_item` inside the heading. Asking the heading
-    node alone misses every numbered one — the shape an LLM writes most.
-    """
-    if any("-" in str(gap) for gap in node.get("separator_chars") or []):
-        return True
-    return any(_divided_at_a_dash(child) for child in node.get("children", []))
+# A line's block marker (quote, heading, list item), which no piece holds; the
+# cuts a line is written with, and a spaced dash between two words.
+_LINE_PREFIX_RE = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)?")
+_PIECE_GAP_RE = re.compile(r"(?<=\S) (?:\|\|?|-) (?=\S)")
 
 
-def _dash_split_headings(node: dict, into: list[str] | None = None) -> list[str]:
-    headings = into if into is not None else []
-    if str(node.get("type", "")).startswith("heading") and _divided_at_a_dash(node):
-        headings.append(_node_text(node))
-        return headings
-    for child in node.get("children", []):
-        _dash_split_headings(child, headings)
-    return headings
-
-
-# A heading line, and a dash standing alone between spaces: the spelling that
-# divides a heading (`_divided_at_a_dash`).
-_HEADING_LINE_RE = re.compile(r"^ {0,3}#{1,6}\s")
-_LONE_DASH_RE = re.compile(r"(?<=\s)-(?=\s)")
-
-
-def _letters(text: str) -> str:
-    """*text* without its markers, escapes and spaces: what the AST's heading
-    text and the line written for it still share."""
-    return "".join(ch for ch in text if ch.isalnum())
-
-
-def _heading_fixes(
-    markdown: str, headings: list[str]
-) -> list[tuple[int, str, list[str]] | None]:
-    """For each split heading, in order, its line and the two spellings that
-    keep it whole: the dash escaped, or an em dash for punctuation. The line is
-    the next heading line holding the heading's letters and a dash to escape;
-    ``None`` when there is none, and the issue keeps its message alone."""
-    lines = [(n, ln) for n, ln in _prose_lines(markdown) if _HEADING_LINE_RE.match(ln)]
-    at = 0
-    fixes: list[tuple[int, str, list[str]] | None] = []
-    for heading in headings:
-        want = _letters(heading)
-        fix = None
-        for i in range(at, len(lines)):
-            number, line = lines[i]
-            escaped = _outside_code(line, lambda t: _LONE_DASH_RE.sub(r"\\-", t))
-            if want not in _letters(line) or escaped == line:
-                continue
-            em = _outside_code(line, lambda t: _LONE_DASH_RE.sub("—", t))
-            fix, at = (number, line, [escaped, em]), i + 1
-            break
-        fixes.append(fix)
-    return fixes
-
-
-# A span in any emphasis style (`*` `_` once to three times, `~~`), and one that
-# is wholly a link (`**[Next](/n)**`).
-_STYLED_SPAN_RE = re.compile(
-    r"(?<![*_~\w])(\*{1,3}|_{1,3}|~~)(?![\s*_~])(.+?)(?<![\s*_~])\1(?![*_~\w])"
-)
-_LINK_SPAN_RE = re.compile(r"^\[.*\]\([^)]*\)$")
-
-
-def _dash_divided(node: dict, into: list[str] | None = None) -> list[str]:
-    """The letters of every node outside a heading that divided its line at a
-    ` - `. Headings are `split-heading`'s."""
-    found = into if into is not None else []
-    if str(node.get("type", "")).startswith("heading"):
-        return found
-    if any("-" in str(gap) for gap in node.get("separator_chars") or []):
-        found.append(_letters(_node_text(node)))
-    for child in node.get("children", []):
-        _dash_divided(child, found)
-    return found
-
-
-def _cut_styled_names(
-    markdown: str, tree: dict
-) -> list[tuple[str, tuple[int, str, list[str]]]]:
-    """``(name, fix)`` for each styled name a spaced dash divided: a title copied
-    from data (`**The Chain - 2004 Remaster**`) is cut as surely as one written
-    to be: no emphasis style protects it (ADR-201), only quotes and parentheses
-    do, and there the grouper does not divide. The fix is the span's dashes
-    escaped, which keeps the name verbatim, an em dash, or each piece styled on
-    its own for a split that was meant. A span whose piece
-    before the dash is an emoji alone is the badge spelling, sized by its
-    wrapper (`**⭐ - Popular**`), and is left alone."""
-    divided = _dash_divided(tree)
-    found: list[tuple[str, tuple[int, str, list[str]]]] = []
+def _dashes_between_elements(markdown: str) -> list[tuple[int, str, list[str]]]:
+    """``(line, text, [fix])`` for each line holding a ` - ` with an element (an
+    emoji, a chip, a link) whole on one side of it, where a cut was likely
+    meant: ` - ` is a dash (ADR-205), so `⭐ - Popular` draws its dash between
+    the badge and its words. The fix writes ` | ` at each such dash. A table
+    row is left alone, where ` | ` divides cells."""
+    found: list[tuple[int, str, list[str]]] = []
     for number, line in _prose_lines(markdown):
-        if _HEADING_LINE_RE.match(line):
+        if line.lstrip().startswith("|"):
             continue
+        start = _LINE_PREFIX_RE.match(line).end()  # type: ignore[union-attr]
         bare = INLINE_CODE_RE.sub(lambda m: "x" * len(m.group()), line)
-        for span in _STYLED_SPAN_RE.finditer(bare):
-            inner = span.group(2).strip()
-            if " - " not in inner or _LINK_SPAN_RE.match(inner):
-                continue
-            if not any(ch.isalnum() for ch in inner.split(" - ")[0]):
-                continue
-            written = line[span.start() : span.end()]
-            if not any(_letters(written) in d for d in divided):
-                continue
-            head, tail = line[: span.start()], line[span.end() :]
-            fixes = [
-                head
-                + _outside_code(written, lambda t: _LONE_DASH_RE.sub(dash, t))
-                + tail
-                for dash in (r"\\-", "—")
-            ]
-            # A split that was meant: each piece in the span's own wrapper.
-            mark, inner = span.group(1), line[span.start(2) : span.end(2)]
-            cut = _outside_code(inner, lambda t: _LONE_DASH_RE.sub("\0", t))
-            pieces = (f"{mark}{piece.strip()}{mark}" for piece in cut.split("\0"))
-            fixes.append(head + " - ".join(pieces) + tail)
-            found.append((inner.strip(), (number, line, fixes)))
+        gaps = list(_PIECE_GAP_RE.finditer(bare, start))
+        edges = [start] + [e for g in gaps for e in g.span()] + [len(line)]
+        pieces = [
+            line[a:b].strip().strip("*_~^") for a, b in zip(edges[::2], edges[1::2])
+        ]
+        dashes = [
+            g.start() + 1
+            for i, g in enumerate(gaps)
+            if g.group() == " - "
+            and (_is_lone_element(pieces[i]) or _is_lone_element(pieces[i + 1]))
+        ]
+        if dashes:
+            fixed = "".join("|" if i in dashes else ch for i, ch in enumerate(line))
+            found.append((number, line, [fixed]))
     return found
 
 
@@ -636,17 +549,6 @@ def check_grouped(
             )
         ]
     issues: list[dict] = []
-    headings = _dash_split_headings(tree)
-    for heading, fix in zip(headings, _heading_fixes(markdown, headings), strict=True):
-        issues.append(
-            _issue(
-                "warning",
-                "split-heading",
-                f"Heading `{heading}` split into pieces. Escape the dash as `\\-`, "
-                "or write an em dash (` — `) when it is punctuation.",
-                fix=fix,
-            )
-        )
     for line in _fallen_back_dividers(markdown):
         issues.append(
             _issue(
@@ -709,15 +611,13 @@ def check_grouped(
                 "write them as another kind.",
             )
         )
-    for name, fix in _cut_styled_names(markdown, tree):
+    for fix in _dashes_between_elements(markdown):
         issues.append(
             _issue(
                 "note",
-                "dash-in-styled-name",
-                f"`{name.replace('`', '')}` is cut in two at its ` - `: styling does not "
-                "keep a name whole. Escape the dash as `\\-` to keep the name as "
-                "written, or write ` — ` when it is punctuation. To divide it on "
-                "purpose, style each piece: `_A_ - _B_`.",
+                "dash-between-elements",
+                f"`{fix[1].strip()}` holds a ` - ` beside an element: it draws as a "
+                "dash, and divides nothing. To cut the line there, did you mean ` | `?",
                 fix=fix,
             )
         )

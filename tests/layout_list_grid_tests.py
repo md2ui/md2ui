@@ -3,7 +3,7 @@ Unit tests for list items in a grid: a list is a run like any other.
 
 A list item of two or more leaves is a group, and a run of same-shaped groups
 grids whether or not each carries a list marker. That holds when the leaves
-were split from ONE source line (``- img - **name**``), and when the item holds
+were split from ONE source line (``- img | **name**``), and when the item holds
 an indented ``:::`` row. A one-leaf item is no group and still stacks; a task's
 box is its marker, not a piece, so ``- [ ] text`` stacks too. A ``___`` between
 items ends the run, as it does anywhere else. A run of spring
@@ -29,7 +29,7 @@ def grids(doc: str) -> bool:
 
 
 def test_one_line_items_of_two_leaves_grid():
-    assert grids("- ![a](x.png) - **One**\n- ![b](x.png) - **Two**\n")
+    assert grids("- ![a](x.png) | **One**\n- ![b](x.png) | **Two**\n")
 
 
 def test_one_line_items_grid_without_a_separator():
@@ -37,7 +37,7 @@ def test_one_line_items_grid_without_a_separator():
 
 
 def test_ordered_items_grid_too():
-    assert grids("1. **One** - first\n2. **Two** - second\n")
+    assert grids("1. **One** | first\n2. **Two** | second\n")
 
 
 def test_row_items_grid():
@@ -57,7 +57,7 @@ def test_one_piece_task_items_stack():
 
 def test_task_items_of_two_pieces_still_grid():
     for doc in (
-        "- [ ] Pay rent - $1,200\n- [ ] Pay power - $80\n- [x] Pay water - $40\n",
+        "- [ ] Pay rent | $1,200\n- [ ] Pay power | $80\n- [x] Pay water | $40\n",
         "- [ ] Mute [40%] now\n- [ ] Dim [60%] now\n- [x] Hush [10%] now\n",
         "- [ ] [[x]](/u) b\n- [ ] [[ ]](/v) c\n- [x] [[x]](/w) d\n",
     ):
@@ -65,13 +65,13 @@ def test_task_items_of_two_pieces_still_grid():
 
 
 def test_a_content_break_between_items_stops_the_grid():
-    assert not grids("- ![a](x.png) - **One**\n___\n- ![b](x.png) - **Two**\n")
+    assert not grids("- ![a](x.png) | **One**\n___\n- ![b](x.png) | **Two**\n")
 
 
 def test_one_line_pieces_still_flow_on_their_line():
     # The exception is for items on DIFFERENT lines; a single item's own pieces
     # still flow beside each other rather than becoming a grid of one line.
-    assert not grids("- ![a](x.png) - **One** - more\n")
+    assert not grids("- ![a](x.png) | **One** | more\n")
 
 
 def test_spring_items_stack():
@@ -79,7 +79,7 @@ def test_spring_items_stack():
 
 
 def test_items_without_a_spring_still_grid():
-    assert grids("- Alpha - Beta\n- Gamma - Delta\n- Eta - Theta\n")
+    assert grids("- Alpha | Beta\n- Gamma | Delta\n- Eta | Theta\n")
 
 
 def test_spring_lines_still_stack():
@@ -87,8 +87,8 @@ def test_spring_lines_still_stack():
 
 
 def test_a_mixed_run_follows_its_majority():
-    assert not grids("- Alpha ... Beta\n- Gamma - Delta\n- Eta ... Theta\n")
-    assert grids("- Alpha - Beta\n- Gamma ... Delta\n- Eta - Theta\n")
+    assert not grids("- Alpha ... Beta\n- Gamma | Delta\n- Eta ... Theta\n")
+    assert grids("- Alpha | Beta\n- Gamma ... Delta\n- Eta | Theta\n")
 
 
 def _arrangement(doc: str) -> list:

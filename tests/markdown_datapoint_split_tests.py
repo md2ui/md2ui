@@ -234,7 +234,7 @@ def test_an_emoji_sequence_peels_as_one_badge():
         "\U0001f44d\U0001f3fd",
         "1\ufe0f\u20e3",
     ):
-        for text in (seq, f"{seq} - Label"):
+        for text in (seq, f"{seq} | Label"):
             root = _processed_with_criteria(text)
             emojis = [n.content for n in _walk_nodes(root) if n.type == NodeType.EMOJI]
             assert emojis == [seq], (text, root.to_dict())
@@ -256,12 +256,12 @@ def test_boundary_dps_leading_emoji():
     assert _split_elements("😊 hello", NodeType.TEXT, [emoji_dp]) is None, (
         "adjacent prose must not peel"
     )
-    result = _split_elements("😊 - hello", NodeType.TEXT, [emoji_dp])
+    result = _split_elements("😊 | hello", NodeType.TEXT, [emoji_dp])
     assert _split_pairs(result) == [
         (NodeType.EMOJI, "😊"),
-        (NodeType.TEXT, "- hello"),
+        (NodeType.TEXT, "| hello"),
     ], result
-    print("  ✓  boundary: '😊 hello' stays inline; '😊 - hello' → EMOJI / TEXT")
+    print("  ✓  boundary: '😊 hello' stays inline; '😊 | hello' → EMOJI / TEXT")
 
 
 def test_boundary_dps_single_trailing_emoji():
@@ -271,9 +271,9 @@ def test_boundary_dps_single_trailing_emoji():
         "adjacent prose must not peel"
     )
     sep_dp = _make_dp(DataPointType.EMOJI, 8, 9, "😊")
-    result = _split_elements("hello - 😊", NodeType.SEGMENT, [sep_dp])
+    result = _split_elements("hello | 😊", NodeType.SEGMENT, [sep_dp])
     assert _split_pairs(result) == [
-        (NodeType.SEGMENT, "hello -"),
+        (NodeType.SEGMENT, "hello |"),
         (NodeType.EMOJI, "😊"),
     ], result
     print("  ✓  boundary: trailing emoji peels only when separated")
@@ -410,8 +410,8 @@ def test_integration_date_annotation_is_preserved():
 
 def test_integration_emoji_and_dp_coexist():
     # The ELEMENT peel is untouched by ADR-205: the author separated the emoji
-    # with ` - `, so it still peels. The value rides on the text beside it.
-    ast = _processed("😊 - costs $5")
+    # with ` | `, so it still peels. The value rides on the text beside it.
+    ast = _processed("😊 | costs $5")
     assert _find_nodes(ast, NodeType.EMOJI), "Expected EMOJI node"
     assert not _find_nodes(ast, NodeType.DATAPOINT), (
         "`costs $5` is prose — the value must not be cut out of it"
@@ -422,7 +422,7 @@ def test_integration_emoji_and_dp_coexist():
 def test_emoji_before_a_colon_line():
     # The separated emoji peels; the rest is the text as written, colon kept
     # (ADR-205), with no emoji left in it.
-    ast = _processed("⚽ - FIFA World Cup 2026: Tournament Overview")
+    ast = _processed("⚽ | FIFA World Cup 2026: Tournament Overview")
     emoji_nodes = _find_nodes(ast, NodeType.EMOJI)
     assert [n.content for n in emoji_nodes] == ["⚽"], emoji_nodes
     segs = [n.content for n in _find_nodes(ast, NodeType.SEGMENT)]
@@ -433,7 +433,7 @@ def test_emoji_before_a_colon_line():
 def test_emoji_before_separator_and_colon_line():
     # Emoji must be extracted BEFORE the separator split, and the remainder must
     # then be split by '-' into segments; the colon stays in its segment.
-    ast = _processed("✅ - **Personal Record** - Fastest 5K: 23:45")
+    ast = _processed("✅ | **Personal Record** | Fastest 5K: 23:45")
     emoji_nodes = _find_nodes(ast, NodeType.EMOJI)
     assert [n.content for n in emoji_nodes] == ["✅"], emoji_nodes
     segs = _find_nodes(ast, NodeType.SEGMENT)
@@ -443,7 +443,7 @@ def test_emoji_before_separator_and_colon_line():
     ], [n.content for n in segs]
     for seg in segs:
         assert not _find_nodes(seg, NodeType.EMOJI), seg.to_dict()
-    print("  ✓  emoji-first: '✅ - Record - Key: val' → emoji / segment / segment")
+    print("  ✓  emoji-first: '✅ | Record | Key: val' → emoji / segment / segment")
 
 
 def test_integration_plain_prose_not_split():
@@ -706,10 +706,10 @@ def test_split_boundary_emoji_bold_italic():
     # '***⭐ Popular***' — emoji at inner boundary of bold-italic markers
     # ⭐ is at position 3 (after '***'), len('***⭐ Popular***') == 15
     emoji_dp = _make_dp(DataPointType.EMOJI, 3, 4, "⭐")
-    result = _split_elements("***⭐ - Popular***", NodeType.TEXT, [emoji_dp])
+    result = _split_elements("***⭐ | Popular***", NodeType.TEXT, [emoji_dp])
     assert _split_pairs(result) == [
         (NodeType.EMOJI, "⭐"),
-        (NodeType.TEXT, "***- Popular***"),
+        (NodeType.TEXT, "***| Popular***"),
     ], f"Expected EMOJI + styled TEXT, got {result!r}"
     print("  ✓  split_boundary_emojis: '***⭐ Popular***' → EMOJI + '***Popular***'")
 
@@ -717,10 +717,10 @@ def test_split_boundary_emoji_bold_italic():
 def test_split_boundary_emoji_bold():
     # '**⭐ Popular**' — emoji at inner boundary of bold markers
     emoji_dp = _make_dp(DataPointType.EMOJI, 2, 3, "⭐")
-    result = _split_elements("**⭐ - Popular**", NodeType.TEXT, [emoji_dp])
+    result = _split_elements("**⭐ | Popular**", NodeType.TEXT, [emoji_dp])
     assert _split_pairs(result) == [
         (NodeType.EMOJI, "⭐"),
-        (NodeType.TEXT, "**- Popular**"),
+        (NodeType.TEXT, "**| Popular**"),
     ], f"Expected EMOJI + styled TEXT, got {result!r}"
     print("  ✓  split_boundary_emojis: '**⭐ Popular**' → EMOJI + '**Popular**'")
 
@@ -728,16 +728,16 @@ def test_split_boundary_emoji_bold():
 def test_split_boundary_emoji_italic():
     # '*⭐ Popular*' — emoji at inner boundary of italic markers
     emoji_dp = _make_dp(DataPointType.EMOJI, 1, 2, "⭐")
-    result = _split_elements("*⭐ - Popular*", NodeType.TEXT, [emoji_dp])
+    result = _split_elements("*⭐ | Popular*", NodeType.TEXT, [emoji_dp])
     assert _split_pairs(result) == [
         (NodeType.EMOJI, "⭐"),
-        (NodeType.TEXT, "*- Popular*"),
+        (NodeType.TEXT, "*| Popular*"),
     ], f"Expected EMOJI + styled TEXT, got {result!r}"
     print("  ✓  split_boundary_emojis: '*⭐ Popular*' → EMOJI + '*Popular*'")
 
 
 def test_integration_emoji_bold_italic_heading():
-    ast = _processed("# ***⭐ - Popular***")
+    ast = _processed("# ***⭐ | Popular***")
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert len(emojis) == 1, (
         f"Expected 1 EMOJI node, got {[n.content for n in emojis]!r}"
@@ -747,7 +747,7 @@ def test_integration_emoji_bold_italic_heading():
 
 
 def test_integration_emoji_bold_heading():
-    ast = _processed("# **⭐ - Popular**")
+    ast = _processed("# **⭐ | Popular**")
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert len(emojis) == 1, (
         f"Expected 1 EMOJI node, got {[n.content for n in emojis]!r}"
@@ -757,7 +757,7 @@ def test_integration_emoji_bold_heading():
 
 
 def test_integration_emoji_italic_heading():
-    ast = _processed("# *⭐ - Popular*")
+    ast = _processed("# *⭐ | Popular*")
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert len(emojis) == 1, (
         f"Expected 1 EMOJI node, got {[n.content for n in emojis]!r}"
@@ -830,7 +830,7 @@ def test_link_whole_content():
 def test_link_leading_extracted():
     # Boundary rule: leading link peels; trailing text becomes a sibling.
     # The lone line's pieces live inside one glued group under root.
-    ast = _processed_with_criteria("[click](url) - then more.")
+    ast = _processed_with_criteria("[click](url) | then more.")
     pieces = _root_pieces(ast)
     assert len(pieces) == 2, f"Expected 2 children, got {len(pieces)}"
     assert pieces[0].type == NodeType.LINK
@@ -856,7 +856,7 @@ def test_link_mid_text_inline():
 
 def test_link_both_ends():
     # Both boundary links peel; middle link stays embedded in the middle text.
-    ast = _processed_with_criteria("[a](u) - middle [c](u) end - [b](u)")
+    ast = _processed_with_criteria("[a](u) | middle [c](u) end | [b](u)")
     pieces = _root_pieces(ast)
     assert len(pieces) == 3, f"Expected 3 children, got {len(pieces)}"
     assert pieces[0].type == NodeType.LINK and pieces[0].content == "[a](u)"
@@ -926,12 +926,12 @@ def test_links_pipe_separated_flat():
 
 
 def test_links_dash_separated_flat():
-    ast = _processed_with_criteria("[A](u) - [B](u) - [C](u)")
+    ast = _processed_with_criteria("[A](u) | [B](u) | [C](u)")
     pieces = _root_pieces(ast)
     assert len(pieces) == 3
     for child in pieces:
         assert child.type == NodeType.LINK
-    print("  ✓  links dash-sep: '[A] - [B] - [C]' → 3 LINK siblings in one glued group")
+    print("  ✓  links dash-sep: '[A] | [B] | [C]' → 3 LINK siblings in one glued group")
 
 
 def test_links_between_dots_stay_one_text():
@@ -944,7 +944,7 @@ def test_links_between_dots_stay_one_text():
 def test_links_identical_partition():
     # Regression for `_partition_data_points` `search_from = idx + length`:
     # three identical sibling LINK segments must each receive their own dp.
-    ast = _processed_with_criteria("[Link](/u) - [Link](/u) - [Link](/u)")
+    ast = _processed_with_criteria("[Link](/u) | [Link](/u) | [Link](/u)")
     pieces = _root_pieces(ast)
     links = [c for c in pieces if c.type == NodeType.LINK]
     assert len(links) == 3, f"Expected 3 LINK siblings, got {len(pieces)} children"
@@ -965,7 +965,7 @@ def test_links_identical_partition():
 
 
 def test_emojis_dash_separated_flat():
-    ast = _processed_with_criteria("⭐ - 🚀 - ⚛️ - 🍎 - 🪴")
+    ast = _processed_with_criteria("⭐ | 🚀 | ⚛️ | 🍎 | 🪴")
     pieces = _root_pieces(ast)
     assert len(pieces) == 5, f"Expected 5 EMOJI siblings, got {len(pieces)}"
     for child in pieces:
@@ -973,7 +973,7 @@ def test_emojis_dash_separated_flat():
     contents = [c.content for c in pieces]
     assert contents == ["⭐", "🚀", "⚛️", "🍎", "🪴"], f"Got {contents}"
     print(
-        "  ✓  emojis dash-sep: '⭐ - 🚀 - ⚛️ - 🍎 - 🪴' → 5 EMOJI siblings in one glued group"
+        "  ✓  emojis dash-sep: '⭐ | 🚀 | ⚛️ | 🍎 | 🪴' → 5 EMOJI siblings in one glued group"
     )
 
 
@@ -996,7 +996,7 @@ def test_emojis_em_dash_separated_flat():
     # An em dash is not a separator: it cannot be escaped, so an author
     # could not decline it (grouper_inline_marks._LINE_SEPARATORS). The
     # ASCII `-` is the spelling that separates an emoji run.
-    pieces = _root_pieces(_processed_with_criteria("⭐ - 🚀 - ⚛️"))
+    pieces = _root_pieces(_processed_with_criteria("⭐ | 🚀 | ⚛️"))
     assert len(pieces) == 3
     for child in pieces:
         assert child.type == NodeType.EMOJI
@@ -1006,27 +1006,27 @@ def test_emojis_em_dash_separated_flat():
     assert not em_leaf.children and em_leaf.type != NodeType.EMOJI, (
         f"an em dash must not separate, got {em_leaf.to_dict()!r}"
     )
-    print("  ✓  emoji run: ` - ` separates, ` — ` does not")
+    print("  ✓  emoji run: ` | ` separates, ` — ` does not")
 
 
 def test_mixed_emoji_text_does_not_flatten():
     # 'word' between the emojis prevents the pure-emoji-separator gate from
     # firing → existing Step 1.5 boundary peel runs. We just assert the
     # boundary emojis are still peeled (not flat, but at least extracted).
-    ast = _processed_with_criteria("⭐ - word - 🚀")
+    ast = _processed_with_criteria("⭐ | word | 🚀")
     emojis = _find_nodes(ast, NodeType.EMOJI)
     contents = {e.content for e in emojis}
     assert contents == {"⭐", "🚀"}, f"Expected both boundary emojis, got {contents}"
     # And the helper did NOT fire — so the middle text node still exists.
     non_emoji = [c for c in ast.children if c.type != NodeType.EMOJI]
     assert non_emoji, "Mixed content should still produce a non-EMOJI middle child"
-    print("  ✓  mixed emoji+text: '⭐ word - 🚀' falls back to legacy boundary peel")
+    print("  ✓  mixed emoji+text: '⭐ word | 🚀' falls back to legacy boundary peel")
 
 
 def test_single_emoji_prose_not_flat():
     # The emoji peel before the split criteria still fires for prose content with a leading
     # emoji. Helper returns False (only one emoji), so behavior is unchanged.
-    ast = _processed_with_criteria("🔑 - Add a passkey today")
+    ast = _processed_with_criteria("🔑 | Add a passkey today")
     pieces = _root_pieces(ast)
     emojis = _find_nodes(ast, NodeType.EMOJI)
     assert len(emojis) == 1 and emojis[0].content == "🔑"
@@ -1061,7 +1061,7 @@ def test_same_line_emojis_text_grouped_in_glued():
     # Three glued lines; the middle line's leading emoji run + remainder must
     # become ONE group[emoji, emoji, text], not flat siblings of the others.
     ast = _processed_with_criteria(
-        "Glued text 1\n❤️ ❤️ - Text and multiple emojis prefix\nGlued text 2"
+        "Glued text 1\n❤️ ❤️ | Text and multiple emojis prefix\nGlued text 2"
     )
     assert _has_group_with_child_types(ast, [NodeType.SEGMENT, NodeType.SEGMENT]), (
         f"Expected group[segment,segment]; tree={ast.to_dict()}"
@@ -1071,7 +1071,7 @@ def test_same_line_emojis_text_grouped_in_glued():
 
 def test_same_line_text_link_grouped_in_glued():
     # text + trailing link on one line, inside a glued segment, stays grouped.
-    ast = _processed_with_criteria("Intro line\nDenim Jacket - [buy](/x)\nOutro line")
+    ast = _processed_with_criteria("Intro line\nDenim Jacket | [buy](/x)\nOutro line")
     assert _has_group_with_child_types(ast, [NodeType.SEGMENT, NodeType.LINK]), (
         f"Expected group[segment,link]; tree={ast.to_dict()}"
     )
@@ -1081,7 +1081,7 @@ def test_same_line_text_link_grouped_in_glued():
 def test_leading_emoji_nests_inside_heading():
     # A heading with a leading emoji keeps its heading label as the container
     # and holds the emoji + heading text inside it (not as a flat sibling).
-    ast = _processed_with_criteria("# 🔎 - Heading\n\nbody text")
+    ast = _processed_with_criteria("# 🔎 | Heading\n\nbody text")
     containers = [h for h in _find_nodes(ast, "heading1") if h.children]
     assert containers, f"Expected a heading1 container; tree={ast.to_dict()}"
     child_types = [c.type for c in containers[0].children]
@@ -1128,8 +1128,8 @@ def test_chip_vs_marker_table():
             ["This", "is", "a", "text", "sample"],
             False,
         ),
-        ("This is a text - `sample`", ["sample"], False),
-        ("This is - `a` `text` `sample`", ["a", "text", "sample"], False),
+        ("This is a text | `sample`", ["sample"], False),
+        ("This is | `a` `text` `sample`", ["a", "text", "sample"], False),
     ]
     for src, want_chips, want_marker in cases:
         ast = _processed_with_criteria(src)
@@ -1154,7 +1154,7 @@ def test_separator_left_in_the_middle_text_still_earns_chips():
     # the head of the middle text, and it counts. Spelled with the ASCII `-`:
     # the em dash is not a separator, because it cannot be escaped and so could
     # not be declined (ADR-205).
-    ast = _processed_with_criteria("`Draft` - needs review")
+    ast = _processed_with_criteria("`Draft` | needs review")
     assert _chips(ast) == ["Draft"], ast.to_dict()
     assert _chips(_processed_with_criteria("`Draft` — needs review")) == [], (
         "an em dash must not separate a chip out of prose"
@@ -1176,7 +1176,7 @@ def test_an_escaped_separator_keeps_its_element_inline():
         typed = _typed_pieces(line)
         assert len(typed) == 1 and typed[0][0] == NodeType.TEXT, (line, typed)
         assert "\\" not in typed[0][1], (line, typed)
-    assert _chips(_processed_with_criteria("Draft words here - `Label`")) == ["Label"]
+    assert _chips(_processed_with_criteria("Draft words here | `Label`")) == ["Label"]
     print("  ✓  an escaped separator keeps its element inline")
 
 
@@ -1269,7 +1269,6 @@ def test_a_wrapped_value_survives_every_split():
     for line in (
         "_Key_ : __8:00 AM - 9:00 AM__",
         "Key : __8:00 AM - 9:00 AM__",
-        "Key - __8:00 AM - 9:00 AM__",
         "Key | __8:00 AM - 9:00 AM__",
     ):
         assert _pieces(line) == ["Key", "8:00 AM - 9:00 AM"], (line, _pieces(line))
@@ -1305,7 +1304,7 @@ def test_the_escaped_line_reads_like_the_plain_one():
 def test_an_unescaped_line_still_splits():
     """The gate must fire on the ESCAPE, not on the datapoints beside it."""
     assert _pieces("8:00 AM - 9:00 AM") == ["8:00 AM - 9:00 AM"]
-    assert _pieces("Total: $128.00 - Paid") == ["Total: $128.00", "Paid"]
+    assert _pieces("Total: $128.00 | Paid") == ["Total: $128.00", "Paid"]
 
 
 def _typed_pieces(text: str) -> list[tuple[str, str]]:
@@ -1358,17 +1357,17 @@ def test_a_weekdays_comma_stays_with_its_date():
         "Dates",
         "Fri, Aug 14 - Sun, Aug 16",
     ]
-    # ...while the range's own ` - ` still separates when it is not escaped.
-    assert _pieces("Fri, Aug 14 - Sun, Aug 16") == ["Fri, Aug 14", "Sun, Aug 16"]
+    # ...while a ` | ` written there separates.
+    assert _pieces("Fri, Aug 14 | Sun, Aug 16") == ["Fri, Aug 14", "Sun, Aug 16"]
 
 
-def test_the_escape_still_stops_a_dash_and_is_harmless_on_a_comma():
+def test_an_escaped_dash_is_a_dash_and_harmless_on_a_comma():
     assert _pieces(r"Fri, Aug 14 \- Sun, Aug 16") == ["Fri, Aug 14 - Sun, Aug 16"]
     assert _pieces(r"One\, Two\, Three\, Four\, Five") == [
         "One, Two, Three, Four, Five"
     ]
-    # The dash still separates; the unescaped comma spelling is identical.
-    assert _pieces("Fri, Aug 14 - Sun, Aug 16") == ["Fri, Aug 14", "Sun, Aug 16"]
+    # A ` | ` separates; the unescaped comma spelling is identical.
+    assert _pieces("Fri, Aug 14 | Sun, Aug 16") == ["Fri, Aug 14", "Sun, Aug 16"]
     assert _pieces("One, Two, Three, Four, Five") == ["One, Two, Three, Four, Five"]
 
 
@@ -1376,7 +1375,7 @@ def test_a_timestamps_comma_stays_with_its_timestamp():
     for line in (
         "Netflix : February 04, 9:17 PM",
         "Netflix | February 04, 9:17 PM",
-        "Netflix - February 04, 9:17 PM",
+        "Netflix | February 04, 9:17 PM",
     ):
         assert _pieces(line) == ["Netflix", "February 04, 9:17 PM"], (
             line,
@@ -1465,7 +1464,7 @@ TESTS = [
     test_an_escape_refuses_the_cut_but_not_the_relabel,
     test_an_escape_does_not_change_how_a_line_is_styled,
     test_a_weekdays_comma_stays_with_its_date,
-    test_the_escape_still_stops_a_dash_and_is_harmless_on_a_comma,
+    test_an_escaped_dash_is_a_dash_and_harmless_on_a_comma,
     test_the_escaped_lines_already_whole_are_untouched,
     test_a_timestamps_comma_stays_with_its_timestamp,
     test_an_ordinary_comma_list_stays_whole,

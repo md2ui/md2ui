@@ -545,7 +545,7 @@ def test_the_ratio_never_changes_the_columns():
     def columns(params: str) -> list[float]:
         cards = "\n\n".join(
             f"### \n![\n`New` ... *[🤍](agent:fav?id={i})*\n+++++\n]({HERO}{params})\n"
-            f"__Dish {i}__ ... ___$14.50___\n_🕒 18 min_ - _🔥 Mild_\n---\n"
+            f"__Dish {i}__ ... ___$14.50___\n_🕒 18 min_ | _🔥 Mild_\n---\n"
             f"**⭐ 4.9** ... [+ Add](agent:add?id={i})"
             for i in range(6)
         )

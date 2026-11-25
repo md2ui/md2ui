@@ -313,9 +313,9 @@ def test_separation_is_what_makes_an_element_for_all_three_kinds():
     its button, and an emoji its `### Primary` style instead of `### Text`.
     """
     for inline_src, sep_src, kind in [
-        ("This is the `Label`", "text - `Label`", "inline_code"),
-        ("Read the [Buy](/b) here", "text - [Buy](/b)", "link"),
-        ("\u2b50 Popular", "\u2b50 - Popular", "emoji"),
+        ("This is the `Label`", "text | `Label`", "inline_code"),
+        ("Read the [Buy](/b) here", "text | [Buy](/b)", "link"),
+        ("\u2b50 Popular", "\u2b50 | Popular", "emoji"),
     ]:
         inline_leaves = _leaves(_criteria_processed(inline_src))
         # A one-line document's single leaf IS the root, so the label is
@@ -336,7 +336,7 @@ def test_a_separated_emoji_is_a_badge_not_a_text_glyph():
     `alone` selects `## Emoji styles > ### Primary`; `text` selects `### Text`,
     which is reserved for an emoji whose CONTAINER styles it as text.
     """
-    for src in ("\u2b50 - Popular", "\u2b50 \U0001f680", "\u2b50 `Popular`"):
+    for src in ("\u2b50 | Popular", "\u2b50 \U0001f680", "\u2b50 `Popular`"):
         kinds = [
             n.emoji_kind
             for n in _walk(_criteria_processed(src))
@@ -346,7 +346,7 @@ def test_a_separated_emoji_is_a_badge_not_a_text_glyph():
     # A heading emoji is still a heading emoji.
     kinds = [
         n.emoji_kind
-        for n in _walk(_criteria_processed("# \u2b50 - Heading"))
+        for n in _walk(_criteria_processed("# \u2b50 | Heading"))
         if str(n.type) == "emoji"
     ]
     assert kinds == ["heading"], kinds
@@ -425,7 +425,7 @@ def test_element_spacing_reaches_a_group_of_emojis():
     ):
         assert _is_pure_element_group(_one_run(src)), src
     # A run with a text piece in it is not a pure element group.
-    assert not _is_pure_element_group(_one_run("\u2b50 - Popular"))
+    assert not _is_pure_element_group(_one_run("\u2b50 | Popular"))
 
     idx = {
         "e1": {"type": "emoji", "content": "\u2b50", "emoji_kind": "alone"},

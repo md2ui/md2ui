@@ -259,7 +259,7 @@ def test_a_run_that_grids_keeps_a_card_per_tile():
     # grid is separate cards by nature, so Merge rows leaves it alone.
     from md2ui.pipeline import render_list_surfaces as RLS
 
-    tiles = "- **Wi-Fi** - Free\n- **Pool** - Heated\n- **Gym** - Open 24h\n"
+    tiles = "- **Wi-Fi** | Free\n- **Pool** | Heated\n- **Gym** | Open 24h\n"
     scene = _scene(tiles, _theme(MERGED))
     assert not any(RLS.is_row(n) for n in _walk(scene.layout))
     assert [b.kind for b in scene.sections].count("unordered_list") == 3
@@ -295,7 +295,7 @@ def test_a_list_alone_has_no_card_by_default():
     tight = "## Plans\n\n- Basic\n- Pro\n- Team\n"
     assert _cards(tight) == 0, "no card around a list alone by default"
     assert _cards(tight, "List card: yes\n") == 1
-    grid = "## Plans\n\n- A - B\n- C - D\n- E - F\n"
+    grid = "## Plans\n\n- A | B\n- C | D\n- E | F\n"
     assert _cards(grid) == 0, "gridded or stacked alike"
     print("  ✓  a run of list items alone has no card unless `List card: yes`")
 
@@ -307,7 +307,7 @@ def test_a_line_glued_to_the_list_keeps_the_card():
 
 
 def test_dropping_the_card_keeps_the_arrangement():
-    doc = "## Plans\n\n- A - B\n- C - D\n- E - F\n- G - H\n"
+    doc = "## Plans\n\n- A | B\n- C | D\n- E | F\n- G | H\n"
     plain = _scene(doc, _theme(_LIST_CARD + "List card: yes\n"))
     off = _scene(doc, _theme(_LIST_CARD))
 

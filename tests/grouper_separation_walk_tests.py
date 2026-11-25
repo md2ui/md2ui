@@ -107,7 +107,7 @@ def test_a_stranded_column_colon_is_dropped_not_drawn():
     needs a space on the LEFT and a piece starts at index 0. An empty column
     cell is nothing, so the separator that named it goes too, on every route
     that can strand one."""
-    assert _shape(_walk("Status - : Active")) == [
+    assert _shape(_walk("Status | : Active")) == [
         (NodeType.SEGMENT, "Status", []),
         (NodeType.SEGMENT, "Active", []),
     ]

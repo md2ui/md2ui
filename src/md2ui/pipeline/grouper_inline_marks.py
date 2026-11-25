@@ -43,7 +43,7 @@ from md2ui.pipeline.grouper_types import (
 # Most spaced ` — ` / ` – ` lines are prose sentences ("Let's start simple —
 # I'll guide you"), which a dash split would shred; most of the rest are date
 # ranges, which the DATE_RANGE datapoint already protects as one span.
-_LINE_SEPARATORS = frozenset("|-")
+_LINE_SEPARATORS = frozenset("|")
 
 
 # ` +++ ` / ` ++++ ` / ` +++++ ` inside a line: a row separator whose gap is

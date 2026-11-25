@@ -132,10 +132,10 @@ def test_styling_does_not_decide_recognition():
     for wrap, variant in [("", "primary"), ("*", "secondary"), ("**", "tertiary")]:
         # The separator is what earns the peel; the wrapper only picks the
         # variant. Without it the link stays a TEXT-LINK inside the prose.
-        lead = _leaves(f"{wrap}[A](/l){wrap} - text here")
+        lead = _leaves(f"{wrap}[A](/l){wrap} | text here")
         assert lead[0][0] == "link" and lead[0][2] == variant, lead
         assert lead[1][0] == "segment", lead
-        trail = _leaves(f"text here - {wrap}[A](/l){wrap}")
+        trail = _leaves(f"text here | {wrap}[A](/l){wrap}")
         assert trail[-1][0] == "link" and trail[-1][2] == variant, trail
     print("  ✓  styling picks the variant, never recognition")
 
@@ -152,7 +152,7 @@ def test_emoji_still_drops_its_markers():
     # Separated so there IS an emoji element to check (adjacency keeps the
     # whole line as one leaf). The emoji still drops the wrap from its CONTENT —
     # unlike a LINK, which keeps it — and only reads it as a variant.
-    leaves = _leaves("***⭐ - Popular***")
+    leaves = _leaves("***⭐ | Popular***")
     assert leaves == [
         ("emoji", "⭐", None),
         ("segment", "***Popular***", None),
@@ -198,7 +198,7 @@ def test_balanced_text_is_untouched():
 def test_a_marker_unpaired_in_its_line_stays_text():
     """A cut never changes what a piece says: an ``_`` with no partner in the
     whole line is text in the piece, while a pair the cut split is repaired."""
-    line = "Mail - nora.vasquez_@example.com"
+    line = "Mail | nora.vasquez_@example.com"
     piece = "nora.vasquez_@example.com"
     assert _balance_markdown_markers(piece, line, 6) == piece
     assert _balance_markdown_markers("value**", "**Key - value**", 8) == "**value**"
@@ -250,7 +250,7 @@ def test_a_tier_followed_by_spans_is_not_a_wrap():
     leading `_`, turning `` `x` : _vs last month_ `` into
     `` _`x` : _vs last month__ ``.
     """
-    line = "___1,293___ - `x` : _vs last month_"
+    line = "___1,293___ | `x` : _vs last month_"
     assert _wrap(line, 0, len(line), _SPLIT_CHARS) is None
     assert _wrap("_A_ - _B_", 0, 9, _SPLIT_CHARS) is None
     print("  ✓  a tier followed by spans is not a whole-line wrap")

@@ -2,7 +2,7 @@
 Unit tests for the same-line normalization inside the same-kind tolerance
 (``_line_kind_hash`` / ``_is_one_source_line_text`` in grouper_kinds.py).
 
-One card writing its detail line as ``13:00-14:00 - Now`` while its siblings
+One card writing its detail line as ``13:00-14:00 | Now`` while its siblings
 write ``16:00-17:00`` turns a leaf into a container, which the tree-edit
 tolerance can only pay for as delete+insert (2 edits, over budget) — so a
 single same-line split would break a whole card run. The normalization makes
@@ -90,9 +90,9 @@ def test_unsplit_cards_run_together():
 
 
 def test_same_line_text_split_joins_the_run():
-    # ' - Now' splits the middle time line into
+    # ' | Now' splits the middle time line into
     # group(datapoint, segment) — the same SOURCE line, so the run holds.
-    section = _section(_schedule("13:00-14:00 - Now"))
+    section = _section(_schedule("13:00-14:00 | Now"))
     assert _run_sizes(section) == [3], f"Got {_run_sizes(section)}"
     cards = section.children[1:]
     keys = {c.run_key for c in cards}
@@ -101,20 +101,20 @@ def test_same_line_text_split_joins_the_run():
     # comparison is, so the split card still hashes differently.
     assert cards[0].kind_hash == cards[2].kind_hash
     assert cards[1].kind_hash != cards[0].kind_hash
-    print("  ✓  '13:00-14:00 - Now' still runs with its sibling cards")
+    print("  ✓  '13:00-14:00 | Now' still runs with its sibling cards")
 
 
 def test_styling_and_icons_keep_the_kind():
     # Styling a word — emphasis, inline code, a leading icon — decorates the
     # line without changing what kind of line it is, so the run must hold.
     for middle in (
-        "13:00-14:00 - **Now**",
-        "13:00-14:00 - *Now*",
-        "13:00-14:00 - ~~Now~~",
-        "13:00-14:00 - `Now`",
+        "13:00-14:00 | **Now**",
+        "13:00-14:00 | *Now*",
+        "13:00-14:00 | ~~Now~~",
+        "13:00-14:00 | `Now`",
         "13:00-14:00 `Now`",
         "13:00-14:00 ⏱️ Now",
-        "13:00-14:00 - ⏱️ `Now`",
+        "13:00-14:00 | ⏱️ `Now`",
     ):
         section = _section(_schedule(middle))
         assert _run_sizes(section) == [3], f"{middle!r} split: {_run_sizes(section)}"
@@ -126,8 +126,8 @@ def test_structural_line_pieces_stay_distinct():
     # must NOT read as a plain one and the cards must not merge. The authored
     # dash is what makes the element structural; TIME itself stays inline.
     for middle in (
-        "13:00-14:00 - [Now](/now)",
-        "13:00-14:00 - ![Now](https://example.com/now.png)",
+        "13:00-14:00 | [Now](/now)",
+        "13:00-14:00 | ![Now](https://example.com/now.png)",
     ):
         section = _section(_schedule(middle))
         assert _run_sizes(section) == [], f"{middle!r} merged: {_run_sizes(section)}"
@@ -157,7 +157,7 @@ def test_heading_with_a_link_stays_distinct():
     # separator (grouper_inline_marks._LINE_SEPARATORS), so the link would
     # stay inline in the heading text and the card would normalize with its
     # siblings — a fixture artefact, not the behaviour under test.
-    section = _section(_schedule(middle_title="English punctuation - [enroll](/go)"))
+    section = _section(_schedule(middle_title="English punctuation | [enroll](/go)"))
     assert _run_sizes(section) == [], f"Got {_run_sizes(section)}"
     print("  ✓  a heading holding a link is not normalized")
 
@@ -183,7 +183,7 @@ def test_missing_image_spends_the_whole_budget():
     # A missing picture is one edit (it is the card's content, not its kind),
     # so the normalized time line still costs nothing beside it; one more
     # difference — a card missing its picture AND its level chip — is over.
-    section = _section(_schedule("13:00-14:00 - Now", middle_img=""))
+    section = _section(_schedule("13:00-14:00 | Now", middle_img=""))
     assert _run_sizes(section) == [3], f"Got {_run_sizes(section)}"
     no_chip = _schedule(middle_img="").replace("`Advanced`\n", "")
     assert _run_sizes(_section(no_chip)) == [], _run_sizes(_section(no_chip))
@@ -313,7 +313,7 @@ def test_tolerance_disabled_restores_exact_kinds():
     original = kinds_module._KIND_TOLERANCE_EDITS
     kinds_module._KIND_TOLERANCE_EDITS = 0
     try:
-        section = _section(_schedule("13:00-14:00 - Now"))
+        section = _section(_schedule("13:00-14:00 | Now"))
         assert _run_sizes(section) == [], f"Got {_run_sizes(section)}"
     finally:
         kinds_module._KIND_TOLERANCE_EDITS = original

@@ -185,7 +185,7 @@ def _grid_cells(layout) -> list:
 
 def test_one_line_that_wraps_its_pieces_wraps_every_line_of_its_run():
     # List items grid; alone, only the last line wraps its pieces.
-    text = "- Alpha - Beta\n- Alpha - Beta\n- Alpha - " + " ".join(["Beta"] * 12)
+    text = "- Alpha | Beta\n- Alpha | Beta\n- Alpha | " + " ".join(["Beta"] * 12)
     _, layout = _generate(text, width=600.0)
     _, alone = _without_votes(lambda: _generate(text, width=600.0))
     assert [c.type for c in _grid_cells(alone)] == ["row", "row", "col"]
@@ -195,7 +195,7 @@ def test_one_line_that_wraps_its_pieces_wraps_every_line_of_its_run():
 
 
 def test_lines_that_all_fit_stay_rows():
-    text = "- Alpha - Beta\n- Alpha - Beta\n- Alpha - Beta gamma\n"
+    text = "- Alpha | Beta\n- Alpha | Beta\n- Alpha | Beta gamma\n"
     _, layout = _generate(text, width=600.0)
     assert [c.type for c in _grid_cells(layout)] == ["row"] * 3
 
@@ -204,7 +204,7 @@ def test_a_card_whose_line_wraps_wraps_the_others():
     # Three cards, each a title over one line of pieces; only the last line is
     # long enough to wrap on its own, and the others' lines follow it.
     text = "\n\n".join(
-        f"**Card {i}**\nAlpha - {tail}"
+        f"**Card {i}**\nAlpha | {tail}"
         for i, tail in enumerate(
             ("Beta", "Beta", "Beta gamma delta epsilon zeta eta theta iota kappa")
         )
@@ -240,7 +240,7 @@ TEN_WORDS = "Beta gamma delta epsilon zeta eta theta iota kappa lambda"
 
 def test_sibling_lines_wrap_together():
     # Three stacked lines of one kind; alone, only the long third one wraps.
-    text = "Alpha - Beta\nAlpha - Beta\nAlpha - " + TEN_WORDS + "\n"
+    text = "Alpha | Beta\nAlpha | Beta\nAlpha | " + TEN_WORDS + "\n"
     voted, alone = _line_shapes(text, 200.0)
     assert alone == ["row", "row", "col"], "alone only the long line wraps"
     assert voted == ["col"] * 3
@@ -257,7 +257,7 @@ def test_a_line_in_a_grid_card_votes_in_both_runs():
     # Two cards of two lines; alone, only the second card's last line wraps.
     # Its card's other line follows it, and so do the twin card's lines.
     text = "\n\n".join(
-        f"**Card {i}**\nAlpha - Beta\nAlpha - {tail}"
+        f"**Card {i}**\nAlpha | Beta\nAlpha | {tail}"
         for i, tail in enumerate(("Beta", TEN_WORDS))
     )
     voted, alone = _line_shapes(text, 450.0)

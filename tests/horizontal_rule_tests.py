@@ -476,7 +476,7 @@ def _rules(src: str, width: float = 800.0):
 
 def test_a_spaced_dash_rule_is_still_a_rule():
     """``- - -`` is a thematic break, but its own characters read as a list
-    item to the list splitter and as a separator split to ` - `. Either one re-reading
+    item to the list splitter. Re-reading
     it costs the paint: a horizontal_rule draws only as a LEAF, so a rule that
     picked up a child renders that child's literal text instead."""
     for spelling in ("---", "----", "- - -", "-  -  -"):
@@ -511,7 +511,7 @@ def test_a_real_list_is_still_a_list():
     """The skip is keyed on the node TYPE, so ordinary content is unaffected —
     including a list and a line the separator split owns."""
     assert [t for t, _ in _leaves("- a\n- b\n- c\n")] == ["list_item"] * 3
-    assert [t for t, _ in _leaves("A - B\n")] == ["segment", "segment"]
+    assert [t for t, _ in _leaves("A | B\n")] == ["segment", "segment"]
 
 
 def test_a_break_behind_a_list_marker_is_a_rule():

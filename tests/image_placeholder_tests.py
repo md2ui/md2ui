@@ -250,7 +250,7 @@ def test_placeholders_in_list_rows_rotate_their_own_cycle():
     """Each placeholder name counts its own colour cycle per section, as chips do,
     so four avatars in four list rows take four colours."""
     rows = "".join(
-        f"- ![{n}](?md2ui.placeholder=avatar:{n[0]}&md2ui.shape=circle) - **{n}**\n"
+        f"- ![{n}](?md2ui.placeholder=avatar:{n[0]}&md2ui.shape=circle) | **{n}**\n"
         for n in ("Ana", "Ben", "Cy")
     )
     tree = _tree(f"## Contacts\n\n{rows}\n![Acme](?md2ui.placeholder=brand:AC)\n")
@@ -291,7 +291,7 @@ def test_rotate_placeholder_colors_turns_the_cycle_off():
     section-fill and text switches do not reach a placeholder."""
     rows = "".join(
         f"- ![{n}](?md2ui.placeholder=avatar:{n[0]}&md2ui.shape=circle&md2ui.max_width=48)"
-        f" - **{n}**\n"
+        f" | **{n}**\n"
         for n in ("Ana", "Ben")
     )
     page = f"## Contacts\n\n{rows}"

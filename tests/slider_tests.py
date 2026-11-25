@@ -82,7 +82,7 @@ def test_slider_is_read_with_its_line():
     # Cut after the springs, `... [65%] ...` is a centred region like any
     # other token: no literal `...` is left, and the PERCENTAGE inside the
     # brackets never reaches the value split.
-    tree = _ast("... [65%] ...\n\nA - [65%] - B").to_dict()
+    tree = _ast("... [65%] ...\n\nA | [65%] | B").to_dict()
     nodes = _drawing_nodes(tree)
     assert [n["drawing_element"]["value"] for n in nodes] == [65.0, 65.0]
 
@@ -98,7 +98,7 @@ def test_slider_is_read_with_its_line():
 def test_a_linked_slider_is_read_with_its_line_too():
     # `[[65%]](url)` is a slider carrying an action, not a link card around a
     # `[65%]` label: carded, it would be cut before the springs saw its line.
-    tree = _ast("... [[35%]](agent:x) ...\n\nA - [[35%]](agent:x) - B").to_dict()
+    tree = _ast("... [[35%]](agent:x) ...\n\nA | [[35%]](agent:x) | B").to_dict()
     nodes = _drawing_nodes(tree)
     assert [n.get("link_url") for n in nodes] == ["agent:x", "agent:x"], nodes
     assert nodes[0].get("authored_align") == "center", nodes[0]

@@ -308,7 +308,7 @@ def test_lone_line_peel_not_glued():
     from markdown_datapoint_split_tests import _processed_with_criteria
 
     ast = _processed_with_criteria(
-        "Intro paragraph line\n\nDenim Jacket - [buy](/x)\n\nOutro paragraph"
+        "Intro paragraph line\n\nDenim Jacket | [buy](/x)\n\nOutro paragraph"
     )
     assert _find_glued(ast) == [], "a flowed line must not be glued"
     (line,) = [n for n in _walk_all(ast) if n.line_split_group and not n.heading_group]
@@ -362,7 +362,7 @@ def test_lone_line_inline_code_peel_not_glued():
     # Separated, so the span peels — `` `code` explanation text `` with nothing
     # between them is prose adjacency and stays one leaf (marker), unpeeled.
     ast = _processed_with_criteria(
-        "Intro paragraph line\n\n`code` - explanation text\n\nOutro paragraph"
+        "Intro paragraph line\n\n`code` | explanation text\n\nOutro paragraph"
     )
     assert _find_glued(ast) == [], "a flowed line must not be glued"
     (line,) = [n for n in _walk_all(ast) if n.line_split_group]
@@ -370,7 +370,7 @@ def test_lone_line_inline_code_peel_not_glued():
         NodeType.INLINE_CODE,
         NodeType.SEGMENT,
     ], f"Got {[(c.type, c.content) for c in line.children]}"
-    print("  ✓  lone line '`code` - text' peel → line split, not glued")
+    print("  ✓  lone line '`code` | text' peel → line split, not glued")
 
 
 def test_glued_kv_dp_split_no_nested_glued():
@@ -439,13 +439,13 @@ def _glued(text: str) -> list[str]:
 
 
 def test_a_colon_column_on_a_flowed_line_is_the_card():
-    """`A - B : C : D - E` flows as a row of three; the middle piece stacks,
+    """`A | B : C : D | E` flows as a row of three; the middle piece stacks,
     and the stack is the card. The line itself gets none."""
-    assert _glued("A - B : C : D - E") == ["col"]
+    assert _glued("A | B : C : D | E") == ["col"]
 
 
 def test_a_plain_flowed_line_has_no_glue():
-    assert _glued("A - B - C") == []
+    assert _glued("A | B | C") == []
 
 
 def test_a_colon_column_alone_on_its_line_is_still_the_card():
@@ -456,9 +456,9 @@ def test_a_key_value_pair_keeps_its_glue():
     """Without a spring a display pair stacks — value under key — so it is a
     card. A plain `K: v` is one text (ADR-205), and earns none."""
     assert _glued("CPU: 40%") == ["kv"]
-    assert _glued("A - CPU: 40% - B") == ["kv"]
+    assert _glued("A | CPU: 40% | B") == ["kv"]
     assert _glued("K: v") == []
-    assert _glued("A - K: v - B") == []
+    assert _glued("A | K: v | B") == []
 
 
 def test_a_spring_pair_is_a_row_and_never_a_card():

@@ -192,16 +192,16 @@ def _leaf_texts(node: MarkdownGroupNode) -> list[str]:
 
 def test_controls_join_a_separated_run():
     # Cut after the separators have read the line, a control is one more piece
-    # of the run -- no ` - ` stranded in a text leaf, no nested sub-run.
-    root = _group("A - [ ] - B")
+    # of the run -- no ` | ` stranded in a text leaf, no nested sub-run.
+    root = _group("A | [ ] | B")
     run = next(n for n in _walk(root) if n.separator_chars)
-    assert run.separator_chars == ["-", "-"], run.separator_chars
+    assert run.separator_chars == ["|", "|"], run.separator_chars
     assert [c.type for c in run.children] == [
         NodeType.SEGMENT,
         NodeType.DRAWING_ELEMENT,
         NodeType.SEGMENT,
     ], [c.type for c in run.children]
-    assert not any("-" in text for text in _leaf_texts(root)), _leaf_texts(root)
+    assert not any("|" in text for text in _leaf_texts(root)), _leaf_texts(root)
 
 
 def test_task_marker_is_the_left_region_of_a_spring_item():
@@ -285,7 +285,7 @@ def test_only_a_task_items_own_box_is_its_marker():
     # linked one after the marker, or one in a bare bullet is a piece.
     for markdown, flags in (
         ("- [ ] Buy milk", [True]),
-        ("- [x] Pay rent - $1,200", [True]),
+        ("- [x] Pay rent | $1,200", [True]),
         ("- [[ ]](/a) Buy milk", [True]),
         ("- [ ] [[x]](/u) b", [True, False]),
         ("- [ ] ... Word", [True]),

@@ -235,8 +235,8 @@ def test_every_key_value_pair_gets_its_own_glue():
     unit and carries its own glue. The
     pairs are percentage bars, which keep their pair (ADR-205)."""
     for md in [
-        "CPU: 40% - RAM: 60% - Disk: 80%",
-        "`inline text` - CPU: 40% - RAM: 60% - Disk: 80%",
+        "CPU: 40% | RAM: 60% | Disk: 80%",
+        "`inline text` | CPU: 40% | RAM: 60% | Disk: 80%",
     ]:
         ast = _processed(md)
         pairs = [n for n in _painters(ast) if n.type == NodeType.KEY_VALUE]

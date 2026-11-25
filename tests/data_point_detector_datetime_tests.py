@@ -203,7 +203,7 @@ def test_a_quantity_after_a_date_is_not_a_time():
 
 
 def test_a_date_range_keeps_its_two_endpoints_apart():
-    """The range's ` - ` is a real separator and must stay one: the weekday
+    """The range's ` - ` stays between its endpoints: the weekday
     pattern joins each endpoint, it does not swallow the range."""
     got = [r["matched"] for r in _detect("Fri, Aug 14 - Sun, Aug 16")]
     assert got == ["Fri, Aug 14", "Sun, Aug 16"], got

@@ -1,10 +1,10 @@
 """
 Unit tests for DRAWN row separators (` || ` and ## Vertical Rule).
 
-The split consumes ` - ` / ` | ` / ` || ` and the grouper only records which
-they were (``separator_chars``, one per gap). A drawn separator is always a
-rule: a ` || ` gap gets one, a ` | ` gap gets one when the theme says
-`Draw: yes`, and a ` - ` never does. The layout generator inserts it as a
+The split consumes ` | ` / ` || ` and the grouper only records which they
+were (``separator_chars``, one per gap). A drawn separator is always a rule: a
+` || ` gap gets one, and a ` | ` gap gets one when the theme says `Draw: yes`.
+A spaced ` - ` is text, never a cut (ADR-205), so it never draws one. The layout generator inserts it as a
 synthetic cell the way it already inserts gutter markers, so the grouping AST is
 identical under every theme; only the layout changes.
 
@@ -112,16 +112,16 @@ def _chars(src: str) -> list[str]:
 
 
 def test_separator_chars_recorded_per_gap():
-    assert _chars("A - B - C") == ["-", "-"]
-    assert _chars("A • B • C") == []  # a dot is text (ADR-205)
+    assert _chars("A - B - C") == []  # a dash is text (ADR-205)
+    assert _chars("A • B • C") == []  # and so is a dot
     assert _chars("One | Two | Three") == ["|", "|"]
     print("  ✓  the split records the character it ate, one per gap")
 
 
 def test_mixed_line_records_each_gap():
     # A line can mix separators — a single character would misreport.
-    assert _chars("A • B | C - D") == ["|", "-"]
-    print("  ✓  'A • B | C - D' → ['|', '-']; the dot stays in its piece")
+    assert _chars("A • B | C - D") == ["|"]
+    print("  ✓  'A • B | C - D' → ['|']; the dot and the dash stay in their piece")
 
 
 def test_comma_is_not_a_row_separator():
@@ -151,13 +151,13 @@ def test_draw_makes_every_bar_a_rule_never_a_dash():
     cells = _seps(_layout("One | Two | Three", _theme(draw=True)))
     assert [c["kind"] for c in cells] == ["rule", "rule"], cells
     assert _seps(_layout("A - B - C", _theme(draw=True))) == []
-    print("  ✓  `Draw: yes` draws a rule at every ` | `, nothing at a ` - `")
+    print("  ✓  `Draw: yes` draws a rule at every ` | `; a ` - ` is text")
 
 
 def test_each_gap_takes_its_own_kind():
-    cells = _seps(_layout("A | B - C", _theme(draw=True)))
-    assert [(c["char"], c["kind"]) for c in cells] == [("|", "rule")], cells
-    print("  ✓  a mixed line draws a rule at its ` | ` gap only")
+    cells = _seps(_layout("A | B || C", _theme()))
+    assert [c["kind"] for c in cells] == ["rule"], cells
+    print("  ✓  a mixed line draws a rule at its ` || ` gap only")
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +316,7 @@ def test_separator_keeps_the_element_gap_whatever_it_separates():
     el = t.elements.row_spacing
     group = "450 : ___Project done___"
     for label, src in (
-        ("leaf/leaf", "A - B - C"),
+        ("leaf/leaf", "A | B | C"),
         ("bar", "A | B | C"),
         ("group/group", f"{group} | 35 : ___Happy users___"),
         ("group/leaf", f"{group} | plain text"),

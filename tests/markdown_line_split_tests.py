@@ -46,19 +46,19 @@ def test_lone_line_emoji_peel_flagged():
     # and one line flowed aside has no lines to glue.
     # The separator is what earns the peel (see _split_elements); without it
     # "📂 Folder name" is one prose leaf and there is no container to flag.
-    ast = _processed_with_criteria("📂 - Folder name")
+    ast = _processed_with_criteria("📂 | Folder name")
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
     node = flagged[0]
     assert [c.type for c in node.children] == [NodeType.EMOJI, NodeType.SEGMENT]
     assert not node.glued_content_group, "a flowed line is not glued content"
-    print("  ✓  '📂 - Folder name' → one flagged, non-glued container")
+    print("  ✓  '📂 | Folder name' → one flagged, non-glued container")
 
 
 def test_glued_paragraph_inner_containers_flagged():
     # Two glued lines: the cross-line glued wrapper must NOT be flagged; the
     # per-line split containers (emoji peel / pipe separator) must be.
-    ast = _processed_with_criteria("**🗓 - Calendar**\nJan | Feb | Mar")
+    ast = _processed_with_criteria("**🗓 | Calendar**\nJan | Feb | Mar")
     flagged = _find_flagged(ast)
     assert len(flagged) == 2, f"Got {_flagged_paths(ast)}"
     peel, seps = flagged
@@ -78,7 +78,7 @@ def test_glued_paragraph_inner_containers_flagged():
     # the outer glued paragraph wrapper is not one of the flagged nodes
     glued_wrappers = [f for f in flagged if any(c.children for c in f.children)]
     assert not glued_wrappers, "cross-line glued wrapper must not be flagged"
-    print("  ✓  glued '**🗓 - Calendar** / Jan | Feb | Mar' → inner containers flagged")
+    print("  ✓  glued '**🗓 | Calendar** / Jan | Feb | Mar' → inner containers flagged")
 
 
 def test_annotated_time_segment_split_flagged():
@@ -101,7 +101,7 @@ def test_separated_trailing_link_run_flows():
     # pure run of elements is flagged like any other, so chips and links get
     # the same alignment and spacing as an identical-looking emoji run.
     ast = _processed_with_criteria(
-        "Text followed by 2 links - [↗️](/emoji-link) [↗️ text](/text-link)"
+        "Text followed by 2 links | [↗️](/emoji-link) [↗️ text](/text-link)"
     )
     flagged = _find_flagged(ast)
     assert len(flagged) == 2, f"Got {_flagged_paths(ast)}"
@@ -115,13 +115,13 @@ def test_separated_trailing_link_run_flows():
     assert NodeType.LINK in [
         c.type for c in _walk(container) if c.type == NodeType.LINK
     ], container.to_dict()
-    print("  ✓  'prose - [..] [..]' → intact text + links, flowed")
+    print("  ✓  'prose | [..] [..]' → intact text + links, flowed")
 
 
 def test_leading_link_peel_flowed():
     # Leading single-link peel: flat {link, segment} — one line, so it flows.
     ast = _processed_with_criteria(
-        "Intro paragraph line\n\n[click](/url) - then more.\n\nOutro paragraph"
+        "Intro paragraph line\n\n[click](/url) | then more.\n\nOutro paragraph"
     )
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
@@ -129,12 +129,12 @@ def test_leading_link_peel_flowed():
         NodeType.LINK,
         NodeType.SEGMENT,
     ], f"Got {[c.type for c in flagged[0].children]}"
-    print("  ✓  '[click] - then more.' → flat {link, segment}, flowed")
+    print("  ✓  '[click] | then more.' → flat {link, segment}, flowed")
 
 
 def test_mixed_peel_flowed_link_inside():
     # Emoji, prose and a link, each explicitly separated: one flowed line.
-    ast = _processed_with_criteria("🎉 - Great news for everyone - [more](/x)")
+    ast = _processed_with_criteria("🎉 | Great news for everyone | [more](/x)")
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
     assert [c.type for c in flagged[0].children] == [
@@ -142,7 +142,7 @@ def test_mixed_peel_flowed_link_inside():
         NodeType.SEGMENT,
         NodeType.LINK,
     ], f"Got {[(c.type, c.content) for c in flagged[0].children]}"
-    print("  ✓  '🎉 - prose - [link]' → flowed {emoji, segment, link}")
+    print("  ✓  '🎉 | prose | [link]' → flowed {emoji, segment, link}")
 
 
 # --- prose adjacency stays inline: TEXT-EMOJI / TEXT-LINK ------------------
@@ -199,9 +199,9 @@ def test_gate_run_trim_text():
         # classified whole. Trimming it would leave the separator standing on
         # its own ("| [B](/b) |", "days -"), read as prose, and skip the split.
         ("[A](/a) | [B](/b) | [C](/c)", "[A](/a) | [B](/b) | [C](/c)"),
-        ("days - ⬇", "days - ⬇"),
-        ("Latte - [+](/add)", "Latte - [+](/add)"),
-        ("⬇ - days", "⬇ - days"),
+        ("days | ⬇", "days | ⬇"),
+        ("Latte | [+](/add)", "Latte | [+](/add)"),
+        ("⬇ | days", "⬇ | days"),
     ]
     for content, expected in cases:
         got = _classification_text(content, det.detect_all(content))
@@ -211,21 +211,21 @@ def test_gate_run_trim_text():
 
 def test_separated_boundary_dp_splits_instead_of_stranding_the_separator():
     # "days - ⬇" must not come out as text('days -') + emoji.
-    ast = _processed_with_criteria("days - ⬇")
+    ast = _processed_with_criteria("days | ⬇")
     (row,) = _find_flagged(ast)
     assert [(c.type, c.content) for c in row.children] == [
         (NodeType.SEGMENT, "days"),
         (NodeType.EMOJI, "⬇"),
     ], row.to_dict()
-    print("  ✓  'days - ⬇' → segment('days') + emoji, separator consumed")
+    print("  ✓  'days | ⬇' → segment('days') + emoji, separator consumed")
 
 
 def test_separator_between_two_peeled_links_is_not_a_node():
     # A separator BETWEEN two peeled links is consumed, not left as a text node.
-    ast = _processed_with_criteria("[`⬅️`](/prev) - [`➡️`](/next)")
+    ast = _processed_with_criteria("[`⬅️`](/prev) | [`➡️`](/next)")
     types = [n.type for n in _walk(ast) if n.content and n.type == NodeType.TEXT]
     assert types == [], f"a stray separator survived: {ast.to_dict()}"
-    print("  ✓  '[a] - [b]' → two links, no stray '-' node")
+    print("  ✓  '[a] | [b]' → two links, no stray '-' node")
 
 
 def test_adjacent_boundary_dp_is_a_text_emoji():
@@ -244,7 +244,7 @@ def test_subsplit_segments_flagged_not_parent():
     # (children all containers) is NOT. A list, because a second separator on
     # one line splits at the SAME level rather than nesting.
     ast = _processed_with_criteria(
-        "- ⭐ - Popular\n- 🚀 - enterpreunership\n- ⚛️ - science"
+        "- ⭐ | Popular\n- 🚀 | enterpreunership\n- ⚛️ | science"
     )
     flagged = _find_flagged(ast)
     assert len(flagged) == 3, f"Got {_flagged_paths(ast)}"
@@ -301,7 +301,7 @@ def test_datapoint_peel_with_text_flagged():
 
 
 def test_mixed_segmented_flagged():
-    ast = _processed_with_criteria("A - [Link](/link) - ⭐ - 5/5 - **Bold**")
+    ast = _processed_with_criteria("A | [Link](/link) | ⭐ | 5/5 | **Bold**")
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
     types = [c.type for c in flagged[0].children]
@@ -315,13 +315,13 @@ def test_mixed_segmented_flagged():
         NodeType.TEXT,
         NodeType.SEGMENT,
     ], f"Got {types}"
-    print("  ✓  'A - [Link] - ⭐ - 5/5 - **Bold**' → flagged mixed container")
+    print("  ✓  'A | [Link] | ⭐ | 5/5 | **Bold**' → flagged mixed container")
 
 
 def test_kv_list_item_not_flagged():
     # list_item container of display pairs (bars): no direct text piece →
     # cleared. Un-split VALUE leaves are never containers → never flagged.
-    ast = _processed_with_criteria("- CPU: 40% - RAM: 60% - Disk: 70%")
+    ast = _processed_with_criteria("- CPU: 40% | RAM: 60% | Disk: 70%")
     (item,) = ast.children
     assert [c.type for c in item.children] == [NodeType.KEY_VALUE] * 3, item.to_dict()
     flagged = _find_flagged(ast)
@@ -332,7 +332,7 @@ def test_kv_list_item_not_flagged():
 def test_heading_line_flagged_but_not_its_section():
     """A heading's own line is one source line, so it flows like any other; the
     heading SECTION container (heading + the body under it) never does."""
-    ast = _processed_with_criteria("# 🚀 - Launch\n\nbody text")
+    ast = _processed_with_criteria("# 🚀 | Launch\n\nbody text")
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
     heading = flagged[0]
@@ -352,14 +352,14 @@ def test_heading_line_flagged_but_not_its_section():
 def test_heading_with_inline_code_flagged():
     # Separated, so the span is a chip — `### Title `code`` with nothing between
     # them is prose adjacency and stays one leaf (marker), with no line to flow.
-    ast = _processed_with_criteria("### Model Distribution - `last 7d`\n\nbody text")
+    ast = _processed_with_criteria("### Model Distribution | `last 7d`\n\nbody text")
     flagged = _find_flagged(ast)
     assert len(flagged) == 1, f"Got {_flagged_paths(ast)}"
     assert [c.type for c in flagged[0].children] == [
         NodeType.SEGMENT,
         NodeType.INLINE_CODE,
     ], [c.type for c in flagged[0].children]
-    print("  ✓  '### Title - `code`' → heading line flagged")
+    print("  ✓  '### Title | `code`' → heading line flagged")
 
 
 def test_bare_heading_not_flagged():
@@ -452,7 +452,7 @@ def test_heading9_ground_truth():
         "**Opening Remarks**",  # datapoint + segment split
         "⭐ Popular",  # ` | ` strip segment (emoji stays inline)
         "Stripe CLI",  # ` | ` segments of a colon line
-        "Key: value",  # ` - ` segments of a list item
+        "Key: value",  # ` | ` segments of a list item
         "**Bold**",  # mixed segmented line
     ]:
         assert parent_flagged(leaf), f"container of {leaf!r} should be flagged"
@@ -512,8 +512,8 @@ def test_empty_heading_marker_does_not_change_its_content():
     # under it. That line must render exactly as it does on its own: no
     # stacking, and no change of emoji kind because of the marker. The kinds
     # are compared to each other rather than to a literal.
-    bare = _processed_with_criteria("92 : days - ⬇")
-    marked = _processed_with_criteria("## \n92 : days - ⬇")
+    bare = _processed_with_criteria("92 : days | ⬇")
+    marked = _processed_with_criteria("## \n92 : days | ⬇")
     (plain_row,) = _find_flagged(bare)
     (section,) = _find_flagged(marked)
     assert [c.type for c in section.children] == [c.type for c in plain_row.children], (
@@ -545,7 +545,7 @@ def test_titled_section_still_stacks():
 def test_empty_marker_with_a_multi_line_body_is_untouched():
     # Several lines under the marker: they are not one line, so nothing flows at
     # the section level and each inner line keeps its own container.
-    ast = _processed_with_criteria("## \nA - B\nC - D")
+    ast = _processed_with_criteria("## \nA | B\nC | D")
     top = [n for n in _walk(ast) if n.heading_group]
     assert top and not any(n.line_split_group for n in top), ast.to_dict()
     inner = _find_flagged(ast)
@@ -580,12 +580,12 @@ def test_line_stacks_answers_for_each_stacking_kind():
 
     titled = next(
         n
-        for n in _walk(_processed_with_criteria("## Title\n\nA - B"))
+        for n in _walk(_processed_with_criteria("## Title\n\nA | B"))
         if n.heading_group and n.children and not n.content
     )
     assert line_stacks(titled), "a titled section stacks"
 
-    flowed = _find_flagged(_processed_with_criteria("A - B - C"))[0]
+    flowed = _find_flagged(_processed_with_criteria("A | B | C"))[0]
     assert not line_stacks(flowed), "a separator line flows"
     print("  ✓  line_stacks answers for colon / KV / titled section / flow")
 
@@ -609,21 +609,21 @@ def test_colon_binds_tighter_than_the_separators():
 
 
 def test_every_separator_column_can_stack():
-    ast = _processed_with_criteria("A : B - C : D")
+    ast = _processed_with_criteria("A : B | C : D")
     cols = _cols(ast)
     assert len(cols) == 2, [c.to_dict() for c in cols]
     assert [[c.content for c in col.children] for col in cols] == [
         ["A", "B"],
         ["C", "D"],
     ]
-    print("  ✓  'A : B - C : D' → two columns of two stacked rows")
+    print("  ✓  'A : B | C : D' → two columns of two stacked rows")
 
 
 def test_a_row_of_only_columns_still_flows():
     # Every piece of this line is itself a container, which normally hands the
     # run to the repeated-group GRID, free to re-flow it to a single column
     # (stacked A/B/C/D). A line is a line.
-    ast = _processed_with_criteria("A : B - C : D")
+    ast = _processed_with_criteria("A : B | C : D")
     (row,) = _find_flagged(ast)
     assert [c.column_split_group for c in row.children] == [True, True]
     assert not row.column_split_group, "the ROW stacks nothing itself"
@@ -632,7 +632,7 @@ def test_a_row_of_only_columns_still_flows():
 
 def test_column_beside_a_leaf_is_a_flowed_row():
     # "a row with a col in the left and a leaf in the right".
-    ast = _processed_with_criteria("92 : days - ⬇")
+    ast = _processed_with_criteria("92 : days | ⬇")
     (row,) = _find_flagged(ast)
     col, leaf = row.children
     assert col.column_split_group and [c.content for c in col.children] == [
@@ -640,13 +640,13 @@ def test_column_beside_a_leaf_is_a_flowed_row():
         "days",
     ], col.to_dict()
     assert leaf.type == NodeType.EMOJI and not leaf.children, leaf.to_dict()
-    print("  ✓  '92 : days - ⬇' → row[col(92/days), emoji]")
+    print("  ✓  '92 : days | ⬇' → row[col(92/days), emoji]")
 
 
 def test_metric_shape_keeps_the_number_out_of_the_key_slot():
     # The whole point: KV would style `94%` with the Overline `keys` face, the
     # inverse of the reference. As segments the author keeps the hierarchy.
-    ast = _processed_with_criteria("## ✔ - 94% : Accuracy")
+    ast = _processed_with_criteria("## ✔ | 94% : Accuracy")
     (col,) = _cols(ast)
     # `94%` is a TEXT leaf carrying a PERCENTAGE annotation: the type is
     # annotation-only, so the colon stacks the two pieces without relabelling
@@ -656,7 +656,7 @@ def test_metric_shape_keeps_the_number_out_of_the_key_slot():
         NodeType.SEGMENT,
     ], col.to_dict()
     assert not any(n.type == NodeType.KEY for n in _walk(ast)), ast.to_dict()
-    print("  ✓  '## ✔ - 94% : Accuracy' stacks as segments, not key/value")
+    print("  ✓  '## ✔ | 94% : Accuracy' stacks as segments, not key/value")
 
 
 def test_tight_colon_is_text():

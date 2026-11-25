@@ -103,7 +103,7 @@ def test_the_balancer_leaves_an_escaped_star_alone():
     is invented for it, and its backslash survives the cut."""
     assert _marker_runs("\\*x\\*") == []
     assert _marker_runs("\\**x**") == [(2, "*", 1), (4, "*", 2)]
-    leaves = _leaves("Note \\*important - details\n")
+    leaves = _leaves("Note \\*important | details\n")
     assert [c for _t, c in leaves] == ["Note \\*important", "details"], leaves
     print("  ✓  marker runs skip an escaped star; a cut piece keeps it as written")
 

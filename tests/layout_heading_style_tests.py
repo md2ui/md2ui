@@ -86,7 +86,7 @@ def test_split_heading_pieces_inherit():
 
 
 def test_links_and_code_leaves_opt_out():
-    ast = _stamped("### 🗓 - Datapoint tests `code` - [link](/link)")
+    ast = _stamped("### 🗓 | Datapoint tests `code` | [link](/link)")
     link = _by_content(ast, "[link]")
     assert link.heading_ctx == 0, "a link renders as its own button"
     for leaf in _leaves(ast):
@@ -108,7 +108,7 @@ def test_section_body_untouched():
 def test_nested_heading_text_element():
     # The heading's text element can sit at any depth (here under a glued
     # emoji+text segment), so inheritance keys off the line, not child position.
-    ast = _stamped("#### 🗓 Datapoint tests - `code` [link](/link)")
+    ast = _stamped("#### 🗓 Datapoint tests | `code` [link](/link)")
     piece = _by_content(ast, "Datapoint tests")
     assert piece.heading_ctx == 4, "nested heading text still inherits"
     print("  ✓  a heading text element nested in a glued group still inherits")
@@ -161,7 +161,7 @@ def test_measure_line_uses_the_heading_font():
     # fallback would clip the heading mid-word.
     # A piece that LOST the heading type in the split (type "segment"): the one
     # whose font can only be resolved through heading_ctx.
-    ast = _stamped("### My schedule - [<](/prev) **Today** [>](/next)")
+    ast = _stamped("### My schedule | [<](/prev) **Today** [>](/next)")
     piece = _by_content(ast, "My schedule")
     assert piece.type == "segment" and piece.heading_ctx == 3, piece.type
     theme, fonts = _theme(), _fonts()
@@ -195,7 +195,7 @@ def test_measure_line_uses_the_section_text_style():
     theme = session.load_theme(Path("data/markdown/tests/THEME.md"))
     fonts = session.load_fonts(theme)
     ast = session.group_markdown(
-        "## Artists\n\nAlpha - Bunny\n", session.load_grouping_kit()
+        "## Artists\n\nAlpha | Bunny\n", session.load_grouping_kit()
     )
     assert ast is not None
     piece = _by_content(ast, "Bunny")

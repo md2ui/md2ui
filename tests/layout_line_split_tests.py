@@ -661,12 +661,12 @@ def test_block_line_spacing_does_not_depend_on_the_theme():
 # A line nested in another line is built at exactly the width it asked for, so
 # the ask has to be what the line's own flow needs, or the line wraps and its
 # pieces stack.
-_BADGE_LINE = "- *🛍️* - **Name** : Feb 04 ... `-$199.00` : Subscription\n"
+_BADGE_LINE = "- *🛍️* | **Name** : Feb 04 ... `-$199.00` : Subscription\n"
 _SPACER_LINE = (
     "___CONFIG___ +++++ Join Config June 24-25. Virtual is always free."
     " ... [Register](/r)\n"
 )
-_DRAWN_SEP_LINE = "- *🛍️* - Alpha | Beta | Gamma ... `-$199.00`\n"
+_DRAWN_SEP_LINE = "- *🛍️* | Alpha | Beta | Gamma ... `-$199.00`\n"
 
 
 def _built(src: str, width: float, draw: bool = False):

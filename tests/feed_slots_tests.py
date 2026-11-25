@@ -251,6 +251,9 @@ def test_check_reads_and_refuses_slots():
     }
     for page, code in cases.items():
         assert code in _codes(page), (page, check_markdown(page, _kit()))
+    # A spaced dash divides nothing (ADR-205), so a slot may hold one.
+    dashed = "## A\n\nArrives: [soon - late](feed:a)\n"
+    assert "feed-divided" not in _codes(dashed), check_markdown(dashed, _kit())
     # A fed label on an `agent:` button, alone or inside a sentence, is read.
     for page in (
         "## A\n\n[Track · x](agent:track?md2ui.feed=t)\n",

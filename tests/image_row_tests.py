@@ -6,7 +6,7 @@ Two halves, and both are load-bearing.
 
 The GROUPER half is phase order. ``_split_images`` runs after every pass that
 reads a whole line, like the link peel it is the twin of; ahead of them, a line
-holding an image would reach them already cut and strand its ` - ` or `...` in
+holding an image would reach them already cut and strand its ` | ` or `...` in
 a text leaf nothing claims. The separator and spring tests here pin that order.
 
 The GENERATOR half is arrangement: a line group holding an image flows like any
@@ -76,23 +76,23 @@ def test_two_images_on_their_own_lines_stay_a_col():
 
 
 def test_a_separated_image_pair_flows_with_a_recorded_separator():
-    """A ` - ` between two images is consumed like any other line's separator.
+    """A ` | ` between two images is consumed like any other line's separator.
 
     The image split runs after the separator split, so the gap reaches the
     theme as ``separator_chars`` instead of surviving as a literal text leaf
     that nothing can switch off.
     """
-    ast = _processed_with_criteria("![Left](one.png) - ![Right](two.png)")
+    ast = _processed_with_criteria("![Left](one.png) | ![Right](two.png)")
     holder = next(
         n
         for n in _walk_ast(ast)
         if len([c for c in n.children if c.type == "image"]) == 2
     )
-    assert holder.separator_chars == ["-"], holder.separator_chars
+    assert holder.separator_chars == ["|"], holder.separator_chars
     assert not [c for c in holder.children if c.type == "text"], "separator left behind"
-    assert _kind_holding_images("![Left](one.png) - ![Right](two.png)") == "row"
+    assert _kind_holding_images("![Left](one.png) | ![Right](two.png)") == "row"
     print(
-        "  ✓  a ` - `-separated image pair flows, separator recorded not drawn as text"
+        "  ✓  a ` | `-separated image pair flows, separator recorded not drawn as text"
     )
 
 
@@ -133,7 +133,7 @@ def _piece_ids(ast) -> list:
 def test_an_image_in_prose_is_a_piece_of_its_line():
     """`_split_images` cuts an image out of prose without a separator — it
     cannot be drawn as text — and the pieces it leaves are a same-line row, the
-    same row `Text - ![img] - text` makes."""
+    same row `Text | ![img] | text` makes."""
     ast = _processed_with_criteria(
         "Text and a image ![img](u.png) inside of the same text."
     )
@@ -168,9 +168,9 @@ def test_a_long_line_around_an_image_wraps_piece_by_piece():
 
 
 def test_a_separated_line_flows_with_words_and_an_image():
-    """`Word - ![img] - [Buy]` is three pieces the author divided, so it flows
-    as `Word - ✅ - [Buy]` does, with the separator recorded between them."""
-    ast = _processed_with_criteria("Word - ![img](u.png) - [Buy](/buy)")
+    """`Word | ![img] | [Buy]` is three pieces the author divided, so it flows
+    as `Word | ✅ | [Buy]` does, with the separator recorded between them."""
+    ast = _processed_with_criteria("Word | ![img](u.png) | [Buy](/buy)")
     ids = _image_ids(ast)
     layout = LayoutGenerator().generate(ast, 1024.0)
     holders = [n for n in _walk(layout) if any(c.content_id in ids for c in n.children)]
@@ -241,15 +241,15 @@ def test_a_linked_picture_keeps_its_line_and_its_spring():
 
 
 def test_a_linked_picture_keeps_its_separator():
-    """A ` - ` after a linked picture is a separator, as after a plain one."""
-    ast = _processed_with_criteria(f"{_LINKED} - md2ui")
+    """A ` | ` after a linked picture is a separator, as after a plain one."""
+    ast = _processed_with_criteria(f"{_LINKED} | md2ui")
     holder = next(n for n in _walk_ast(ast) if _picture(ast) in n.children)
-    assert holder.separator_chars == ["-"], holder.separator_chars
-    assert not [n for n in _walk_ast(ast) if "- md2ui" in (n.content or "")], (
+    assert holder.separator_chars == ["|"], holder.separator_chars
+    assert not [n for n in _walk_ast(ast) if "| md2ui" in (n.content or "")], (
         "the separator was drawn as text"
     )
     assert _picture(ast).link_url == "https://example.com/home"
-    print("  ✓  a ` - ` after a linked picture is a separator, not text")
+    print("  ✓  a ` | ` after a linked picture is a separator, not text")
 
 
 def test_a_linked_picture_alone_is_a_tapped_picture():

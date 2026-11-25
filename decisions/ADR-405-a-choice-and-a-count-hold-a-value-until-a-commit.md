@@ -25,7 +25,7 @@ and a slider already do. Neither is a new kind of target.**
   commit press a tap is narrated as an ordinary tap.
 - **A count is a slider between its signs.** The grouper stamps it, names it by the words
   before the minus sign (else its key or caption), and takes the two signs out of the words
-  beside it. Only `➖`/`−` before and `➕`/`+` after make one; ASCII ` - ` is a dash separator.
+  beside it. Only `➖`/`−` before and `➕`/`+` after make one; ASCII ` - ` is a dash.
   Its minimum is 0.
 - **The look is the theme's.** A ` | ` run whose options share one name is stamped
   `segmented_run` by the grouper whatever the theme; a theme with `## Links` → `Segmented: yes`

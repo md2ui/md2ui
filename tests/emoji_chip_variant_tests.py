@@ -147,7 +147,7 @@ def test_wrapper_around_a_larger_run_is_not_a_variant():
 
 
 def test_plain_emoji_contexts_are_untouched():
-    assert _leaves(_processed("🔑 - Add a passkey")) == [
+    assert _leaves(_processed("🔑 | Add a passkey")) == [
         (NodeType.EMOJI, "🔑", None),
         (NodeType.SEGMENT, "Add a passkey", None),
     ]
@@ -177,7 +177,7 @@ def test_a_legacy_emoji_kind_migrates_on_both_load_paths():
     for kind in ("text", "alone", "heading", None):
         assert normalize_emoji_kind(kind) == kind, kind
 
-    d = _processed("⚠ - Heads up").to_dict()
+    d = _processed("⚠ | Heads up").to_dict()
     emojis = []
 
     def stamp(n):

@@ -452,7 +452,7 @@ def test_list_rows_of_one_shape_share_the_first_rows_params():
     # draw every picture.
     circle = "?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle"
     rows = [
-        f"- ![{t}]({_PHOTO}{circle if t == 'Eva' else ''}) - **{t}** : "
+        f"- ![{t}]({_PHOTO}{circle if t == 'Eva' else ''}) | **{t}** : "
         f"_Received_ ... +$5.00"
         for t in ("Eva", "Ben", "Marco")
     ]

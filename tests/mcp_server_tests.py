@@ -242,28 +242,6 @@ def test_check_names_the_mistakes():
     print("  ✓  check: dead targets, missing anchors, sentence actions, blank docs")
 
 
-def test_check_warns_when_a_heading_splits():
-    with contextlib.redirect_stdout(io.StringIO()):
-        split = check_markdown("## Deploying - a guide\n", _kit())
-        em_dash = check_markdown("## Deploying — a guide\n", _kit())
-        plain = check_markdown("## Deploying guide\n", _kit())
-    assert len(split) == 1 and split[0]["code"] == "split-heading", split
-    assert split[0]["level"] == "warning", split
-    message = split[0]["message"]
-    assert "Deploying - a guide" in message, message
-    assert "`\\-`" in message and "` — `" in message, message
-    assert not any(issue["code"] == "split-heading" for issue in em_dash), em_dash
-    assert not any(issue["code"] == "split-heading" for issue in plain), plain
-    # A NUMBERED heading records the split on the ordered_item inside it, not
-    # on the heading — the shape most real dash-split headings have.
-    with contextlib.redirect_stdout(io.StringIO()):
-        numbered = check_markdown("## 1. **Strobe** - Deadmau5\n", _kit())
-    split_numbered = [i for i in numbered if i["code"] == "split-heading"]
-    assert len(split_numbered) == 1, numbered
-    assert "**Strobe** - Deadmau5" in split_numbered[0]["message"], split_numbered
-    print("  ✓  check: split headings warn, numbered included; em-dash stays quiet")
-
-
 def test_actions_use_the_wire_ordinals():
     try:
         result = _call("actions", {"markdown": FIXTURE.read_text()})
@@ -610,7 +588,6 @@ TESTS = [
     test_sections_run_to_the_next_heading_of_their_level_outside_fences,
     test_guide_serves_patterns_and_the_pages_it_cites,
     test_check_names_the_mistakes,
-    test_check_warns_when_a_heading_splits,
     test_check_names_a_divider_that_fell_back,
     test_check_names_a_backslash_that_is_drawn,
     test_check_names_an_image_param_the_renderer_refuses,

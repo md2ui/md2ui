@@ -79,11 +79,11 @@ def test_springs_on_both_ends_centre_the_middle():
 
 
 def test_leading_spring_pushes_everything_right():
-    assert _regions("... A - B - C") == [("A - B - C", "right")]
+    assert _regions("... A | B | C") == [("A | B | C", "right")]
 
 
 def test_trailing_spring_pushes_everything_left():
-    assert _regions("A - B ...") == [("A - B", "left")]
+    assert _regions("A | B ...") == [("A | B", "left")]
 
 
 def test_four_regions_centre_every_middle():
@@ -101,7 +101,7 @@ def test_a_line_of_only_springs_is_not_a_split():
 
 
 def test_no_spring_is_no_split():
-    assert _regions("A - B") is None
+    assert _regions("A | B") is None
 
 
 # --- what is NOT a spring ---------------------------------------------------
@@ -185,20 +185,20 @@ def test_a_trailing_spring_on_prose_is_a_spring():
 
 
 def test_spring_binds_looser_than_the_dash():
-    """``A ... B - C``: A left, and B and C both right behind the one dash."""
-    assert _aligned_leaves("A ... B - C") == [
+    """``A ... B | C``: A left, and B and C both right behind the one dash."""
+    assert _aligned_leaves("A ... B | C") == [
         ("A", "left"),
         ("B", "right"),
         ("C", "right"),
     ]
 
 
-def test_the_dash_still_separates_inside_a_region():
+def test_the_pipe_still_separates_inside_a_region():
     """The spring gap draws nothing; the region's own separator survives."""
-    root = _processed_with_criteria("A ... B - C")
+    root = _processed_with_criteria("A ... B | C")
     region = _find(root, lambda n: n.authored_align == "right")
     assert region is not None
-    assert region.separator_chars == ["-"]
+    assert region.separator_chars == ["|"]
     holder = _find(root, lambda n: n.align_group)
     assert holder is not None
     assert holder.separator_chars == []
@@ -223,7 +223,7 @@ def test_colon_columns_align_as_units():
 
 
 def test_whole_line_wrap_reaches_every_region():
-    assert _aligned_leaves("**A ... B - C**") == [
+    assert _aligned_leaves("**A ... B | C**") == [
         ("**A**", "left"),
         ("**B**", "right"),
         ("**C**", "right"),
@@ -248,11 +248,11 @@ def test_a_tier_survives_the_split():
 
 
 def test_a_spring_splits_a_heading_line():
-    root = _processed_with_criteria("## A ... B - C")
+    root = _processed_with_criteria("## A ... B | C")
     holder = _find(root, lambda n: n.align_group)
     assert holder is not None
     assert holder.type == "heading2", holder.type
-    assert _aligned_leaves("## A ... B - C") == [
+    assert _aligned_leaves("## A ... B | C") == [
         ("A", "left"),
         ("B", "right"),
         ("C", "right"),
@@ -327,7 +327,7 @@ def test_a_kv_spring_is_two_regions_and_keeps_its_colon():
 def test_the_flags_round_trip_through_the_ast_json():
     from md2ui.pipeline.markdown_grouper import MarkdownGroupNode
 
-    root = _processed_with_criteria("A ... B - C")
+    root = _processed_with_criteria("A ... B | C")
     back = MarkdownGroupNode.from_dict(root.to_dict())
     assert _find(back, lambda n: n.align_group) is not None
     assert sorted(
@@ -413,7 +413,7 @@ def test_a_pushed_item_folds_too():
 
 def test_a_task_keeps_its_checkbox_left_of_a_folded_spring():
     assert _aligned_leaves("- [ ] ... Word") == [("[ ]", "left"), ("Word", "right")]
-    assert _aligned_leaves("- [ ] ... **A** - B") == [
+    assert _aligned_leaves("- [ ] ... **A** | B") == [
         ("[ ]", "left"),
         ("**A**", "right"),
         ("B", "right"),
@@ -458,7 +458,7 @@ TESTS = [
     test_a_protected_spring_on_prose_stays_text,
     test_a_trailing_spring_on_prose_is_a_spring,
     test_spring_binds_looser_than_the_dash,
-    test_the_dash_still_separates_inside_a_region,
+    test_the_pipe_still_separates_inside_a_region,
     test_the_spring_line_still_flows_as_a_row,
     test_colon_columns_align_as_units,
     test_whole_line_wrap_reaches_every_region,

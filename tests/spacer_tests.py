@@ -1119,7 +1119,7 @@ def test_spacers_beside_a_cards_only_line_are_above_and_below_it():
     """A card holding a spacer, one split line and a spacer is merged with its
     line by the plain grouping; the spacers are space above and below the
     line inside the card, never cells of the line."""
-    row, card = _down_around_the_row("#### \n\n+++++\n\nAlpha - Bravo\n\n+++++\n")
+    row, card = _down_around_the_row("#### \n\n+++++\n\nAlpha | Bravo\n\n+++++\n")
     assert (row.spacer_above, row.spacer_below) == ("+++++", "+++++")
     assert not any(n.type == NodeType.SPACER for n in walk(row))
     assert [c.type for c in card.children] == ["-", "row", "-"], card.children
@@ -1177,8 +1177,8 @@ def test_a_spacer_cell_beside_a_list_item_is_outside_its_box():
 
 def _spaced_items(first: str, second: str) -> str:
     """Two `:::` rows, each a spacer cell beside a list item that splits on
-    ` - `; *first* / *second* say which side each row's spacer is on."""
-    cell, item = "+++++ +++++", "- List item - [Link](/x)"
+    ` | `; *first* / *second* say which side each row's spacer is on."""
+    cell, item = "+++++ +++++", "- List item | [Link](/x)"
 
     def row(side):
         cells = [cell, item] if side == "lead" else [item, cell]

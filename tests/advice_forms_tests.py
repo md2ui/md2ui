@@ -52,7 +52,7 @@ STEPPER = """## Bacon BBQ
 
 $9.50
 
-__[➖](agent:cart-remove?id=bb)__ - **2** - __[➕](agent:cart-add?id=bb)__
+__[➖](agent:cart-remove?id=bb)__ | **2** | __[➕](agent:cart-add?id=bb)__
 
 [Add to cart](agent:add?id=bb&md2ui.commit=1)
 """
@@ -65,7 +65,7 @@ def test_a_stepper_of_buttons_is_advised_a_count():
     minus = STEPPER.replace("➖", "−").replace("➕", "+")
     assert len(_advice(minus)) == 1
     counted = STEPPER.replace(
-        "__[➖](agent:cart-remove?id=bb)__ - **2** - __[➕](agent:cart-add?id=bb)__",
+        "__[➖](agent:cart-remove?id=bb)__ | **2** | __[➕](agent:cart-add?id=bb)__",
         "Quantity: ➖ [2/9] ➕",
     )
     assert _advice(counted) == [], counted
@@ -122,8 +122,8 @@ def test_values_with_no_commit_press_are_advised_one():
 
 def test_steppers_in_a_cart_name_the_first_and_the_press_after_them():
     row = (
-        "- [`{0}`](agent:product?id={0}) ... __[➖](agent:cart-remove?id={0})__ - "
-        "**{1}** - __[➕](agent:cart-add?id={0})__\n"
+        "- [`{0}`](agent:product?id={0}) ... __[➖](agent:cart-remove?id={0})__ | "
+        "**{1}** | __[➕](agent:cart-add?id={0})__\n"
     )
     cart = "## Cart\n\n" + row.format("smash", 2) + row.format("shake", 1)
     [message] = _advice(cart + "\n[Checkout](agent:checkout) *[Back](agent:back)*\n")

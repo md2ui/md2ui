@@ -68,9 +68,9 @@ def _topics(markdown: str, contract=None, reading: Reading | None = None) -> lis
 
 def test_a_badge_beside_a_hero_number_points_to_the_icon_roles():
     assert _topics("## Now\n\n☀️\n\n___75°F___\n") == [ICON_ROLES]
-    assert _topics("## Now\n\n☀️ - ___75°F___\n") == [ICON_ROLES]
+    assert _topics("## Now\n\n☀️ | ___75°F___\n") == [ICON_ROLES]
     assert _topics("## Now\n\n___☀️ 75°F___\n") == []
-    assert _topics("## Route\n\n✈️ - ___AUH___\n") == []
+    assert _topics("## Route\n\n✈️ | ___AUH___\n") == []
     print("  ✓  a badge beside a hero number advises; inside the tier, or a word, not")
 
 
@@ -204,7 +204,7 @@ def test_a_lone_figure_points_to_hero_figure():
     # Labelled, with its change, a tile in a card, or not one figure.
     assert _silent(_example("hero-figure"))
     assert _silent("## Balance\n\n_Available_\n___$12,480.22___\n")
-    assert _silent("## Balance\n\n___$12,480.22___ - `+2%`\n")
+    assert _silent("## Balance\n\n___$12,480.22___ | `+2%`\n")
     assert _silent("## Today\n\n### UV index\n\n___12___\n")
     assert _silent("## Inbox\n\n___5 unread emails___\n")
     print("  ✓  a lone Display figure points to hero-figure; a labelled one does not")
