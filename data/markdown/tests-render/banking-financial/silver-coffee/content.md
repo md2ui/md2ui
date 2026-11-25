@@ -1,5 +1,6 @@
 <!--Source: https://www.pen.dev/-->
 
+[
 ## {#phone-1}
 
 10:25 ... 🛜 📶 🔋
@@ -62,7 +63,9 @@ _GAS_
 - ○ 7:34 ... FIRST CRACK
 
 [⏸️](agent:pause?batch=941) [DROP BATCH ⬇️](agent:drop-batch?id=941)
+]
 
+[
 ## {#phone-2}
 
 10:25 ... 🛜 📶 🔋
@@ -123,6 +126,8 @@ __18__ ... 📦
 **ORDERS** _/ 6 DUE_
 ]
 
+___
+
 ### ROAST CURVE ... 🌡️ {#card-3}
 _Live_
 
@@ -133,6 +138,8 @@ _Week 34_
 
 __38__ | _orders_
 ***
+]
+[
 ## {#phone-3}
 
 10:25 ... 🛜 📶 🔋
@@ -176,6 +183,8 @@ Production (lb):
 - S: 58
 ]
 
+___
+
 ### CONSISTENCY ... ⛚ {#card-4}
 __96.8%__
 
@@ -190,3 +199,4 @@ TOP PRODUCTS ... REVENUE
 2. Cerrado — Espresso ... $1.9k
 ---
 3. Huila — Decaf ... $1.2k
+]
