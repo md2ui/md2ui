@@ -215,10 +215,10 @@ def _boundary_trimmed_text(content: str, data_points: list[dict]) -> str:
     on what is decoration: ``"prose [a](u) [b](u)"`` must classify as
     ``"prose"``, not as ``"prose [a](u)"`` (which reads as structured and
     unlocks inner-datapoint splits that cut the prose). Dps joined by
-    non-whitespace (`` | ``, `` - ``) break the run, so separator strips
+    non-whitespace (`` | ``) break the run, so separator strips
     keep their pills for classification — and that holds at the run's OUTER
     edge too, not only between two dps: a boundary dp the author explicitly
-    separated (``days - ⬇``) is a segment, and trimming it would leave the
+    separated (``days | ⬇``) is a segment, and trimming it would leave the
     separator dangling, which is what reads as prose. Style-wrap (``*``/``**``/``***``)
     is unwrapped first so a wrapped leading emoji is still detected.
     Falls back to *content* if trimming leaves nothing.
@@ -268,8 +268,8 @@ def _boundary_trimmed_text(content: str, data_points: list[dict]) -> str:
     if new_hi != hi and inner.rstrip("*").rstrip().endswith(":"):
         return content
     # …and a run behind an explicit SEPARATOR is a segment, not decoration.
-    # Trimming it stands the separator up on its own ("days - ⬇" ▸ "days -"),
-    # and that dangling "-" is exactly what reads as prose — so the gate skips
+    # Trimming it stands the separator up on its own ("days | ⬇" ▸ "days |"),
+    # and that dangling "|" is exactly what reads as prose — so the gate skips
     # the very split that would have consumed it, and the peel then leaves the
     # separator stranded in the text. Classify the line whole and let the
     # splitter decide. Same set the splitter uses, so the two agree on what a

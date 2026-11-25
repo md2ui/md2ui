@@ -366,7 +366,7 @@ def _split_elements(
     mid_end = trailing[0]["start"] if trailing else inner_trail
     middle = content[mid_start:mid_end].strip()
     seps = _PASS2_SEPARATORS
-    # An escaped separator (``\-``) declines the division, read through the
+    # An escaped separator (``\|``) declines the division, read through the
     # same predicate every separator scan uses.
     is_safe = _make_is_safe([], content)
     raw = content[mid_start:mid_end]

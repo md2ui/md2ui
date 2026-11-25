@@ -3122,7 +3122,7 @@ class LayoutGenerator:
         to the pieces after it. *gaps* are the gaps between *items* when they
         are a whole `:::` row read at one width (``group_gaps``).
 
-        The split ate the ` - ` / ` | ` / ` || ` and the grouper only recorded
+        The split ate the ` | ` / ` || ` and the grouper only recorded
         which they were (``separator_chars``, one per gap). A ` || ` gap always
         gets a rule; a ` | ` gap gets one when the theme says `Draw: yes`, and
         this is the first place in the pipeline that has the theme. Returns the

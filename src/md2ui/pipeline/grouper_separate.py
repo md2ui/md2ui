@@ -276,7 +276,7 @@ def _separate_structured_content_walk(
     else:
         # Step 2.4 — spaced-colon COLUMN split. Reached only when neither a
         # separator nor a KV colon claimed the line, which IS the precedence
-        # rule: "|" / "-" split into columns first, a colon stacks within
+        # rule: "|" splits into columns first, a colon stacks within
         # one. ("A : B" arrives here directly — it has no separator, and a
         # spaced colon is not a KV colon.)
         columns = _promote_colon_columns(node, protected, criteria, ids)

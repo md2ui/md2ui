@@ -33,8 +33,10 @@ from md2ui.pipeline.grouper_types import (
 
 # Line separators split content into flat SEGMENT siblings.
 #
-# ASCII `-` and `|` only. A separator has to be DECLINABLE, and the only way to
-# decline one is to escape it (`ESCAPABLE_SEPARATORS`, `\-` `\|` `\:` `\,` `\.`)
+# ASCII `|` only. A spaced ASCII ` - ` was one until 2026-11-25 and is a dash
+# now: it cut the sentences that use one (ADR-205 rule 1, amended). A separator
+# has to be DECLINABLE, and the only way to decline one is to escape it
+# (`ESCAPABLE_SEPARATORS`, `\|` `\:` `\,` `\.`)
 # — which CommonMark allows for ASCII punctuation and nothing else. `\—` is not
 # an escape in any Markdown tool; it renders as a literal backslash. So an em or
 # en dash could split a line and the author had no way to say "not here",

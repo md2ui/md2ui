@@ -490,7 +490,7 @@ def _detect_through_markers(content: str, detector) -> list[dict]:
     Two things sit between the characters a pattern needs to see:
 
     * a backslash — ``8:00 AM \\- 9:00 AM`` would stop being a time range
-      purely because the author asked its dash not to split;
+      purely because the author escaped its dash;
     * a marker UNDERSCORE — and this one is not merely a missed detection.
       ``_`` is a regex WORD character, so a ``\\b``-anchored pattern cannot
       match at ``__8``: ``__8:00 AM - 9:00 AM__`` comes back as ``00`` and

@@ -114,7 +114,7 @@ def _split_separators(
 ) -> list[tuple[str, str]] | None:
     """Split *content* at separators outside *sorted_protected* (caller-sorted).
 
-    One linear pass finds each safe separator, a pipe or a hyphen (or an
+    One linear pass finds each safe separator, a pipe (or an
     inline spacer) with a space on both sides, and cuts there into flat
     SEGMENT siblings.
 
