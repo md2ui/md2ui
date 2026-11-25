@@ -196,7 +196,7 @@ def _split_newlines(content: str):
     pieces = [p for p in (p.strip("\n") for p in pieces) if p]
     if len(pieces) <= 1:
         return None
-    # A `---` that ``glued_rules`` left inside the block is its divider.
+    # A `---` line of a list item's body is its divider.
     return [
         (NodeType.HORIZONTAL_RULE if HORIZONTAL_RULE_RE.match(p) else NodeType.TEXT, p)
         for p in pieces
@@ -384,9 +384,9 @@ def _split_images(content: str):
 
 # The whole-line BREAK spellings, each given its own job. All are whole-line
 # and content-free (interior spaces allowed, as CommonMark does: ``- - -``),
-# three characters or more, and every one of them cuts a glued run
-# identically — they differ only in what they leave behind — except a ``---``
-# written tight inside a run, which divides it instead (``glued_rules``). A
+# three characters or more, and every one of them cuts the blocks around it
+# identically — they differ only in what they leave behind (a ``---`` that
+# divides a card is written inside its brackets, where it is a member). A
 # content-free line can never be an emphasis wrapper, and Phase 1 consumes it
 # long before any ``*``/``_`` styling runs, so ``***`` and ``___`` are
 # unambiguous here.
@@ -606,7 +606,7 @@ def _break_node_type(line: str) -> str | None:
 
     ``:::`` is tested with the other three and not behind a flag, because
     everything a caller does with the answer — suppress heading detection on
-    the line, end the glued run, stop the heading peel, refuse to re-parse the
+    the line, bound a row's run above its heading, refuse to re-parse the
     leaf — is what a column divider wants too. Phase 1 of the grouper is where
     it earns all of that for free.
 
@@ -644,78 +644,6 @@ def _break_node_type(line: str) -> str | None:
     return None
 
 
-def glued_rules(lines: list[str], breaks: set[int], headings: set[int]) -> set[int]:
-    """The ``---`` lines that divide a glued block rather than cut it.
-
-    ``---`` paints and ``___`` cuts. A rule written tight between two lines,
-    with no blank line on either side, is a divider under the line above, so
-    the run of lines it divides stays one block — one card, one ``:::`` cell —
-    the way ``- ---`` divides the items of one list. A rule with a blank line on
-    either side is a block of its own.
-
-    Only between two lines of the same block: a heading, another break, a list
-    item, a quote or a table line on either side keeps the rule a cut, so a
-    list's own ``- ---`` dividers and a rule closing a section stay cuts.
-
-    The rule is left out of the break lines, so it stays a line of the block's
-    text and ``_split_newlines`` mints it there, inside the block's glue.
-
-    Time: O(len(breaks)), Space: O(len(breaks)).
-    """
-
-    def body_line(j: int) -> bool:
-        line = lines[j] if 0 <= j < len(lines) else ""
-        return bool(
-            line.strip()
-            and j not in breaks
-            and j not in headings
-            and not _LIST_MARKER_RE.match(line.lstrip())
-            and not _BLOCKQUOTE_LINE_RE.match(line)
-            and not line.lstrip().startswith("|")
-        )
-
-    return {
-        i
-        for i in breaks
-        if _break_node_type(lines[i]) == NodeType.HORIZONTAL_RULE
-        and body_line(i - 1)
-        and body_line(i + 1)
-    }
-
-
-def glued_runs(lines: list[str], breaks: set[int]) -> list[list[int]]:
-    """The lines of each glued block: a run of two or more non-blank lines
-    with no blank line and no break between them.
-
-    A lone ``...`` written tight between two such lines does not end the run:
-    it divides the space inside that one box, the way a ``+++`` does, so the
-    box stays one card with its regions pushed apart inside it. With a blank
-    line or another break beside it, it ends the run like any break. The spring
-    itself is not a member; it is minted as a break all the same.
-
-    Time: O(len(lines)), Space: O(len(lines)).
-    """
-
-    def body(j: int) -> bool:
-        return 0 <= j < len(lines) and j not in breaks and bool(lines[j].strip())
-
-    runs: list[list[int]] = []
-    run: list[int] = []
-    for i in range(len(lines) + 1):
-        if body(i):
-            run.append(i)
-        elif not (
-            i in breaks
-            and _break_node_type(lines[i]) == NodeType.VERTICAL_SPRING
-            and body(i - 1)
-            and body(i + 1)
-        ):
-            if len(run) >= 2:
-                runs.append(run)
-            run = []
-    return runs
-
-
 # The BREAK leaves: a painted `---` rule, an invisible `___` break, the `***`
 # section stop that only lives between _segment_lines_with_hrs and
 # _apply_section_stops, and the `:::` column divider that lives between
@@ -724,11 +652,11 @@ def glued_runs(lines: list[str], breaks: set[int]) -> list[list[int]]:
 # way — only what they leave behind differs.
 # The breaks that PARTITION a box rather than ending a run. Both say "what is
 # above me and what is below me share one box" -- `:::` across, `...` down --
-# and sharing a box means being SIBLINGS. So both are transparent to the heading
-# peel: an image written above one of them, above a heading, has to travel into
-# that heading's group, or it is stranded in the section before and the
-# partition has nothing to divide. The other breaks end a run and bound the
-# peel.
+# and sharing a box means being SIBLINGS. So a run above a heading that holds
+# one is that heading's row, and starts its section (``grouper_block_ast.
+# _row_start``): an image written above one of them, above a heading, has to
+# travel into that heading's group, or it is stranded in the section before and
+# the partition has nothing to divide. The other breaks bound that run.
 _PARTITION_TYPES = (
     NodeType.COLUMN_DIVIDER,
     NodeType.VERTICAL_SPRING,

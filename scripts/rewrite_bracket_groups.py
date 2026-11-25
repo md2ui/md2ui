@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import hashlib
+import importlib
 import io
 import json
 import os
@@ -111,10 +112,13 @@ def glue_report(text: str) -> dict:
     from md2ui.pipeline.grouper_block_splits import (
         _PARTITION_TYPES,
         _break_node_type,
-        glued_rules,
-        glued_runs,
         scope_item_dividers,
     )
+
+    # Only OLD_REV has these: they are gone from this checkout, so they are
+    # looked up when the worker runs, never imported here.
+    splits = importlib.import_module("md2ui.pipeline.grouper_block_splits")
+    glued_rules, glued_runs = splits.glued_rules, splits.glued_runs
     from md2ui.pipeline.grouper_spacers import strip_spacer_lines
     from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 
@@ -316,7 +320,7 @@ def _trim(source: list[str], first: int, last: int) -> int:
     return last
 
 
-def _row_start(lines: list[str]) -> bool:
+def _holds_partition(lines: list[str]) -> bool:
     """Whether a peeled run holds a ``:::`` or ``...`` partition, which this
     checkout still draws in the heading's section (``grouper_block_ast``)."""
     from md2ui.pipeline.grouper_block_splits import _PARTITION_TYPES, _break_node_type
@@ -383,7 +387,7 @@ def plan_block(
         plan.wrap(span[run[0]][0], span[run[-1]][1], "glued run", whole)
 
     for start, line, level in report["peels"]:
-        if _row_start(lines[start:line]):
+        if _holds_partition(lines[start:line]):
             continue  # a row's cells above its heading: still the section's
         after = [h for h, lv in report["heads"] if h > line and lv <= level]
         end = len(lines) - 1
