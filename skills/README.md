@@ -79,6 +79,11 @@ Names your tools return count too: a page title or a product name often carries 
 name (`The Chain - 2004 Remaster`) is just a dash, and a link's label is never divided, so a
 name that is a button's label needs nothing.
 
+A badge beside words is set off with ` | `, as any element is: ``Jennifer Martinez | `Verified` ``,
+``- `Love` | Excellent build quality``, ``**Frost Denim Jacket** | `Sale 12%` ``, `⭐ | Popular`.
+Glued to the words with a plain space (``Jennifer Martinez `Verified` ``), a chip stays a
+marker inside the text and an emoji a glyph: no badge.
+
 The rest of this section is the few other things that change an ordinary
 answer and do not show in the source; everything after it is something you look up when you
 need it.
@@ -195,8 +200,8 @@ are the ones that draw something you did not expect, and none of them shows in t
 - a spaced ` | ` divides its line, a sentence too: it is the only inline cut, and ` || ` is
   the same cut with a line drawn in the gap. A spaced ` : ` stacks the pieces either side.
   `\|` `\:` decline them. A comma never divides, and neither does a dash: write ` - ` and
-  ` — ` freely in prose. `check` notes a ` - ` beside an emoji, a chip or a link, where a
-  ` | ` was likely meant;
+  ` — ` freely in prose. `check` notes a ` - ` beside an emoji, a chip or a link, and a
+  chip glued to words by a space, where a ` | ` was likely meant;
 - a value is **drawn** — a chip, a bar, a ring — when its line is nothing but elements and
   values; escaping its own punctuation (`45\%`, `\$412M`) keeps it text.
 

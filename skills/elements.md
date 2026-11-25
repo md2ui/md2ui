@@ -28,9 +28,15 @@ character: `⭐ +++ Popular`.
 ⭐ | Popular                [BADGE ⭐] Popular
 This is the `Label`        one line of text, `Label` as a marker
 Draft | `Label`            Draft [CHIP Label]
+Ann Lee `Verified`         one line of text, `Verified` as a marker
+Ann Lee | `Verified`       Ann Lee [CHIP Verified]
+- `Love` | Great build     [CHIP Love] Great build
 Read the [docs](/d) here   one line of text, "docs" recolored
 Read more | [docs](/d)     Read more [BUTTON docs]
 ```
+
+A badge beside a name or a title, or at the head of a list item, is the same case: write
+``**Frost Denim Jacket** | `Sale 12%` ``, not a space; `check` notes a chip glued by one.
 
 **This is the control.** If your icons are rendering as tiny inline glyphs when you wanted
 badges, you did not separate them. If a word is turning into a chip when you wanted it to
