@@ -1306,7 +1306,7 @@ family is untouched, so `*x*` is still plain italic.
 
 Three rules that are easy to get wrong:
 
-- **Scope is the whole leaf** — a full line, or a full `|`/`-` separated segment.
+- **Scope is the whole leaf** — a full line, or a full ` | ` separated segment.
   A wrapper inside a sentence is just emphasis:
   ```md
   ___$12,480.55___                  → Display tier
