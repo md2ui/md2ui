@@ -119,7 +119,7 @@ def test_a_count_is_named_by_its_key_not_its_sign():
     cases = {
         "Quantity: ➖ [2/9] ➕": "Quantity",
         "Quantity: − [2/9] +": "Quantity",
-        "_Adults_\n➖ [2/9] ➕": "Adults",
+        "[\n_Adults_\n➖ [2/9] ➕\n]": "Adults",
         "➖ [2/9] ➕ : _Quantity_": "Quantity",
         "| Item | Qty |\n|---|---|\n| Socks | ➖ [2/9] ➕ |": "Socks",
         "- Quantity: ➖ [2/9] ➕": "Quantity",

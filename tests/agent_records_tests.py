@@ -149,19 +149,19 @@ def test_the_log_carries_a_page_across_a_replacement_and_a_resend():
 
 def test_a_section_ends_where_the_grouper_ends_it():
     """The lines a patch replaces are the lines the grouper puts in the section:
-    a run glued above the heading is its, a `***` closes the innermost section,
+    nothing written above the heading is its, a `***` closes the innermost section,
     and the next heading of its level or above ends it."""
     lines = BANDS.split("\n")
     spans = {
         s.name: ("\n".join(lines[s.start : s.end]).strip(), s.closed)
         for s in sections(BANDS)
     }
-    assert spans["home"][0].startswith("![hero]"), spans["home"]
+    assert spans["home"][0].startswith("# Home"), spans["home"]
     assert spans["Sub"] == ("### Sub\nsub body\n***", True), spans["Sub"]
     repo, closed = spans["repo"]
     assert closed and repo.endswith("still the repo's\n***"), repo
     assert spans["Songs"][0].endswith("Song B") and not spans["Songs"][1]
-    print("  ✓  a section ends where the grouper ends it: peel, *** and level")
+    print("  ✓  a section ends where the grouper ends it: heading, *** and level")
 
 
 def test_a_patch_changes_one_section_and_nothing_else():

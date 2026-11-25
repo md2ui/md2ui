@@ -328,10 +328,12 @@ _SINGLE_SERIES = """\
 """
 
 _MULTI_SERIES = """\
+[
 Key 1, Key 2:
 - May: 12.3%, 7%
 - Jun: 25.0%, 20%
 - Jul: 19.5%, 15%
+]
 """
 
 

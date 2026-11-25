@@ -624,7 +624,7 @@ def _top(src: str) -> list:
 def test_a_tight_rule_divides_one_glued_block():
     # `---` paints and `___` cuts: written tight between two lines, a rule is a
     # divider under the line above, and the run it divides stays one block.
-    assert _top("Alpha one\n---\nBeta two\n---\nGamma three\n") == [
+    assert _top("[\nAlpha one\n---\nBeta two\n---\nGamma three\n]\n") == [
         (
             NodeType.GROUP,
             True,

@@ -169,7 +169,7 @@ def test_no_element_card_paints_inside_a_list_surface():
     # painted list surface that card would compete with the item's own
     # background. The glue stays -- only the card is baked off.
     theme = _theme(THEME + "### Elements\nBackground color: #FF0000\nPadding: 9\n")
-    layout = _layout("- Key: value\n  more\n\nA glued\ncard", theme)
+    layout = _layout("- Key: value\n  more\n\n[\nA glued\ncard\n]", theme)
     assert any(n.is_card for n in _walk(layout)), "the fixture must make cards"
     RBG.bake_list_cards(layout, theme)
     items = [n for n in _walk(layout) if n.background_kind == "unordered_list"]
@@ -301,7 +301,7 @@ def test_a_list_alone_has_no_card_by_default():
 
 
 def test_a_line_glued_to_the_list_keeps_the_card():
-    lead_in = "## Lead\n\nIngredients:\n- Flour\n- Sugar\n"
+    lead_in = "## Lead\n\n[\nIngredients:\n- Flour\n- Sugar\n]\n"
     assert _cards(lead_in) == 1
     print("  ✓  a lead-in glued to the list keeps the run's card")
 

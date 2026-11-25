@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE, divider_fell_back
+from md2ui.pipeline.grouper_block_splits import INLINE_CODE_RE
 from md2ui.pipeline.grouper_code_blocks import extract_code_blocks
 from md2ui.pipeline.grouper_escapes import DEFERRED_ESCAPES, EARLY_ESCAPES
 from md2ui.pipeline.grouper_inline_marks import INLINE_MARKS
@@ -36,9 +36,11 @@ from md2ui import (
     check_choices,
     check_cuts,
     check_feeds,
+    check_marks,
     check_placeholders,
     session,
 )
+from md2ui.check_marks import prose_lines
 from md2ui.meanings import Contract, undeclared
 from md2ui.pipeline.render_hints import (
     poll_render,
@@ -75,20 +77,6 @@ def _issue(
     if fix is not None:
         issue["line"], issue["text"], issue["replacements"] = fix
     return issue
-
-
-def _prose_lines(markdown: str) -> list[tuple[int, str]]:
-    """``(line number, line)`` for each line outside fenced code, numbered from
-    1 in the document as sent."""
-    fence: str | None = None
-    found = []
-    for number, line in enumerate(markdown.splitlines(), 1):
-        mark = line.lstrip()[:3]
-        if mark in ("```", "~~~"):
-            fence = None if fence == mark else fence or mark
-        elif fence is None:
-            found.append((number, line))
-    return found
 
 
 def _outside_code(line: str, rewrite: Callable[[str], str]) -> str:
@@ -130,15 +118,6 @@ def _node_text(node: dict) -> str:
     return " ".join(pieces)
 
 
-def _fallen_back_dividers(markdown: str) -> list[str]:
-    """The `:::` lines read as a bare divider because their options are not a
-    valid one. Read off the lines, not the tree — a divider is gone by then —
-    skipping fenced code, where the line is only text."""
-    return [
-        line.strip() for _, line in _prose_lines(markdown) if divider_fell_back(line)
-    ]
-
-
 def _drawn_backslashes(markdown: str) -> list[tuple[str, str]]:
     """``(character, line)`` for each backslash an author meant as an escape
     that md2ui draws instead. md2ui escapes what CommonMark escapes, ASCII
@@ -169,7 +148,7 @@ def _backslash_fixes(
     outside its code spans."""
     return [
         (number, text, [_outside_code(text, lambda t: t.replace("\\" + ch, ch))])
-        for number, text in _prose_lines(markdown)
+        for number, text in prose_lines(markdown)
         if MarkdownGrouper.HTML_COMMENT_RE.sub("", text).strip() == line
     ]
 
@@ -520,16 +499,7 @@ def check_grouped(
             )
         ]
     issues: list[dict] = []
-    for line in _fallen_back_dividers(markdown):
-        issues.append(
-            _issue(
-                "warning",
-                "divider-fallback",
-                f"`{line}` is not a valid divider, so it is laid out as `:::`. "
-                "Write one number, two numbers (narrow, wide), or a number and "
-                "`<` / `>`.",
-            )
-        )
+    issues.extend(_issue(*p) for p in check_marks.problems(markdown))
     for ch, line in _drawn_backslashes(markdown):
         message = (
             f"`\\{ch}` in `{line}` draws its backslash: Markdown escapes ASCII "
@@ -582,7 +552,7 @@ def check_grouped(
                 "write them as another kind.",
             )
         )
-    issues.extend(_issue(*p) for p in check_cuts.problems(_prose_lines(markdown)))
+    issues.extend(_issue(*p) for p in check_cuts.problems(prose_lines(markdown)))
     for row, advice in check_charts.rows_left_out(ast):
         issues.append(
             _issue(

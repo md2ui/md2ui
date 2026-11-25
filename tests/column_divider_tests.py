@@ -309,26 +309,6 @@ def test_the_row_node_is_never_glued():
     assert the_row(root).glued_content_group is False
 
 
-def test_glue_never_spans_a_divider():
-    # Cells have to be separate, so the glued-segment run ends at the cut —
-    # which `hr_lines` already does for every break spelling.
-    root = ast("A\nB\n:::\nC\nD\n")
-    row = the_row(root)
-    left, right = row.children
-    ids = {n.glued_content_id for n in walk(left)} - {None}
-    other = {n.glued_content_id for n in walk(right)} - {None}
-    assert ids and other and not (ids & other), (ids, other)
-
-
-def test_glue_inside_a_cell_is_untouched():
-    # The divider neither creates nor destroys glue: two consecutive lines in a
-    # cell are still one segment, exactly as they would be with no row at all.
-    root = ast("A\n:::\nB\nC\n")
-    right = the_row(root).children[1]
-    assert right.glued_content_id is not None
-    assert right.content == "B\nC"
-
-
 def test_a_heading_travels_into_cell_one_with_its_body():
     # A heading and the body under it are one segment, and the whole segment is
     # cell 1. Holding the heading OUT would leave
@@ -579,7 +559,9 @@ def test_rules_alone_after_the_last_divider_are_no_cell():
 def test_a_rule_divided_run_is_one_cell():
     # A `---` tight between two lines divides that block, so the whole run is
     # the cell — not its first line, with the rest stacked under the row.
-    root = processed("## \nText\n:::\nKey: ... a\n---\nKey: ... b\n---\nKey: ... c\n")
+    root = processed(
+        "## \nText\n:::\n[\nKey: ... a\n---\nKey: ... b\n---\nKey: ... c\n]\n"
+    )
     row = the_row(root)
     assert len(row.children) == 2, shape(row)
     cell = row.children[1]
@@ -919,8 +901,7 @@ def test_blank_separated_groups_stay_in_the_first_side():
     beside the body, one column each, as the two weights say."""
     row = the_row(
         _grouped(
-            "_Contributor_\n**Haqqi**\n\n_Reading time_\n2 minutes\n::: 1 >\n"
-            "First paragraph.\n\nSecond paragraph.\n:::3\n"
+            "[\n_Contributor_\n**Haqqi**\n]\n\n[\n_Reading time_\n2 minutes\n]\n::: 1 >\nFirst paragraph.\n\nSecond paragraph.\n:::3\n"
         )
     )
     assert list(row.column_weights) == [1, 3], shape(row)
@@ -983,8 +964,6 @@ TESTS = [
     test_the_last_cell_without_a_divider_records_no_weight,
     test_the_row_survives_the_json_round_trip,
     test_the_row_node_is_never_glued,
-    test_glue_never_spans_a_divider,
-    test_glue_inside_a_cell_is_untouched,
     test_a_heading_travels_into_cell_one_with_its_body,
     test_a_heading_inside_the_row_does_not_swallow_the_next_cell,
     test_an_empty_marker_is_not_a_cell,

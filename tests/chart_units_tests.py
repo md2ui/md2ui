@@ -53,7 +53,7 @@ def test_magnitudes_chart_as_written():
 def test_sizes_and_measurements_are_declared_not_written():
     assert not _charts("- A: 61 GB\n- B: 64 GB\n- C: 70 GB\n")
     assert not _charts("- A: 12 kg\n- B: 14 kg\n- C: 9 kg\n")
-    (chart,) = _charts("Storage (GB):\n- A: 61\n- B: 64\n- C: 70\n")
+    (chart,) = _charts("[\nStorage (GB):\n- A: 61\n- B: 64\n- C: 70\n]\n")
     assert chart["display_unit"] == "GB"
 
 
@@ -65,16 +65,18 @@ def test_check_says_how_to_declare_a_refused_unit():
 
 def test_plain_numbers_and_magnitudes_are_one_kind_under_a_declared_unit():
     assert not _charts("- A: 900\n- B: 1.2K\n- C: 5K\n")
-    (chart,) = _charts("Users (count):\n- A: 900\n- B: 1.2K\n- C: 5K\n")
+    (chart,) = _charts("[\nUsers (count):\n- A: 900\n- B: 1.2K\n- C: 5K\n]\n")
     assert chart["unit"] == "" and chart["display_unit"] == "count"
 
 
 def test_check_is_quiet_on_the_rows_of_a_declared_chart():
-    ast = _ast("Followers (count):\n- Video: 12K\n- Photos: 4,800\n- Posts: 900K\n")
+    ast = _ast(
+        "[\nFollowers (count):\n- Video: 12K\n- Photos: 4,800\n- Posts: 900K\n]\n"
+    )
     assert (
         len(
             _charts(
-                "Followers (count):\n- Video: 12K\n- Photos: 4,800\n- Posts: 900K\n"
+                "[\nFollowers (count):\n- Video: 12K\n- Photos: 4,800\n- Posts: 900K\n]\n"
             )
         )
         == 1
@@ -140,11 +142,11 @@ def test_check_notes_a_row_left_out_of_a_chart():
 def test_check_notes_a_header_a_blank_line_keeps_from_its_list():
     unit = "Volume (M shares):\n\n- NVDA: 90.3\n- INTC: 82.3\n- MU: 24.7\n"
     assert check_charts.headers_apart(_ast(unit)) == ["Volume (M shares)"]
-    series = "Intro.\nSales, Net income:\n\n- FY20: $1B, $2B\n- FY21: $3B, $4B\n"
+    series = "[\nIntro.\nSales, Net income:\n]\n\n- FY20: $1B, $2B\n- FY21: $3B, $4B\n"
     assert check_charts.headers_apart(_ast(series)) == ["Sales, Net income"]
     lines = "Price (USD):\n\n- SPY: 718 → 756 → 767\n- DIA: 496 → 510 → 513\n"
     assert check_charts.headers_apart(_ast(lines)) == ["Price (USD)"]
-    touching = unit.replace(":\n\n", ":\n")
+    touching = "[\n" + unit.replace(":\n\n", ":\n") + "]\n"
     assert not check_charts.headers_apart(_ast(touching)), "it charts: no note"
     ports = "Ports (tcp):\n\n- HTTP: Apache\n- SSH: OpenSSH\n- FTP: none\n"
     assert not check_charts.headers_apart(_ast(ports)), "no chart either way"
@@ -211,18 +213,20 @@ def test_value_format_places_the_declared_unit():
 
 
 def test_a_declared_unit_lets_bare_numbers_chart():
-    (chart,) = _charts("Temperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n")
+    (chart,) = _charts("[\nTemperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n]\n")
     assert chart["display_unit"] == "°C" and chart["unit"] == ""
     assert [r["texts"][0] for r in chart["rows"]] == ["24", "23", "21"]
     texts = [
         n.content
-        for n in _walk(_ast("Temperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n"))
+        for n in _walk(
+            _ast("[\nTemperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n]\n")
+        )
     ]
     assert "Temperature (°C):" in texts, "the header stays as written"
 
 
 def test_a_series_header_declares_the_unit_too():
-    (chart,) = _charts("High, Low (°C):\n- Wed: 24, 13\n- Thu: 23, 13\n")
+    (chart,) = _charts("[\nHigh, Low (°C):\n- Wed: 24, 13\n- Thu: 23, 13\n]\n")
     assert chart["series"] == ["High", "Low"] and chart["display_unit"] == "°C"
 
 
@@ -249,32 +253,27 @@ def test_a_line_key_declares_its_unit():
 
 
 def test_a_unit_in_words_declares_and_one_too_long_is_named():
-    long = "Average daily volume (millions of shares):\n- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n"
+    long = "[\nAverage daily volume (millions of shares):\n- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n]\n"
     (chart,) = _charts(long)
     assert chart["display_unit"] == "millions of shares"
     assert check_charts.units_not_read(_ast(long)) == []
-    too_long = (
-        "Volume (millions of shares, rounded to the nearest whole):\n"
-        "- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n"
-    )
+    too_long = "[\nVolume (millions of shares, rounded to the nearest whole):\n- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n]\n"
     assert not _charts(too_long)
     (only,) = check_charts.units_not_read(_ast(too_long))
     assert only[0].startswith("millions of shares") and "32 characters" in only[1]
-    wordy = (
-        "The average daily trading volume per company (millions of shares):\n"
-        "- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n"
-    )
+    wordy = "[\nThe average daily trading volume per company (millions of shares):\n- Apple: 52\n- Microsoft: 21\n- Nvidia: 310\n]\n"
     assert not _charts(wordy)
     assert "six words" in check_charts.units_not_read(_ast(wordy))[0][1]
     # A bracket over rows that already chart, or over no plain numbers, says nothing.
     assert (
         check_charts.units_not_read(
-            _ast("Temperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n")
+            _ast("[\nTemperature (°C):\n- Wed: 24\n- Thu: 23\n- Fri: 21\n]\n")
         )
         == []
     )
     assert (
-        check_charts.units_not_read(_ast("A note (see below):\n- one\n- two\n")) == []
+        check_charts.units_not_read(_ast("[\nA note (see below):\n- one\n- two\n]\n"))
+        == []
     )
     print(
         "  ✓  a unit in words declares, and one too long or on too long a line is named"

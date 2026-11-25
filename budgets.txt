@@ -336,7 +336,9 @@ src/md2ui/mcp_demo.py = 1033
 # message lives here (finding a chart's problems is check_charts.py's job).
 # 2026-11-25: -37 (773 -> 736): the notes on an element left uncut beside words
 # (` - `, and a chip glued by a space) moved to check_cuts.py.
-src/md2ui/check.py = 736
+# 2026-11-25: -31 (736 -> 705): the whole-line mark notes (a fallen-back `:::`, and
+# the new unmatched `[` / `]`) moved to check_marks.py, with the prose-line reader.
+src/md2ui/check.py = 705
 # wire_server.py: the reference WebSocket binding (ADR-601) -- one conversation,
 # served, and the one place that knows WHO is watching (`Presence`): its queue,
 # streams, feeds, patches, handshake and per-connection state. Only the thing

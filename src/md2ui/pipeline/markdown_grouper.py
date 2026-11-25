@@ -211,7 +211,7 @@ class MarkdownGrouper:
             self.ast = MarkdownGroupNode(type="root")
             return self
 
-        self.ast = _build_block_ast(self.text, self._ids)
+        self.ast = _build_block_ast(self.text, self._cards.group_level)
         return self
 
     # ------------------------------------------------------------------

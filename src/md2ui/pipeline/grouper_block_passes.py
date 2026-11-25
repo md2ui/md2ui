@@ -9,8 +9,10 @@ takes the document's :class:`~md2ui.pipeline.grouper_ids.IdMint` as an argument.
 """
 
 from md2ui.pipeline.grouper_block_splits import (
+    _BLOCKQUOTE_LINE_RE,
     _BREAK_TYPES,
     _KEEP_WHEN_EMPTY,
+    _LIST_MARKER_RE,
     _split_blank_lines,
     _split_newlines,
     stamp_column_divider,
@@ -93,12 +95,41 @@ def _assign_source_line_ids(node: MarkdownGroupNode, ids: IdMint) -> None:
         node.source_line_id = ids.next_source_line()
 
 
+def _block_piece(text: str) -> bool:
+    """Whether *text* is a list, a quote or a table: the multi-line pieces
+    CommonMark itself makes one block, which stay one group with no bracket
+    around them."""
+    first = text.lstrip().split("\n", 1)[0]
+    return bool(
+        _LIST_MARKER_RE.match(first)
+        or _BLOCKQUOTE_LINE_RE.match(first)
+        or first.startswith("|")
+    )
+
+
+def _glue_block_runs(pieces: list[MarkdownGroupNode], ids: IdMint) -> None:
+    """Give each run of two or more list, quote or table pieces one segment id: a list
+    is one block, so it stays one group as CommonMark makes it, while the prose
+    lines around it are blocks of their own."""
+    run: list[MarkdownGroupNode] = []
+    for piece in [*pieces, None]:
+        if piece is not None and _block_piece(piece.content):
+            run.append(piece)
+            continue
+        if len(run) >= 2:
+            gid = ids.next_glued()
+            for member in run:
+                member.glued_content_id = gid
+        run = []
+
+
 def _subgroup_content(
     node: MarkdownGroupNode,
     splitter,
     ids: IdMint,
     crosses_segments: bool = False,
     mints_segments: bool = False,
+    glue_lines: bool = False,
 ) -> list[MarkdownGroupNode] | None:
     """Depth-first: apply *splitter* to every node that has content.
 
@@ -119,12 +150,18 @@ def _subgroup_content(
     blank-line split never wrapped). Every other splitter stays within one
     segment, so children simply inherit the parent's ``glued_content_id``.
 
+    A newline groups nothing (ADR-2xx, brackets hold a group) except where
+    *glue_lines* says it still does: inside a list item, whose own lines are one
+    block. Elsewhere only a list or a quote is a multi-line segment, and the
+    lines of a paragraph become blocks of the parent, exactly as if a blank
+    line separated them.
+
     Time: O(K + N), Space: O(N).
     """
     new_children: list[MarkdownGroupNode] = []
     for child in list(node.children):
         spliced = _subgroup_content(
-            child, splitter, ids, crosses_segments, mints_segments
+            child, splitter, ids, crosses_segments, mints_segments, glue_lines
         )
         if spliced is None:
             new_children.append(child)
@@ -147,6 +184,10 @@ def _subgroup_content(
 
     result = splitter(node.content)
     if result is None:
+        if mints_segments and not glue_lines and node.glued_content_id is None:
+            # One list item, quote or table on several lines is a block too.
+            if "\n" in node.content.strip() and _block_piece(node.content):
+                node.glued_content_id = ids.next_glued()
         return None
 
     if len(result) == 1 and not node.children:
@@ -171,15 +212,17 @@ def _subgroup_content(
                 # Continuation of the parent's segment (e.g. a heading-run
                 # body) — a member, not its own wrapper.
                 new_nodes[i].glued_content_id = node.glued_content_id
-            elif "\n" in text:
-                # A fresh multi-line paragraph segment: it is its own wrapper.
+            elif "\n" in text and (glue_lines or _block_piece(text)):
+                # A fresh multi-line segment: it is its own wrapper.
                 new_nodes[i].glued_content_id = ids.next_glued()
                 new_nodes[i]._glue_root = True
     else:
         seg_id = node.glued_content_id
-        if seg_id is None and mints_segments and len(new_nodes) >= 2:
+        if seg_id is None and mints_segments and glue_lines and len(new_nodes) >= 2:
             # A lone multi-line paragraph: one glued segment of its own.
             seg_id = ids.next_glued()
+        elif seg_id is None and mints_segments:
+            _glue_block_runs(new_nodes, ids)
         if seg_id is not None:
             for child in new_nodes:
                 if child.glued_content_id is None:
@@ -191,6 +234,11 @@ def _subgroup_content(
     if node.type == NodeType.TEXT and not node.children:
         hand_down_valign(node, new_nodes)  # a `...` region's place goes too
         return new_nodes
+    # A paragraph's lines, unglued, are the parent's blocks: its GROUP goes.
+    if mints_segments and not glue_lines and node.type == NodeType.GROUP:
+        if not node.children and not node._glue_root:
+            hand_down_valign(node, new_nodes)
+            return new_nodes
 
     # Content-derived children go before existing heading children
     if node.type == NodeType.TEXT:
@@ -217,8 +265,12 @@ def _restructure_list_bodies(node: "MarkdownGroupNode", ids: IdMint) -> None:
     for child in list(node.children):
         _restructure_list_bodies(child, ids)
     if node.type in _LIST_ITEM_LABELS and node.content:
-        _subgroup_content(node, _split_blank_lines, ids, crosses_segments=True)
-        _subgroup_content(node, _split_newlines, ids, mints_segments=True)
+        _subgroup_content(
+            node, _split_blank_lines, ids, crosses_segments=True, glue_lines=True
+        )
+        _subgroup_content(
+            node, _split_newlines, ids, mints_segments=True, glue_lines=True
+        )
         build_item_rows(node, stamp_column_divider)
 
 

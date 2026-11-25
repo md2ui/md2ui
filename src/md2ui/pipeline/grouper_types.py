@@ -284,9 +284,10 @@ class _CardSpec(NamedTuple):
     """A block-content construct pulled out of the source by the scanner."""
 
     is_image: bool
-    url: str
+    url: str | None  # None: a bracket group, which has no destination
     inner: str  # the body markdown, already normalised
     raw: str  # the original construct, for the restore fallback
+    level: int | None = None  # a bracket group's first heading level, if any
 
 
 # A one-line link label that lays itself out (``_BracketConstruct.is_group_link``):
@@ -302,13 +303,13 @@ class _BracketConstruct(NamedTuple):
     end: int  # index just past the closing ")"
     is_image: bool
     inner: str  # raw text between the brackets
-    url: str  # raw text between the parens
+    url: str | None  # raw text between the parens; None for a bracket group
     raw: str  # the whole construct, verbatim
 
     def is_group_link(self, text: str) -> bool:
         """A link alone on its lines, or a list item's whole content, whose label
-        holds two glued lines, or one line that lays itself out: a card of those
-        lines, not a pill. A one-line label without layout stays a pill, an
+        holds two lines, blank lines between them or not, or one line that lays
+        itself out: a card of those lines, not a pill. A one-line label without layout stays a pill, an
         image's alt is metadata, and a link wrapped inside a sentence is prose.
 
         A one-line label lays itself out when it holds a spaced ` ... ` spring
@@ -320,13 +321,12 @@ class _BracketConstruct(NamedTuple):
         if m := _LIST_MARKER_RE.match(before):
             before = before[m.end() :]  # a list item's content is a line of its own
         after = text[self.end :].split("\n", 1)[0]
-        lines = [line.strip() for line in self.inner.split("\n")]
-        glued = any(a and b for a, b in zip(lines, lines[1:]))
-        row = sum(1 for line in lines if line) == 1 and bool(
+        lines = sum(1 for line in self.inner.split("\n") if line.strip())
+        row = lines == 1 and bool(
             _ROW_LABEL_RE.search(_ESCAPED_MARK_RE.sub("", self.inner))
         )
         return (
-            (glued or row)
+            (lines >= 2 or row)
             and not self.is_image
             and not (before.strip() or after.strip())
         )

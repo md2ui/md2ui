@@ -256,7 +256,7 @@ def test_no_spring_survives_inside_an_item():
 # ---------------------------------------------------------------------------
 
 # Ten lines make the left cell the tall one, so the right cell has surplus.
-_TALL = "\n".join(f"Left line {i}" for i in range(1, 11))
+_TALL = "[\n" + "\n".join(f"Left line {i}" for i in range(1, 11)) + "\n]"
 _KIT: list = []
 
 
@@ -294,7 +294,12 @@ def right_cell_offset(divider: str, body: str) -> float:
     return mid(right) - mid(left)
 
 
-_BODIES = ("Alpha", "Alpha\nBravo", "Alpha\nBravo\nCharlie", "**Alpha** : Bravo")
+_BODIES = (
+    "Alpha",
+    "[\nAlpha\nBravo\n]",
+    "[\nAlpha\nBravo\nCharlie\n]",
+    "**Alpha** : Bravo",
+)
 
 
 def test_every_line_of_a_region_keeps_its_place():
@@ -331,7 +336,7 @@ def test_springs_centre_once_in_an_unweighted_row():
 # a spring inside a painted card keeps every region inside that card
 # ---------------------------------------------------------------------------
 
-_CARD = "## \n🎯\n__Title__\n...\n_Caption_\n"
+_CARD = "## \n[\n🎯\n__Title__\n...\n_Caption_\n]\n"
 _CARD_ROW = (
     "## \n🎯\n__Authorized transactions promptly__\n...\n"
     "_Contributing to a well-managed financial system_\n\n"

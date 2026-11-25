@@ -377,11 +377,7 @@ def test_a_feed_moves_a_chart_row_in_any_unit():
     unit that is not the row's own is refused, naming the spelling it takes."""
     served, mid = _served()
     try:
-        chart = (
-            "# Spend\n\n- Q1: $1,200\n- Q2: $980\n- Q3: $2,450\n\n"
-            "Latency (ms):\n- API: 120\n- DB: 45\n- Cache: 3\n\n"
-            "Users (count):\n- Mon: 1.2K\n- Tue: 900\n- Wed: 2K\n"
-        )
+        chart = "# Spend\n\n- Q1: $1,200\n- Q2: $980\n- Q3: $2,450\n\n[\nLatency (ms):\n- API: 120\n- DB: 45\n- Cache: 3\n]\n\n[\nUsers (count):\n- Mon: 1.2K\n- Tue: 900\n- Wed: 2K\n]\n"
         with contextlib.redirect_stdout(io.StringIO()):
             mid = served.call(served.conversation.send(chart))
         feed = _open(served, mid, ["Q2", "API", "Mon"])
@@ -414,10 +410,7 @@ def test_a_post_reads_the_sign_and_the_pages_unit():
     that spelling."""
     served, mid = _served()
     try:
-        page = (
-            "# Host\n\nDisk: 61/128 GB\n\nFiles: 3/10\n\nElapsed: 40%\n\n"
-            "Latency (ms):\n- API: 120\n- DB: 80\n- Cache: 3\n"
-        )
+        page = "# Host\n\nDisk: 61/128 GB\n\nFiles: 3/10\n\nElapsed: 40%\n\n[\nLatency (ms):\n- API: 120\n- DB: 80\n- Cache: 3\n]\n"
         with contextlib.redirect_stdout(io.StringIO()):
             mid = served.call(served.conversation.send(page))
         feed = _open(served, mid, ["Disk", "Files", "Elapsed", "API"], "silence")

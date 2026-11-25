@@ -353,11 +353,13 @@ def test_bracketed_glued_label_matches_the_inline_one():
 
 def test_a_label_without_glued_lines_stays_a_pill():
     """One line, however spelled, is a button; so is a link wrapped inside a
-    sentence, and a multi-line image alt stays metadata."""
+    sentence, and a multi-line image alt stays metadata. (A label of two lines
+    with a blank line between them is a card since 2026-11-25: brackets hold a
+    group, so a blank line inside one never splits it.)"""
     for text in [
         "[**Gastos 2026** _Edited Oct 1_](/b)",
         "[\nPreview\n](/b)",
-        "[\nPreview\n\nmore\n](/b)",
+        "[\n\nPreview\n\n](/b)",
     ]:
         ast = _processed(text)
         assert [n.type for n in ast.children] == ["link"], (text, _flat(ast))

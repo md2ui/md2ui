@@ -62,9 +62,11 @@ def test_a_section_names_its_run_and_counts_its_buttons():
         "- Batch 20 closed: five findings deleted\n\n"
         "[Plan](agent:plan) *[Check](agent:check)*\n"
     )
-    assert _digest(doc) == ("Last commits: caption · 3 list items · 2 buttons"), (
-        _digest(doc)
-    )
+    # Since 2026-11-25 a line under a heading is a line of the section, not a
+    # caption glued to its title (brackets hold a group).
+    assert _digest(doc) == (
+        'Last commits: text ("on main") · 3 list items · 2 buttons'
+    ), _digest(doc)
     print(
         "  ✓  digest: a section is named, its run counted and quoted, buttons counted"
     )
@@ -109,7 +111,7 @@ def test_a_drawn_value_is_named_by_what_it_draws_as():
         "## M\n\n" + "".join(f"- S{n}: 1% → 2% → 3%\n" for n in range(6)): (
             'M: chart of 6 lines ("S0", "S1", "S2", "S3", …; 3 points)'
         ),
-        "## U\n\nStorage (GB):\n- Photos: 61\n- Backups: 128\n- Mail: 4\n": (
+        "## U\n\n[\nStorage (GB):\n- Photos: 61\n- Backups: 128\n- Mail: 4\n]\n": (
             'U: text ("Storage (GB):") · chart of 3 rows ("Photos" → "61")'
         ),
         "## W\n\nBest week: wk of Aug 3, +3.51%\n": ('W: text ("Best week: wk of…")'),
@@ -130,23 +132,18 @@ def test_a_drawn_value_is_named_by_what_it_draws_as():
 
 
 def test_a_label_over_its_value_is_one_pair():
-    doc = (
-        "## Tests\n_Coverage_ : 82%\n\n_Failing_\n3\n\n*[Rerun tests](agent:rerun)*\n\n"
-        "## Monitoring\n_Error rate_ : 0.4%\n\n_p95 latency_ : 210 ms\n\n"
-        "*[Open alerts](agent:open-alerts)*\n"
-    )
+    doc = "## Tests\n_Coverage_ : 82%\n\n[\n_Failing_\n3\n]\n\n*[Rerun tests](agent:rerun)*\n\n## Monitoring\n_Error rate_ : 0.4%\n\n_p95 latency_ : 210 ms\n\n*[Open alerts](agent:open-alerts)*\n"
     assert _digest(doc).splitlines() == [
         'Tests: pair ("Coverage" → "82%") · pair ("Failing" → "3") · button',
-        'Monitoring: pair ("Error rate" → "0.4%") · pair ("p95 latency" → "210 ms")'
-        " · button",
+        'Monitoring: 2 pairs ("Error rate" → "0.4%") · button',
     ], _digest(doc)
-    chip = "## Build\n\nIntro.\n\n_Status_\n`Passed`\n\nA\nB\nC\n"
+    chip = "## Build\n\nIntro.\n\n[\n_Status_\n`Passed`\n]\n\n[\nA\nB\nC\n]\n"
     said = _digest(chip)
     assert (
         said == 'Build: text ("Intro.") · pair ("Status" → "Passed") · 3 texts ("A")'
     ), said
-    # Tight to its heading the pair stays in the heading's section, unglued.
-    tight = "## Build\n_Status_\n`Passed`\n"
+    # A pair is a group of two lines, in the heading's section.
+    tight = "## Build\n[\n_Status_\n`Passed`\n]\n"
     assert _digest(tight) == 'Build: pair ("Status" → "Passed")', _digest(tight)
     others = {
         "## Build\n_Status_\n`Passed`\nShipped.\n": (
@@ -155,10 +152,10 @@ def test_a_label_over_its_value_is_one_pair():
         "## Done\n450\n_Projects done_\n": 'Done: 2 texts ("450")',
         # Blank lines part them, though the section collapsed them in.
         "### News\n\n_Market Wire_\n\nShares slipped.\n": 'News: 2 texts ("Market Wire")',
-        "## Done\n\nIntro.\n\n450\n_Projects done_\n": (
+        "## Done\n\nIntro.\n\n[\n450\n_Projects done_\n]\n": (
             'Done: text ("Intro.") · 2 texts ("450")'
         ),
-        "## Prose\n\nIntro.\n\nFirst line of prose.\nSecond line of prose.\n": (
+        "## Prose\n\nIntro.\n\n[\nFirst line of prose.\nSecond line of prose.\n]\n": (
             'Prose: text ("Intro.") · 2 texts ("First line of prose.")'
         ),
     }

@@ -329,10 +329,7 @@ def test_a_blank_line_inside_a_side_adds_no_cell():
     has one column per side: the blob keeps its side rather than being cut
     into extra cells, and every cell reaches the layout with a ratio.
     """
-    md = (
-        "## Cards\n\n⭐\n:::0\n**Fast delivery**\nIn under 30 minutes.\n\n"
-        "⭐\n:::0\n**Free returns**\nWithin 30 days.\n"
-    )
+    md = "## Cards\n\n⭐\n:::0\n[\n**Fast delivery**\nIn under 30 minutes.\n]\n\n⭐\n:::0\n[\n**Free returns**\nWithin 30 days.\n]\n"
     row = the_row(layout_processed(md, 900.0))
     assert len(row.children) == 3, f"one cell per side: {len(row.children)} of 3"
     assert len(row.ratios) == len(row.children), (
@@ -436,7 +433,7 @@ _PHOTO = "https://example.com/photo.jpg"
 _TABS = (
     "___\n"
     + "".join(
-        f"🔷\n{name}\n:::1\n"
+        f"[\n🔷\n{name}\n]\n:::1\n"
         for name in ("Ruby", "Python", "PHP", "Java", "Node.js", "Go", ".NET")
     )
     + "___\n"

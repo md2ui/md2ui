@@ -1,7 +1,7 @@
-"""The block AST: a document's headings, breaks and glued runs, as a tree.
+"""The block AST: a document's headings and breaks, as a tree.
 
-Phase 1's first step, and the core every card body is grouped by too: lines
-split into heading sections (a run glued above a heading is absorbed into it),
+Phase 1's first step, and the core every card and group body is grouped by
+too: lines split into heading sections (a section starts at its heading line),
 thematic breaks become their own leaves, ``***`` closes a section, ``:::`` and
 ``...`` partition a box, and a trailing ``___`` is lifted out of the section it
 ends. Multi-line text is left on the nodes for the blank-line and newline
@@ -9,17 +9,15 @@ splits to break up.
 """
 
 import re
+from collections.abc import Callable
 
 from md2ui.pipeline.grouper_block_splits import (
     _PARTITION_TYPES,
     _break_node_type,
-    glued_rules,
-    glued_runs,
     scope_item_dividers,
     stamp_column_divider,
 )
 from md2ui.pipeline.grouper_column_rows import build_column_rows, build_vertical_springs
-from md2ui.pipeline.grouper_ids import IdMint
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s")
@@ -31,7 +29,11 @@ HEADING_ID_PATTERN = re.compile(r"(?:^|\s)\{#([^{}\s]+)\}\s*$")
 FIXED_STYLE_ID_PATTERN = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*)-([1-9][0-9]*)$")
 
 
-def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
+def _build_block_ast(
+    text: str,
+    group_level: Callable[[str], int | None] = lambda _: None,
+    group: bool = False,
+) -> "MarkdownGroupNode":
     """Build a heading-level AST for *text* and return its root.
 
     The block-structure core of ``MarkdownGrouper.to_ast``, factored out so it can be
@@ -40,8 +42,15 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
     headings without those headings nesting into, closing, or opening
     anything in the surrounding document.
 
-    Glued-segment ids come from *ids* either way, so ids
-    stay unique across the document and every fragment in it.
+    *group* says *text* is a bracket group's body: a group holding a heading is
+    that heading's card, so the heading's section starts at the group's first
+    line, and what is written above the heading draws above its title (in its
+    row, when a ``:::`` divides it).
+
+    *group_level* reads a line that is a bracket group holding a heading (its
+    sentinel, ``grouper_groups``) as that heading's level: the group is the
+    heading's section, so it closes the sections a heading of its level would,
+    and its section ends with it, so what follows stays in the section around.
 
     Multi-line raw text is deliberately left on the nodes; Phase 1's
     blank-line / newline splits (which walk the whole tree) break it up
@@ -55,11 +64,16 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
 
     lines = scope_item_dividers(text.split("\n"))
 
-    # Detect headings and BREAK lines. `hr_lines` holds all three kinds — a
-    # painted `---` rule, an invisible `___` break and a `***` section stop
-    # cut the document identically (they end a glued run and split the
-    # body's children); they differ only in what they leave behind, which
+    # Detect headings and BREAK lines. `hr_lines` holds every break kind — a
+    # painted `---` rule, an invisible `___` break, a `***` section stop and
+    # the rest — which cut the document identically (they split the body's
+    # children); they differ only in what they leave behind, which
     # _segment_lines_with_hrs decides by re-testing the line.
+    #
+    # A newline does not group: no line is glued to the next, and nothing
+    # written above a heading is drawn in its section. A group is written with
+    # brackets (grouper_groups), where a heading's section starts at the
+    # group's first line.
     headings = []
     hr_lines: set[int] = set()
     for i, line in enumerate(lines):
@@ -69,25 +83,12 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
         m = HEADING_PATTERN.match(line)
         if m:
             headings.append((i, len(m.group(1)), line))
-    # A `---` tight inside a run of lines divides that block rather than
-    # cutting it: it stays a line of its text, minted by _split_newlines.
-    hr_lines -= glued_rules(lines, hr_lines, {ln for ln, _, _ in headings})
-
-    # Per-line glued content-segment ids: each glued run (two or more
-    # lines, ``glued_runs``) shares one id; a lone line is not "glued" ->
-    # None. Ids are minted in document order and shared with the
-    # blank-line splitter's counter.
-    line_seg_id: list[int | None] = [None] * len(lines)
-    for run in glued_runs(lines, hr_lines):
-        gid = ids.next_glued()
-        for k in run:
-            line_seg_id[k] = gid
+        elif level := group_level(line.strip()):
+            headings.append((i, level, None))
 
     if not headings:
         if hr_lines:
-            root.children = _segment_lines_with_hrs(
-                lines, hr_lines, 0, len(lines), line_seg_id
-            )
+            root.children = _segment_lines_with_hrs(lines, hr_lines, 0, len(lines))
             # No section for a `***` to close, so it only ever cut.
             _apply_section_stops(root)
             # ... and with no heading anywhere, a `:::` has nothing to lift
@@ -98,52 +99,29 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
             root.content = "\n".join(lines).strip()
         return root
 
-    # A contiguous non-blank run sitting directly against a heading (no
-    # blank line between them) is absorbed into that heading's group as
-    # leading children, ahead of the heading node — e.g. a hero image on
-    # the line immediately above its heading. The run is only absorbed
-    # when it is bounded above by a blank line, a horizontal rule, or the
-    # document start; a run that runs straight out of the *previous*
-    # heading is that heading's body and stays there ("first heading
-    # absorbs first").
-    #
-    # The PARTITION breaks — ``:::`` across and ``...`` down — are
-    # TRANSPARENT to the peel, which the other three are not. Each says
-    # "what is above me and what is below me share one box", and sharing a
-    # box means being SIBLINGS — so an image written above one of them,
-    # above a heading, has to travel INTO that heading's group, or it is
-    # stranded in the previous section and the partition has nothing to
-    # divide. The guard below still stops the walk at a real heading, so a
-    # partition cannot drag a whole previous section along with it.
     heading_lines = {ln for ln, _, _ in headings}
+    starts = [_row_start(lines, hr_lines, heading_lines, ln) for ln, _, _ in headings]
+    if group and headings[0][2] is not None:
+        starts[0] = 0
 
-    def peel_start(line_num: int) -> int:
-        run_start = line_num
-        j = line_num - 1
-        while j >= 0 and lines[j].strip() and j not in heading_lines:
-            if j in hr_lines and _break_node_type(lines[j]) not in _PARTITION_TYPES:
-                break
-            run_start = j
-            j -= 1
-        if j >= 0 and j in heading_lines:
-            return line_num
-        return run_start
-
-    peel_starts = [peel_start(ln) for ln, _, _ in headings]
-
-    # Preamble before first heading → segmented TEXT/HR children in order
-    # (excludes any run absorbed by the first heading below).
-    root.children.extend(
-        _segment_lines_with_hrs(lines, hr_lines, 0, peel_starts[0], line_seg_id)
-    )
+    # Preamble before first heading → segmented TEXT/HR children in order.
+    root.children.extend(_segment_lines_with_hrs(lines, hr_lines, 0, starts[0]))
 
     # Stack of (group_or_root, level)
     stack: list[tuple[MarkdownGroupNode, int]] = [(root, 0)]
 
     for idx, (line_num, level, heading_text) in enumerate(headings):
-        # Body ends where the next heading's absorbed run begins, so peeled
-        # lines belong to the next group rather than this one's body.
-        content_end = peel_starts[idx + 1] if idx + 1 < len(headings) else len(lines)
+        # Body ends where the next section starts.
+        content_end = starts[idx + 1] if idx + 1 < len(headings) else len(lines)
+        while len(stack) > 1 and stack[-1][1] >= level:
+            stack.pop()
+        if heading_text is None:
+            # A group that is a heading's section: it and what follows it go
+            # to the section around (_build_block_ast's docstring).
+            stack[-1][0].children.extend(
+                _segment_lines_with_hrs(lines, hr_lines, starts[idx], content_end)
+            )
+            continue
 
         # Group node is the section container — flag it so the layout generator
         # can mark the heading section directly (bg/padding/spacing) instead of
@@ -152,11 +130,9 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
         group_node.heading_group = True
         group_node.heading_level = level
 
-        # Absorbed leading run (e.g. image glued above the heading)
+        # A row's cells written above the heading (``_row_start``).
         group_node.children.extend(
-            _segment_lines_with_hrs(
-                lines, hr_lines, peel_starts[idx], line_num, line_seg_id
-            )
+            _segment_lines_with_hrs(lines, hr_lines, starts[idx], line_num)
         )
 
         # Heading node is a leaf (text only, can be style-split later)
@@ -175,18 +151,12 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
         heading_node = MarkdownGroupNode(
             content=visible_heading, type=f"heading{level}"
         )
-        heading_node.glued_content_id = line_seg_id[line_num]
         group_node.children.append(heading_node)
 
         # Body: ordered TEXT/HORIZONTAL_RULE children preserving source position
         group_node.children.extend(
-            _segment_lines_with_hrs(
-                lines, hr_lines, line_num + 1, content_end, line_seg_id
-            )
+            _segment_lines_with_hrs(lines, hr_lines, line_num + 1, content_end)
         )
-
-        while len(stack) > 1 and stack[-1][1] >= level:
-            stack.pop()
 
         stack[-1][0].children.append(group_node)
         stack.append((group_node, level))
@@ -201,6 +171,31 @@ def _build_block_ast(text: str, ids: IdMint) -> "MarkdownGroupNode":
     # Last, so it sees whatever shape the row build left behind.
     _lift_trailing_content_breaks(root)
     return root
+
+
+def _row_start(
+    lines: list[str], breaks: set[int], headings: set[int], line: int
+) -> int:
+    """Where the section of the heading at *line* starts: at the heading, unless
+    the lines directly above it, with no blank line, hold a ``:::`` or ``...``
+    partition. A partition says "what is above me and what is below me share
+    one box", so those lines are the heading's row (its cell 1 or its region
+    above), and the section starts with them. Any other break, a blank line or
+    a heading bounds them; a run straight out of the previous heading is that
+    heading's body.
+
+    Time: O(lines above), Space: O(1).
+    """
+    start, j, partition = line, line - 1, False
+    while j >= 0 and lines[j].strip() and j not in headings:
+        kind = _break_node_type(lines[j]) if j in breaks else None
+        if kind is not None and kind not in _PARTITION_TYPES:
+            break
+        partition = partition or kind is not None
+        start, j = j, j - 1
+    if not partition or (j >= 0 and j in headings):
+        return line
+    return start
 
 
 def _lift_trailing_content_breaks(node: "MarkdownGroupNode") -> None:
@@ -294,7 +289,6 @@ def _segment_lines_with_hrs(
     hr_lines: set[int],
     start: int,
     end: int,
-    line_seg_id: list[int | None] | None = None,
 ) -> list[MarkdownGroupNode]:
     """Build ordered TEXT/BREAK children from lines[start:end].
 
@@ -304,25 +298,16 @@ def _segment_lines_with_hrs(
     surrounding content. A ``:::`` divider also carries its authored cell
     weight, the one break kind that has a number on it.
 
-    When *line_seg_id* is given, each TEXT node is stamped with the glued
-    content-segment id of its first non-blank source line (``None`` when
-    that line is not part of a multi-line glued run).
-
     Time: O(N), Space: O(N).
     """
     out: list[MarkdownGroupNode] = []
     buf: list[str] = []
-    first_idx: list[int | None] = [None]
 
     def flush() -> None:
         text = "\n".join(buf).strip()
         if text:
-            node = MarkdownGroupNode(type=NodeType.TEXT, content=text)
-            if line_seg_id is not None and first_idx[0] is not None:
-                node.glued_content_id = line_seg_id[first_idx[0]]
-            out.append(node)
+            out.append(MarkdownGroupNode(type=NodeType.TEXT, content=text))
         buf.clear()
-        first_idx[0] = None
 
     for i in range(start, end):
         if i in hr_lines:
@@ -338,8 +323,6 @@ def _segment_lines_with_hrs(
                 stamp_column_divider(brk, lines[i])
             out.append(brk)
         else:
-            if first_idx[0] is None and lines[i].strip():
-                first_idx[0] = i
             buf.append(lines[i])
     flush()
     return out

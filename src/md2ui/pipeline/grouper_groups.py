@@ -1,0 +1,141 @@
+"""Bracket groups: ``[`` and ``]``, each alone on its line, hold one group.
+
+A newline groups nothing. What an author wants drawn as one unit, a card, a
+label over its value, a picture with its text, is written between a ``[`` line
+and a ``]`` line, and blank lines inside never split it. ``][`` closes one group
+and opens the next. A group that ends in ``](url)`` instead of ``]`` is the same
+group with a destination: today's multi-line link card, which
+:mod:`grouper_cards` scans and builds. Both go down one path: the group is
+planted as a card sentinel with no URL and its body grouped as a little
+document of its own.
+
+The rules a group follows, all of them here:
+
+* **Matching is a stack over lines**, column 0 only (an indented ``[`` is text,
+  so no group sits inside a list item), after code is taken out. ``]`` closes
+  the nearest open ``[``; a ``](`` line closes it as a link card. An unmatched
+  ``[`` or ``]`` is text (``md2ui check`` names it).
+* **A group holding a heading is that heading's card**: lines written above the
+  heading inside the group draw above its title, in its section.
+* **A group holding content is a card**, the same kind as the glued block its
+  lines once made (``glued_content_group``). **A group of groups is not**: it
+  takes no padding and no style, but stays a node, so it bounds its runs. A
+  group holding one line is that line.
+* Groups do not count toward the card depth limit.
+"""
+
+import re
+from collections.abc import Callable
+
+from md2ui.pipeline.grouper_ids import IdMint
+from md2ui.pipeline.grouper_types import MarkdownGroupNode, _BracketConstruct
+
+_OPEN_RE = re.compile(r"\[[ \t]*")
+_CLOSE_RE = re.compile(r"\][ \t]*")
+_NEXT_RE = re.compile(r"\]\[[ \t]*")
+_LINK_CLOSE = "]("
+_HEADING_LINE_RE = re.compile(r"^(#{1,6})\s", re.M)
+
+
+def group_marks(line: str) -> tuple[bool, bool]:
+    """Whether *line* closes a group and whether it opens one: ``]``, ``[``,
+    ``][``, or neither. A ``](url)`` line closes, as a link card (its own
+    scanner reads it), and opens nothing."""
+    if _NEXT_RE.fullmatch(line):
+        return True, True
+    if _CLOSE_RE.fullmatch(line) or line.startswith(_LINK_CLOSE):
+        return True, False
+    return False, bool(_OPEN_RE.fullmatch(line))
+
+
+def scan_groups(
+    text: str, links: list[_BracketConstruct]
+) -> tuple[list[_BracketConstruct], list[int]]:
+    """The top-level bracket groups of *text*, and the offsets of the lines
+    holding a bracket nothing matched.
+
+    *links* are the link and image constructs the character scanner found: the
+    lines inside one are its label, never a group's marks at this level (a
+    group inside a label is found when the label is rewritten). A group's
+    ``url`` is ``None``: it has no destination.
+
+    Time: O(N), Space: O(depth + groups).
+    """
+    spans = sorted((c.start, c.end) for c in links)
+    groups: list[_BracketConstruct] = []
+    stray: list[int] = []
+    stack: list[tuple[int, int]] = []  # (where its "[" is, where its body starts)
+    pos, k = 0, 0
+    for line in text.split("\n"):
+        start, end = pos, pos + len(line)
+        pos = end + 1
+        while k < len(spans) and spans[k][1] <= start:
+            k += 1
+        if k < len(spans) and spans[k][0] < end and start < spans[k][1]:
+            continue  # a link's label, or the line it opens or closes on
+        closes, opens = group_marks(line)
+        if closes and stack:
+            opened, body = stack.pop()
+            # A `](` line the scanner did not take as a link closes its `[`
+            # all the same, and makes nothing of it.
+            if not stack and not line.startswith(_LINK_CLOSE):
+                groups.append(
+                    _BracketConstruct(
+                        start=opened,
+                        end=start + 1,  # just past this line's "]"
+                        is_image=False,
+                        inner=text[body:start],
+                        url=None,
+                        raw=text[opened : start + 1],
+                    )
+                )
+        elif closes and not line.startswith(_LINK_CLOSE):
+            stray.append(start)
+        if opens:
+            stack.append((end - len(line.lstrip("]")), end + 1))
+    stray += [opened for opened, _ in stack]
+    return groups, sorted(stray)
+
+
+def heading_level(body: str) -> int | None:
+    """The level of the first heading in a group's *body* (its nested groups
+    already sentinels), or ``None``: the section the group is."""
+    m = _HEADING_LINE_RE.search(body)
+    return len(m.group(1)) if m else None
+
+
+def mark_group(
+    card: MarkdownGroupNode,
+    is_group: Callable[[str], bool],
+    ids: IdMint,
+    section_card: bool = True,
+) -> None:
+    """Give a group's built body the meaning a group has: a heading's section
+    starts at the group's first line, and a group holding content is a card.
+
+    Runs on the card's direct children while each nested group is still its
+    sentinel line, the one moment "a group of groups" can be read off them:
+    *is_group* says whether a child's content is a bracket group's sentinel.
+    *section_card* false keeps a lone section a section of the card around it
+    rather than the card itself: an image card's label written in blocks, whose
+    picture paints behind the card, not the section.
+    """
+    kids = card.children
+    first = next((i for i, c in enumerate(kids) if c.heading_group), None)
+    if first:
+        kids[first].children[:0] = kids[:first]
+        del kids[:first]
+    if len(kids) == 1 and kids[0].heading_group and section_card:
+        # The group is that section: its lines are the card's members, unless
+        # it holds sections of its own, which are members of nothing.
+        card, kids = kids[0], kids[0].children
+        if any(c.heading_group for c in kids):
+            return
+    if len(kids) < 2 or any(is_group(c.content) for c in kids):
+        return
+    # Every line inside is a member, a list's items too: one card, not a card
+    # holding a list card.
+    gid = ids.next_glued()
+    card.glued_content_id, card._glue_root = gid, True
+    for child in kids:
+        child.glued_content_id = gid

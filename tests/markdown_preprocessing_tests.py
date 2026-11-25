@@ -384,22 +384,21 @@ def test_nested_h1_h2_h3():
 
 
 # ---------------------------------------------------------------------------
-# to_ast() — leading-content absorption (run glued directly above a heading)
+# to_ast() — nothing written above a heading is its section (2026-11-25)
 # ---------------------------------------------------------------------------
 
 
-def test_absorb_glued_content_above_heading():
-    # No blank line between the image line and the heading → absorbed into the
-    # heading's group, before the heading node.
+def test_a_line_glued_above_a_heading_stays_above_it():
+    # A newline groups nothing: the image line written directly above the
+    # heading stays in the preamble, as a blank line between them would leave
+    # it. Drawing it in the heading's card is written with brackets.
     text = "![hero](x.png)\n## Title\nBody.\n[CTA](y)"
     root = ast(text)
-    assert_node(root, "root", n_children=1)
-    group = root.children[0]
-    assert group.children[0].type == NodeType.TEXT
-    assert group.children[0].content == "![hero](x.png)"
-    assert group.children[1].type == "heading2"
-    assert group.children[1].content == "Title"
-    print("  ✓  to_ast: glued content above heading absorbed into group")
+    assert_node(root, "root", n_children=2)
+    assert root.children[0].type == NodeType.TEXT
+    assert root.children[0].content == "![hero](x.png)"
+    assert root.children[1].children[0].type == "heading2"
+    print("  ✓  to_ast: a line glued above a heading stays above it")
 
 
 def test_blank_separated_content_not_absorbed():
@@ -428,18 +427,23 @@ def test_glued_run_between_headings_stays_with_first():
     print("  ✓  to_ast: glued run between headings stays with the first")
 
 
-def test_doc_start_run_absorbed_by_first_heading():
-    # A run at the very start of the document, glued to the first heading,
-    # is absorbed; a following same-level heading absorbs nothing.
-    text = "![hero](x.png)\n## First\n## Second\nBody."
+def walk_nodes(node):
+    yield node
+    for child in node.children:
+        yield from walk_nodes(child)
+
+
+def test_a_row_above_a_heading_starts_its_section():
+    # The one run a heading still takes from above: lines holding a `:::`
+    # partition are its row's first cell, and start its section.
+    text = "![hero](x.png)\n:::\n## First\nBody.\n\n## Second\nBody."
     root = ast(text)
     first, second = root.children[0], root.children[1]
-    assert first.children[0].type == NodeType.TEXT
-    assert first.children[0].content == "![hero](x.png)"
-    assert first.children[1].content == "First"
-    assert second.children[0].content == "Second"
+    assert first.heading_group and second.heading_group
+    assert [n.content for n in walk_nodes(first)][:2] != ["First"]
+    assert "![hero](x.png)" in [n.content for n in walk_nodes(first)]
     assert len(second.children) == 2  # heading + body only
-    print("  ✓  to_ast: doc-start run absorbed by first heading only")
+    print("  ✓  to_ast: a row above a heading starts its section")
 
 
 def test_same_level_resets_nesting():
@@ -470,19 +474,16 @@ def test_body_multiline_joined():
 
 def test_each_thematic_break_spelling_has_its_own_job():
     # Markdown's three thematic-break spellings, three meanings. Three
-    # characters or more, interior spaces allowed, and each one cuts -- `---`
-    # only as a block of its own: written tight between two lines it divides
-    # that block instead, and stays in its text until the newline split.
+    # characters or more, interior spaces allowed, and each one cuts, tight
+    # between two lines or not (a `---` that divides a card is written inside
+    # its brackets).
     for markers, expected, gap in (
-        (("---", "-----", "- - -"), NodeType.HORIZONTAL_RULE, "\n\n"),
+        (("---", "-----", "- - -"), NodeType.HORIZONTAL_RULE, "\n"),
         (("___", "____", "_ _ _"), NodeType.CONTENT_BREAK, "\n"),
         # A section stop leaves no node at all when nothing holds it.
         (("***", "****", "* * *"), None, "\n"),
     ):
         for marker in markers:
-            tight = ast(f"Before.\n{marker}\nAfter.")
-            if expected == NodeType.HORIZONTAL_RULE:
-                assert tight.content == f"Before.\n{marker}\nAfter.", marker
             root = ast(f"Before.{gap}{marker}{gap}After.")
             got = [c.type for c in root.children if c.type != NodeType.TEXT]
             assert got == ([expected] if expected else []), (marker, got)
@@ -759,10 +760,10 @@ TESTS = [
     test_nested_h1_h2,
     test_nested_h1_h2_h3,
     # to_ast — leading-content absorption
-    test_absorb_glued_content_above_heading,
+    test_a_line_glued_above_a_heading_stays_above_it,
     test_blank_separated_content_not_absorbed,
     test_glued_run_between_headings_stays_with_first,
-    test_doc_start_run_absorbed_by_first_heading,
+    test_a_row_above_a_heading_starts_its_section,
     test_same_level_resets_nesting,
     test_body_multiline_joined,
     # to_ast — horizontal rules

@@ -591,9 +591,9 @@ def test_set_bar_refuses_what_it_cannot_name():
 
 
 _CHARTS = (
-    "# Ops\n\nResponse time (ms):\n- API: 120\n- DB: 45.5\n- Cache: 3\n\n"
+    "# Ops\n\n[\nResponse time (ms):\n- API: 120\n- DB: 45.5\n- Cache: 3\n]\n\n"
     "- Q1: $1,200\n- Q2: $2,450.50\n- Q3: $980\n\n"
-    "Tickets (count):\n- Open: 12\n- Closed: 30\n- Stale: 7\n\n"
+    "[\nTickets (count):\n- Open: 12\n- Closed: 30\n- Stale: 7\n]\n\n"
     "- Mon: 40%\n- Tue: 70%\n- Wed: 20%\n"
 )
 

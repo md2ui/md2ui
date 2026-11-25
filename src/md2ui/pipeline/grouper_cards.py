@@ -34,6 +34,7 @@ from md2ui.pipeline.grouper_block_splits import (
     flat_label,
 )
 from md2ui.pipeline.grouper_escapes import BACKSLASH_ESCAPE_RE
+from md2ui.pipeline.grouper_groups import heading_level, mark_group, scan_groups
 from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
 from md2ui.pipeline.grouper_sliders import _SLIDER_RE
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
@@ -76,6 +77,16 @@ _CARD_SENTINEL_MARK = "⟦"  # cheap "might contain one" pre-check
 
 
 def _scan_bracket_constructs(text: str) -> list[_BracketConstruct]:
+    """Every *top-level* construct in ``text``: the bracket groups
+    (``grouper_groups``) and the link and image constructs outside them, in
+    document order."""
+    links = _scan_links(text)
+    groups, _ = scan_groups(text, links)
+    links = [c for c in links if not any(g.start < c.start < g.end for g in groups)]
+    return sorted(groups + links, key=lambda c: c.start)
+
+
+def _scan_links(text: str) -> list[_BracketConstruct]:
     """Find every *top-level* link / image construct in ``text``.
 
     A balanced scanner rather than a regex: the label may itself contain
@@ -175,6 +186,12 @@ class CardContext:
     ids: IdMint
     specs: dict[int, _CardSpec] = field(default_factory=dict)
 
+    def group_level(self, line: str) -> int | None:
+        """The heading level of the bracket group *line* stands for, if it is
+        one holding a heading (``_build_block_ast``)."""
+        m = _CARD_SENTINEL_RE.fullmatch(line)
+        return m and self.specs[int(m.group(1))].level
+
 
 def _construct_is_inline_only(inner: str) -> bool:
     """True when a link/image label holds nothing but inline content.
@@ -270,6 +287,13 @@ def _rewrite_constructs(
     out: list[str] = []
     prev = 0
     for c in constructs:
+        if c.url is None:
+            # A group is always a card, and always on a line of its own: after
+            # `][` the next one starts on the line the last one closed on.
+            out.append(text[prev : c.start] or "\n" * bool(prev))
+            prev = c.end
+            out.append(_plant_card(c, ctx, depth, in_link, in_image))
+            continue
         out.append(text[prev : c.start])
         prev = c.end
 
@@ -320,17 +344,20 @@ def _plant_card(
     # continuation indent on every line, and an indented ``## Title`` does
     # not match HEADING_PATTERN — the body would parse as flat text. Only
     # the COMMON prefix goes, so nested indentation inside the card (a
-    # sub-list, say) is preserved.
+    # sub-list, say) is preserved. A group (no URL) is neither a link nor an
+    # image and takes no depth.
+    link = c.url is not None
     inner = _rewrite_constructs(
         textwrap.dedent(c.inner),
         ctx,
-        depth + 1,
-        in_link or not c.is_image,
+        depth + link,
+        in_link or (link and not c.is_image),
         in_image or c.is_image,
     )
     inner = finish_lines(inner, HEADING_PATTERN, BACKSLASH_ESCAPE_RE)
     cid = len(ctx.specs)
-    ctx.specs[cid] = _CardSpec(is_image=c.is_image, url=c.url, inner=inner, raw=c.raw)
+    level = None if link else heading_level(inner)
+    ctx.specs[cid] = _CardSpec(c.is_image, c.url, inner, c.raw, level)
     return _CARD_SENTINEL_FMT.format(cid)
 
 
@@ -402,14 +429,14 @@ def _build_card(spec: _CardSpec, ctx: CardContext) -> "MarkdownGroupNode":
     behind the body). A link card is a plain GROUP carrying ``link_url``,
     so it cannot alter fingerprints — the renderer draws nothing for it.
     """
-    if spec.is_image:
+    if spec.is_image and spec.url is not None:
         card = MarkdownGroupNode(type=NodeType.IMAGE_CARD)
         card.card_bg_url = destination_url(spec.url)
     else:
         card = MarkdownGroupNode(type=NodeType.GROUP)
         card.link_url = spec.url
 
-    sub = _build_block_ast(spec.inner, ctx.ids)
+    sub = _build_block_ast(spec.inner, ctx.group_level, group=spec.url is None)
     if sub.children:
         card.children, card.valign_group = sub.children, sub.valign_group
     elif sub.content:
@@ -429,9 +456,23 @@ def _build_card(spec: _CardSpec, ctx: CardContext) -> "MarkdownGroupNode":
     _prune_empty(card)
     _restructure_list_bodies(card, ctx.ids)
     _stamp_list_ordinals(card)
+    blocks = "\n\n" in spec.inner.strip("\n").replace(" ", "")
+    mark_group(
+        card,
+        lambda line: _is_group_sentinel(line, ctx),
+        ctx.ids,
+        section_card=not (spec.is_image and blocks),
+    )
     # A body may itself hold a card (a link card wrapping an image card).
     _expand_cards_walk(card, ctx)
     return card
+
+
+def _is_group_sentinel(line: str, ctx: CardContext) -> bool:
+    """Whether *line* is the sentinel of a group: a bracket group, or a link card,
+    the same group made clickable. An image card is a picture with content."""
+    m = _CARD_SENTINEL_RE.fullmatch(line)
+    return bool(m) and not ctx.specs[int(m.group(1))].is_image
 
 
 def _restore_unexpanded_sentinels(node: "MarkdownGroupNode", ctx: CardContext) -> None:

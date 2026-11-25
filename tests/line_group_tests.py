@@ -50,7 +50,7 @@ FUNDS = (
     "- QQQ: $667.74 → $738.31 → $728.08\n"
     "- DIA: $496.65 → $510.78 → $513.86\n"
 )
-DECLARED = "Price (USD):\n- SPY: 718 → 756 → 767\n- DIA: 496 → 510 → 513\n"
+DECLARED = "[\nPrice (USD):\n- SPY: 718 → 756 → 767\n- DIA: 496 → 510 → 513\n]\n"
 
 
 def _groups(text: str) -> list:

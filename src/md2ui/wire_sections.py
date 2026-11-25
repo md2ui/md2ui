@@ -20,9 +20,13 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from md2ui.pipeline.grouper_block_splits import _PARTITION_TYPES, _break_node_type
+from md2ui.pipeline.grouper_block_splits import _break_node_type
 from md2ui.pipeline.grouper_types import NodeType
-from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN
+from md2ui.pipeline.grouper_block_ast import (
+    HEADING_ID_PATTERN,
+    HEADING_PATTERN,
+    _row_start,
+)
 
 _FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 _COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
@@ -108,18 +112,6 @@ def _scan(lines: list[str]) -> tuple[list[tuple[int, int, str]], set[int]]:
     return headings, breaks
 
 
-def _peel_start(lines: list[str], line: int, heading_lines: set[int]) -> int:
-    """Where *line*'s heading section begins: a run glued above it is the
-    heading's, unless it runs out of the previous heading (the grouper's peel)."""
-    run, j = line, line - 1
-    while j >= 0 and lines[j].strip() and j not in heading_lines:
-        kind = _break_node_type(lines[j])
-        if kind is not None and kind not in _PARTITION_TYPES:
-            break
-        run, j = j, j - 1
-    return line if j >= 0 and j in heading_lines else run
-
-
 def _end(
     lines: list[str],
     headings: list[tuple[int, int, str]],
@@ -128,7 +120,7 @@ def _end(
     starts: list[int],
 ) -> tuple[int, bool]:
     """Where heading *k*'s section ends: at the next heading of its level or
-    above, less the run that heading peels, or past the ``***`` that closes it.
+    above, less the row cells written above that heading, or past the ``***`` that closes it.
     A stop closes the innermost open section, as ``_apply_section_stops`` does."""
     line, level, _text = headings[k]
     open_levels = [level]
@@ -154,7 +146,7 @@ def sections(markdown: str) -> list[Section]:
     headings, breaks = _scan(lines)
     stops = {i for i in breaks if _break_node_type(lines[i]) == NodeType.SECTION_STOP}
     heading_lines = {h[0] for h in headings}
-    starts = [_peel_start(lines, h[0], heading_lines) for h in headings]
+    starts = [_row_start(lines, breaks, heading_lines, h[0]) for h in headings]
     out: list[Section] = []
     for k, (line, level, text) in enumerate(headings):
         attr = HEADING_ID_PATTERN.search(text)

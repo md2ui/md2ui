@@ -95,7 +95,7 @@ def test_a_picture_in_a_weighted_row_fills_its_cell():
     # A height limit would narrow the photo and leave the rest of its cell empty.
     text = (
         f"![Plate]({_URL}?md2ui.aspect_ratio=4:3)\n::: 2 >\n"
-        "**The tasting menu**\nBegin at any neighborhood taquería.\n"
+        "[\n**The tasting menu**\nBegin at any neighborhood taquería.\n]\n"
     )
     box = _image(text)
     assert box.width > 700, box.width

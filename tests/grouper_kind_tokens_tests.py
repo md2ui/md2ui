@@ -159,9 +159,9 @@ def test_a_flowing_row_is_its_line_and_a_weighted_row_is_not():
 
 
 _DATE_AND_AGENDA = (
-    "## \n\n_FRI_\n___20___\n\n"
+    "## \n\n[\n_FRI_\n___20___\n]\n\n[\n"
     "4:00 PM ... Finish packing\n6:00 PM ... Drop off keys\n"
-    "6:30 PM ... Leave for airport\n"
+    "6:30 PM ... Leave for airport\n]\n"
 )
 
 
@@ -183,7 +183,9 @@ def test_a_pair_never_twins_with_a_three_line_block():
 
 
 def test_two_pairs_twin():
-    ast = _processed_with_criteria("## \n\nAccuracy\n**94%**\n\nRecall\n**81%**\n")
+    ast = _processed_with_criteria(
+        "## \n\n[\nAccuracy\n**94%**\n]\n\n[\nRecall\n**81%**\n]\n"
+    )
     a, b = _glued(ast)
     assert kind_type(a) == kind_type(b) == "pair"
     assert a.kind_hash == b.kind_hash
@@ -192,9 +194,9 @@ def test_two_pairs_twin():
 
 _METRIC_TILES = (
     "## \n\n"
-    "... _Revenue_ ...\n... ___$129K___ ...\n\n"
-    "... _Wealth Management_ ...\n... ___$412M___ ...\n\n"
-    "... _Available balance_ ...\n... ___1,204___ | tems ...\n"
+    "[\n... _Revenue_ ...\n... ___$129K___ ...\n]\n\n"
+    "[\n... _Wealth Management_ ...\n... ___$412M___ ...\n]\n\n"
+    "[\n... _Available balance_ ...\n... ___1,204___ | tems ...\n]\n"
 )
 
 

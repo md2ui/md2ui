@@ -131,7 +131,7 @@ def test_a_chain_without_its_key_on_the_line_is_named():
     # text, so check names it; the fix reuses the label right above as the key.
     from md2ui import check_charts
 
-    under = "Temperature (°C):\n20 (2 PM) → 20 (3 PM) → 19 (4 PM) → 18 (5 PM)\n"
+    under = "[\nTemperature (°C):\n20 (2 PM) → 20 (3 PM) → 19 (4 PM) → 18 (5 PM)\n]\n"
     ((chain, _, fix),) = check_charts.chains_without_key(_ast(under))
     assert chain.startswith("20 (2 PM)"), chain
     assert fix == "`Temperature (°C): 20 (2 PM) → 20 (3 PM) → 19 (4 PM) → …`", fix

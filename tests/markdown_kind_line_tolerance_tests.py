@@ -34,12 +34,16 @@ from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 
 _IMAGE = "![Teacher](https://images.unsplash.com/photo-1500648767791.jpg)\n"
 
-_CARD = """{time}
+_CARD = """[
+{time}
 ### **{title}**
 `{level}`
 
+[
 {img}**{who}**
 Mentor
+]
+]
 """
 
 _CARDS = [
@@ -247,10 +251,7 @@ def test_rating_line_is_its_own_kind():
     # Like a chip line, a line of nothing but rating glyphs is its own kind:
     # five stars over a quote is not a name over its class year, so a review's
     # body never twins its pictured header.
-    doc = (
-        "![Sophia](https://example.com/sophia.jpg)\n**Sophia Rossi**\nClass of 2023\n\n"
-        '⭐⭐⭐⭐⭐\n"This class was an absolute dream!"\n'
-    )
+    doc = '[\n![Sophia](https://example.com/sophia.jpg)\n**Sophia Rossi**\nClass of 2023\n]\n\n[\n⭐⭐⭐⭐⭐\n"This class was an absolute dream!"\n]\n'
     ast = _processed_with_criteria(doc)
     ASTPatternAnalyzer(ast).fingerprints()
     header, body = ast.children
@@ -263,7 +264,7 @@ def test_what_reads_as_a_rating_line():
     # Only rating glyphs, at least one, a half star at most; however the stars
     # were split (a `⭐️` with its selector splits into emoji pieces).
     def line(text: str) -> MarkdownGroupNode:
-        ast = _processed_with_criteria(f"## R\n\n{text}\nA quote that runs on.\n")
+        ast = _processed_with_criteria(f"## R\n\n[\n{text}\nA quote that runs on.\n]\n")
         return ast.children[0].children[1].children[0]
 
     for text in ("⭐⭐⭐⭐⭐", "★★★★½", "★★★☆☆", "**★★★**", "⭐️⭐️⭐️"):
@@ -279,7 +280,9 @@ def test_pair_still_never_twins_a_three_line_block():
     # The pair rule holds: with no picture anywhere, two glued lines and three
     # glued lines are different kinds, whatever the picture tolerance allows.
     edits = kinds_module._tree_edit_within
-    doc = "## Days\n\n### \n_FRI_\n___20___\n\n### \nStandup\nReview\nRetro\n"
+    doc = (
+        "## Days\n\n### \n[\n_FRI_\n___20___\n]\n\n### \n[\nStandup\nReview\nRetro\n]\n"
+    )
     a, b = _section(doc).children[1:]
     assert kinds_module.kind_type(a) == "pair", kinds_module.kind_type(a)
     assert edits(a, b, 1, {}) > 1
@@ -551,6 +554,7 @@ def test_text_link_line_runs_with_button_lines():
 # picture's overlay beside a chip on one line, or above the chip on its own.
 _OVERLAY_CARDS = """## Stays
 
+[
 ###
 ![
 `Guest favourite` ... _[🤍](agent:save?id=1)_
@@ -558,7 +562,9 @@ _OVERLAY_CARDS = """## Stays
 ](https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800)
 **Flat in the centre**
 _6–8 Nov_
+]
 
+[
 ###
 ![
 ... _[🤍](agent:save?id=4)_
@@ -567,6 +573,7 @@ _6–8 Nov_
 ](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800)
 **Condo in Zazil Ha**
 _23–25 Oct_
+]
 """
 
 

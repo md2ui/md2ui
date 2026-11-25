@@ -247,7 +247,7 @@ def test_every_key_value_pair_gets_its_own_glue():
 
 def test_key_value_inside_a_paragraph_stays_unglued():
     """The paragraph is the card; nesting glue is forbidden."""
-    (node,) = _painters(_processed("line one\nCPU: 40%\nline three"))
+    (node,) = _painters(_processed("[\nline one\nCPU: 40%\nline three\n]"))
     assert node.glued_content_group and node.type != NodeType.KEY_VALUE
     kv = [n for n in _painters(node) if n.type == NodeType.KEY_VALUE and n is not node]
     assert kv == [], "a K-V inside a glued paragraph must not nest glue"
@@ -272,7 +272,7 @@ def test_a_key_value_line_stays_glued():
 
 
 def test_multiline_prose_stays_glued():
-    (node,) = _painters(_processed("line one\nline two\nline three"))
+    (node,) = _painters(_processed("[\nline one\nline two\nline three\n]"))
     assert node.glued_content_group, _roles(node)
     print("  ✓  genuinely consecutive lines stay glued")
 

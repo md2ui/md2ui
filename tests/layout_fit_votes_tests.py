@@ -204,7 +204,7 @@ def test_a_card_whose_line_wraps_wraps_the_others():
     # Three cards, each a title over one line of pieces; only the last line is
     # long enough to wrap on its own, and the others' lines follow it.
     text = "\n\n".join(
-        f"**Card {i}**\nAlpha | {tail}"
+        f"[\n**Card {i}**\nAlpha | {tail}\n]"
         for i, tail in enumerate(
             ("Beta", "Beta", "Beta gamma delta epsilon zeta eta theta iota kappa")
         )
@@ -257,7 +257,7 @@ def test_a_line_in_a_grid_card_votes_in_both_runs():
     # Two cards of two lines; alone, only the second card's last line wraps.
     # Its card's other line follows it, and so do the twin card's lines.
     text = "\n\n".join(
-        f"**Card {i}**\nAlpha | Beta\nAlpha | {tail}"
+        f"[\n**Card {i}**\nAlpha | Beta\nAlpha | {tail}\n]"
         for i, tail in enumerate(("Beta", TEN_WORDS))
     )
     voted, alone = _line_shapes(text, 450.0)
