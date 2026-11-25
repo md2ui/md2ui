@@ -343,7 +343,7 @@ This is the spelling to reach for instead of `➖ 1 ➕` buttons: a stepper writ
 as two `agent:` links costs a turn per press, and this costs one when the user
 has decided. Between ➖ and ➕, `Quantity: ➖ [2/9] ➕`, it steps by one, and a
 press marked `md2ui.commit` carries it ([`elements.md`](elements.md)); write ➖
-or −, since ` - ` is a separator.
+or −: an ASCII `-` there is a dash, not a step.
 
 **The value you write is also the precision you get back.** `[65%]` reports
 whole percents and `[40.5%]` reports tenths, so write the number at the

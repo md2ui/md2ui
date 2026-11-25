@@ -26,7 +26,7 @@ ___
 ![Tandem in place of many tools](https://example.com/tandem-replaces-tools.png?md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 :::1
 __"You write in it like a page and query it like a spreadsheet, with none of the mess of either."__
-_\- The Office Review_
+_- The Office Review_
 [See how Tandem compares](/compare)
 :::2
 

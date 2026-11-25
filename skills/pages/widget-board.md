@@ -79,7 +79,7 @@ _Live_
 
 ## 
 Harbour Row\, Quillan
-GMT -5 \- Nov 10
+GMT -5 - Nov 10
 
 Elapsed: 70%
 

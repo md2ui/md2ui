@@ -409,8 +409,8 @@ each side of the line (`structure.md`):
 ```
 
 Two or three short lines beside: write them as **one line**. ` : ` stacks the pieces beside the
-picture, and `@ct` centres them against it (`elements.md`). Keep ` | ` and ` - ` out of
-a piece, because they split it again; a comma or a dot keeps it whole:
+picture, and `@ct` centres them against it (`elements.md`). Keep ` | ` out of a piece,
+because it splits it again; a comma, a dot or a dash keeps it whole:
 
 ```md
 ![Emily Johnson](emily.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Emily Johnson** : _CEO_ @ct

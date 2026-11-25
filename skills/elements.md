@@ -18,7 +18,7 @@ a glyph at the surrounding text size.
 
 Those separators always cut the line — ` : ` stacks the pieces into a column, ` | ` sets
 them side by side, and ` || ` does too with a line drawn between them — so separation is a
-decision you make rather than one the renderer makes for you — and `\|` `\-` `\:` declines a cut you did not mean
+decision you make rather than one the renderer makes for you — and `\|` `\:` declines a cut you did not mean
 ([`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines)).
 A fourth, a spaced `+++`, separates the same way, with blank space in the gap instead of a
 character: `⭐ +++ Popular`.
@@ -274,7 +274,7 @@ reports a form mid-fill without a turn or a picture
 **A form's options and counts wait for that press too.** Give each option `md2ui.choice=<name>`,
 the chosen one the main variant and the rest `*…*`; ` | ` between them keeps them one
 control, drawn as the theme draws it. Its label goes on its own line above: before the first option, it makes that option a
-link. A count is a slider between ➖ and ➕, whole numbers from 0; ` - ` there is a separator. Taps
+link. A count is a slider between ➖ and ➕, whole numbers from 0; an ASCII `-` there is not a step. Taps
 and drags send nothing; the press reports `with size: M`. With no commit press, each tap is a
 turn. Tabs that change the page, and actions such as `Book Lyft` or `Book UberX`, stay buttons.
 

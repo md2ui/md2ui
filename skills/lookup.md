@@ -31,7 +31,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a title left, actions right | `## Title ... [`📋`](/copy)` | [`dashboards/the-card-recipe`](dashboards.md#the-card-recipe) |
 | the main action, a quieter one, a minor one — by where it sits | the spelling `guide("theme")` gives its place; bare `[Go](/x)` where it names none | [`elements/an-actions-weight-and-place`](elements.md#an-actions-weight-and-place) |
 | an icon **inside** a button | `[🔖 Saved](/saved)` | [`elements/an-icon-inside-a-button`](elements.md#an-icon-inside-a-button) |
-| an icon **beside** a block | `⭐ \| Popular` — a spaced ` - ` divides too; use ` — ` in prose | [`elements/separate-it-or-it-stays-inline-text`](elements.md#separate-it-or-it-stays-inline-text) |
+| an icon **beside** a block | `⭐ \| Popular` — ` \| ` is the only cut; a ` - ` is a dash and keeps them one text | [`elements/separate-it-or-it-stays-inline-text`](elements.md#separate-it-or-it-stays-inline-text) |
 | an icon, link or chip to read as **plain text** | `"⭐"` — quote it to decline the badge/button/chip | [`elements/quote-an-element-to-keep-it-text`](elements.md#quote-an-element-to-keep-it-text) |
 | an icon **with its number**, at the number's size | `___🔋 82%___` | [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) |
 | an icon **between** two values, from one to the other | `__Lisbon__ ... 🚆 ... __Porto__` | [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) |

@@ -303,18 +303,23 @@ its cell. `;;;` ends one `:::` row and nothing more. The next two PARTITION one 
 either side share a space, and divide it across or down. `+++` does neither: it is space
 inside the run, and a card holding one still matches its twins.
 
-**A spaced separator divides its line.** ` | ` ` || ` ` : ` ` - ` need a space on each
-side, and there they divide whatever is around them — a sentence as readily as a run. How
-the line reads is not the test; what you typed is. Unspaced is not a separator at all, which
-is why `well-known`, `2026-09-18` and `a|b|c` are left alone. ` | ` is the cut to write;
-` || ` cuts the same way and always draws a vertical line in the gap; a literal pipe is `\|`.
+**A spaced separator divides its line.** ` | ` ` || ` ` : ` need a space on each side, and
+there they divide whatever is around them — a sentence as readily as a run. How the line
+reads is not the test; what you typed is. Unspaced is not a separator at all, which is why
+`a|b|c` and `14:30` are left alone. ` | ` is the only inline cut: it sets the pieces side by
+side; ` || ` cuts the same way and always draws a vertical line in the gap; ` : ` stacks
+them. A literal pipe is `\|`.
 
-In prose, write an em dash (` — `): ` - ` divides a line wherever it is.
+**A dash is a dash.** ` - ` ` — ` ` – ` divide nothing, spaced or not, so write them freely in
+prose: `The lamp is great - bright and warm` is one sentence, and so are `## Deploying - a
+guide`, `The Chain - 2004 Remaster` and the range `Fri, Aug 14 - Sun, Aug 16`. To set an
+emoji, a chip or a link apart from its words, write ` | `: `⭐ | Popular`. `check` notes a
+` - ` that stands beside an emoji, a chip or a link (`⭐ - Popular`), where a ` | ` was likely
+meant.
 
-**Escape a separator to keep the line whole.** `\-` `\|` `\:` stop that
-character splitting the line — `Fri, Aug 14 \- Sun, Aug 16` stays one piece. A dot (` · ` ` • `)
-never divides, so `Concha y Toro · Vino tinto` is one piece as written. The backslash is not drawn. The long dashes `—` `–` never divide, so write ` — ` for a dash inside a sentence and `\-`
-when you need the ASCII one to stay put.
+**Escape a separator to keep the line whole.** `\|` `\:` stop that character splitting the
+line — `Pricing \| Acme` stays one piece. A dot (` · ` ` • `) never divides, so
+`Concha y Toro · Vino tinto` is one piece as written. The backslash is not drawn.
 
 ### Every escape, and what it declines
 
@@ -322,7 +327,7 @@ This is the whole set; the other notes point here.
 
 | Escape | Declines | Example |
 |---|---|---|
-| `\-` `\|` `\:` with a space either side | the division of the line | `Fri, Aug 14 \- Sun, Aug 16`, `Key \: value` |
+| `\|` `\:` with a space either side | the division of the line | `Pricing \| Acme`, `Key \: value` |
 | `\-` `\:` tight inside a token | that token's reading as a value | `Mon\-15` (no day chip), `14\:30` (plain text) |
 | `\.` | a `...` spring | `Wait for it \... then go` |
 | `\,` | nothing you will meet — a comma never divides a line; the backslash is dropped | `Cat\, Dog` draws `Cat, Dog` |
@@ -349,7 +354,7 @@ table row); otherwise the backslash is drawn. Two trailing spaces are harmless a
 nothing: lines written with no blank line between them are already separate lines of one card.
 What starts a new card is a blank line.
 
-Dividing a line is not the same as drawing its pieces. A sentence cut at a dash gives two
+Dividing a line is not the same as drawing its pieces. A sentence cut at a ` | ` gives two
 sentences; each piece is then read on its own, and a piece that reads as prose keeps its
 values inline exactly as it would have on a line of its own.
 
@@ -382,20 +387,16 @@ For a chart list, escape every row's unit (`\%`, `\$`) when
 you want every row as text; escaping just one row leaves eligible unescaped runs
 available for charting.
 
-**The long dashes are NOT separators.** ` — ` and ` – ` are punctuation, not structure: write
-`Let's start simple — I'll guide you.` and it stays one sentence. That is deliberate — they are
-not on the escape list above, so if they split you would have had no way to say "not here".
-Of the dashes, only the ASCII ` - ` divides.
-
-Two questions, two escapes — *did the line split* (a separator, declined with `\-`) and *was
+Two questions, two escapes — *did the line split* (a separator, declined with `\|`) and *was
 the value drawn* (a run of nothing but elements and values, declined by escaping the value's own
 punctuation):
 
 ```md
 Jul-5 | Dec-5                    two day chips — a run of values, so they draw
-Open the panel - Jul-5 is here   two pieces, and Jul-5 stays text — the line is prose
+Open the panel | Jul-5 is here   two pieces, and Jul-5 stays text — the piece is prose
 Delivered Jul-5.                 one piece — no separator, so nothing splits
-GMT +9 \- Aug-12                 one piece — the separator is escaped
+GMT +9 - Aug-12                  one piece — a dash cuts nothing, so Aug-12 stays text
+GMT +9 \| Aug-12                 one piece — the separator is escaped
 ```
 
 **A comma never divides a line.** It is punctuation, whether it appears in prose or in a list:
@@ -409,8 +410,8 @@ Draft | In review | Shipped                            three pieces
 Write ` | ` when list items must become separate pieces.
 
 An escape declines whatever *rides* on the split, too: a peeled-off piece can be detected as a
-date, a currency or a percentage, so `GMT +9 \- Aug-12` keeps the line whole and leaves `Aug-12`
-as text, while the unescaped form splits and draws a day chip.
+date, a currency or a percentage, so `GMT +9 \| Aug-12` keeps the line whole and leaves `Aug-12`
+as text, while `GMT +9 | Aug-12` splits and draws a day chip.
 
 **An underscore inside a word needs no escape.** CommonMark does not read `_` between two
 alphanumerics as emphasis, so `user_id`, `max_width` and `snake_case_name` are literal text

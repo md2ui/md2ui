@@ -55,7 +55,6 @@ it:
 
 | you write | md2ui draws | to keep it as you meant |
 |---|---|---|
-| a spaced ` - ` in a sentence: `It is great - bright and warm` | two pieces side by side | an em dash ` — `, or `\-` |
 | a spaced ` \| ` or ` : ` outside a table | two pieces, side by side or stacked | `\|`, `\:` |
 | a spaced ` ... ` | a spring: the pieces pushed to the two edges | `\...`, or an ellipsis `…` |
 | `---` between blocks that have no heading over them | a rule that also ends the grid there | `___` to cut with no rule; no mark at all to keep the grid |
@@ -68,16 +67,17 @@ it:
 | YAML front matter (`---`, `title: …`, `---`) | two rules around a line of text | leave it out |
 
 Everything else that looks like a separator is text, written freely: a tight colon
-(`Day one: the old town`, `10:30`), `well-known`, `10–12`, ` – `, ` — `, ` · `, ` / `, `;`,
+(`Day one: the old town`, `10:30`), `well-known`, `10–12`, a spaced dash in a sentence
+(`It is great - bright and warm`), ` – `, ` — `, ` · `, ` / `, `;`,
 ` + `, commas, parentheses. A colon between two numbers never draws (`Opens: 14:30`,
 `Ratio: 3:4`): a ring is written with a slash, `3/4`. Every escape and what it declines is one table:
 [`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines).
 A label over its value is two lines: `_Owner_` above `Alex`.
 
-Names your tools return count too: a remaster, a file name or a product name often carries
-its own ` - ` or ` | `. Escape it to show the name as its source spells it
-(`The Chain \- 2004 Remaster`); a link's label is never divided, so a name that is a button's
-label needs nothing.
+Names your tools return count too: a page title or a product name often carries its own
+` | `. Escape it to show the name as its source spells it (`Pricing \| Acme`). A dash in a
+name (`The Chain - 2004 Remaster`) is just a dash, and a link's label is never divided, so a
+name that is a button's label needs nothing.
 
 The rest of this section is the few other things that change an ordinary
 answer and do not show in the source; everything after it is something you look up when you
@@ -192,9 +192,11 @@ are the ones that draw something you did not expect, and none of them shows in t
   too;
 - only repeated **groups** grid — single lines stay stacked, by design, and a one-line list
   item that a separator divides is a group;
-- a spaced ` | ` ` : ` divides its line, a sentence too, and so does a spaced ` - `;
-  ` || ` divides and draws a line in the gap. `\|` `\-` `\:` decline a division, a comma
-  never makes one, and prose takes an em dash (` — `), which never divides;
+- a spaced ` | ` divides its line, a sentence too: it is the only inline cut, and ` || ` is
+  the same cut with a line drawn in the gap. A spaced ` : ` stacks the pieces either side.
+  `\|` `\:` decline them. A comma never divides, and neither does a dash: write ` - ` and
+  ` — ` freely in prose. `check` notes a ` - ` beside an emoji, a chip or a link, where a
+  ` | ` was likely meant;
 - a value is **drawn** — a chip, a bar, a ring — when its line is nothing but elements and
   values; escaping its own punctuation (`45\%`, `\$412M`) keeps it text.
 
