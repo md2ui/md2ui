@@ -191,7 +191,10 @@ src/md2ui/pipeline/render_line_chart.py = 304
 # 2026-11-25: +97 (383 -> 480): a header kept from its list reads the lines for
 # why -- not in one `[ ]`, or a blank line between in one -- and offers the lines
 # as they chart. Still what kept a chart from drawing.
-src/md2ui/check_charts.py = 480
+# 2026-11-25: -35 (480 -> 445): a title right above its list joins it in the grouper
+# (ADR-205, rule 9), so the note keeps one case, a title closing a `[ ]` its list is
+# outside, and the trial that decides a title moved to grouper_charts.py.
+src/md2ui/check_charts.py = 445
 # value_format.py: how a declared unit is read off its line and shown on bare values
 # (`Value format`), shared by the grouper, generator and renderer. One concept.
 src/md2ui/pipeline/value_format.py = 50
@@ -243,7 +246,11 @@ src/md2ui/pipeline/grouper_displays.py = 353
 # grouper_charts.py is charts in the grouper: which values a chart or a line takes
 # (ADR-204), why a row, a chain or a run does not draw (for check), and the group
 # flags `chart_group` and `line_group`. One concept.
-src/md2ui/pipeline/grouper_charts.py = 549
+# 2026-11-25: +71 (549 -> 620): `_attach_titles`, the line right above a list that
+# joins it when the two chart together (ADR-205, rule 9), with the trial it decides
+# on (`_charts_with`, moved here from check_charts.py, which imports it). Which
+# lines a chart takes is still charts in the grouper.
+src/md2ui/pipeline/grouper_charts.py = 620
 # grouper_glue.py is one concept: which siblings become one card, and the collapse
 # that is the other half of that decision (its docstring argues the pairing). The
 # margin is `_ANNOTATE_ONLY_SPLIT_GROUP_TYPES`, an enumerated data list that shrinks

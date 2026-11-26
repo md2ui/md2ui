@@ -5,10 +5,14 @@ A chart value is a number; `%`, a currency and a magnitude stand alone, every
 other unit is declared (ADR-204). ``_parse_line`` reads a ``Key: a → b → c``
 chain and ``_parse_chart_row`` a ``- Key: value`` row; each failure has a reason
 ``check`` can name (``line_chain_failure``, ``chart_row_failure``,
-``line_run_failure``). ``_flag_charts`` decides across a group: a run of rows
-is a bar chart (``chart_group``), a run of chains is several lines on one axis
-(``line_group``). It paints nothing and chooses no colours.
+``line_run_failure``). ``_flag_charts`` decides across a group: a line right
+above a list joins it as its title when the two chart together
+(``_attach_titles``), then a run of rows is a bar chart (``chart_group``) and a
+run of chains is several lines on one axis (``line_group``). It paints nothing
+and chooses no colours.
 """
+
+import copy
 
 from md2ui.pipeline.grouper_display_vocab import (
     _bare_content,
@@ -492,9 +496,78 @@ def line_run_failure(rows: list[_LineRow]) -> str | None:
 
 
 def _flag_charts(ast: "MarkdownGroupNode") -> None:
-    """Bar charts first, then several lines on one axis over what is left."""
+    """Titles join their lists, then bar charts, then several lines on one
+    axis over what is left."""
+    _attach_titles(ast)
+    _flag_runs(ast)
+
+
+def _flag_runs(ast: "MarkdownGroupNode") -> None:
     _flag_chart_groups(ast)
     _flag_line_groups(ast)
+
+
+def _trial_charts(nodes: list["MarkdownGroupNode"]) -> bool:
+    """Whether *nodes*, copied into a group of their own, draw a chart or a
+    line there."""
+    trial = MarkdownGroupNode(type=NodeType.GROUP)
+    trial.children = copy.deepcopy(nodes)
+    _flag_runs(trial)
+    return bool(
+        trial.chart_group
+        or trial.line_group
+        or any(c.chart_group or c.line_group for c in trial.children)
+    )
+
+
+def _charts_with(header: "MarkdownGroupNode", below: "MarkdownGroupNode") -> bool:
+    """Whether *below*, a list -- a group of list items and nothing else --
+    draws a chart or a line with *header* right above it: the two tried
+    together, as one group."""
+    items = (NodeType.LIST_ITEM, NodeType.ORDERED_ITEM)
+    listed = bool(below.children) and all(c.type in items for c in below.children)
+    flagged = below.chart_group or below.line_group or below.table_group
+    return (
+        below.type == NodeType.GROUP
+        and listed
+        and not flagged
+        and _trial_charts([header, *below.children])
+    )
+
+
+def _attach_titles(node: "MarkdownGroupNode") -> None:
+    """Post-order: a one-line text right above a list joins the list's group
+    when the two chart together -- the line is a display reading of the list
+    (ADR-205, rule 9), so a blank line between, which leaves the tree as it
+    is, changes nothing, and a heading or a line of prose between keeps them
+    apart. A unit or series line the list needs to chart always joins; over a
+    list that charts anyway, only a line ending in ``:`` or declaring a unit
+    does, so a caption stays a caption. A line inside a group stays there:
+    the group is the author's, and a title that closes one is not moved out
+    of it (``check`` says to move the ``]``)."""
+    for kid in node.children:
+        _attach_titles(kid)
+    kids = node.children
+    i = 1
+    while i < len(kids):
+        title, below = kids[i - 1], kids[i]
+        if (
+            title.children
+            or title.type not in (NodeType.TEXT, NodeType.SEGMENT)
+            or "\n" in title.content
+        ):
+            i += 1
+            continue
+        text = _bare_content(title.content).rstrip()
+        labels = text.endswith(":") or declared_unit(text.rstrip(":")) is not None
+        if (
+            (labels or _series_header_names(title) is not None)
+            and _charts_with(title, below)
+            and (labels or not _trial_charts(below.children))
+        ):
+            below.children.insert(0, kids.pop(i - 1))
+            continue
+        i += 1
 
 
 def _flag_line_groups(node: "MarkdownGroupNode") -> None:

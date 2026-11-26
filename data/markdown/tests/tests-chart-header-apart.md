@@ -1,8 +1,9 @@
-<!-- A header declares only the rows right under it (2026-10-15,
-     findings/charts-eval-2026-10-15): a blank line between `Volume (M shares):`
-     or `Sales, Net income:` and the list keeps the list as text, and `check`
-     notes it (chart-header-apart). The last section is the same list touching
-     its header, which charts. -->
+<!-- A header declares the rows right under it (2026-10-15,
+     findings/charts-eval-2026-10-15). Since 2026-11-25 (ADR-205, rule 9) a
+     blank line between `Volume (M shares):` or `Sales, Net income:` and the
+     list changes nothing: each section draws a chart, the first in "M shares",
+     the second with two series. The last section is the same list touching
+     its header in a `[ ]`, which charts the same. -->
 # Headers kept apart
 
 ## Volume

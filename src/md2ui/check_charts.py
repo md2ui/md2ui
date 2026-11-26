@@ -7,10 +7,10 @@ values that does not draw a line. These name the row and the reason, so the
 author can decide whether it was meant. They are notes: a row of words beside
 a chart may well be meant as text.
 
-Grouping only, like the rest of ``check``, but for a chart's header kept from
-its list: whether the two share a ``[ ]`` group is in the lines, not the tree,
-so that note reads them to say which and to offer the lines as they chart. A
-shell module; the pipeline never imports it.
+Grouping only, like the rest of ``check``, but for a chart's title that closes
+a ``[ ]`` group above its list: where the group closes is in the lines, not the
+tree, so that note reads them to offer the ``]`` moved below the list. A shell
+module; the pipeline never imports it.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from md2ui.pipeline.grouper_charts import (
     ROW_UNCHARTED,
     ROW_UNITS,
     _chart_row_info,
-    _flag_charts,
+    _charts_with,
     _header_unit,
     _line_runs,
     _series_header_names,
@@ -317,39 +317,14 @@ def lines_apart(ast: MarkdownGroupNode) -> list[tuple[str, str, str]]:
     return found
 
 
-def _charts_with(header: MarkdownGroupNode, below: MarkdownGroupNode) -> bool:
-    """Whether the list *below* would chart with *header* right above it: the
-    two tried together, as the grouper would group them without the gap."""
-    if below.chart_group or below.line_group or below.type != NodeType.GROUP:
-        return False
-    if not below.children or any(
-        c.type not in (NodeType.LIST_ITEM, NodeType.ORDERED_ITEM)
-        for c in below.children
-    ):
-        return False
-    trial = MarkdownGroupNode(type=NodeType.GROUP)
-    trial.children = copy.deepcopy([header, *below.children])
-    _flag_charts(trial)
-    return (
-        trial.chart_group
-        or trial.line_group
-        or any(c.chart_group or c.line_group for c in trial.children)
-    )
-
-
 # ``check._issue``'s fix: ``(line, text as written, [replacement])``.
 Fix = tuple[int, str, list[str]]
 _ITEM_RE = re.compile(r"([-*+]|\d+[.)])\s")
 _PLAIN_RE = re.compile(r"[*_`]")
-# Why a header and the list it would chart are apart, as the lines show it.
-_NOT_GROUPED = (
-    "they are not in one group, and a header declares only the rows right under "
-    "it, in its group. Write both between a `[` line and a `]` line, the header "
-    "directly above the list"
-)
-_BLANK_BETWEEN = (
-    "a blank line parts them, and a header declares only the rows right under "
-    "it. Remove the blank line"
+# Why a title and the list it would chart are apart, as the lines show it.
+_CLOSES_GROUP = (
+    "it closes a `[ ]` group the list is outside, and a title charts only with "
+    "the list right below it, in its group. Move the `]` below the list"
 )
 
 
@@ -373,10 +348,10 @@ def _group_spans(markdown: str) -> list[tuple[int, int]]:
 
 def _list_below(lines: list[str], at: int, items: int) -> tuple[int, int] | None:
     """``(first, end)`` indices of the list of *items* rows that the header at
-    *lines[at]* stands over, past blank lines; None when the lines do not
-    show one."""
+    *lines[at]* stands over, past blank lines and the ``]`` lines closing its
+    group; None when the lines do not show one."""
     first = at + 1
-    while first < len(lines) and not lines[first].strip():
+    while first < len(lines) and lines[first].strip() in ("", "]"):
         first += 1
     end = first
     while end < len(lines) and lines[end].strip() not in ("", "[", "]", "]["):
@@ -389,20 +364,19 @@ def headers_apart(
     ast: MarkdownGroupNode, markdown: str
 ) -> list[tuple[str, str, Fix | None]]:
     """``(header, advice, fix)`` for each ``(unit)`` or ``Name, Name:`` line
-    kept from the list below it, where the two would chart together: the header
-    declares only the rows right under it, in its group. Read off the lines:
-    the two are not in one ``[ ]`` group, or a blank line parts them there. The
-    *fix* is the header and its list as they chart; None when one replacement
-    cannot write it (the header closes a group the list is outside), or the
-    lines were not found. Of two headers spelled alike, the one whose lines do
-    not chart is the one named."""
+    that closes a ``[ ]`` group above a list it would chart: a line right above
+    a list joins it in the grouper, but never out of the author's group. Read
+    off the lines, where the group closes; the *fix* moves the ``]`` below the
+    list, None when more than a ``]`` and blank lines stand between."""
     ast = paired(ast)
     pairs: list[tuple[str, int]] = []
 
     def walk(node: MarkdownGroupNode) -> None:
         kids = node.children
         for kid, below in zip(kids, kids[1:]):
-            header = kid.children[-1] if kid.children else kid
+            if kid.type != NodeType.GROUP or not kid.children:
+                continue
+            header = kid.children[-1]
             declares = _header_unit(header) or _series_header_names(header)
             if declares and _charts_with(header, below):
                 pairs.append((_subtree_text(header).strip(), len(below.children)))
@@ -413,26 +387,19 @@ def headers_apart(
     lines = markdown.splitlines()
     spans = _group_spans(markdown)
 
-    def group(line: int) -> tuple[int, int] | None:
-        held = [s for s in spans if s[0] < line + 1 < s[1]]
-        return min(held, key=lambda s: s[1] - s[0], default=None)
-
-    def apart(at: int, items: int) -> tuple[str, Fix | None] | None:
-        """Why the header on *lines[at]* is kept from its list, and the fix;
-        None when the lines there chart, or show no such list."""
+    def closes(at: int, items: int) -> tuple[int, int] | None:
+        """``(first, end)`` of the list below the header on *lines[at]* when a
+        group the header is in closes before it; None otherwise."""
         below = _list_below(lines, at, items)
-        if below is None:
-            return None
-        first, end = below
-        one = group(at) == group(first) == group(end - 1)
-        grouped = one and group(at) is not None
-        if grouped and first == at + 1:
+        held = [s[1] for s in spans if s[0] < at + 1 < s[1]]
+        return below if below is not None and held and min(held) <= below[0] else None
+
+    def fix(at: int, first: int, end: int) -> Fix | None:
+        """The ``]`` moved below the list, when it alone stands between."""
+        if [line.strip() for line in lines[at + 1 : first] if line.strip()] != ["]"]:
             return None
         chart = "\n".join([lines[at], *lines[first:end]])
-        text = "\n".join(lines[at:end])
-        if grouped:
-            return _BLANK_BETWEEN, (at + 1, text, [chart])
-        return _NOT_GROUPED, (at + 1, text, ["[\n" + chart + "\n]"]) if one else None
+        return at + 1, "\n".join(lines[at:end]), [chart + "\n]"]
 
     found: list[tuple[str, str, Fix | None]] = []
     shown = [n - 1 for n, _ in prose_lines(markdown)]
@@ -441,12 +408,10 @@ def headers_apart(
         plain = _PLAIN_RE.sub("", header)
         for at in (i for i in shown if i >= cursor):
             if _PLAIN_RE.sub("", lines[at].strip()) == plain:
-                if (why := apart(at, items)) is not None:
-                    found.append((header.rstrip(":"), *why))
+                if (below := closes(at, items)) is not None:
+                    found.append((header.rstrip(":"), _CLOSES_GROUP, fix(at, *below)))
                     cursor = at + 1
                     break
-        else:
-            found.append((header.rstrip(":"), _NOT_GROUPED, None))
     return found
 
 

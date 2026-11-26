@@ -44,7 +44,9 @@ punctuation written for other reasons.
    authored spelling that agents rarely write by accident.
 9. **Charts read their own spelling.** `- Key: value` rows, `Key: a → b → c` lines and the
    percentage bar are display syntax, read by the display parsers
-   ([ADR-204](ADR-204-a-chart-value-is-a-number.md)), not a split.
+   ([ADR-204](ADR-204-a-chart-value-is-a-number.md)), not a split. So is the line right above
+   such a list: `Storage (GB):`, `Sales, Profit:` or `Usage today:` is the chart's title when the
+   two chart together, with or without a blank line between.
 10. **A display that is switched off draws its plain text.** Every display a theme turns off
     (charts, bars, rings, chips) leaves the text the author wrote, never a substitute display.
 11. **A drawing that needs sub-structure builds it in the layout generator**, from the
@@ -58,6 +60,17 @@ and nobody writes it in a sentence. A value range (`Sep 10 - Sep 13`, `4:00 PM -
 never cut, since a value covered it, and stays as it was. `check` names a ` - ` written between
 elements, where a cut was likely meant, and offers ` | `. The fixture corpora were rewritten in
 the same change, each ` - ` the old grouper cut at becoming ` | ` (`scripts/rewrite_dash_cuts.py`).
+
+**Amended 2026-11-25 (rule 9).** A title line above a list is a display reading of the list, as
+the rows are. Until then a unit or series line declared its list only inside one `[ ]` with it
+and touching it, and agents wrote the line, a blank line, then the list nearly every time: the
+chart did not draw, and `check` offered the brackets. A blank line was never the author's
+division here, since the tree is the same with or without it. The reading is the display's own
+spelling, not punctuation inferred: the line joins the list only when the two chart together. A
+unit or series line the list needs always joins. Over a list that charts anyway, only a line
+ending in `:` or declaring a unit joins, so a caption stays a caption. A heading or a line of
+prose between keeps them apart, and a title closing a `[ ]` stays in the author's group, where
+`check` says to move the `]` below the list.
 
 ## Reason
 
