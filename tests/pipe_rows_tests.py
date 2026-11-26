@@ -13,7 +13,12 @@ this module pins what the new spelling changed:
   * spaced, longer and indented pipes (`| | |`, `||||`, a top-level `  |||`)
     are not dividers: the first two are table rows of empty cells;
   * a leftover `:::` and Pandoc's `::: note` print as text, and ``check`` names
-    `|||` for a line of colons shaped like a divider.
+    `|||` for a line of colons shaped like a divider;
+  * a section's cell 1 is everything from its heading down to its first `|||`,
+    blank lines or not: no newline decides which section a line is in, and
+    nothing written above a heading is pulled into its section by a `|||`
+    (owner, 2026-11-26). A picture above a heading in cell 1 is written in
+    the heading's group, `[` … `]`.
 
 Run with: uv run python tests/pipe_rows_tests.py
 """
@@ -115,6 +120,39 @@ def test_spaced_longer_and_indented_pipes_are_not_dividers():
     assert not _rows(_group("A\n\n  |||\n\nB\n"))
 
 
+def test_cell_one_runs_from_the_heading_blank_lines_or_not():
+    # findings/row-peel-after-glue-removal: a blank line under the heading,
+    # none around `|||`. The run touching `|||` used to start Plan's section.
+    tight = _group("## Plans\n\nLinks\n|||\n### Plan\nTwo seats\n")
+    loose = _group("## Plans\n\nLinks\n\n|||\n\n### Plan\nTwo seats\n")
+    assert tight.to_dict() == loose.to_dict()
+    row = _row(tight)
+    assert _texts(row.children[0]) == ["Plans", "Links"], row.to_dict()
+    assert row.children[1].heading_group
+
+
+def test_a_divider_above_a_heading_stays_in_the_section_before():
+    root = _group("![i](a.jpg)\n|||\n## Heading\nText\n")
+    row = _row(root)
+    assert not row.heading_group, row.to_dict()
+    picture, section = row.children
+    assert picture.type == NodeType.IMAGE and section.heading_group
+
+
+def test_a_picture_above_a_heading_in_its_group_is_its_cell_one():
+    root = _group("[\n![i](a.jpg)\n|||\n## Heading\nText\n]\n")
+    row = _row(root)
+    assert row.heading_group, row.to_dict()
+    assert row.children[0].type == NodeType.IMAGE
+
+
+def test_a_section_starts_at_its_heading_for_the_wire_too():
+    from md2ui.wire_sections import sections
+
+    (section,) = sections("Links\n|||\n## Plan\nTwo seats\n")
+    assert section.start == section.line == 2, section
+
+
 def test_a_leftover_colon_divider_is_text():
     root = _group("A\n:::\nB\n")
     assert not _rows(root), root.to_dict()
@@ -144,6 +182,10 @@ TESTS = [
     test_an_unbracketed_row_takes_its_heading_into_cell_one,
     test_pipes_under_a_table_end_the_table,
     test_spaced_longer_and_indented_pipes_are_not_dividers,
+    test_cell_one_runs_from_the_heading_blank_lines_or_not,
+    test_a_divider_above_a_heading_stays_in_the_section_before,
+    test_a_picture_above_a_heading_in_its_group_is_its_cell_one,
+    test_a_section_starts_at_its_heading_for_the_wire_too,
     test_a_leftover_colon_divider_is_text,
     test_an_admonition_is_text,
     test_check_names_pipes_for_a_colon_divider,

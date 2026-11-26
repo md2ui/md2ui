@@ -11,8 +11,8 @@ The second Phase 1 instruction, and the sibling of ``_apply_section_stops``.
 That pass consumes every ``***``; this one consumes every ``|||``, and neither
 type survives into the finished tree.
 
-A ``|||`` cuts like ``___`` — it ends a glued run, bounds the heading peel, and
-suppresses heading detection on its own line, all of which it gets from being in
+A ``|||`` cuts like ``___`` — it ends a run and suppresses heading detection on
+its own line, both of which it gets from being in
 ``_BREAK_TYPES``. What it adds is the reason it exists: **the runs either side of
 it are CELLS OF ONE ROW** rather than a stack, proportioned by the weight each
 divider carries (``|||2``).
@@ -92,11 +92,12 @@ def _holds_divider(node: MarkdownGroupNode) -> int | None:
 def _leading_cells(
     section: MarkdownGroupNode, row_open: bool
 ) -> list[MarkdownGroupNode]:
-    """Detach and return the cells the peel absorbed ABOVE *section*'s heading.
+    """Detach and return the cells written ABOVE *section*'s heading.
 
-    The peel is transparent to ``|||``, so ``Links / ||| / ### Plan`` arrives
-    with ``Links`` and its divider inside Plan's section. That is right while
-    the row lives inside the section (``![Logo] / ||| / ## Heading / Text``).
+    Only a bracket group holding the heading starts its section above it, so
+    ``[ / Links / ||| / ### Plan …`` arrives with ``Links`` and its divider
+    inside Plan's section. That is right while the row lives inside the section
+    (``[ / ![Logo] / ||| / ## Heading / Text / ]``).
     It is wrong once the section is itself a cell of a row outside it — closed
     by a ``|||`` that is its last line and its only one under the heading, or
     met while a row is already open here: then cell 1 is everything from the

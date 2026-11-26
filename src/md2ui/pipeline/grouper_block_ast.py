@@ -12,7 +12,6 @@ import re
 from collections.abc import Callable
 
 from md2ui.pipeline.grouper_block_splits import (
-    _PARTITION_TYPES,
     _break_node_type,
     scope_item_dividers,
     stamp_column_divider,
@@ -99,8 +98,9 @@ def _build_block_ast(
             root.content = "\n".join(lines).strip()
         return root
 
-    heading_lines = {ln for ln, _, _ in headings}
-    starts = [_row_start(lines, hr_lines, heading_lines, ln) for ln, _, _ in headings]
+    # A section starts at its heading, so a `|||` written above one is in the
+    # section before: that section's cell 1 runs from its own heading down.
+    starts = [ln for ln, _, _ in headings]
     if group and headings[0][2] is not None:
         starts[0] = 0
 
@@ -130,7 +130,8 @@ def _build_block_ast(
         group_node.heading_group = True
         group_node.heading_level = level
 
-        # A row's cells written above the heading (``_row_start``).
+        # What a bracket group holding the heading wrote above it: a picture
+        # over its title, or its row's cells (``*group*``, above).
         group_node.children.extend(
             _segment_lines_with_hrs(lines, hr_lines, starts[idx], line_num)
         )
@@ -171,31 +172,6 @@ def _build_block_ast(
     # Last, so it sees whatever shape the row build left behind.
     _lift_trailing_content_breaks(root)
     return root
-
-
-def _row_start(
-    lines: list[str], breaks: set[int], headings: set[int], line: int
-) -> int:
-    """Where the section of the heading at *line* starts: at the heading, unless
-    the lines directly above it, with no blank line, hold a ``|||`` or ``...``
-    partition. A partition says "what is above me and what is below me share
-    one box", so those lines are the heading's row (its cell 1 or its region
-    above), and the section starts with them. Any other break, a blank line or
-    a heading bounds them; a run straight out of the previous heading is that
-    heading's body.
-
-    Time: O(lines above), Space: O(1).
-    """
-    start, j, partition = line, line - 1, False
-    while j >= 0 and lines[j].strip() and j not in headings:
-        kind = _break_node_type(lines[j]) if j in breaks else None
-        if kind is not None and kind not in _PARTITION_TYPES:
-            break
-        partition = partition or kind is not None
-        start, j = j, j - 1
-    if not partition or (j >= 0 and j in headings):
-        return line
-    return start
 
 
 def _lift_trailing_content_breaks(node: "MarkdownGroupNode") -> None:

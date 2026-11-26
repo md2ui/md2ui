@@ -456,7 +456,7 @@ def test_a_lone_closed_section_does_not_wrap_the_text_above_it():
     # The same card with nothing after it parses the same way: its closing
     # `|||2` makes it a cell, so the text above it is cell 1 beside the card,
     # not inside it. Without the closing divider the row stays inside the
-    # section (test_a_divider_is_transparent_to_the_heading_peel).
+    # section (test_a_picture_row_above_a_heading_is_written_in_its_group).
     root = ast("Links\n|||1\n### Plan\nTwo seats\n|||2\n")
     row = the_row(root)
     assert row in root.children, shape(root)
@@ -477,17 +477,13 @@ def test_a_divider_suppresses_heading_detection_on_its_own_line():
     assert [n.type for n in walk(root)] == ["root"]
 
 
-def test_a_divider_is_transparent_to_the_heading_peel():
-    # Unlike the other breaks, a `|||` does NOT bound the absorb. It says the
-    # things either side of it are cells of one row, and cells must be
-    # siblings — so an image above a divider above a heading travels into that
-    # heading's group, and the row forms INSIDE the section rather than
-    # stranding the image in the section before it.
-    root = ast("![Logo](x.png)\n|||\n## Heading\nText\n")
-    (section,) = root.children
-    assert section.heading_group, shape(root)
+def test_a_picture_row_above_a_heading_is_written_in_its_group():
+    # A section starts at its heading (2026-11-26): a picture and a `|||`
+    # written above one stay in the section before. Written inside the
+    # heading's group, they are its row: the row forms INSIDE the section.
+    root = processed("[\n![Logo](x.png)\n|||\n## Heading\nText\n]\n")
     row = the_row(root)
-    assert row in section.children or section.column_row_group
+    assert row.heading_group, shape(root)
     assert row.children[0].content == "![Logo](x.png)"
     assert texts(row.children[1]) == ["Heading", "Text"]
 
@@ -499,14 +495,12 @@ def test_the_other_breaks_still_bound_the_peel():
     assert root.children[0].content == "![Logo](x.png)"
 
 
-def test_a_heading_still_absorbs_the_line_above_it_inside_a_cell():
-    # Within a cell the absorb is unchanged, so a logo glued to its heading
-    # stays one unit — it is the FIRST child of the cell, ahead of the heading.
-    root = ast("A\n|||\n![Logo](x.png)\n# Heading\nText\n")
+def test_a_logo_in_a_cell_stays_with_its_heading_in_its_group():
+    # Within a cell, a logo written in the heading's group stays one unit with
+    # it: the FIRST child of the cell, ahead of the heading.
+    root = processed("A\n|||\n[\n![Logo](x.png)\n# Heading\nText\n]\n")
     cell = the_row(root).children[1]
-    assert cell.children[0].content == "![Logo](x.png)", shape(cell)
-    assert cell.children[1].type == "heading1"
-    assert texts(cell) == ["![Logo](x.png)", "Heading", "Text"]
+    assert texts(cell) == ["![Logo](x.png)", "Heading", "Text"], shape(cell)
 
 
 def test_a_divider_is_never_re_parsed_as_content():
@@ -611,11 +605,11 @@ def test_a_table_beside_a_divider_still_groups_as_a_table():
 def test_a_row_survives_being_a_group_s_only_child():
     """A row that is the sole child of its section.
 
-    ``AAA / ||| / ## H / body`` is one section holding one row, so the collapse
-    merges the row into the section. The section becoming the row itself is
-    fine; the cells being left stacked is not.
+    ``[ / AAA / ||| / ## H / body / ]`` is one section holding one row, so the
+    collapse merges the row into the section. The section becoming the row
+    itself is fine; the cells being left stacked is not.
     """
-    root = processed("AAA\n|||\n## H\nbody\n")
+    root = processed("[\nAAA\n|||\n## H\nbody\n]\n")
     row = the_row(root)
     assert row.heading_group, "the section and the row are one node here"
     assert texts(row.children[0]) == ["AAA"]
@@ -651,7 +645,7 @@ def test_an_earlier_row_does_not_change_a_later_section():
     close at its divider. The card below must parse identically whether or not
     something earlier used a ``|||``.
     """
-    card = "![img](x.png)\n|||\n## Heading 2 context\nText\n"
+    card = "[\n![img](x.png)\n|||\n## Heading 2 context\nText\n]\n"
     # The last row is the card's; the "after a ||| row" case has an earlier one.
     alone = rows(processed(card))[-1]
     after_break = rows(processed("AAA\n\n___\n\n" + card))[-1]
@@ -972,9 +966,9 @@ TESTS = [
     test_text_above_a_heading_met_inside_an_open_row_is_its_own_cell,
     test_a_lone_closed_section_does_not_wrap_the_text_above_it,
     test_a_divider_suppresses_heading_detection_on_its_own_line,
-    test_a_divider_is_transparent_to_the_heading_peel,
+    test_a_picture_row_above_a_heading_is_written_in_its_group,
     test_the_other_breaks_still_bound_the_peel,
-    test_a_heading_still_absorbs_the_line_above_it_inside_a_cell,
+    test_a_logo_in_a_cell_stays_with_its_heading_in_its_group,
     test_a_divider_is_never_re_parsed_as_content,
     test_another_break_ends_the_row,
     test_a_rule_does_not_end_the_row,

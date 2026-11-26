@@ -433,17 +433,15 @@ def walk_nodes(node):
         yield from walk_nodes(child)
 
 
-def test_a_row_above_a_heading_starts_its_section():
-    # The one run a heading still takes from above: lines holding a `|||`
-    # partition are its row's first cell, and start its section.
+def test_a_section_starts_at_its_heading_even_under_a_row():
+    # A section starts at its heading (2026-11-26): a row written above one
+    # stays in the run before, and the section holds its heading and body.
     text = "![hero](x.png)\n|||\n## First\nBody.\n\n## Second\nBody."
     root = ast(text)
-    first, second = root.children[0], root.children[1]
-    assert first.heading_group and second.heading_group
-    assert [n.content for n in walk_nodes(first)][:2] != ["First"]
-    assert "![hero](x.png)" in [n.content for n in walk_nodes(first)]
-    assert len(second.children) == 2  # heading + body only
-    print("  ✓  to_ast: a row above a heading starts its section")
+    first = next(n for n in walk_nodes(root) if n.heading_group)
+    assert [n.content for n in walk_nodes(first) if n.content][:2] == ["First", "Body."]
+    assert "![hero](x.png)" not in [n.content for n in walk_nodes(first)]
+    print("  ✓  to_ast: a section starts at its heading, even under a row")
 
 
 def test_same_level_resets_nesting():
@@ -763,7 +761,7 @@ TESTS = [
     test_a_line_glued_above_a_heading_stays_above_it,
     test_blank_separated_content_not_absorbed,
     test_glued_run_between_headings_stays_with_first,
-    test_a_row_above_a_heading_starts_its_section,
+    test_a_section_starts_at_its_heading_even_under_a_row,
     test_same_level_resets_nesting,
     test_body_multiline_joined,
     # to_ast — horizontal rules

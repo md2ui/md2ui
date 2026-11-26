@@ -650,19 +650,6 @@ def _break_node_type(line: str) -> str | None:
 # _segment_lines_with_hrs and _build_column_rows. All are kept by every prune
 # (they carry structure, not content) and all cut a run of siblings the same
 # way — only what they leave behind differs.
-# The breaks that PARTITION a box rather than ending a run. Both say "what is
-# above me and what is below me share one box" -- `|||` across, `...` down --
-# and sharing a box means being SIBLINGS. So a run above a heading that holds
-# one is that heading's row, and starts its section (``grouper_block_ast.
-# _row_start``): an image written above one of them, above a heading, has to
-# travel into that heading's group, or it is stranded in the section before and
-# the partition has nothing to divide. The other breaks bound that run.
-_PARTITION_TYPES = (
-    NodeType.COLUMN_DIVIDER,
-    NodeType.VERTICAL_SPRING,
-)
-
-
 _BREAK_TYPES = (
     NodeType.HORIZONTAL_RULE,
     NodeType.CONTENT_BREAK,

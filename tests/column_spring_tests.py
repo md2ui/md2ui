@@ -162,13 +162,10 @@ def test_a_spring_inside_a_column_row_cell_partitions_that_cell():
         assert springs[0] in row.children, divider
 
 
-def test_a_spring_is_transparent_to_the_heading_peel():
-    # The same rule `|||` needs, for the same reason: a spring says the blocks
-    # either side of it share one box, and sharing a box means being SIBLINGS.
-    # An image above a spring above a heading has to travel INTO that heading's
-    # group, or it is stranded in the section before and the spring has nothing
-    # to place.
-    root = ast("![Logo](x.png)\n...\n## Heading\nText\n")
+def test_a_spring_above_a_heading_is_written_in_its_group():
+    # A section starts at its heading (2026-11-26), so an image and a spring
+    # written above it share its box only inside the heading's group.
+    root = processed("[\n![Logo](x.png)\n...\n## Heading\nText\n]\n")
     (section,) = root.children
     assert section.heading_group, [c.type for c in root.children]
     contents = [n.content for n in walk(section) if n.content]
@@ -422,7 +419,7 @@ TESTS = [
     test_each_region_carries_its_alignment_to_the_renderer,
     test_the_flag_is_not_serialized,
     test_a_spring_inside_a_column_row_cell_partitions_that_cell,
-    test_a_spring_is_transparent_to_the_heading_peel,
+    test_a_spring_above_a_heading_is_written_in_its_group,
     test_the_ending_breaks_still_bound_the_peel,
     test_an_indented_spring_stays_inside_its_item,
     test_an_indented_spring_partitions_its_items_cell,

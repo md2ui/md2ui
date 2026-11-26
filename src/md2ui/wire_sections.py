@@ -22,11 +22,7 @@ from dataclasses import dataclass
 
 from md2ui.pipeline.grouper_block_splits import _break_node_type
 from md2ui.pipeline.grouper_types import NodeType
-from md2ui.pipeline.grouper_block_ast import (
-    HEADING_ID_PATTERN,
-    HEADING_PATTERN,
-    _row_start,
-)
+from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN
 
 _FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 _COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
@@ -48,7 +44,7 @@ class Section:
     line: int  # the heading's line, 0-based
     source: str | None  # the comment's ``from:``
     fresh: str | None  # the comment's ``fresh:``, as written
-    start: int  # the section's first line: the heading, or a run glued above it
+    start: int  # the section's first line: its heading
     end: int  # past its last line, as the grouper closes it
     closed: bool  # ended by its own ``***``, the line before ``end``
 
@@ -145,8 +141,7 @@ def sections(markdown: str) -> list[Section]:
     lines = markdown.split("\n")
     headings, breaks = _scan(lines)
     stops = {i for i in breaks if _break_node_type(lines[i]) == NodeType.SECTION_STOP}
-    heading_lines = {h[0] for h in headings}
-    starts = [_row_start(lines, breaks, heading_lines, h[0]) for h in headings]
+    starts = [h[0] for h in headings]
     out: list[Section] = []
     for k, (line, level, text) in enumerate(headings):
         attr = HEADING_ID_PATTERN.search(text)

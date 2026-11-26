@@ -110,7 +110,6 @@ def glue_report(text: str) -> dict:
     in the worker, with the old `src` first on the path."""
     from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN
     from md2ui.pipeline.grouper_block_splits import (
-        _PARTITION_TYPES,
         _break_node_type,
         scope_item_dividers,
     )
@@ -119,6 +118,7 @@ def glue_report(text: str) -> dict:
     # looked up when the worker runs, never imported here.
     splits = importlib.import_module("md2ui.pipeline.grouper_block_splits")
     glued_rules, glued_runs = splits.glued_rules, splits.glued_runs
+    _PARTITION_TYPES = splits._PARTITION_TYPES
     from md2ui.pipeline.grouper_spacers import strip_spacer_lines
     from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 
@@ -321,11 +321,12 @@ def _trim(source: list[str], first: int, last: int) -> int:
 
 
 def _holds_partition(lines: list[str]) -> bool:
-    """Whether a peeled run holds a ``:::`` or ``...`` partition, which this
-    checkout still draws in the heading's section (``grouper_block_ast``)."""
-    from md2ui.pipeline.grouper_block_splits import _PARTITION_TYPES, _break_node_type
+    """Whether a peeled run holds a ``:::`` or ``...`` partition, which the
+    checkout after ``OLD_REV`` drew in the heading's section until 2026-11-26."""
+    from md2ui.pipeline.grouper_block_splits import _break_node_type
 
-    return any(_break_node_type(line) in _PARTITION_TYPES for line in lines)
+    kinds = ("column_divider", "vertical_spring")
+    return any(_break_node_type(line) in kinds for line in lines)
 
 
 def _title(heading: str) -> str:
