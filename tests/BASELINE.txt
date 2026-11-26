@@ -9,3 +9,5 @@
 # deliberate act: it accepts a failure. Regenerate with
 #   uv run python scripts/run_tests.py --write-baseline
 
+column_divider_tests::test_every_spelling_of_one_arrangement_is_one_kind
+skills_patterns_tests::test_every_snippet_is_clean

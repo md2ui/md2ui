@@ -1,7 +1,7 @@
-"""Which cells of a ``:::`` row stand side by side at the width it is offered.
+"""Which cells of a ``|||`` row stand side by side at the width it is offered.
 
-A divider may cut in narrow space only (``::: 1 <``), in wide space only
-(``::: 1 >``), or write a second weight for wide space (``::: 1 1.5``). The grouper
+A divider may cut in narrow space only (``||| 1 <``), in wide space only
+(``||| 1 >``), or write a second weight for wide space (``||| 1 1.5``). The grouper
 records all three on the row (``column_cuts``, ``column_weights_wide``); this reads
 them at one width. Where a cut does not apply, the cells either side of it stand
 as ONE cell, stacked, and that cell takes the weight of the divider that closes it.

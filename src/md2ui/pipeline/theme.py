@@ -215,7 +215,7 @@ def _set_emoji_key(
 #
 # `Align` and `Line align` came from a time when a same-line row was the only
 # row an author could make, so "line" described the
-# only thing the key could reach. `:::` rows ended that, and the name stopped
+# only thing the key could reach. `|||` rows ended that, and the name stopped
 # being true — a key named for a limitation outlives the limitation. The
 # spellings below say which axis they move, which is what they always meant.
 #
@@ -244,13 +244,13 @@ def _try_line_align(val: str) -> str | None:
     ``Align``: how the cells of a row sit against each other.
 
     It governs the two rows an AUTHOR writes: the pieces of one source line
-    (``Subtotal - 92 : days``) and the cells of a ``:::`` column row. It still
+    (``Subtotal - 92 : days``) and the cells of a ``|||`` column row. It still
     does not reach a card grid, a gutter-marker row or an image aside — those
     are arrangements the document did not ask for by name, and a theme value
     that restacked them would be a surprise.
 
     ``baseline`` is the default and means "share a text baseline", so on a
-    ``:::`` row — whose cells come from different source lines and mostly stack
+    ``|||`` row — whose cells come from different source lines and mostly stack
     — it reads as ``top``.
 
     ``top`` / ``baseline`` / ``center`` / ``bottom``. Returns None for

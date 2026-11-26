@@ -2,7 +2,7 @@
 
 Phase 1's first step, and the core every card and group body is grouped by
 too: lines split into heading sections (a section starts at its heading line),
-thematic breaks become their own leaves, ``***`` closes a section, ``:::`` and
+thematic breaks become their own leaves, ``***`` closes a section, ``|||`` and
 ``...`` partition a box, and a trailing ``___`` is lifted out of the section it
 ends. Multi-line text is left on the nodes for the blank-line and newline
 splits to break up.
@@ -45,7 +45,7 @@ def _build_block_ast(
     *group* says *text* is a bracket group's body: a group holding a heading is
     that heading's card, so the heading's section starts at the group's first
     line, and what is written above the heading draws above its title (in its
-    row, when a ``:::`` divides it).
+    row, when a ``|||`` divides it).
 
     *group_level* reads a line that is a bracket group holding a heading (its
     sentinel, ``grouper_groups``) as that heading's level: the group is the
@@ -91,7 +91,7 @@ def _build_block_ast(
             root.children = _segment_lines_with_hrs(lines, hr_lines, 0, len(lines))
             # No section for a `***` to close, so it only ever cut.
             _apply_section_stops(root)
-            # ... and with no heading anywhere, a `:::` has nothing to lift
+            # ... and with no heading anywhere, a `|||` has nothing to lift
             # out of; it only partitions this one run.
             build_column_rows(root)
             build_vertical_springs(root)
@@ -162,10 +162,10 @@ def _build_block_ast(
         stack.append((group_node, level))
 
     _apply_section_stops(root)
-    # After the stops, so a `:::` lifts through a tree whose sections are
+    # After the stops, so a `|||` lifts through a tree whose sections are
     # already final: both are Phase 1 instructions and neither type survives.
     build_column_rows(root)
-    # After the rows, so a spring inside a `:::` cell partitions that CELL
+    # After the rows, so a spring inside a `|||` cell partitions that CELL
     # rather than the row — the cell is the box with height to give away.
     build_vertical_springs(root)
     # Last, so it sees whatever shape the row build left behind.
@@ -177,7 +177,7 @@ def _row_start(
     lines: list[str], breaks: set[int], headings: set[int], line: int
 ) -> int:
     """Where the section of the heading at *line* starts: at the heading, unless
-    the lines directly above it, with no blank line, hold a ``:::`` or ``...``
+    the lines directly above it, with no blank line, hold a ``|||`` or ``...``
     partition. A partition says "what is above me and what is below me share
     one box", so those lines are the heading's row (its cell 1 or its region
     above), and the section starts with them. Any other break, a blank line or
@@ -295,7 +295,7 @@ def _segment_lines_with_hrs(
     Each contiguous non-HR run becomes one TEXT node; each HR line becomes
     one BREAK node of whatever kind ``_break_node_type`` says it is. Empty
     runs are dropped. This preserves the source order of breaks relative to
-    surrounding content. A ``:::`` divider also carries its authored cell
+    surrounding content. A ``|||`` divider also carries its authored cell
     weight, the one break kind that has a number on it.
 
     Time: O(N), Space: O(N).
@@ -317,7 +317,7 @@ def _segment_lines_with_hrs(
             assert kind is not None
             brk = MarkdownGroupNode(type=kind, content=lines[i].strip())
             if kind == NodeType.COLUMN_DIVIDER:
-                # ``:::2`` — the share the cell ABOVE this divider takes.
+                # ``|||2`` — the share the cell ABOVE this divider takes.
                 # Stamped here because this is the last point the raw line
                 # exists; _build_column_rows reads it off the node.
                 stamp_column_divider(brk, lines[i])

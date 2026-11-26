@@ -1,7 +1,7 @@
 """
 Tests for an image's ``?md2ui.min_width`` — the floor twin of ``max_width``.
 
-A ``:::`` weight proposes a width; an image's own limits decide it. Below its
+A ``|||`` weight proposes a width; an image's own limits decide it. Below its
 ``min_width`` an image is not given less: in a weighted row its cell is raised to
 the floor and the other cells give up the difference, and when the floor and its
 neighbours cannot fit the width at all, the row wraps — the natural flow still
@@ -41,9 +41,9 @@ def _scene(text: str, width: float):
 def _doc(params: str, text_weight: int = 5) -> str:
     return (
         f"![Photo]({_PHOTO}?{params}&md2ui.aspect_ratio=1:1)\n"
-        "::: 1\n"
+        "||| 1\n"
         "Text beside a picture.\n"
-        f":::{text_weight}\n"
+        f"|||{text_weight}\n"
     )
 
 
@@ -120,7 +120,7 @@ def test_a_floor_below_the_default_lowers_it():
     written the default still stacks it."""
 
     def tops(params: str) -> list[float]:
-        doc = f"![Photo]({_PHOTO}?{params})\n:::\n`{'x' * 33}`\n"
+        doc = f"![Photo]({_PHOTO}?{params})\n|||\n`{'x' * 33}`\n"
         return [b.y for b in _scene(doc, 320.0).boxes]
 
     lowered, default = tops("md2ui.min_width=80"), tops("md2ui.fit=cover")

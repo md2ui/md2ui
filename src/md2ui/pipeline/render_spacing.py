@@ -202,7 +202,7 @@ def _sibling_gap(
        source line's flowed pieces) element-spaces ANY adjacency, one-sided —
        unless it is also a glued card, which spaces like a card (glued wins), a
        heading's line (``heading_line``), or a line whose pieces are all BLOCKS
-       (``block_line`` — colon columns, KV pairs, or a ``:::`` row of block
+       (``block_line`` — colon columns, KV pairs, or a ``|||`` row of block
        cells), which is a group of groups toward its neighbors and keeps the
        group gap.
     3. both siblings are leaves:
@@ -320,7 +320,7 @@ def _sibling_gap(
     # neighbour — falling through lands on the leaf rules below, which give the
     # element gap.
     # Pictures beside pictures are one gallery, however they were written: a
-    # line of them, a stack of lines, a `:::` row of picture cells. So two
+    # line of them, a stack of lines, a `|||` row of picture cells. So two
     # adjacent picture-only siblings take the image gap whatever their shape,
     # and two mosaics on a page meet at the same gap their pictures do.
     if _is_pure_image_block(prev_child, node_index, theme) and _is_pure_image_block(

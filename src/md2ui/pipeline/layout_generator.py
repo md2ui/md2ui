@@ -157,7 +157,7 @@ BENTO_DEV_STEPS: float = 1e9  # deviation grid: log() differs by platform (ADR-3
 def _row_weights(
     node: MarkdownGroupNode, count: int, written: list | None = None
 ) -> list[float] | None:
-    """One weight per cell of a ``:::`` row, ALWAYS ``count`` of them -- or
+    """One weight per cell of a ``|||`` row, ALWAYS ``count`` of them -- or
     ``None`` when the author wrote no number anywhere in the row.
 
     A row with no number is not proportioned at all: its cells collapse to their
@@ -190,7 +190,7 @@ class LayoutGenerator:
     The rules own stacking, gridding, flowing and tables. The theme's
     ``Emoji aside`` COMPLEMENTS them: the one arrangement it may impose is
     putting a lone-emoji icon in a gutter beside the rest of its group. An image
-    goes beside text only through a ``:::`` row the author writes.
+    goes beside text only through a ``|||`` row the author writes.
     """
 
     def __init__(self) -> None:
@@ -253,7 +253,7 @@ class LayoutGenerator:
         self._flow_seq = 0
         # Per-generate memo of baked marker props, keyed by id(node).
         self._marker_props_cache: dict[int, dict | None] = {}
-        # `:::` cells that stand as one at this width (_column_stack), held for
+        # `|||` cells that stand as one at this width (_column_stack), held for
         # the generate() so the id()-keyed memos above never see a freed id.
         self._column_stacks: dict[tuple, MarkdownGroupNode] = {}
         self._image_floors: dict[str, float] = {}
@@ -938,13 +938,13 @@ class LayoutGenerator:
         # out, so arranging it is meaningless. Feasibility is
         # ``_decide_group_icon_aside``'s: the icon must be the first or last
         # child, and ``_aside_fits`` has to pass.
-        # An authored `:::` row, decided before the theme is consulted. The
+        # An authored `|||` row, decided before the theme is consulted. The
         # author wrote the arrangement; the theme gets no vote on it.
         #
         # It assigns `result` rather than returning, because everything after
         # the branch — the section level, the card flag, the heading id, the
         # rotation slot, `_attach_render` — is shared tail that a row needs just
-        # as much. Returning early here is what made a `## Heading` + `:::` row
+        # as much. Returning early here is what made a `## Heading` + `|||` row
         # lose its section styling entirely: the node is BOTH a heading group
         # and a column row, and only the tail knows about the first half.
         if node.column_row_group:
@@ -1193,7 +1193,7 @@ class LayoutGenerator:
         Params are author input, read into the entry shape
         ``render_properties_from`` resolves, ``_wide`` twins included.
         They only ever say how an image is drawn: putting one beside text is a
-        ``:::`` row the author writes.
+        ``|||`` row the author writes.
         """
         self._url_props = {}
         self._url_warnings = []
@@ -1984,7 +1984,7 @@ class LayoutGenerator:
         available_width: float,
         owner_level: int,
     ) -> list[float]:
-        """Approximate width per weighted `:::` cell on one line of the row.
+        """Approximate width per weighted `|||` cell on one line of the row.
 
         The generator's half of the deal: it ESTIMATES, so each cell's subtree is
         decided against roughly the width it will get; the renderer measures for
@@ -1992,7 +1992,7 @@ class LayoutGenerator:
 
         A weight of ``0`` is "no share of the SURPLUS", not "no width": the cell
         is reserved its own minimum first and the rest is split among the
-        weighted cells. That is what makes ``:::0`` a shrink-to-fit cell instead
+        weighted cells. That is what makes ``|||0`` a shrink-to-fit cell instead
         of a collapsed one.
         """
         mins = [
@@ -2022,7 +2022,7 @@ class LayoutGenerator:
         weight_of: dict[int, float],
         breaks: set[int] | frozenset[int] = frozenset(),
     ) -> list[list[MarkdownGroupNode]]:
-        """Which items of a weighted `:::` row share each line, in order.
+        """Which items of a weighted `|||` row share each line, in order.
 
         Greedy first-fit on each cell's ask plus the gaps between them. A cell
         that does not fit starts the next line, as a piece of a `` - `` line
@@ -2039,7 +2039,7 @@ class LayoutGenerator:
 
         def fits(cells: list, asks: list[float], used: float) -> bool:
             # ``used`` is the asks plus the gaps. An unweighted cell (a gap
-            # cell, a ``:::0``) keeps its ask, and so does one the renderer
+            # cell, a ``|||0``) keeps its ask, and so does one the renderer
             # raises to its image floor; the rest is shared by weight.
             weights = [weight_of.get(id(c), 0.0) for c in cells]
             room = available_width - (used - sum(asks))
@@ -2091,7 +2091,7 @@ class LayoutGenerator:
         return [b for b, _ in generator_spacers.trim_row_edges(batches)]
 
     def _image_floor_of(self, node: MarkdownGroupNode) -> float:
-        """The least width the renderer raises a `:::` cell to so its images
+        """The least width the renderer raises a `|||` cell to so its images
         keep their ``min_width`` (``render_measure._cell_floor``): 0 for a cell
         holding no floored image."""
         if not self._image_floors:
@@ -2108,7 +2108,7 @@ class LayoutGenerator:
         available_width: float,
         owner_level: int = 0,
     ) -> LayoutNode:
-        """An authored ``:::`` row: one cell per division.
+        """An authored ``|||`` row: one cell per division.
 
         It is a ROW like a `` - `` line is, and it wraps like one: when the cells
         do not fit, the ones that do not start the next line. Nothing here forces
@@ -2696,7 +2696,7 @@ class LayoutGenerator:
         What is left out beyond that is every child that already owns an
         arrangement of its own, or its own separation: a repeated member (it
         grids), an ``orphan_grid`` member (it is gridded at its siblings' card
-        width), a table, an authored ``:::`` or same-line row, a list item — a
+        width), a table, an authored ``|||`` or same-line row, a list item — a
         list is a stack, and its items are a sequence rather than a set of
         independent blocks — a section ending in a ``---``, and a titled section
         at the document's top heading rank.
@@ -2706,9 +2706,9 @@ class LayoutGenerator:
         if id(child) in repeated_ids or not _is_group(child):
             return False
         # SECTIONS only. A deeper element group is content an author arranged on
-        # purpose — the pieces of a card, the cells of a `:::` row — and putting
+        # purpose — the pieces of a card, the cells of a `|||` row — and putting
         # two of those side by side second-guesses a decision that was already
-        # made, in the one place the `:::` syntax exists to let an author make.
+        # made, in the one place the `|||` syntax exists to let an author make.
         # A heading group is a band, and bands are what this packs.
         if not child.heading_group:
             return False
@@ -3020,7 +3020,7 @@ class LayoutGenerator:
         gaps: list[str] | None = None,
     ) -> LayoutNode:
         """Arrange pieces that sit side by side as flowed rows: the children of a
-        ``line_split_group``, or *cells*, the cells of a `:::` row with no number
+        ``line_split_group``, or *cells*, the cells of a `|||` row with no number
         and *gaps* between them.
 
         The children are the pieces of ONE source line (separator segments,
@@ -3058,7 +3058,7 @@ class LayoutGenerator:
         ):
             lines = []
             rows = flow(width_of=width_of, breaks=pin, lines=lines)
-        # A `:::` row that wraps its cells has stacked them: a vote in its run.
+        # A `|||` row that wraps its cells has stacked them: a vote in its run.
         if not line and generator_fit_votes.row_stacks(polls, node, rows):
             width_of = generator_fit_votes.cell_per_line(width_of, available_width)
             floor = None  # a cell per line: no text wraps to keep one beside it
@@ -3120,7 +3120,7 @@ class LayoutGenerator:
         *gap_offset* is the index of the slice's first gap in the line's own
         ``separator_chars``, so a leading image does not hand its own separator
         to the pieces after it. *gaps* are the gaps between *items* when they
-        are a whole `:::` row read at one width (``group_gaps``).
+        are a whole `|||` row read at one width (``group_gaps``).
 
         The split ate the ` | ` / ` || ` and the grouper only recorded
         which they were (``separator_chars``, one per gap). A ` || ` gap always
@@ -3204,7 +3204,7 @@ class LayoutGenerator:
 
         Only a piece that is itself one line (``line_split_group``) flows. The
         grouper withholds that flag from every shape written on one line that
-        must still stack (``line_stacks``), and a block -- a `:::` cell of
+        must still stack (``line_stacks``), and a block -- a `|||` cell of
         several lines -- has no line to flow along, so there is ONE definition
         of "stacks" rather than a generator guess about structure.
 
@@ -3286,7 +3286,7 @@ class LayoutGenerator:
         - a piece that FLOWS (an emoji-peeled segment sub-group) is the width
           its own flow needs on one line — a ``row``;
         - a piece that STACKS (a spaced-colon column, a Key: value, a titled
-          heading section, a date chip, a `:::` cell of several lines) is as
+          heading section, a date chip, a `|||` cell of several lines) is as
           wide as its WIDEST child — a ``col``. Summing them made `14:30 : LHR : London` report 136px where
           it draws 45px, so the line "did not fit" and wrapped early, leaving a
           card full of empty space.

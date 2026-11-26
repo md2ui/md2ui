@@ -1,8 +1,10 @@
 """What `check` says about the whole-line marks: a line that is a mark, and does
 not mean what it was written for.
 
-- **A divider whose options fell back**: a `:::` line made of the divider's own
-  characters that is not a valid one is laid out as a bare `:::`.
+- **A divider whose options fell back**: a `|||` line made of the divider's own
+  characters that is not a valid one is laid out as a bare `|||`.
+- **A leftover `:::`**: the row divider's spelling until 2026-11-25, now plain
+  text. A line of colons shaped like a divider names `|||`, options kept.
 - **An unmatched bracket**: a `[` line nothing closes, or a `]` line that closes
   nothing (ADR-2xx, brackets hold a group). It prints as text, and the group it
   was written for is not made.
@@ -50,6 +52,10 @@ def _unmatched_brackets(markdown: str) -> list[tuple[int, str]]:
 
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
+
+# The old divider's shape: three or more colons, spaced or not, then only
+# options. ``::: note`` is not one: it was text then and is text now.
+_COLON_DIVIDER_RE = re.compile(r"^[ \t]*:(?:[ \t]*:){2,}([ \t\d.<>]*)$")
 
 
 def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
@@ -101,13 +107,26 @@ def problems(markdown: str) -> list[tuple]:
         (
             "warning",
             "divider-fallback",
-            f"`{line.strip()}` is not a valid divider, so it is laid out as `:::`. "
+            f"`{line.strip()}` is not a valid divider, so it is laid out as `|||`. "
             "Write one number, two numbers (narrow, wide), or a number and "
             "`<` / `>`.",
         )
         for _, line in prose_lines(markdown)
         if divider_fell_back(line)
     ]
+    for number, line in prose_lines(markdown):
+        if m := _COLON_DIVIDER_RE.match(line):
+            fix = "|||" + m.group(1).rstrip()
+            found.append(
+                (
+                    "warning",
+                    "colon-divider",
+                    f"`{line.strip()}` on line {number} prints as text: `:::` no "
+                    f"longer divides a row. Write `{fix}` to make the cells.",
+                    None,
+                    (number, line, [line[: len(line) - len(line.lstrip())] + fix]),
+                )
+            )
     for number, mark in _unmatched_brackets(markdown):
         opens = mark.endswith("[")
         found.append(

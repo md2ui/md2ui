@@ -391,10 +391,10 @@ def _split_images(content: str):
 # long before any ``*``/``_`` styling runs, so ``***`` and ``___`` are
 # unambiguous here.
 #
-# Markdown gives us three of these; ``:::`` is md2ui's own fourth. It is not
-# a CommonMark spelling at all, which is exactly why it was free to take:
-# every dash-bearing candidate (``:---``, ``:-:``, ``|---``) is a legal GFM
-# table delimiter row and is already read as one (``table_align``).
+# Markdown gives us three of these; ``|||`` is md2ui's own fourth. It is not
+# a CommonMark spelling at all, which is exactly why it was free to take: no
+# GFM table row is three bare pipes, and a ``|||`` written right under a table
+# is a break line, so it ends the table instead of joining it.
 #
 #   ``---``  a painted rule (## Horizontal Rule). The common spelling gets
 #            the common meaning: every markdown author, human or LLM,
@@ -405,13 +405,13 @@ def _split_images(content: str):
 #            repeated-element grid needs. Rare on purpose — you have to mean
 #            it
 #   ``***``  a section stop: it closes the heading section holding it
-#   ``:::``  a COLUMN DIVIDER: it cuts like ``___`` and paints nothing, but
+#   ``|||``  a COLUMN DIVIDER: it cuts like ``___`` and paints nothing, but
 #            the runs either side of it become CELLS OF ONE ROW rather than a
-#            stack. The block-level twin of the same-line ` : ` column
-#            separator: one colon cuts a line into stacked columns, three cut
-#            a block into side-by-side cells. An optional number
-#            (``:::2``) weights the cell ABOVE the divider, and an optional
-#            condition limits the cut to narrow or wide space
+#            stack. The block-level twin of the same-line ` | ` cut: one pipe
+#            cuts a line into pieces, three cut a block into side-by-side
+#            cells. An optional number (``|||2``) weights the cell ABOVE the
+#            divider, and an optional condition limits the cut to narrow or
+#            wide space. ``:::`` was its spelling until 2026-11-25: now text
 HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*-(?:[ \t]*-){2,}[ \t]*$")
 
 
@@ -421,52 +421,51 @@ CONTENT_BREAK_RE = re.compile(r"^[ \t]*_(?:[ \t]*_){2,}[ \t]*$")
 SECTION_STOP_RE = re.compile(r"^[ \t]*\*(?:[ \t]*\*){2,}[ \t]*$")
 
 
-# The column divider, with its optional cell weight. Same uniform-run shape as
-# the three above so ``: : :`` is spelled the way ``- - -`` is, plus a trailing
-# number the others have no use for: ``:::2`` says the cell ABOVE this divider
-# takes 2 shares.
+# The column divider, with its optional cell weight: exactly three pipes in
+# column 0 (an indented one belongs to a list item, ``scope_item_dividers``),
+# never spaced or longer, since ``| | |`` and ``||||`` are GFM table rows of
+# empty cells. A trailing number says the cell ABOVE takes that many shares.
 #
 # The number is a WEIGHT, not a column count, so it is a decimal: ratios reach
-# the renderer as floats (``LayoutNode.ratios``), so ``:::0.5``
+# the renderer as floats (``LayoutNode.ratios``), so ``|||0.5``
 # costs nothing to accept and says "half of what its neighbour gets" without
 # making the author rescale every other cell to keep the numbers whole.
 #
 # ``0`` is a real weight with its own meaning: no share of the SURPLUS. The cell
 # still gets what its content needs — a zero cell is floored at its minimum
-# width and pinned there — so ``:::0`` is how an author writes a shrink-to-fit
+# width and pinned there — so ``|||0`` is how an author writes a shrink-to-fit
 # cell beside a flexible one. That is the gutter aside, spelled in the same
 # syntax as everything else.
 #
 # A leading digit is required (``0.5``, not ``.5``) so the trailing token is
-# always unmistakably a number; ``:::.5`` is not a weight (see the fallback
+# always unmistakably a number; ``|||.5`` is not a weight (see the fallback
 # below).
 #
 # After the weight, ONE of two optional things says what the divider does at
 # each width (narrow is under ``WIDE_BREAKPOINT``, measured on the space the row
 # is offered):
 #
-#   ``::: 1 1.5``  a second number: the weight in WIDE space, the first being
+#   ``||| 1 1.5``  a second number: the weight in WIDE space, the first being
 #                  the weight in narrow space — small to large
-#   ``::: 1 <``    a condition: the divider cuts in narrow space only; in wide
-#   ``::: 1 >``    space (or narrow, for ``>``) the two sides stack
+#   ``||| 1 <``    a condition: the divider cuts in narrow space only; in wide
+#   ``||| 1 >``    space (or narrow, for ``>``) the two sides stack
 #
-# The condition may stand alone (``::: <``, weight 1, as a bare ``:::``).
+# The condition may stand alone (``||| <``, weight 1, as a bare ``|||``).
 COLUMN_DIVIDER_RE = re.compile(
-    r"^[ \t]*:(?:[ \t]*:){2,}[ \t]*(\d+(?:\.\d+)?)?"
+    r"^\|\|\|[ \t]*(\d+(?:\.\d+)?)?"
     r"(?:[ \t]+(\d+(?:\.\d+)?)|[ \t]*([<>]))?[ \t]*$"
 )
 # The FALLBACK: a line made only of the divider's own characters that is not one
-# of the shapes above — a pair and a condition (``::: 1 1.5 >``), two conditions,
-# a third number, ``:::.5`` — is still plainly a divider with its options
-# mistyped, so it is read as a bare ``:::`` rather than drawn as a line of
-# symbols; ``md2ui check`` names it. Anything with other characters on it
-# (``::: note``, Pandoc's container syntax, or ``:::2px``) stays text: reading
-# those as dividers would turn a note and what follows into cells nobody asked for.
-DIVIDER_SHAPED_RE = re.compile(r"^[ \t]*:(?:[ \t]*:){2,}[ \t\d.<>]*$")
+# of the shapes above — a pair and a condition (``||| 1 1.5 >``), two conditions,
+# a third number, ``|||.5`` — is still plainly a divider with its options
+# mistyped, so it is read as a bare ``|||`` rather than drawn as a line of
+# symbols; ``md2ui check`` names it. A line with anything else on it (``||| note``,
+# ``|||2px``) stays text: reading it as a divider makes cells nobody asked for.
+DIVIDER_SHAPED_RE = re.compile(r"^\|\|\|[ \t\d.<>]*$")
 
 
 def divider_fell_back(line: str) -> bool:
-    """Whether *line* is read as a bare ``:::`` because its options are not a
+    """Whether *line* is read as a bare ``|||`` because its options are not a
     valid divider — what ``md2ui check`` reports."""
     return bool(DIVIDER_SHAPED_RE.match(line)) and not COLUMN_DIVIDER_RE.match(line)
 
@@ -488,7 +487,7 @@ _DIVIDER_WHEN = {"<": "narrow", ">": "wide"}
 VERTICAL_SPRING_RE = re.compile(r"^[ \t]*\.\.\.[ \t]*$")
 
 
-# The ROW CLOSER: ``;;;`` ends a ``:::`` row and leaves the run going, where
+# The ROW CLOSER: ``;;;`` ends a ``|||`` row and leaves the run going, where
 # ``___`` ends both. A semicolon ends a clause and the sentence continues.
 ROW_CLOSER_RE = re.compile(r"^[ \t]*;(?:[ \t]*;){2,}[ \t]*$")
 
@@ -503,7 +502,7 @@ SPACER_RE = re.compile(r"^[ \t]*\+{3,5}(?:[ \t]+\+{3,5})*[ \t]*$")
 
 
 def _column_divider_weight(line: str) -> float | None:
-    """The cell weight written on a ``:::N`` divider, or ``None`` for a bare one.
+    """The cell weight written on a ``|||N`` divider, or ``None`` for a bare one.
 
     Split out from the match so the callers that need the number do not each
     re-spell the regex, and so ``_break_node_type`` stays a pure line -> type
@@ -549,10 +548,10 @@ _ITEM_MARKER_RE = re.compile(r"^([ \t]*)(?:[-*+]|\d+[.)])(?:[ \t]|$)")
 
 
 def scope_item_dividers(lines: list[str]) -> list[str]:
-    """Hand every `:::` and `...` indented under a list item to that item.
+    """Hand every `|||` and `...` indented under a list item to that item.
 
-    A top-level `:::` partitions the run it sits in -- the section, heading
-    included (``## Title`` + ``:::`` + body is "title beside its text"). One
+    A top-level `|||` partitions the run it sits in -- the section, heading
+    included (``## Title`` + ``|||`` + body is "title beside its text"). One
     indented under an item is written at the ITEM's level, and cutting it at
     the document's would make the item's continuation lines, the next item and
     the heading above all cells of one row. So it is not a break line here: it
@@ -576,7 +575,7 @@ def scope_item_dividers(lines: list[str]) -> list[str]:
         elif line.strip() and (item_indent is None or indent <= item_indent):
             item_indent = None
         elif item_indent is not None and (
-            DIVIDER_SHAPED_RE.match(line) or VERTICAL_SPRING_RE.match(line)
+            DIVIDER_SHAPED_RE.match(line.lstrip()) or VERTICAL_SPRING_RE.match(line)
         ):
             line = line[:indent] + ITEM_DIVIDER + line.strip()
         out.append(line)
@@ -600,11 +599,11 @@ def _break_node_type(line: str) -> str | None:
     """The BREAK node *line* mints, or ``None`` when it is ordinary text.
 
     The single place that maps a break spelling to its meaning: ``---`` a
-    painted rule, ``___`` an invisible break, ``***`` a section stop, ``:::``
+    painted rule, ``___`` an invisible break, ``***`` a section stop, ``|||``
     a column divider, ``;;;`` a row closer, ``...`` a vertical spring, ``+++`` a spacer. Every caller that needs to know "is this line
     structural?" asks here rather than testing the regexes itself.
 
-    ``:::`` is tested with the other three and not behind a flag, because
+    ``|||`` is tested with the other three and not behind a flag, because
     everything a caller does with the answer — suppress heading detection on
     the line, bound a row's run above its heading, refuse to re-parse the
     leaf — is what a column divider wants too. Phase 1 of the grouper is where
@@ -620,8 +619,9 @@ def _break_node_type(line: str) -> str | None:
 
     Indentation carries no meaning here, matching CommonMark, which treats
     up to three spaces as insignificant — a lone ``***`` is a section stop
-    at any indent. Four or more spaces is a code block, already taken out by
-    ``grouper_code_blocks.extract_code_blocks`` in preprocessing.
+    at any indent; only ``|||`` is column 0, as a bracket is (an indented one
+    is a list item's, ``scope_item_dividers``). Four or more spaces is a code
+    block, already taken out by ``grouper_code_blocks.extract_code_blocks``.
 
     Time: O(len(line)), Space: O(1).
     """
@@ -646,12 +646,12 @@ def _break_node_type(line: str) -> str | None:
 
 # The BREAK leaves: a painted `---` rule, an invisible `___` break, the `***`
 # section stop that only lives between _segment_lines_with_hrs and
-# _apply_section_stops, and the `:::` column divider that lives between
+# _apply_section_stops, and the `|||` column divider that lives between
 # _segment_lines_with_hrs and _build_column_rows. All are kept by every prune
 # (they carry structure, not content) and all cut a run of siblings the same
 # way — only what they leave behind differs.
 # The breaks that PARTITION a box rather than ending a run. Both say "what is
-# above me and what is below me share one box" -- `:::` across, `...` down --
+# above me and what is below me share one box" -- `|||` across, `...` down --
 # and sharing a box means being SIBLINGS. So a run above a heading that holds
 # one is that heading's row, and starts its section (``grouper_block_ast.
 # _row_start``): an image written above one of them, above a heading, has to

@@ -590,7 +590,7 @@ def _origin_token(n: "MarkdownGroupNode") -> str:
     for flag, token in _ORIGIN_FLAGS:
         if not getattr(n, flag):
             continue
-        # A flowing ::: row IS a line (one builder, one measurer): the spellings
+        # A flowing ||| row IS a line (one builder, one measurer): the spellings
         # of one arrangement are one kind.
         if token == "row" and row_flows(n):
             token = "line"

@@ -125,7 +125,7 @@ class LayoutNode:
     # would otherwise hand it exactly the space its cells fill, leaving nothing
     # for the spring to open). Runtime-only, NOT serialized.
     spring: bool = False
-    # True on a ROW an author wrote with ``:::`` dividers. Like ``spring``, it
+    # True on a ROW an author wrote with ``|||`` dividers. Like ``spring``, it
     # claims the width it is offered instead of collapsing to its content — and
     # for a stronger reason: ``_layout_row`` ignores ``ratios`` ENTIRELY whenever
     # the content fits, so without this the authored weights would silently never
@@ -156,7 +156,7 @@ class LayoutNode:
     # `# Emojis` does. Read only by _sibling_gap's _line_side. Runtime-only.
     heading_line: bool = False
     # True on a line whose every piece is a BLOCK (a colon column, a KV pair,
-    # every cell of a ``:::`` row) rather than a word-ish leaf. Its pieces still flow and baseline-align like
+    # every cell of a ``|||`` row) rather than a word-ish leaf. Its pieces still flow and baseline-align like
     # any line (``line_split`` stays set), but toward its NEIGHBORS it is a group
     # of groups and takes the GROUP gap, not the leaf-ish element gap a line of
     # words wants — otherwise a row of stat blocks sits flush against the cards

@@ -341,7 +341,7 @@ Every gap between two adjacent items is exactly **one kind**, chosen by priority
 |---|---|---|---|---|
 | 1 | **Section** | a section-change boundary — at least one side opens a heading section | `Spacing` on the **enclosing** level — `Heading N`, or `Root` for the top-level ones | unset on every level; falls back to group spacing |
 | 2 | **Group** | a pair involving a non-section group (group↔leaf / group↔group) | `Group spacing` on `Elements` | falls back to element spacing |
-| 3 | **Image** | picture ↔ picture — an image, or a group holding only images (a line of them, a `:::` row of picture cells) that paints no background of its own | `Image spacing` on `Elements` | `0` (images abut) |
+| 3 | **Image** | picture ↔ picture — an image, or a group holding only images (a line of them, a `\|\|\|` row of picture cells) that paints no background of its own | `Image spacing` on `Elements` | `0` (images abut) |
 | 4 | **Element** | leaf ↔ leaf (the base gap) | `Row spacing` / `Col spacing` on `Elements` | `8` row / `8` col |
 
 Plus:
@@ -350,7 +350,7 @@ Plus:
   the author wrote **on one source line**, which lay out as a row. `Image col spacing` is the
   gap between images on separate lines, which stack. Both default to `0`, so a strip sits
   flush and reads as one band unless you open it up. Groups of pictures meet at the same
-  gaps — line to line, a mosaic to the `:::` row after it, one picture cell to the next —
+  gaps — line to line, a mosaic to the `|||` row after it, one picture cell to the next —
   so consecutive mosaics read as one gallery. A group that paints a background of its own
   (a card fill, a list or quote background) is a group like any other and keeps the group
   gap. An image beside anything that is not an image takes the element gap; author more
@@ -739,7 +739,7 @@ spring is never evidence about what the level is doing.
 
 Formerly `Line align`, and that spelling still works — it was named for a time
 when the pieces of one source line were the only row an author could make, and
-`:::` rows ended that.
+`|||` rows ended that.
 
 `Vertical align` is `Horizontal align`'s twin on the other axis. It takes `top`, `baseline` (the
 default), `center` or `bottom`, and lives on the same blocks — `### Root`,
@@ -752,13 +752,13 @@ Vertical align: Center
 ```
 
 It governs the two rows an **author writes**: the pieces of a single source line
-(`Subtotal - 92 : days - 41%`), and the cells of a `:::` column row.
+(`Subtotal - 92 : days - 41%`), and the cells of a `|||` column row.
 
 **A single line can overrule it.** Ending a source line with `@tp`, `@ct`, `@bs` or `@bm`
 sets that row's alignment to top / center / baseline / bottom, whatever the level says —
 the same way a `...` spring outranks `Horizontal align` in §7. Set the level for the
 document's rhythm and use a token where one row differs; `\@ct` declines it and draws the
-characters. It reaches only the same-line row, so a `:::` row still takes the level (or a
+characters. It reaches only the same-line row, so a `|||` row still takes the level (or a
 vertical `...` spring inside a cell).
 
 **What can be moved.** `center` and `bottom` distribute a cell's slack, so a cell with none
@@ -771,7 +771,7 @@ touches them — they keep their top alignment and their own per-cell
 `Content valign`. That line matters: those are arrangements the document did not
 ask for by name, and a theme value that restacked them would be a surprise.
 
-On a `:::` row, `baseline` reads as `top`. A same-line row's pieces are the words
+On a `|||` row, `baseline` reads as `top`. A same-line row's pieces are the words
 of one line and share a text baseline; a column row's cells come from different
 source lines and mostly stack, so there is no shared line to hang them from.
 
@@ -886,7 +886,7 @@ same factor and none is ever drawn under the width it asked for. Narrowing the p
 therefore moves a band down to the next line rather than squeezing the ones that stay.
 
 What packs is a unique **`## ` band** — a heading section, titled or a bare `## ` marker.
-A deeper group does not: the pieces of a card and the cells of a `:::` row are an
+A deeper group does not: the pieces of a card and the cells of a `|||` row are an
 arrangement their author already chose, and putting two of those side by side would
 second-guess it. Nor does a **leaf**, which is what keeps a section's own title above the
 body it introduces rather than beside it, and a `---` or a content break on its own line.
@@ -896,7 +896,7 @@ its own separation:
 
 - a **repeated member** (it grids) and a lone member of a kind its siblings grid (it is
   gridded at their card width);
-- a **table**, an authored **`:::` row**, a **same-line row**, and a **list item** — a list
+- a **table**, an authored **`|||` row**, a **same-line row**, and a **list item** — a list
   is a sequence, not a set of independent blocks;
 - a section **ending in a `---`**: a block that closes with a divider is announcing a
   separation from what follows;
@@ -1023,7 +1023,7 @@ renders at and the content column takes the rest, so it never grows with the row
 If the gutter plus the narrowest content will not fit the available width, the
 group simply stacks instead — it is never clipped.
 
-A picture goes beside text through a `:::` row in the document
+A picture goes beside text through a `|||` row in the document
 ([`skills/structure.md`](skills/structure.md)); an icon aside is a theme key
 because it states one rule for a whole level.
 
@@ -3161,7 +3161,7 @@ Parsed by `split_md2ui_params` in `src/md2ui/utils/image_params.py`.
 |----------|--------|--------|
 | `md2ui.aspect_ratio` | `W:H` (e.g. `4:3`, `2.35:1`), optionally followed by `,W:H@px` ranges (`3:4,1:1@600,16:9@960`) | The box the image is cover-cropped into. Each range applies from that image width up. |
 | `md2ui.max_width` | integer px | Caps the image leaf's box and drawn width; adjacent content uses the released space. |
-| `md2ui.min_width` | integer px | A floor: in a `:::` row the image's cell is never given less, and a row that cannot give it stacks. `max_width` wins when it is smaller. |
+| `md2ui.min_width` | integer px | A floor: in a `\|\|\|` row the image's cell is never given less, and a row that cannot give it stacks. `max_width` wins when it is smaller. |
 | `md2ui.shape` | `circle` | Forces a 1:1 box clipped to a circle. **Outranks `aspect_ratio`.** |
 | `md2ui.fit` | `contain` \| `cover` | How the image scales into its box — see below. |
 | `md2ui.corner_radius` | integer px | Rounds this image. `0` is an explicit square. |
@@ -3169,7 +3169,7 @@ Parsed by `split_md2ui_params` in `src/md2ui/utils/image_params.py`.
 | `md2ui.content_align` | `left` \| `center` \| `right` | Horizontal placement of a capped image in its box. Also settable from the markdown itself — see below. |
 
 The params say how an image is drawn, never where it goes: a picture beside text
-is a `:::` row. The aside params (`arrangement`, `aside_ratio`, `content_valign`)
+is a `|||` row. The aside params (`arrangement`, `aside_ratio`, `content_valign`)
 are not params and are reported as unknown names.
 
 In a space 768px or wider, an image with an `aspect_ratio` is never drawn taller
@@ -3179,9 +3179,9 @@ than a 16:9 image filling that space: its width is capped and its ratio kept. A
 **Every property also takes a `_wide` twin**, which replaces the base value where
 the **space the image is laid out in** is **768px or wider** (`WIDE_BREAKPOINT`) —
 the space, never the window: on a large screen an image in a small card keeps its
-base value, the same rule the `:::` divider conditions follow. There are no
+base value, the same rule the `|||` divider conditions follow. There are no
 window breakpoints. `_wide=default` reverts to no opinion instead of overriding.
-(A picture beside text only in wide space is a `::: 1 >` divider, not a twin.)
+(A picture beside text only in wide space is a `||| 1 >` divider, not a twin.)
 
 ```md
 ![Cover](cover.jpg?md2ui.aspect_ratio=4:3&md2ui.aspect_ratio_wide=3:4)

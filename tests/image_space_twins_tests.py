@@ -2,8 +2,8 @@
 Tests that an image's wide/narrow choices follow its SPACE, never the window.
 
 A ``?md2ui.<prop>_wide`` twin applies where the space the image is laid out in is
-``WIDE_BREAKPOINT`` or wider. So on a wide page an image in a narrow ``:::`` cell takes its narrow values, while
-the same image filling the page takes its wide ones — the rule the ``:::``
+``WIDE_BREAKPOINT`` or wider. So on a wide page an image in a narrow ``|||`` cell takes its narrow values, while
+the same image filling the page takes its wide ones — the rule the ``|||``
 divider conditions follow too. There is no window breakpoint.
 
 Through the real pipeline, as the window lays a document out.
@@ -39,7 +39,7 @@ def _image(text: str, width: float = 1280.0):
 
 def _in_a_narrow_cell(twin: str = "") -> str:
     return (
-        _MAP.format(twin) + "\n:::1\nText beside the map, three shares of four.\n:::3\n"
+        _MAP.format(twin) + "\n|||1\nText beside the map, three shares of four.\n|||3\n"
     )
 
 

@@ -1,7 +1,7 @@
 """Unit tests for the kind tokens (grouper_kinds.kind_signatures).
 
 Two cards are the same KIND only when they were built the same way and draw the
-same elements: a heading section, a glued card, a ``:::`` row and a source line
+same elements: a heading section, a glued card, a ``|||`` row and a source line
 are different origins; an image's size params and a link's drawn shape (a
 button against a Text link) make the cards that hold them different kinds. What
 is styling stays out (ADR-201): a checked and an unchecked task are one kind, so
@@ -32,9 +32,9 @@ def _image(url_params: str, name: str) -> str:
 
 
 def _artist_rows(heading: str, params: str, names: tuple[str, ...]) -> str:
-    """A section of ``:::`` rows, picture beside name, closed by ``;;;``."""
+    """A section of ``|||`` rows, picture beside name, closed by ``;;;``."""
     rows = "".join(
-        f"{_image(params, n.replace(' ', '-'))}\n:::\n**{n}**\n;;;\n" for n in names
+        f"{_image(params, n.replace(' ', '-'))}\n|||\n**{n}**\n;;;\n" for n in names
     )
     return f"## {heading}\n;;;\n{rows}\n"
 
@@ -146,14 +146,14 @@ def test_one_line_of_mixed_links_stays_one_run():
 
 
 def test_a_flowing_row_is_its_line_and_a_weighted_row_is_not():
-    flowing = _column_rows(_processed_with_criteria("Alpha beta\n:::\nGamma delta\n"))[
+    flowing = _column_rows(_processed_with_criteria("Alpha beta\n|||\nGamma delta\n"))[
         0
     ]
     piped = _processed_with_criteria("Alpha beta | Gamma delta\n")
     line = next(n for n in _walk(piped) if n.line_split_group)
     assert flowing.kind_hash == line.kind_hash, "two spellings of one arrangement"
     weighted = _column_rows(
-        _processed_with_criteria("Alpha beta\n:::1\nGamma delta\n:::2\n")
+        _processed_with_criteria("Alpha beta\n|||1\nGamma delta\n|||2\n")
     )[0]
     assert weighted.kind_hash != flowing.kind_hash, "proportions are not a line"
 

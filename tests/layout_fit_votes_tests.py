@@ -2,7 +2,7 @@
 Unit tests for "one stacks, all stack" (generator_fit_votes, ADR-301): inside a
 repeated grid run, a member whose key and value cannot share a row makes every
 member stack its key over its value (a pair is a display's since ADR-205: these
-are percentage bars); the votes never move the run's column count; a `:::` row
+are percentage bars); the votes never move the run's column count; a `|||` row
 that wraps its cells stacks every row of its run; one wraps, all wrap: a line, or a weighted row, that wraps before a piece
 makes every member's same line wrap there, between sibling lines
 that stack too, a line inside a grid card voting in both
@@ -134,11 +134,11 @@ def test_the_votes_never_move_the_column_count():
             assert _grid_cols(voted) == _grid_cols(alone), (text, width)
 
 
-# The Artists shape (tests/tests-image-issues.md): two `:::` rows, a picture
+# The Artists shape (tests/tests-image-issues.md): two `|||` rows, a picture
 # beside a name, one name much longer than the other.
 _ARTISTS = (
-    ";;;\nAlpha\n:::\n**Bad Bunny**\n\n"
-    ";;;\nAlpha\n:::\n**This Is Taylor Swift on tour**\n;;;\n"
+    ";;;\nAlpha\n|||\n**Bad Bunny**\n\n"
+    ";;;\nAlpha\n|||\n**This Is Taylor Swift on tour**\n;;;\n"
 )
 
 
@@ -148,7 +148,7 @@ def _measure_line(node, _role=None) -> float:
 
 
 def _row_shapes(width: float) -> tuple[list[str], list[str]]:
-    """Each `:::` row's shape — ``row`` beside, ``col`` stacked — with the run's
+    """Each `|||` row's shape — ``row`` beside, ``col`` stacked — with the run's
     votes and without them."""
 
     def shapes():
@@ -266,7 +266,7 @@ def test_a_line_in_a_grid_card_votes_in_both_runs():
 
 
 def test_a_weighted_row_that_wraps_wraps_every_row_of_its_run():
-    text = _ARTISTS.replace(":::\n", ":::0\n")
+    text = _ARTISTS.replace("|||\n", "|||0\n")
 
     def shapes(width):
         ast = _ast(text)

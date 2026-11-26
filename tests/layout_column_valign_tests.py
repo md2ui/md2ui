@@ -1,20 +1,20 @@
 """
-``Line align`` on an authored ``:::`` row — the vertical axis, per level.
+``Line align`` on an authored ``|||`` row — the vertical axis, per level.
 
 ``Line align`` is ``Align``'s vertical twin: it takes
 ``top`` / ``baseline`` (the default) / ``center`` / ``bottom``, lives on
 ``### Root`` / ``### Heading 1``…``6`` / ``### Elements`` / ``### Image Cards``,
 and inherits the same way. It reaches only authored rows, same-line
-(``node.line_split``) and ``:::``, so a theme value never restacks a card grid
+(``node.line_split``) and ``|||``, so a theme value never restacks a card grid
 the author did not ask for.
 
-This is the PROPORTIONED row -- one with a number (``:::1``). A row with no
+This is the PROPORTIONED row -- one with a number (``|||1``). A row with no
 number is laid out as a same-line row is (``line_split``), so it aligns as one:
 ``test_an_unnumbered_row_aligns_as_a_line``.
 
 One difference from a same-line row: **``baseline`` reads as ``top`` here.** A
 same-line row's cells are the words of one line and share a text baseline; a
-``:::`` row's cells come from different source lines and mostly stack, so there
+``|||`` row's cells come from different source lines and mostly stack, so there
 is no shared line to hang them from. That is the same answer the baseline branch
 already gives a row whose cells all stack.
 
@@ -35,7 +35,7 @@ from md2ui.pipeline.render_style import FontSet
 from md2ui.pipeline.theme import Theme
 
 
-def a_row(weights: str = ":::1") -> LayoutNode:
+def a_row(weights: str = "|||1") -> LayoutNode:
     """The ``column_row`` LayoutNode for a two-cell document."""
     g = MarkdownGrouper(f"Alpha\n{weights}\nBeta\n")
     g.to_ast()
@@ -88,7 +88,7 @@ def test_top_moves_nothing():
 
 
 def test_baseline_reads_as_top_on_a_column_row():
-    # A `:::` row's cells are blocks from different source lines, so there is no
+    # A `|||` row's cells are blocks from different source lines, so there is no
     # shared text line to hang a baseline from. The DEFAULT must therefore be
     # inert here, exactly as `top` is.
     row = a_row()
@@ -135,7 +135,7 @@ def test_the_arithmetic_is_the_shared_one():
 def test_an_unnumbered_row_aligns_as_a_line():
     # No number: the row is a line of blocks, like `A - B`, so it takes the
     # line's gate and its baseline default rather than the column row's.
-    g = MarkdownGrouper("Alpha\n:::\nBeta\n")
+    g = MarkdownGrouper("Alpha\n|||\nBeta\n")
     g.to_ast()
     assert g.ast is not None
     ASTPatternAnalyzer(g.ast).fingerprints()

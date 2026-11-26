@@ -453,11 +453,11 @@ def test_a_real_stdio_session_stays_clean():
 
 def test_check_names_a_divider_that_fell_back():
     with contextlib.redirect_stdout(io.StringIO()):
-        bad = check_markdown("## A\n\nOne\n::: 1 1.5 >\nTwo\n", _kit())
-        good = check_markdown("## A\n\nOne\n::: 1 <\nTwo\n", _kit())
-        fenced = check_markdown("## A\n\n```\n::: < >\n```\n", _kit())
+        bad = check_markdown("## A\n\nOne\n||| 1 1.5 >\nTwo\n", _kit())
+        good = check_markdown("## A\n\nOne\n||| 1 <\nTwo\n", _kit())
+        fenced = check_markdown("## A\n\n```\n||| < >\n```\n", _kit())
     fell = [i for i in bad if i["code"] == "divider-fallback"]
-    assert len(fell) == 1 and "::: 1 1.5 >" in fell[0]["message"], bad
+    assert len(fell) == 1 and "||| 1 1.5 >" in fell[0]["message"], bad
     assert not any(i["code"] == "divider-fallback" for i in good + fenced), good
     print("  ✓  check: a mistyped divider is named; valid and fenced ones are not")
 

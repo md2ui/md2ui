@@ -4,7 +4,7 @@ Unit tests for list items in a grid: a list is a run like any other.
 A list item of two or more leaves is a group, and a run of same-shaped groups
 grids whether or not each carries a list marker. That holds when the leaves
 were split from ONE source line (``- img | **name**``), and when the item holds
-an indented ``:::`` row. A one-leaf item is no group and still stacks; a task's
+an indented ``|||`` row. A one-leaf item is no group and still stacks; a task's
 box is its marker, not a piece, so ``- [ ] text`` stacks too. A ``___`` between
 items ends the run, as it does anywhere else. A run of spring
 items (``- A ... B``) stacks like spring lines: a spring asks for the full width.
@@ -41,7 +41,7 @@ def test_ordered_items_grid_too():
 
 
 def test_row_items_grid():
-    assert grids("- A\n  :::0\n  **One**\n- B\n  :::0\n  **Two**\n")
+    assert grids("- A\n  |||0\n  **One**\n- B\n  |||0\n  **Two**\n")
 
 
 def test_one_leaf_items_still_stack():

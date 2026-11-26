@@ -136,7 +136,7 @@ def _group_spacing(row: bool, theme) -> float:
 
 
 def _flows_as_line(unit: MarkdownGroupNode) -> bool:
-    """Whether an authored ``:::`` row is a line toward its neighbours: it flows,
+    """Whether an authored ``|||`` row is a line toward its neighbours: it flows,
     and not every cell is a block (the renderer's ``block_line``)."""
     return bool(
         getattr(unit, "column_row_group", False)
@@ -162,7 +162,7 @@ def _cell_gap(
     0 that is ``Root → Spacing``. Calling the renderer's one resolver, rather
     than repeating its lookup, keeps the batch and the drawing from drifting
     apart (ADR-400).
-    ``line_split_group`` units and the flowing ``:::`` rows that space like
+    ``line_split_group`` units and the flowing ``|||`` rows that space like
     them (``_flows_as_line``), KV
     *key* units and *pure pill* group units (links / inline_code) use the
     element spacing (one line's pieces, keys next to their values, and pill
@@ -266,7 +266,7 @@ def _row_pair_gap(
     owner_level: int = 0,
     owner_key: str | None = None,
 ) -> float:
-    """Gap between two items of a weighted `:::` row: one beside a gap cell (a
+    """Gap between two items of a weighted `|||` row: one beside a gap cell (a
     spacer, a drawn separator) is spaced as in a line, two cells as columns."""
     if prev.separator_kind is not None or cur.separator_kind is not None:
         return _flow_pair_gap(prev, cur, theme)

@@ -434,9 +434,9 @@ def walk_nodes(node):
 
 
 def test_a_row_above_a_heading_starts_its_section():
-    # The one run a heading still takes from above: lines holding a `:::`
+    # The one run a heading still takes from above: lines holding a `|||`
     # partition are its row's first cell, and start its section.
-    text = "![hero](x.png)\n:::\n## First\nBody.\n\n## Second\nBody."
+    text = "![hero](x.png)\n|||\n## First\nBody.\n\n## Second\nBody."
     root = ast(text)
     first, second = root.children[0], root.children[1]
     assert first.heading_group and second.heading_group

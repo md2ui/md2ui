@@ -217,7 +217,7 @@ def fold_row_spacers(layout: LayoutNode) -> None:
     """Move every spacer that landed as a CELL of a row into its own cell.
 
     A spacer is vertical space inside a cell, never a column of its own: one
-    written at the top of a `:::` cell reaches the row beside that cell,
+    written at the top of a `|||` cell reaches the row beside that cell,
     because a one-line cell has no container of its own to hold it. It goes
     into the cell it binds to (``binds``: the one before or after it), stacked
     with that cell's content.
@@ -313,7 +313,7 @@ def edge_spacers(
     trail = [make_leaf(spacer_cell(node.spacer_trail))] if node.spacer_trail else []
     kids = [*lead, result, *trail]
     row = LayoutNode(type="row", ratios=[1.0] * len(kids), children=kids)
-    # A line with a cell beside it is spaced as the `:::` row of the two is: a line.
+    # A line with a cell beside it is spaced as the `|||` row of the two is: a line.
     row.line_split = own_line
     align = (result.render_properties or {}).get("content_align")
     if align is not None:

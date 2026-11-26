@@ -14,7 +14,7 @@ Unit tests for image annotations carried in the URL query
     reported), and a run shares the height while each picture keeps its ratio;
   * the retired aside params (``arrangement``, ``aside_ratio``,
     ``content_valign``) change nothing and say what replaced them — a picture
-    goes beside text through a ``:::`` row — while a typo still reads unknown.
+    goes beside text through a ``|||`` row — while a typo still reads unknown.
 Run with: uv run image_url_params_tests.py
 """
 
@@ -235,7 +235,7 @@ def test_invalid_params_are_dropped_and_reported():
             "shape": "square",  # out of enum
             "max_width": "abc",  # not an integer
             "max_width_wide": "0",  # below the minimum
-            "arrangement": "aside",  # retired: a ::: row now
+            "arrangement": "aside",  # retired: a ||| row now
             "aside_ratio": "1:2",  # retired with it
             "content_valign": "center",  # retired with it
             "aspect_ratio": "1:1",  # the one good value
@@ -248,10 +248,10 @@ def test_invalid_params_are_dropped_and_reported():
 
 def test_the_retired_aside_params_name_their_replacement_and_change_nothing():
     replacements = {
-        "arrangement": "`:::` row",
-        "arrangement_wide": "`::: 1 >` row",
-        "aside_ratio": "`:::1`",
-        "aside_ratio_wide": "`:::1`",
+        "arrangement": "`|||` row",
+        "arrangement_wide": "`||| 1 >` row",
+        "aside_ratio": "`|||1`",
+        "aside_ratio_wide": "`|||1`",
         "content_valign": "`...` line",
         "content_valign_wide": "`...` line",
     }

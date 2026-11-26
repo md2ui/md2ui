@@ -16,7 +16,7 @@ tell the agent.
 **What is an include.** A line holding exactly one ``{{name args}}``, starting at
 its first column, with a blank line (or the document's edge) before and after it,
 outside a fenced code block, at the page's top level: one between list items or
-in a cell of a ``:::`` row is left as written, and ``unexpanded`` warns, since the
+in a cell of a ``|||`` row is left as written, and ``unexpanded`` warns, since the
 Markdown it draws (a heading, say) would take the rest of the list or the row's
 bound into its own section. A ``{{…}}`` inside text is never one: inline braces
 are left to another proposal (variable-replacement). Args are read as the burger
@@ -58,7 +58,7 @@ NAME = re.compile(r"^[A-Za-z][\w-]*$")
 _FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 _LIST_ITEM = re.compile(r"^ {0,3}(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)")
 _HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]|$)")
-# The lines that end a `:::` row's run of siblings (grouper_column_rows).
+# The lines that end a `|||` row's run of siblings (grouper_column_rows).
 _ROW_BOUNDS = (NodeType.CONTENT_BREAK, NodeType.SECTION_STOP, NodeType.ROW_CLOSER)
 _FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n?", re.DOTALL)
 UNKNOWN = "unknown"  # a region's ``failed`` when no include has its name
@@ -174,7 +174,7 @@ def _unfenced(lines: list[str]) -> list[bool]:
 
 
 def _in_rows(lines: list[str], text: list[bool]) -> list[bool]:
-    """Whether each line is in a cell of a ``:::`` row: the run around a divider,
+    """Whether each line is in a cell of a ``|||`` row: the run around a divider,
     from its section's heading (or the last ``___``, ``***``, ``;;;``) to the next
     bound, or the next heading that closes its section. A heading in that run
     opens a section inside a cell, as ``grouper_column_rows`` builds it."""
@@ -213,7 +213,7 @@ def _between_items(lines: list[str], i: int) -> bool:
 
 def _lone_lines(lines: list[str]) -> Iterator[tuple[int, re.Match[str], bool]]:
     """Each lone ``{{…}}`` line of *lines* outside code fences, by index, and
-    whether it is nested: between list items, or in a ``:::`` row's cell."""
+    whether it is nested: between list items, or in a ``|||`` row's cell."""
     text = _unfenced(lines)
     rows: list[bool] | None = None
     for i, line in enumerate(lines):
@@ -421,7 +421,7 @@ def unexpanded(markdown: str, includes: Includes | None = None) -> list[dict]:
         elif nested:
             code = "nested-include"
             why = (
-                f"`{line}` is inside a list or a `:::` row, where an include is not "
+                f"`{line}` is inside a list or a `|||` row, where an include is not "
                 "drawn, so the user would see it as written. Move it to its own "
                 "block: between blank lines, outside the list or the row."
             )

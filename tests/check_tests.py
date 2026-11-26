@@ -95,7 +95,7 @@ def _rows(ratios: dict[str, str]) -> str:
     def row(name: str) -> str:
         params = f"?md2ui.aspect_ratio={ratios[name]}" if name in ratios else ""
         return f";;;\n![{name}](https://example.com/{name}.jpg{params})\n" + (
-            f":::1\n**{name}**\n_Line_\n:::2\n"
+            f"|||1\n**{name}**\n_Line_\n|||2\n"
         )
 
     return "\n".join(
@@ -204,7 +204,7 @@ def test_a_picture_after_a_pictureless_row_is_named():
         image = (
             f"![{name}](https://example.com/{name}.jpg{params})\n" if picture else ""
         )
-        return f";;;\n{image}:::1\n**{name}**\n_Line_\n:::2\n"
+        return f";;;\n{image}|||1\n**{name}**\n_Line_\n|||2\n"
 
     ratio = "?md2ui.aspect_ratio=4:3"
     doc = "## Bays\n" + row("A", ratio) + row("B", picture=False) + row("C") + ";;;\n"
@@ -250,13 +250,13 @@ def test_an_empty_picture_keeps_its_run():
     a fix; a run holding one is one run, to both run warnings."""
 
     def row(name: str, picture: str) -> str:
-        return f";;;\n{picture}\n:::1\n**{name}**\n_Line_\n:::2\n"
+        return f";;;\n{picture}\n|||1\n**{name}**\n_Line_\n|||2\n"
 
     ratio = "?md2ui.aspect_ratio=4:3"
     broken = (
         "## Bays\n"
         + row("A", f"![A](https://example.com/A.jpg{ratio})")
-        + ";;;\n:::1\n**B**\n_Line_\n:::2\n"
+        + ";;;\n|||1\n**B**\n_Line_\n|||2\n"
         + row("C", "![C](https://example.com/C.jpg)")
         + ";;;\n"
     )
@@ -264,7 +264,7 @@ def test_an_empty_picture_keeps_its_run():
     assert (
         "give the pictureless item an empty picture, `![Name]()`" in issue["message"]
     ), issue
-    kept = broken.replace(";;;\n:::1\n**B**", ";;;\n![B]()\n:::1\n**B**")
+    kept = broken.replace(";;;\n|||1\n**B**", ";;;\n![B]()\n|||1\n**B**")
     issues = _check(kept)
     assert not _coded(issues, "image-ratio-after-break"), issues
     assert not _coded(issues, "image-ratio"), issues

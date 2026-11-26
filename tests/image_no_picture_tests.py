@@ -99,7 +99,7 @@ def test_the_box_measures_as_a_picture_box():
 
 def _run(middle: str) -> str:
     def item(picture: str, name: str) -> str:
-        return f"- {picture}\n  :::1\n  **{name}**\n  A line about {name}.\n  :::2\n\n"
+        return f"- {picture}\n  |||1\n  **{name}**\n  A line about {name}.\n  |||2\n\n"
 
     return (
         "## Bays\n\n"

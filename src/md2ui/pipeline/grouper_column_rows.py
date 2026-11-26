@@ -1,42 +1,42 @@
-"""The two authored partitions of a box: ``:::`` across, ``...`` down.
+"""The two authored partitions of a box: ``|||`` across, ``...`` down.
 
 Both are whole-line tokens that cut a run of siblings and say how the pieces
-share the space, which is why they live together: ``:::`` divides the width into
+share the space, which is why they live together: ``|||`` divides the width into
 CELLS with weights, ``...`` divides the height into REGIONS pushed to the top
 and bottom. The horizontal spring (`` ... `` inside one line) is the same idea a
 level down, and ``grouper_separate._promote_align_regions`` is the pass this one
 mirrors.
 
 The second Phase 1 instruction, and the sibling of ``_apply_section_stops``.
-That pass consumes every ``***``; this one consumes every ``:::``, and neither
+That pass consumes every ``***``; this one consumes every ``|||``, and neither
 type survives into the finished tree.
 
-A ``:::`` cuts like ``___`` — it ends a glued run, bounds the heading peel, and
+A ``|||`` cuts like ``___`` — it ends a glued run, bounds the heading peel, and
 suppresses heading detection on its own line, all of which it gets from being in
 ``_BREAK_TYPES``. What it adds is the reason it exists: **the runs either side of
 it are CELLS OF ONE ROW** rather than a stack, proportioned by the weight each
-divider carries (``:::2``).
+divider carries (``|||2``).
 
 Two rules do all the work, and both are forced by the shape authors write:
 
-* **A ``:::`` closes a heading section opened INSIDE the row, never the section
+* **A ``|||`` closes a heading section opened INSIDE the row, never the section
   containing it.** For the cells to be a row they have to be siblings, and a
   ``#`` heading in cell 2 would otherwise swallow cell 3. So the row forms at
   the depth of the run's FIRST divider, and later dividers are lifted to it —
   taking their tail with them, exactly as ``***`` re-parents a tail. A node with
-  no divider of its own lifts nothing, which is what keeps ``## Card / A / ::: /
+  no divider of its own lifts nothing, which is what keeps ``## Card / A / ||| /
   B`` a row *inside* the card rather than one that escapes it. A section
-  whose only ``:::`` is its last line is the exception: that divider cuts
+  whose only ``|||`` is its last line is the exception: that divider cuts
   nothing inside it, so it closes the section as a cell of the row outside.
 
 * **The divider partitions the whole sibling run**, as ``___`` already
   does — cell 1 is everything from the start of the run to the first
-  ``:::``, not just the block immediately above it. A cell may hold several
+  ``|||``, not just the block immediately above it. A cell may hold several
   blocks. The one exception is a section's own heading node: it stays the title
   above the row, because a row that swallowed its card's title would reorder the
   document.
 
-The wrapper this mints is deliberately plain — not glued, not a card. A ``:::``
+The wrapper this mints is deliberately plain — not glued, not a card. A ``|||``
 is not a glue decision: glue never spans a cut (the segment scan already ends
 there), is untouched inside a cell, and the row node itself carries none.
 """
@@ -50,13 +50,13 @@ from md2ui.pipeline.grouper_types import (
     NodeType,
 )
 
-# A cell whose divider carries no number -- `:::` rather than `:::2` -- or that
+# A cell whose divider carries no number -- `|||` rather than `|||2` -- or that
 # has no divider at all (only the LAST cell can, which is why the trailing
 # divider is optional) records ``None``: NO weight was written. The generator
 # reads a row of ``None`` as a run that collapses and wraps like a ` - ` line,
 # and a row with any number as proportions, where ``None`` is an equal share.
 
-# The break spellings that BOUND a row. A `:::` divides one; these end it,
+# The break spellings that BOUND a row. A `|||` divides one; these end it,
 # exactly as they end any other run of siblings -- so a `___` written under the
 # last cell closes the row instead of joining it. A `;;;` bounds it too, and is
 # then dropped: the row ends and the run does not, so rows that repeat stay
@@ -78,7 +78,7 @@ def _is_rule(node: MarkdownGroupNode) -> bool:
 
 
 def _holds_divider(node: MarkdownGroupNode) -> int | None:
-    """Index of the first ``:::`` among *node*'s own children, or ``None``.
+    """Index of the first ``|||`` among *node*'s own children, or ``None``.
 
     Direct children only: a divider deeper down belongs to a row that will form
     at *its* depth, not this one.
@@ -94,13 +94,13 @@ def _leading_cells(
 ) -> list[MarkdownGroupNode]:
     """Detach and return the cells the peel absorbed ABOVE *section*'s heading.
 
-    The peel is transparent to ``:::``, so ``Links / ::: / ### Plan`` arrives
+    The peel is transparent to ``|||``, so ``Links / ||| / ### Plan`` arrives
     with ``Links`` and its divider inside Plan's section. That is right while
-    the row lives inside the section (``![Logo] / ::: / ## Heading / Text``).
+    the row lives inside the section (``![Logo] / ||| / ## Heading / Text``).
     It is wrong once the section is itself a cell of a row outside it — closed
-    by a ``:::`` that is its last line and its only one under the heading, or
+    by a ``|||`` that is its last line and its only one under the heading, or
     met while a row is already open here: then cell 1 is everything from the
-    start of the run to the first ``:::``, and the section is the heading and
+    start of the run to the first ``|||``, and the section is the heading and
     its body. Returns ``[]`` and leaves the section alone otherwise.
     """
     kids = section.children
@@ -122,13 +122,13 @@ def _leading_cells(
 
 
 def _lift_dividers(node: MarkdownGroupNode) -> None:
-    """Raise every ``:::`` in this node's run up to the run's own depth.
+    """Raise every ``|||`` in this node's run up to the run's own depth.
 
     Walks the children left to right. Until a divider is seen among them the
     node has no row open, so a heading section holding one keeps it — that is
     the row belonging *inside* the section — unless that divider is the
     section's only one and its last line: then the section is the row's first
-    cell, as in four ``######`` columns each closed by ``:::``. Once a row IS
+    cell, as in four ``######`` columns each closed by ``|||``. Once a row IS
     open here, a heading section holding a divider is closed at it: the section
     keeps what came before, and the divider plus its tail are re-queued as
     siblings, so a second divider inside that tail lifts on the same pass.
@@ -153,7 +153,7 @@ def _lift_dividers(node: MarkdownGroupNode) -> None:
             # the run. The lift runs first, so it must close the row here too:
             # otherwise a heading section after a ``___`` is still closed at its
             # divider, and a card parses differently depending on whether ANY
-            # earlier block in the document used a ``:::``.
+            # earlier block in the document used a ``|||``.
             row_open = False
             out.append(child)
             continue
@@ -166,7 +166,7 @@ def _lift_dividers(node: MarkdownGroupNode) -> None:
                 pending[:0] = [*lead, child]
                 continue
             at = _holds_divider(child)
-            # A section whose ONE divider is its last line is a cell that `:::`
+            # A section whose ONE divider is its last line is a cell that `|||`
             # closes: inside the section it would cut nothing apart, so it
             # opens the row here even when it is the run's first divider.
             closes_section = at is not None and at == len(child.children) - 1
@@ -190,7 +190,7 @@ def _partition(
     Each divider CLOSES the cell above it and hands over what it says about that
     cell; a run that ends without one records ``None`` (nothing written). An
     empty run — a leading divider, two in a row, or a trailing one — mints no
-    cell, so a trailing ``:::2`` weights the last real cell instead of adding a
+    cell, so a trailing ``|||2`` weights the last real cell instead of adding a
     blank column.
     """
     cells: list[list[MarkdownGroupNode]] = []
@@ -228,7 +228,7 @@ def _describe_row(row: MarkdownGroupNode, closers: list) -> None:
 def _marker_prefix(children: list[MarkdownGroupNode]) -> int:
     """How many leading children are EMPTY heading markers, not content.
 
-    A titled heading is cell 1 — ``## Title`` + ``:::`` + body is exactly how an
+    A titled heading is cell 1 — ``## Title`` + ``|||`` + body is exactly how an
     author writes "title on the left, its text on the right", and holding it out
     leaves that row with one cell and so no row at all.
 
@@ -300,7 +300,7 @@ def build_vertical_springs(node: MarkdownGroupNode) -> None:
     bottom and after it pushes it to the top, the way an edge spring works on a
     line.
 
-    Runs after the rows are built, so a spring inside a ``:::`` cell partitions
+    Runs after the rows are built, so a spring inside a ``|||`` cell partitions
     that cell rather than the row: the cell is the box with height to give away.
 
     Time: O(nodes), Space: O(width).
@@ -389,7 +389,7 @@ def _holds_blocks(node: MarkdownGroupNode) -> bool:
 
 
 def build_column_rows(node: MarkdownGroupNode) -> None:
-    """Consume every ``:::`` under *node*, minting the rows they describe.
+    """Consume every ``|||`` under *node*, minting the rows they describe.
 
     Top-down, unlike ``_apply_section_stops``: the lift has to run at this level
     BEFORE the children are visited, or a nested pass would have already wrapped
@@ -398,11 +398,11 @@ def build_column_rows(node: MarkdownGroupNode) -> None:
     The run is cut first at the OTHER break spellings, so a ``___`` under the
     last cell ends the row rather than joining it, and each bounded segment is
     partitioned on its own. A segment that yields fewer than two cells is not a
-    row -- a lone ``:::`` at the end of a section cut nothing apart -- so its
+    row -- a lone ``|||`` at the end of a section cut nothing apart -- so its
     nodes are spliced straight back and only the dividers disappear.
 
     A section's own heading is IN the row, as cell 1 along with anything
-    absorbed above it. ``## Title`` + ``:::`` + body is the shape an author
+    absorbed above it. ``## Title`` + ``|||`` + body is the shape an author
     writes for "title beside its text", and holding the heading out would leave
     that row with one cell and silently no row at all.
 
@@ -478,18 +478,18 @@ def mark_row_pieces(row: MarkdownGroupNode) -> None:
 
 
 # ---------------------------------------------------------------------------
-# A `:::` indented under a list item divides THAT ITEM, not the document.
+# A `|||` indented under a list item divides THAT ITEM, not the document.
 # ---------------------------------------------------------------------------
 
 
 def build_item_rows(
     item: MarkdownGroupNode, stamp: Callable[[MarkdownGroupNode, str], None]
 ) -> None:
-    """Turn a list item's scoped ``:::`` and ``...`` back into breaks, and build
+    """Turn a list item's scoped ``|||`` and ``...`` back into breaks, and build
     the row and the regions they describe.
 
     ``grouper_block_splits.scope_item_dividers`` wrote them as ``ITEM_DIVIDER``
-    lines; *stamp* reads the ``:::N`` spelling back onto the node, handed in by the
+    lines; *stamp* reads the ``|||N`` spelling back onto the node, handed in by the
     grouper so this module keeps to the node model.
 
     Runs on one item once Phase 2.1 has made its body its own children, so the
@@ -526,7 +526,7 @@ def build_item_rows(
             found = True
     if not found:
         return
-    # The item's lines were one glued run while the breaks were text. A `:::`
+    # The item's lines were one glued run while the breaks were text. A `|||`
     # or `...` is a cut and glue never spans one, so a piece of one line is no
     # longer glued to anything; a piece of several keeps the run, and stays one
     # block.

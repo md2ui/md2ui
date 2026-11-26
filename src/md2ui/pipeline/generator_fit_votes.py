@@ -21,17 +21,17 @@ outranks that vote: a spring pair (``Key: ... value``) is the author asking for
 one line, so it stacks only when it, or another pair of its run, really does
 not fit.
 
-A ``:::`` row votes the same way: cells that wrap onto separate lines have
+A ``|||`` row votes the same way: cells that wrap onto separate lines have
 moved from beside each other to above each other, so when one member's row
 wraps its cells, every member's row puts one cell per line.
 
-One wraps, all wrap: a line, or a weighted ``:::`` row, votes the pieces it wrapped
+One wraps, all wrap: a line, or a weighted ``|||`` row, votes the pieces it wrapped
 before, and every member's same line wraps before each of them. Text wrapping inside
 a piece still casts nothing.
 
 Sibling lines wrap together too: a run of same-kind lines
 that stacks, one per row, opens a poll of its own over the lines, and it
-carries only the wrap vote: a stacked line's ``Key: value`` pairs, ``:::``
+carries only the wrap vote: a stacked line's ``Key: value`` pairs, ``|||``
 rows and spacers stay with their grid run. A line inside a grid member votes
 in both runs and obeys both pins; a cloud of chips or links wraps as words do
 and casts nothing in either.
@@ -191,7 +191,7 @@ def vote(polls: list[FitPoll], node: MarkdownGroupNode, stacked: bool) -> bool:
 
 
 def row_stacks(polls: list[FitPoll], node: MarkdownGroupNode, rows: list) -> bool:
-    """Whether a ``:::`` row, flowed into *rows*, must put one cell per line
+    """Whether a ``|||`` row, flowed into *rows*, must put one cell per line
     because its run stacked: it votes ``stack`` when it wrapped its cells."""
     return _cast(polls, node, len(rows) > 1) is True
 

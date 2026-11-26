@@ -17,7 +17,7 @@ The eligibility rule is group vs leaf, not section vs content: ``_is_group`` is
 and a content break are excluded by the same one test that lets a `## ` band pack
 beside another band. What is excluded beyond that is every child that already
 owns an arrangement — a repeated member, an ``orphan_grid`` member, a table, an
-authored `:::` or same-line row, and a list item.
+authored `|||` or same-line row, and a list item.
 
 **Unique means a different KIND.** The grouper buckets siblings of the same shape
 whatever their size, so three text blocks of one, three and five lines are one

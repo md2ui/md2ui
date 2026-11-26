@@ -122,7 +122,7 @@ def test_the_spacer_survives_as_a_leaf_with_its_spelling():
 
 def test_an_indented_spacer_stays_inside_its_list_item():
     """Written under an item it is space INSIDE that item — the list stays one
-    list, as it does for an indented `:::`."""
+    list, as it does for an indented `|||`."""
     for doc in (
         "- One\n  +++\n  more\n- Two\n",
         "1. One\n\n   ++++\n\n   more\n2. Two\n",
@@ -238,7 +238,7 @@ def test_the_spaced_tree_keeps_no_run_from_the_first_analysis():
     runs and orphans must be the ones a single analysis of that tree finds —
     the tree rebuilt from its dict, as layout gets it — so a consumer of the
     live tree never sees a run that no longer exists."""
-    text = "___\nLeft cell\n:::\n+++++\nRight cell, pushed down\n:::\nThird cell\n___\n"
+    text = "___\nLeft cell\n|||\n+++++\nRight cell, pushed down\n|||\nThird cell\n___\n"
     live = session.group_markdown(text, _KIT)
     assert live is not None
     rebuilt = load_grouping_ast_node(live.to_dict())
@@ -740,14 +740,14 @@ def test_a_spacer_shrinks_to_a_medium_texts_floor():
 
 
 def test_a_column_row_wraps_before_its_spacers_give_way():
-    """A `:::` cell asks for its line with its spacers at full size: where the
+    """A `|||` cell asks for its line with its spacers at full size: where the
     padded paragraph cannot sit beside the label, it takes a line of its own,
     and only there do its spacers shrink — never beside the label."""
     t = theme_from(
         "# T\n## Styling & Spacing\n### Elements\nRow spacing: 10\nGroup spacing: 20\n"
     )
     prose = "A sentence of plain words that runs on past the width of the row. " * 2
-    doc = f"Label\n:::0\n+++++ +++++ {prose}+++++ +++++\n:::2\n___\n"
+    doc = f"Label\n|||0\n+++++ +++++ {prose}+++++ +++++\n|||2\n___\n"
     grouped = session.group_markdown(doc, _KIT)
     assert grouped is not None
     root, index = session.prepare(grouped, t)
@@ -763,10 +763,10 @@ def test_a_column_row_wraps_before_its_spacers_give_way():
 
 
 def test_a_spacer_in_a_column_row_is_a_leaf_of_its_cell():
-    """A `:::` row holds cells, never a spacer: one written under a cell's
+    """A `|||` row holds cells, never a spacer: one written under a cell's
     content stays in that cell, stacked, and the row keeps its two cells and
     their weights — it does not become a third cell beside them."""
-    root = group("- PROGRESS\n\n+++++\n\n:::0\n\nText beside it.\n\n:::2\n")
+    root = group("- PROGRESS\n\n+++++\n\n|||0\n\nText beside it.\n\n|||2\n")
     row = next(n for n in walk(root) if n.column_row_group)
     assert row.column_weights == (0, 2), row.column_weights
     assert len(row.children) == 2, [c.type for c in row.children]
@@ -775,7 +775,7 @@ def test_a_spacer_in_a_column_row_is_a_leaf_of_its_cell():
 
 
 def test_a_spacer_down_a_column_asks_for_no_width():
-    """A vertical spacer is height only, so a fit-to-content (`:::0`) cell or a
+    """A vertical spacer is height only, so a fit-to-content (`|||0`) cell or a
     packed card that holds one stays as wide as its content; across a line a
     spacer is exactly its size."""
     from md2ui.pipeline.render_measure import _leaf_natural_width
@@ -787,7 +787,7 @@ def test_a_spacer_down_a_column_asks_for_no_width():
 
 
 # ---------------------------------------------------------------------------
-# 7 — a `:::` row that flows records its spacers the way a line does
+# 7 — a `|||` row that flows records its spacers the way a line does
 # ---------------------------------------------------------------------------
 
 _MARK = "\ue140"  # the gap mark a `+++` leaves in `separator_chars`
@@ -798,9 +798,9 @@ def _row(text):
 
 
 def test_a_spacer_between_two_dividers_is_a_gap():
-    """`+++` alone between two `:::` is space between the cells, as
+    """`+++` alone between two `|||` is space between the cells, as
     `A +++ B` is between pieces: no third cell, no spacer down the page."""
-    row = _row("Alpha beta gamma\n\n:::\n\n+++\n\n:::\n\nDelta epsilon\n")
+    row = _row("Alpha beta gamma\n\n|||\n\n+++\n\n|||\n\nDelta epsilon\n")
     assert [c.content for c in row.children] == ["Alpha beta gamma", "Delta epsilon"]
     assert row.separator_chars == [_MARK], row.separator_chars
     assert not any(n.type == NodeType.SPACER for n in walk(row))
@@ -808,22 +808,22 @@ def test_a_spacer_between_two_dividers_is_a_gap():
 
 
 def test_a_spacer_cell_is_kept_for_the_row_build():
-    """A spacer that is all of a `:::` cell stays in the plain grouping's text,
+    """A spacer that is all of a `|||` cell stays in the plain grouping's text,
     so its row is decided as written; one beside a cell's content goes."""
-    doc = "## \n\nText\n\n:::\n\n++++\n\n## \n\nNext\n"
+    doc = "## \n\nText\n\n|||\n\n++++\n\n## \n\nNext\n"
     assert strip_spacer_lines(doc) is None
     # A comment is not a neighbour: the grouping never sees it.
     commented = doc.replace("## \n\nNext", "<!-- the next one\n-->\n## \n\nNext")
     assert strip_spacer_lines(commented) is None
-    beside = "Text\n\n++++\n\n:::\n\nB\n"
-    assert strip_spacer_lines(beside) == "Text\n\n\n:::\n\nB\n"
+    beside = "Text\n\n++++\n\n|||\n\nB\n"
+    assert strip_spacer_lines(beside) == "Text\n\n\n|||\n\nB\n"
 
 
 def test_a_spacer_cell_does_not_close_its_section():
-    """`Text` `:::` `++++` is a row inside its section — Text with space after
-    it — never a section closed by its last `:::` that takes the next section
+    """`Text` `|||` `++++` is a row inside its section — Text with space after
+    it — never a section closed by its last `|||` that takes the next section
     in as a second cell."""
-    root = group("## \n\nText\n\n:::\n\n++++\n\n## \n\nNext section\n")
+    root = group("## \n\nText\n\n|||\n\n++++\n\n## \n\nNext section\n")
     assert not any(n.column_row_group for n in walk(root))
     text = next(n for n in walk(root) if n.content == "Text")
     assert (text.spacer_lead, text.spacer_trail) == (None, "++++")
@@ -831,9 +831,9 @@ def test_a_spacer_cell_does_not_close_its_section():
 
 
 def test_a_leading_spacer_cell_is_space_before_the_cell():
-    """`++++` `:::` `Text`: the spacer cell is not dropped as empty; it is the
+    """`++++` `|||` `Text`: the spacer cell is not dropped as empty; it is the
     space before Text, as `++++ Text` is."""
-    root = group("## \n\n++++\n\n:::\n\nText\n")
+    root = group("## \n\n++++\n\n|||\n\nText\n")
     text = next(n for n in walk(root) if n.content == "Text")
     assert (text.spacer_lead, text.spacer_trail) == ("++++", None)
     assert not any(n.type == NodeType.SPACER for n in walk(root))
@@ -844,7 +844,7 @@ def test_spacer_cells_on_both_sides_hold_the_cell():
     by `+++++ text +++++`: the space is the block's own, across, never space
     down the page above and below it."""
     pairs = "Key: ... value\nKey: ... value\nKey: ... value\n"
-    root = group(f"## \n\n++++\n\n:::\n\n{pairs}\n:::\n\n++++\n")
+    root = group(f"## \n\n++++\n\n|||\n\n{pairs}\n|||\n\n++++\n")
     held = [n for n in walk(root) if n.spacer_lead or n.spacer_trail]
     assert len(held) == 1, held
     assert (held[0].spacer_lead, held[0].spacer_trail) == ("++++", "++++")
@@ -856,8 +856,8 @@ def test_a_spacer_cell_twins_the_card_without_it():
     """A spacer cell is blank space, never structure: a card that has one and
     a card that does not are the same kind and still run together."""
     for doc in (
-        "## \n\nText one\n\n:::\n\n++++\n\n## \n\nText two\n",
-        "## \n\n++++\n\n:::\n\nKey: ... a\nKey: ... b\n\n:::\n\n++++\n\n"
+        "## \n\nText one\n\n|||\n\n++++\n\n## \n\nText two\n",
+        "## \n\n++++\n\n|||\n\nKey: ... a\nKey: ... b\n\n|||\n\n++++\n\n"
         "## \n\nKey: ... a\nKey: ... b\n",
     ):
         first, second = group(doc).children
@@ -875,7 +875,7 @@ def _surfaces(layout):
 def test_a_cards_edge_spacers_are_inside_it():
     """The space a card's edge spacers make is inside the card, between its
     edge and its content: the card keeps the width it has without them."""
-    for doc in ("## \n\n++++\n\n:::\n\nText\n", "## \n\n++++ Text\n"):
+    for doc in ("## \n\n++++\n\n|||\n\nText\n", "## \n\n++++ Text\n"):
         surfaces = list(_surfaces(_layout(doc, Theme(), 700.0)))
         assert len(surfaces) == 1, (doc, surfaces)
         assert surfaces[0].type == "row", doc
@@ -891,7 +891,7 @@ def test_a_held_block_floors_at_its_own_minimum():
     )
     # Words too long to wrap, so the block's minimum is wide.
     pairs = "Supercalifragilistic: ... Pneumonoultramicroscopic\nOwed: ... 1,234.00\n"
-    doc = f"## \n\n+++++ +++++\n\n:::\n\n{pairs}\n:::\n\n+++++ +++++\n"
+    doc = f"## \n\n+++++ +++++\n\n|||\n\n{pairs}\n|||\n\n+++++ +++++\n"
     sizes = {}
     for width in (767.0, 320.0):
         boxes = _boxes(doc, t, width)
@@ -905,11 +905,11 @@ def test_a_held_block_floors_at_its_own_minimum():
 def test_spacer_cells_at_a_rows_ends_are_the_rows():
     """With two cells left, spacer cells at the ends are the row's own edges,
     as `+++ A | B +++` puts them on the line."""
-    row = _row("++++\n\n:::\n\nAlpha\n\n:::\n\nBravo\n\n:::\n\n+++\n")
+    row = _row("++++\n\n|||\n\nAlpha\n\n|||\n\nBravo\n\n|||\n\n+++\n")
     assert [c.content for c in row.children] == ["Alpha", "Bravo"]
     assert (row.spacer_lead, row.spacer_trail) == ("++++", "+++")
     assert not row.separator_chars
-    both = "++++\n\n:::\n\nAlpha\n\n:::\n\n+++\n\n:::\n\nBravo\n\n:::\n\n+++\n"
+    both = "++++\n\n|||\n\nAlpha\n\n|||\n\n+++\n\n|||\n\nBravo\n\n|||\n\n+++\n"
     row = _row(both)
     assert [c.content for c in row.children] == ["Alpha", "Bravo"]
     assert (row.spacer_lead, row.spacer_trail) == ("++++", "+++")
@@ -918,8 +918,8 @@ def test_spacer_cells_at_a_rows_ends_are_the_rows():
 
 def test_a_spacer_at_a_cells_inner_edge_is_a_gap():
     for text in (
-        "Alpha beta\n:::\n+++ Gamma delta\n",
-        "Alpha beta +++\n:::\nGamma delta\n",
+        "Alpha beta\n|||\n+++ Gamma delta\n",
+        "Alpha beta +++\n|||\nGamma delta\n",
     ):
         row = _row(text)
         assert row.separator_chars == [_MARK], (text, row.separator_chars)
@@ -929,8 +929,8 @@ def test_a_spacer_at_a_cells_inner_edge_is_a_gap():
 def test_a_spacer_at_a_rows_outer_edge_is_the_rows():
     """The row is the line, so space at its ends is the row's own, as
     `+++ A | B` puts it on the line."""
-    lead = _row("+++ Alpha beta\n:::\nGamma delta\n")
-    trail = _row("Alpha beta\n:::\nGamma delta +++\n")
+    lead = _row("+++ Alpha beta\n|||\nGamma delta\n")
+    trail = _row("Alpha beta\n|||\nGamma delta +++\n")
     assert (lead.spacer_lead, lead.spacer_trail) == ("+++", None)
     assert (trail.spacer_lead, trail.spacer_trail) == (None, "+++")
     assert not lead.separator_chars and not trail.separator_chars
@@ -942,15 +942,15 @@ def test_a_weighted_rows_spacers_are_its_gaps():
     """A number or a `<` / `>` changes how a row shares its width, not where
     its space is: its gaps and edges are recorded as a line's are."""
     for text in (
-        "Alpha beta\n:::1\n+++ Gamma delta\n:::1\n",
-        "Alpha beta\n\n:::1\n\n+++\n\n:::1\n\nGamma delta\n",
-        "Alpha beta\n::: <\n+++ Gamma delta\n",
+        "Alpha beta\n|||1\n+++ Gamma delta\n|||1\n",
+        "Alpha beta\n\n|||1\n\n+++\n\n|||1\n\nGamma delta\n",
+        "Alpha beta\n||| <\n+++ Gamma delta\n",
     ):
         row = _row(text)
         assert row.separator_chars == [_MARK], (text, row.separator_chars)
         assert not any(n.type == NodeType.SPACER for n in walk(row)), text
         assert not any(n.spacer_lead or n.spacer_trail for n in walk(row)), text
-    edges = _row("+++ Alpha beta\n:::2\nGamma delta +++\n")
+    edges = _row("+++ Alpha beta\n|||2\nGamma delta +++\n")
     assert (edges.spacer_lead, edges.spacer_trail) == ("+++", "+++")
 
 
@@ -958,11 +958,11 @@ def test_a_flowing_rows_gap_is_laid_between_its_cells():
     """The generator puts a row's gap between its cells, as it does a line's,
     whether the row flows or is weighted."""
     t = theme_from(_WRAP_THEME)
-    gap = "Alpha beta\n\n:::\n\n+++\n\n:::\n\nGamma delta\n"
+    gap = "Alpha beta\n\n|||\n\n+++\n\n|||\n\nGamma delta\n"
     assert _flowed_rows(gap, t, 700.0) == ["x_x"], _flowed_rows(gap, t, 700.0)
-    edge = "Alpha beta\n:::\n+++ Gamma delta\n"
+    edge = "Alpha beta\n|||\n+++ Gamma delta\n"
     assert _flowed_rows(edge, t, 700.0) == ["x_x"], _flowed_rows(edge, t, 700.0)
-    weighted = "Alpha beta\n:::1\n+++ Gamma delta\n:::1\n"
+    weighted = "Alpha beta\n|||1\n+++ Gamma delta\n|||1\n"
     assert _flowed_rows(weighted, t, 700.0) == ["x_x"], _flowed_rows(weighted, t, 700.0)
 
 
@@ -977,7 +977,7 @@ def test_a_weighted_rows_gap_is_a_cell_of_no_weight():
     """The gap takes no share of the row's width: the cells keep their
     weights and the spacer between them is pinned to its own size."""
     t = theme_from(_WRAP_THEME)
-    layout = _layout("Alpha beta\n:::1\n+++++ Gamma delta\n:::3\n", t, 700.0)
+    layout = _layout("Alpha beta\n|||1\n+++++ Gamma delta\n|||3\n", t, 700.0)
     rows = [n for n in walk(layout) if getattr(n, "column_row", False)]
     assert len(rows) == 1 and rows[0].ratios == [1, 0.0, 3], [r.ratios for r in rows]
 
@@ -987,7 +987,7 @@ def test_a_weighted_row_wraps_before_its_gap_gives_way():
     between them do not fit, the row wraps and the gap drops, as a line's
     does — the second cell does not take its spacer onto a line of its own."""
     t = theme_from(_WRAP_THEME)
-    text = "Alpha beta gamma\n:::1\n+++++ Delta epsilon zeta theta\n:::1\n"
+    text = "Alpha beta gamma\n|||1\n+++++ Delta epsilon zeta theta\n|||1\n"
     assert _flowed_rows(text, t, 700.0) == ["x_x"], _flowed_rows(text, t, 700.0)
     narrow = _layout(text, t, 220.0)
     assert _flowed_rows(text, t, 220.0) == [], _flowed_rows(text, t, 220.0)
@@ -1003,7 +1003,7 @@ def test_a_weighted_rows_spacer_gives_way_before_a_cell_is_narrowed():
     t = theme_from(
         "# T\n## Styling & Spacing\n### Elements\nRow spacing: 10\nGroup spacing: 20\n"
     )
-    text = "Alpha beta gamma\n:::1\n+++++ Delta epsilon zeta theta\n:::1\n"
+    text = "Alpha beta gamma\n|||1\n+++++ Delta epsilon zeta theta\n|||1\n"
     for width, size in ((320.0, 28.3), (700.0, 40.0)):
         boxes = _boxes(text, t, width)
         spacers = [b.width for b in boxes if (b.render_properties or {}).get("spacer")]
@@ -1020,7 +1020,7 @@ def test_a_held_cell_keeps_its_spacers():
         "# T\n## Styling & Spacing\n### Elements\nRow spacing: 10\nGroup spacing: 20\n"
     )
     prose = "A sentence of plain words that runs on past the width of the row. " * 2
-    for divider in (":::0", ":::"):
+    for divider in ("|||0", "|||"):
         doc = f"Label\n{divider}\n+++++ +++++ {prose}+++++ +++++\n___\n"
         row = _row(doc)
         cell = row.children[1]
@@ -1040,8 +1040,8 @@ def test_a_cut_rows_gaps_stand_between_what_stands_apart():
     """A `<` / `>` row keeps the gap after each group of cells that stands as
     one; a gap between two cells that stack falls where they stack."""
     t = theme_from(_WRAP_THEME)
-    for divider in ("::: <", "::: 1 <"):
-        text = f"Alpha\n{divider}\n+++++ Delta\n:::\n+++ Zeta\n"
+    for divider in ("||| <", "||| 1 <"):
+        text = f"Alpha\n{divider}\n+++++ Delta\n|||\n+++ Zeta\n"
         row = _row(text)
         assert row.separator_chars == ["\ue142", _MARK], row.separator_chars
         assert _flowed_rows(text, t, 500.0) == ["x_x_x"], (divider, "narrow")
@@ -1051,7 +1051,7 @@ def test_a_cut_rows_gaps_stand_between_what_stands_apart():
 
 
 # ``fold_row_spacers`` on hand-built rows: no document reaches its spacer branch
-# today (the grouper moves a spacer written in a `:::` cell into that cell), so
+# today (the grouper moves a spacer written in a `|||` cell into that cell), so
 # these rows are built directly.
 
 
@@ -1133,9 +1133,9 @@ def test_spacers_beside_a_cards_only_line_are_above_and_below_it():
 
 
 def test_spacers_beside_a_cards_only_column_row_are_above_and_below_it():
-    """The same with a `;;;`-closed `:::` row: the spacers are outside the
+    """The same with a `;;;`-closed `|||` row: the spacers are outside the
     row, not at the start of its first cell and the end of its last."""
-    doc = "#### \n\n+++++\n\n;;;\n\nAlpha\n\n:::\n\nBravo\n\n;;;\n\n+++++\n"
+    doc = "#### \n\n+++++\n\n;;;\n\nAlpha\n\n|||\n\nBravo\n\n;;;\n\n+++++\n"
     row, card = _down_around_the_row(doc)
     assert row.column_row_group
     assert (row.spacer_above, row.spacer_below) == ("+++++", "+++++")
@@ -1160,10 +1160,10 @@ def _boxes_holding_spacers(layout):
 
 
 def test_a_spacer_cell_beside_a_list_item_is_outside_its_box():
-    """A spacer-only `:::` cell beside a list item is a cell beside it: its
+    """A spacer-only `|||` cell beside a list item is a cell beside it: its
     space is outside the box the item paints."""
     cells = "+++++ +++++"
-    doc = f"#### T\n\n;;;\n\n{cells}\n\n:::\n\n- Item\n\n;;;\n\n- Item\n\n:::\n\n{cells}\n\n;;;\n"
+    doc = f"#### T\n\n;;;\n\n{cells}\n\n|||\n\n- Item\n\n;;;\n\n- Item\n\n|||\n\n{cells}\n\n;;;\n"
     items = [n for n in walk(group(doc)) if n.type == NodeType.LIST_ITEM]
     assert [(n.spacer_lead, n.spacer_trail) for n in items] == [
         (cells, None),
@@ -1171,18 +1171,18 @@ def test_a_spacer_cell_beside_a_list_item_is_outside_its_box():
     ]
     assert all(n.spacer_beside for n in items)
     assert _boxes_holding_spacers(_layout(doc, Theme(), 600.0)) == [False, False]
-    many = f"#### T\n\n;;;\n\n{cells}\n\n:::\n\n- Item\n  more\n\n;;;\n"
+    many = f"#### T\n\n;;;\n\n{cells}\n\n|||\n\n- Item\n  more\n\n;;;\n"
     assert _boxes_holding_spacers(_layout(many, Theme(), 600.0)) == [False]
 
 
 def _spaced_items(first: str, second: str) -> str:
-    """Two `:::` rows, each a spacer cell beside a list item that splits on
+    """Two `|||` rows, each a spacer cell beside a list item that splits on
     ` | `; *first* / *second* say which side each row's spacer is on."""
     cell, item = "+++++ +++++", "- List item | [Link](/x)"
 
     def row(side):
         cells = [cell, item] if side == "lead" else [item, cell]
-        return "\n\n:::\n\n".join(cells)
+        return "\n\n|||\n\n".join(cells)
 
     return f"#### T\n\n;;;\n\n{row(first)}\n\n;;;\n\n{row(second)}\n\n;;;\n"
 

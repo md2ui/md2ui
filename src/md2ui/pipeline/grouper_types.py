@@ -59,10 +59,10 @@ class NodeType(StrEnum):
     # Phase 1 instruction — _apply_section_stops consumes every one of these, so
     # the type never reaches the finished tree and nothing downstream sees it.
     SECTION_STOP = "section_stop"
-    # A ``:::`` line: cuts like ``___`` and paints nothing, but the runs either
+    # A ``|||`` line: cuts like ``___`` and paints nothing, but the runs either
     # side of it become CELLS OF ONE ROW instead of a stack. The block-level
     # twin of the same-line ` : ` column split. Carries an optional
-    # ``column_weight`` (``:::2``) that proportions the cell ABOVE it. Purely a
+    # ``column_weight`` (``|||2``) that proportions the cell ABOVE it. Purely a
     # Phase 1 instruction, like SECTION_STOP — _build_column_rows consumes every
     # one of these, so the type never reaches the finished tree.
     COLUMN_DIVIDER = "column_divider"
@@ -73,7 +73,7 @@ class NodeType(StrEnum):
     # COLUMN_DIVIDER -- ``build_vertical_springs`` consumes every one of these,
     # so the type never reaches the finished tree.
     VERTICAL_SPRING = "vertical_spring"
-    # A ``;;;`` line: closes a ``:::`` row WITHOUT ending the run, so rows that
+    # A ``;;;`` line: closes a ``|||`` row WITHOUT ending the run, so rows that
     # repeat stay siblings and grid. ``___`` ends the run; this ends one row
     # inside it. A Phase 1 instruction -- ``build_column_rows`` consumes every one.
     ROW_CLOSER = "row_closer"
@@ -135,7 +135,7 @@ _LIST_MARKER_RE = re.compile(r"^[-*+]\s|^\d+[.)]\s")
 # The space a node records at its edges (ADR-203), each a spacer spelling.
 _SPACER_EDGES = ("spacer_lead", "spacer_trail", "spacer_above", "spacer_below")
 
-# Stands in for a `:::` or `...` line indented under a list item, from Phase 1 until the
+# Stands in for a `|||` or `...` line indented under a list item, from Phase 1 until the
 # item's body is its own children (Phase 2.1): grouper_block_splits writes it,
 # grouper_column_rows reads it. A private-use character, like the card
 # sentinels: it cannot be typed by accident and matches no pattern.
@@ -387,7 +387,7 @@ class MarkdownGroupNode:
         # _separate_structured_content_walk; read (never re-derived) by the
         # generator.
         self.column_split_group: bool = False
-        # The cell weight an author wrote on a ``:::N`` COLUMN_DIVIDER leaf. It
+        # The cell weight an author wrote on a ``|||N`` COLUMN_DIVIDER leaf. It
         # proportions the cell ABOVE the divider, which is why it rides the
         # divider rather than the cell: every cell but the last already has a
         # divider under it, so a weight always has somewhere to go without extra
@@ -399,26 +399,26 @@ class MarkdownGroupNode:
         # share of the surplus", which the generator floors at the cell's own
         # minimum width rather than collapsing to nothing.
         self.column_weight: float | None = None
-        # The divider's other two slots (``::: 1 1.5``, ``::: 1 <``): the weight
+        # The divider's other two slots (``||| 1 1.5``, ``||| 1 <``): the weight
         # in WIDE space when a second number was written, and the space the cut
         # applies in — ``"narrow"``, ``"wide"``, or ``None`` for both. Folded
         # into the row with the weight.
         self.column_weight_wide: float | None = None
         self.column_when: str | None = None
-        # True when this group node's children are the CELLS of a ``:::`` column
+        # True when this group node's children are the CELLS of a ``|||`` column
         # row — the authored way to arrange BLOCKS side by side, as
         # ``column_split_group`` is for the pieces of one line. Set by
         # ``build_column_rows`` in Phase 1, read (never re-derived) by the
         # generator, which turns it into a ``row`` whose ratios are
         # ``column_weights``.
         #
-        # It is a plain structural wrapper: never glued, never a card. A ``:::``
+        # It is a plain structural wrapper: never glued, never a card. A ``|||``
         # is not a glue decision — glue never spans a cut, is untouched inside a
         # cell, and this node itself carries none.
         self.column_row_group: bool = False
         # One weight per cell, in document order, aligned with ``children``.
-        # Each comes from the ``:::N`` divider that CLOSED its cell; ``None``
-        # when no number was written (a bare ``:::``, or the last cell's
+        # Each comes from the ``|||N`` divider that CLOSED its cell; ``None``
+        # when no number was written (a bare ``|||``, or the last cell's
         # optional divider left out). A row with no number at all collapses and
         # wraps like a `` - `` line; in a row with one, ``None`` is an equal
         # share (1). A weight of ``0`` means "no share of the surplus" — the
@@ -490,7 +490,7 @@ class MarkdownGroupNode:
         # it is recorded here and the line groups exactly as it would without.
         self.spacer_lead: str | None = None
         self.spacer_trail: str | None = None
-        # Set when that edge space was a `:::` cell of its own beside this node:
+        # Set when that edge space was a `|||` cell of its own beside this node:
         # it is beside the box the node paints for itself, never inside it.
         self.spacer_beside = False
         # A spacer written above / below a ROW that the plain grouping merged
@@ -775,7 +775,7 @@ class MarkdownGroupNode:
         self.paren_quote_ranges: list[tuple[int, int]] = []
 
     def take_column_row(self, row: "MarkdownGroupNode") -> None:
-        """Become the ``:::`` row *row* is, when its cells are lifted into this
+        """Become the ``|||`` row *row* is, when its cells are lifted into this
         node: the flag and everything that describes those cells travel together.
         """
         self.column_row_group = row.column_row_group

@@ -241,8 +241,8 @@ def _collapse_groups(node: "MarkdownGroupNode") -> None:
             # gaps between THESE children.
             if inner.column_split_group:
                 child.column_split_group = True
-            # Its BLOCK-level twin: without it, a `:::` row that is a group's
-            # sole child (`AAA / ::: / ## H / body`) is lifted as cells that
+            # Its BLOCK-level twin: without it, a `|||` row that is a group's
+            # sole child (`AAA / ||| / ## H / body`) is lifted as cells that
             # silently stack. The weights travel with the flag — they describe
             # THESE cells.
             if inner.column_row_group:

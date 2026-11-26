@@ -147,14 +147,14 @@ _URL_VALIDATORS: dict[str, object] = {
 # Params that were real once and are rejected now, each with what an author
 # writes instead, so an answer written against older notes can be repaired by
 # whoever reads the diagnostic — a typo still reads as unknown. A picture goes
-# beside text through a ``:::`` row (skills/images.md, *Text beside an image*).
+# beside text through a ``|||`` row (skills/images.md, *Text beside an image*).
 _REMOVED_URL_PARAMS: dict[str, str] = {
-    "arrangement": "put the picture and its text in two cells of a `:::` row",
-    "arrangement_wide": "put the picture and its text in a `::: 1 >` row, "
+    "arrangement": "put the picture and its text in two cells of a `|||` row",
+    "arrangement_wide": "put the picture and its text in a `||| 1 >` row, "
     "side by side only in wide space",
-    "aside_ratio": "weight the cells of its `:::` row: `:::1` under the picture "
-    "and `:::2` under the text give the picture a third",
-    "content_valign": "in its `:::` row, a `...` line above the text pushes it "
+    "aside_ratio": "weight the cells of its `|||` row: `|||1` under the picture "
+    "and `|||2` under the text give the picture a third",
+    "content_valign": "in its `|||` row, a `...` line above the text pushes it "
     "down, and one above and one below centre it",
 }
 

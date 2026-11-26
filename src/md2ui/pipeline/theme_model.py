@@ -387,7 +387,7 @@ class SectionStyle:
     # level asks. The setting reaches everything the level OWNS and stops at the
     # next heading boundary — a nested ``### Heading 3`` section answers to its
     # own key, not this one (see LayoutGenerator._theme_decision). A picture
-    # goes beside text through a ``:::`` row the author writes; this key states
+    # goes beside text through a ``|||`` row the author writes; this key states
     # one rule for every icon a level owns instead.
     # Like image_bleed, it does NOT count toward is_active(): it must not make an
     # otherwise-blank level start painting a background.

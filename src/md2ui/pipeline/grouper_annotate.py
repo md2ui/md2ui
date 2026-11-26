@@ -346,7 +346,7 @@ def stamp_group_kinds(
 ) -> tuple[bool, bool, bool, int | None]:
     """Stamp *node* and the groups under it; return (has a leaf, every leaf a
     pill, every leaf a key, shallowest section level below it). Also how the
-    generator stamps the one group it builds itself, a ``:::`` column stack."""
+    generator stamps the one group it builds itself, a ``|||`` column stack."""
     found, element, key, top = False, True, True, None
     for child in node.children:
         c_top = None

@@ -16,7 +16,7 @@ by position in document order, which the two groupings share because a spacer
 line only ever sits BETWEEN lines. If they ever disagree, the spaced tree is
 kept as it is, which is still a correct document with its spacers in place.
 
-The one spacer both groupings keep is one that is ALL of a ``:::`` cell at an
+The one spacer both groupings keep is one that is ALL of a ``|||`` cell at an
 edge of its row: that spacer is the row's structure, and the row build turns it
 into space at the row's edge before any other decision reads the row.
 
@@ -183,13 +183,13 @@ def strip_spacer_lines(text: str) -> str | None:
     A spacer is a line the block split would read as one: up to three spaces
     of indent at the top level (four is a code block), any indent inside a
     list item, and never inside a fenced code block. A spacer that is the whole
-    of a ``:::`` cell at a row's edge stays (``_cell_spacers``).
+    of a ``|||`` cell at a row's edge stays (``_cell_spacers``).
     """
     if "+++" not in text:
         return None  # nearly every document: one substring test, no line walk
     lines = text.split("\n")
     spacers: set[int] = set()
-    top: set[int] = set()  # not inside a list item, whose `:::` is its own
+    top: set[int] = set()  # not inside a list item, whose `|||` is its own
     fence: str | None = None
     in_item = False
     for i, line in enumerate(lines):
@@ -218,7 +218,7 @@ def strip_spacer_lines(text: str) -> str | None:
     return "\n".join(line for i, line in enumerate(lines) if i not in drop)
 
 
-# What closes a `:::` cell on either side besides another divider.
+# What closes a `|||` cell on either side besides another divider.
 _ROW_CUTS = (
     NodeType.COLUMN_DIVIDER,
     NodeType.HORIZONTAL_RULE,
@@ -231,12 +231,12 @@ _HEADING_LINE_RE = re.compile(r"^#{1,6}(?:\s|$)")
 
 
 def _cell_spacers(lines: list[str], spacers: set[int]) -> set[int]:
-    """The spacer lines that are the whole of a ``:::`` cell at an EDGE of its
+    """The spacer lines that are the whole of a ``|||`` cell at an EDGE of its
     row: nothing but spacer cells between it and where the row starts or ends.
 
     Taking one out would leave the row decided on an empty cell, and an empty
     cell at an edge changes what the row is — a section seems closed by its
-    last ``:::``, a two-cell row has one. So it stays for the grouping to see,
+    last ``|||``, a two-cell row has one. So it stays for the grouping to see,
     and the row build reads it as space at the row's edge
     (``grouper_column_rows.take_edge_spacer_cells``). One between two cells
     goes like any other: the empty cell it leaves cuts nothing, and the spaced
@@ -319,7 +319,7 @@ def _spacers(
     ``depth`` tells apart containers that hold the same leaves — a card that is
     all of the document, and the document — by how many of its ancestors share
     its range. ``binds`` is "prev" when something precedes the spacer in its
-    container, else "next". ``is_cell``: the spacer was a cell of a ``:::`` row
+    container, else "next". ``is_cell``: the spacer was a cell of a ``|||`` row
     of its own — written alone between two dividers, which no cell of the plain
     grouping can tell apart from space under the cell before it.
     ``in_line``: the spacer was written among the pieces of a line or a row,
@@ -371,7 +371,7 @@ def _container(
 def _into_cell(
     row: MarkdownGroupNode, index: int, binds: str, ranges: dict
 ) -> tuple[MarkdownGroupNode, int]:
-    """Where a spacer at child *index* of a ``:::`` row goes: into the cell it
+    """Where a spacer at child *index* of a ``|||`` row goes: into the cell it
     binds to — the end of the one before, or the start of the one after — as a
     leaf of that cell. A row holds cells, never a spacer: one standing between
     two cells would be a cell of its own, beside the others. A one-node cell is

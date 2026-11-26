@@ -747,7 +747,7 @@ def _leaf_natural_width(
     if sp is not None:
         # A spacer across a line is exactly its size; one down a column is
         # height only, so it asks for no width: a cell or card holding it still
-        # fits its content (``:::0``, a packed row), and a column stretches it.
+        # fits its content (``|||0``, a packed row), and a column stretches it.
         if sp.get("axis") == "row":
             return min(max(0.0, float(sp.get("size") or 0.0)), available)
         return 0.0
@@ -940,7 +940,7 @@ def natural_width(
             # flush against each other wherever this row is nested.
             return available
         if getattr(node, "column_row", False):
-            # An authored ``:::`` row, and the same reason again: its cells are
+            # An authored ``|||`` row, and the same reason again: its cells are
             # proportioned by weights the author wrote, and there is nothing to
             # proportion once the row has collapsed to exactly what its content
             # fills.
@@ -1064,14 +1064,14 @@ def _row_desired_widths(
         if getattr(node, "column_row", False)
         else []
     )
-    # A rule fills whatever width its cell is given, so it never sizes a ``:::0``
+    # A rule fills whatever width its cell is given, so it never sizes a ``|||0``
     # cell: the rest of the cell does. The cell still draws it.
     sized = [
         _without_rules(c, node_index) if i in zero_cells else c
         for i, c in enumerate(children)
     ]
     if zero_cells:
-        # A ``:::0`` cell takes no share of the SURPLUS, which is not the same as
+        # A ``|||0`` cell takes no share of the SURPLUS, which is not the same as
         # taking no width. Measure every cell at an EQUAL share first — a zero
         # cell measured against its own zero share reports zero, which is how a
         # width-capped image ends up sized against 0px and divides by zero in
@@ -1202,9 +1202,9 @@ def _give_elements_room(
     in_section_levels: frozenset[int],
     owner_level: int,
 ) -> None:
-    """Give each weighted cell of a `:::` row at least its widest pill or word,
+    """Give each weighted cell of a `|||` row at least its widest pill or word,
     in place. A button's label never wraps, so the room comes out of the
-    ``:::0`` cells that hold only pictures: a picture flexes down to the floor
+    ``|||0`` cells that hold only pictures: a picture flexes down to the floor
     the generator's fit test held it at, and the row wraps only below that."""
 
     def floor(cell: LayoutNode, leaf: Callable[[LayoutNode], float]) -> float:
@@ -1368,7 +1368,7 @@ def _beside_spacer_floor(
 
 def _weighted_need(ratios: list, asks: list, spacers: list) -> float:
     """The width a weighted row needs for every weighted cell to get its ask
-    at its share, the spacers and ``:::0`` cells held at theirs."""
+    at its share, the spacers and ``|||0`` cells held at theirs."""
     weighted = [i for i, r in enumerate(ratios) if r and i not in spacers]
     total = sum(ratios[i] for i in weighted) or 1.0
     held = sum(a for i, a in enumerate(asks) if i not in weighted)
@@ -1956,7 +1956,7 @@ def _layout_row(
             )
             content_width = sum(desired) + gaps_total
 
-    # An authored ``:::`` row always distributes by ratio. The packed branch
+    # An authored ``|||`` row always distributes by ratio. The packed branch
     # below ignores ``ratios`` outright — it collapses every cell to its content
     # and packs by ``content_align`` — so a row whose content happens to fit
     # would silently throw the author's weights away. Everything else packs
@@ -2099,7 +2099,7 @@ def _layout_row(
                 )
         # An image's ``min_width`` is a floor: a share below it is raised, and
         # the difference comes out of the cells that are not pinned. Only an
-        # authored ``:::`` row splits by weight, so only it can undercut one.
+        # authored ``|||`` row splits by weight, so only it can undercut one.
         floored = children if getattr(node, "column_row", False) else []
         for i, c in enumerate(floored):
             floor = _cell_floor(c, node_index, _t, in_section_levels, owner_level)
@@ -2233,7 +2233,7 @@ def _row_valign_offsets(
         or (theme.root.line_align or LINE_ALIGN_DEFAULT)
     )
     if column_row and mode == "baseline":
-        # An authored `:::` row's cells are BLOCKS, not the words of one line:
+        # An authored `|||` row's cells are BLOCKS, not the words of one line:
         # they come from different source lines and most of them stack. There is
         # no shared line for a baseline to be shared along, so the default reads
         # as `top` here — the same answer the branch below gives a row of cells

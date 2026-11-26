@@ -118,7 +118,7 @@ changes data can be answered without waking the agent.
 
 **An include** is a line holding exactly one `{{name args}}`, at its first column, with a
 blank line before and after, at the page's top level: one between list items or in a cell of
-a `:::` row is not drawn, and `check` warns (what it draws would take the rest of the list or
+a `|||` row is not drawn, and `check` warns (what it draws would take the rest of the list or
 the row's bound into its section). `Conversation.send` replaces it with what your
 `expand(args)` returns before the page is recorded, so the log, the ordinals and every window
 see the real page. Args are `key=value`, `key="two words"` and bare words (`args.named`,

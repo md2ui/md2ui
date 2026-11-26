@@ -9,7 +9,7 @@ top, last bottom, anything between centred.
 
 A spring needs SURPLUS, and a column only has surplus if something gave it a
 height. A free-standing column's height IS its content, so a spring there is
-inert by construction. The useful case is a ``:::`` row cell, where the row is
+inert by construction. The useful case is a ``|||`` row cell, where the row is
 as tall as its tallest cell and a shorter one has room to give away.
 
 Run with: uv run python tests/column_spring_tests.py
@@ -105,7 +105,7 @@ def test_the_container_is_flagged():
 
 
 def test_no_spring_node_survives():
-    # A Phase 1 instruction, like `***` and `:::`.
+    # A Phase 1 instruction, like `***` and `|||`.
     root = ast("A\n...\nB\n")
     assert [n for n in walk(root) if n.type == NodeType.VERTICAL_SPRING] == []
 
@@ -152,8 +152,8 @@ def test_the_flag_is_not_serialized():
 def test_a_spring_inside_a_column_row_cell_partitions_that_cell():
     # The useful case: the cell is the box with height to give away, so the
     # spring must land on the CELL, not on the row -- whether the row is
-    # proportioned (`:::1`) or collapses like a line (`:::`).
-    for divider in (":::1", ":::"):
+    # proportioned (`|||1`) or collapses like a line (`|||`).
+    for divider in ("|||1", "|||"):
         lay = layout(f"Left\n{divider}\nA\n...\nB\n")
         row = next(n for n in walk(lay) if n.type == "row" and len(n.children) == 2)
         springs = [n for n in walk(lay) if getattr(n, "col_spring", False)]
@@ -163,7 +163,7 @@ def test_a_spring_inside_a_column_row_cell_partitions_that_cell():
 
 
 def test_a_spring_is_transparent_to_the_heading_peel():
-    # The same rule `:::` needs, for the same reason: a spring says the blocks
+    # The same rule `|||` needs, for the same reason: a spring says the blocks
     # either side of it share one box, and sharing a box means being SIBLINGS.
     # An image above a spring above a heading has to travel INTO that heading's
     # group, or it is stranded in the section before and the spring has nothing
@@ -206,7 +206,7 @@ def items(root: MarkdownGroupNode) -> list[MarkdownGroupNode]:
 def test_an_indented_spring_stays_inside_its_item():
     # Read at the document's level, the item would end at the first `...` and
     # the text after it fall out of the list.
-    root = processed("- A\n  :::\n  ...\n  B\n  ...\n- C\n")
+    root = processed("- A\n  |||\n  ...\n  B\n  ...\n- C\n")
     first, second = items(root)
     assert [n.content for n in walk(first) if n.content] == ["A", "B"]
     assert [n.content for n in walk(second) if n.content] == ["C"]
@@ -214,7 +214,7 @@ def test_an_indented_spring_stays_inside_its_item():
 
 
 def test_an_indented_spring_partitions_its_items_cell():
-    root = processed("- A\n  :::\n  ...\n  B\n  ...\n")
+    root = processed("- A\n  |||\n  ...\n  B\n  ...\n")
     (item,) = items(root)
     assert item.column_row_group
     b = next(n for n in walk(item) if n.content == "B")
@@ -246,7 +246,7 @@ def test_a_cards_springs_survive_into_its_section():
 
 
 def test_no_spring_survives_inside_an_item():
-    root = processed("- A\n  :::\n  ...\n  B\n  ...\n")
+    root = processed("- A\n  |||\n  ...\n  B\n  ...\n")
     assert [n for n in walk(root) if n.type == NodeType.VERTICAL_SPRING] == []
     assert "..." not in [n.content for n in walk(root)]
 
@@ -306,7 +306,7 @@ def test_every_line_of_a_region_keeps_its_place():
     # Splitting the region into its lines, or its one line into stacked pieces,
     # must not leave the pieces without the region's alignment.
     for body in _BODIES[1:]:
-        root = grouped(f"{_TALL}\n::: 1\n...\n{body}\n...\n")
+        root = grouped(f"{_TALL}\n||| 1\n...\n{body}\n...\n")
         got = [
             n.authored_valign
             for n in walk(root)
@@ -317,7 +317,7 @@ def test_every_line_of_a_region_keeps_its_place():
 
 def test_springs_centre_any_number_of_lines_in_a_weighted_row():
     # The weights size the cells; the springs still centre.
-    for divider in ("::: 1", "::: 1.5 >"):
+    for divider in ("||| 1", "||| 1.5 >"):
         for body in _BODIES:
             off = right_cell_offset(divider, body)
             assert abs(off) < 0.5, (divider, body, off)
@@ -326,7 +326,7 @@ def test_springs_centre_any_number_of_lines_in_a_weighted_row():
 def test_springs_centre_once_in_an_unweighted_row():
     # The row that flows like a line centres its stacked cells on its own; the
     # springs' cell must not be shifted by that AND by its springs.
-    for divider in (":::", "::: >"):
+    for divider in ("|||", "||| >"):
         for body in _BODIES:
             off = right_cell_offset(divider, body)
             assert abs(off) < 0.5, (divider, body, off)

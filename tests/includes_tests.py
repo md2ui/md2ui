@@ -20,7 +20,7 @@ Pinned here:
     does too, with a digest line naming the action and the error's class;
   * an agent's ``patch`` or ``mark`` touching an include's lines is refused,
     naming what to do instead; an edit outside keeps the region;
-  * an include line between list items or in a ``:::`` row's cell is not
+  * an include line between list items or in a ``|||`` row's cell is not
     expanded, and ``check`` warns; a streamed page's include line is warned
     about as streamed; an unknown include on a server with none is a warning;
   * a handled click is released (``u``) in any state, to its own connection;
@@ -416,11 +416,11 @@ def test_an_include_inside_a_list_or_a_row_is_not_expanded_and_warned():
     includes = _includes(Shop())
     nested = {
         "between list items": "- Burger\n- Fries\n\n{{cart}}\n\n- Drink\n",
-        "a middle cell": "___\n\nLeft\n\n:::\n\n{{cart}}\n\n:::\n\nRight\n\n___\n",
-        "the last cell": "___\n\nLeft\n\n:::\n\n{{cart}}\n\n___\n\nAfter.\n",
-        "a cell's section": "Left\n\n:::\n\n## Plan\n\n{{cart}}\n\n___\n\nAfter.\n",
-        "an unbounded last cell": "# T\n\nLeft\n\n:::\n\nRight\n\n{{cart}}\n",
-        "a section's first cell": "# T\n\n## B\n\n{{cart}}\n\n:::\n\nRight\n",
+        "a middle cell": "___\n\nLeft\n\n|||\n\n{{cart}}\n\n|||\n\nRight\n\n___\n",
+        "the last cell": "___\n\nLeft\n\n|||\n\n{{cart}}\n\n___\n\nAfter.\n",
+        "a cell's section": "Left\n\n|||\n\n## Plan\n\n{{cart}}\n\n___\n\nAfter.\n",
+        "an unbounded last cell": "# T\n\nLeft\n\n|||\n\nRight\n\n{{cart}}\n",
+        "a section's first cell": "# T\n\n## B\n\n{{cart}}\n\n|||\n\nRight\n",
     }
     for where, page in nested.items():
         out, regions = expand(page, includes)
@@ -430,13 +430,13 @@ def test_an_include_inside_a_list_or_a_row_is_not_expanded_and_warned():
         assert "own block" in issue["message"], issue
     top = {
         "after a list": "- Burger\n- Fries\n\n{{cart}}\n\n## Next\n",
-        "a later section": "## A\n\nLeft\n\n:::\n\nRight\n\n## B\n\n{{cart}}\n",
-        "after a row": "___\n\nLeft\n\n:::\n\nRight\n\n___\n\n{{cart}}\n",
+        "a later section": "## A\n\nLeft\n\n|||\n\nRight\n\n## B\n\n{{cart}}\n",
+        "after a row": "___\n\nLeft\n\n|||\n\nRight\n\n___\n\n{{cart}}\n",
     }
     for where, page in top.items():
         out, regions = expand(page, includes)
         assert "Classic Smash: 1" in out and len(regions) == 1, where
-    print("  ✓  an include in a list or a ::: row stays as written, and check warns")
+    print("  ✓  an include in a list or a ||| row stays as written, and check warns")
 
 
 def test_a_handler_that_raises_is_said_in_the_digest():

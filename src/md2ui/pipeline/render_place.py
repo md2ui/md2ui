@@ -912,8 +912,8 @@ def place_boxes(
             # Two vertical channels, and the ROW's answer wins where both speak.
             #
             # `dy` is the row-level alignment `_row_valign_offsets` computed for
-            # a same-line row or an authored `:::` row, from the level's
-            # `Line align`. `content_valign` is a per-CELL hint. A `:::` row can
+            # a same-line row or an authored `|||` row, from the level's
+            # `Line align`. `content_valign` is a per-CELL hint. A `|||` row can
             # carry both: the level says `Line align`, and one cell may still
             # hold its own hint.
             #
