@@ -14,20 +14,24 @@ row's label and its value are drawn as the author wrote them, and tick labels
 take the values' unit. ``Percent scale: peak`` lets a percentage chart compare
 its rows instead of reading as progress against 100%. ``md2ui check`` notes a
 row left out of the chart beside it, a run in mixed units, an arrow chain of
-values that draws no line, and a ``(unit)`` or ``Name, Name:`` line that a
-blank line keeps from the list it would chart. A unit is at most 32 characters and its
+values that draws no line, and a ``(unit)`` or ``Name, Name:`` line kept from
+the list it would chart: not in one ``[ ]`` with it, or parted from it there by a
+blank line. The fix it offers is the lines as they chart. A unit is at most 32 characters and its
 line at most six words; ``check`` names one that is not read over plain-number rows.
 
 Run with: uv run tests/chart_units_tests.py
 """
 
+import contextlib
+import io
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
 from datapoint_layout_tests import _ast, _walk
-from md2ui import check_charts
+from md2ui import check_charts, session
+from md2ui.check import check_markdown
 from md2ui.pipeline.render_chart import _chart_scale, _chart_tick_label
 from md2ui.pipeline.value_format import declared_unit, with_unit
 
@@ -139,19 +143,60 @@ def test_check_notes_a_row_left_out_of_a_chart():
     assert row == "Wed: 60% (holiday)"
 
 
-def test_check_notes_a_header_a_blank_line_keeps_from_its_list():
-    unit = "Volume (M shares):\n\n- NVDA: 90.3\n- INTC: 82.3\n- MU: 24.7\n"
-    assert check_charts.headers_apart(_ast(unit)) == ["Volume (M shares)"]
-    series = "[\nIntro.\nSales, Net income:\n]\n\n- FY20: $1B, $2B\n- FY21: $3B, $4B\n"
-    assert check_charts.headers_apart(_ast(series)) == ["Sales, Net income"]
-    lines = "Price (USD):\n\n- SPY: 718 → 756 → 767\n- DIA: 496 → 510 → 513\n"
-    assert check_charts.headers_apart(_ast(lines)) == ["Price (USD)"]
-    touching = "[\n" + unit.replace(":\n\n", ":\n") + "]\n"
-    assert not check_charts.headers_apart(_ast(touching)), "it charts: no note"
-    ports = "Ports (tcp):\n\n- HTTP: Apache\n- SSH: OpenSSH\n- FTP: none\n"
-    assert not check_charts.headers_apart(_ast(ports)), "no chart either way"
-    drawn = "Usage (%):\n\n- CPU: 40%\n- RAM: 70%\n- Swap: 20%\n"
-    assert not check_charts.headers_apart(_ast(drawn)), "the list charts anyway"
+_STORAGE = "Storage (GB):\n- Photos: 40\n- Apps: 20\n- Mail: 5\n"
+_KIT: list[session.GroupingKit] = []
+
+
+def _header_notes(text: str) -> list[dict]:
+    if not _KIT:
+        with contextlib.redirect_stdout(io.StringIO()):
+            _KIT.append(session.load_grouping_kit())
+    return [
+        i for i in check_markdown(text, _KIT[0]) if i["code"] == "chart-header-apart"
+    ]
+
+
+def test_check_notes_a_header_not_grouped_with_its_list():
+    # Written right above its list with no `[ ]`, each line is its own block:
+    # the header declares nothing and the list draws no chart.
+    (note,) = _header_notes(_STORAGE)
+    assert "not in one group" in note["message"], note
+    assert note["line"] == 1 and note["text"] == _STORAGE.rstrip("\n")
+    assert note["replacements"] == ["[\n" + _STORAGE + "]"]
+    (note,) = _header_notes(_STORAGE.replace(":\n", ":\n\n", 1))
+    assert "not in one group" in note["message"]
+    assert note["replacements"] == ["[\n" + _STORAGE + "]"], "the blank line goes"
+    (note,) = _header_notes("## Disk\n" + _STORAGE)
+    assert note["line"] == 2 and note["replacements"] == ["[\n" + _STORAGE + "]"]
+    (note,) = _header_notes("[\n" + _STORAGE + "]\n\n" + _STORAGE)
+    assert note["line"] == 8, "the one spelled alike that charts is not named"
+    lines = "Price (USD):\n- SPY: 718 → 756 → 767\n- DIA: 496 → 510 → 513\n"
+    (note,) = _header_notes(lines)
+    assert note["replacements"] == ["[\n" + lines + "]"]
+    # A header closing a group above the list: one `[ ]` must hold both, which
+    # one line's replacement cannot write.
+    series = "[\nIntro.\nSales, Net income:\n]\n- FY20: $1B, $2B\n- FY21: $3B, $4B\n"
+    (note,) = _header_notes(series)
+    assert "not in one group" in note["message"] and "line" not in note
+
+
+def test_check_is_quiet_on_a_header_grouped_with_its_list():
+    assert not _header_notes("[\n" + _STORAGE + "]\n"), "it charts"
+    assert not _header_notes("## Disk\n[\n" + _STORAGE + "]\n"), "it charts"
+    ports = "[\nPorts (tcp):\n- HTTP: Apache\n- SSH: OpenSSH\n- FTP: none\n]\n"
+    assert not _header_notes(ports), "no chart either way"
+    assert not _header_notes(ports.strip("[]\n") + "\n"), "no chart either way"
+    drawn = "Usage (%):\n- CPU: 40%\n- RAM: 70%\n- Swap: 20%\n"
+    assert not _header_notes(drawn), "the list charts anyway"
+
+
+def test_check_notes_a_blank_line_between_a_header_and_its_list_in_a_group():
+    # In one group, a blank line still parts the header from the rows it
+    # declares (skills/dashboards.md, near misses): the list draws no chart.
+    text = "[\n" + _STORAGE.replace(":\n", ":\n\n", 1) + "]\n"
+    (note,) = _header_notes(text)
+    assert "blank line" in note["message"] and "not in one group" not in note["message"]
+    assert note["line"] == 2 and note["replacements"] == [_STORAGE.rstrip("\n")]
 
 
 def test_check_is_quiet_on_lists_that_never_meant_a_chart():
@@ -296,7 +341,9 @@ TESTS = [
     test_tick_labels_take_the_values_unit,
     test_percent_scale_peak_compares_the_rows,
     test_check_notes_a_row_left_out_of_a_chart,
-    test_check_notes_a_header_a_blank_line_keeps_from_its_list,
+    test_check_notes_a_header_not_grouped_with_its_list,
+    test_check_is_quiet_on_a_header_grouped_with_its_list,
+    test_check_notes_a_blank_line_between_a_header_and_its_list_in_a_group,
     test_check_is_quiet_on_lists_that_never_meant_a_chart,
     test_check_notes_mixed_units_and_a_stalled_line,
     test_check_names_the_chart_units_when_a_value_is_in_none,

@@ -588,14 +588,13 @@ def check_grouped(
                 f"one and they draw as text: {why}, e.g. `Volume (M shares):`.",
             )
         )
-    for header in check_charts.headers_apart(ast):
+    for header, advice, fix in check_charts.headers_apart(ast, markdown):
         issues.append(
             _issue(
                 "note",
                 "chart-header-apart",
-                f"`{header}:` is kept from the list below it by a blank line, so "
-                "the list draws no chart: a header declares only the rows right "
-                "under it. Remove the blank line.",
+                f"`{header}:` and the list below it draw no chart: {advice}.",
+                fix=fix,
             )
         )
     for first, last, advice in check_charts.lines_apart(ast):

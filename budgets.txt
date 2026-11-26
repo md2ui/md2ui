@@ -188,7 +188,10 @@ src/md2ui/pipeline/render_line_chart.py = 304
 # check_charts.py finds what kept a chart or a line from drawing -- words beside a
 # value, mixed units, an unread unit, a chain without a key -- for check's notes.
 # One concept.
-src/md2ui/check_charts.py = 383
+# 2026-11-25: +97 (383 -> 480): a header kept from its list reads the lines for
+# why -- not in one `[ ]`, or a blank line between in one -- and offers the lines
+# as they chart. Still what kept a chart from drawing.
+src/md2ui/check_charts.py = 480
 # value_format.py: how a declared unit is read off its line and shown on bare values
 # (`Value format`), shared by the grouper, generator and renderer. One concept.
 src/md2ui/pipeline/value_format.py = 50

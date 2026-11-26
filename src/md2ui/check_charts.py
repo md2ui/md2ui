@@ -7,8 +7,10 @@ values that does not draw a line. These name the row and the reason, so the
 author can decide whether it was meant. They are notes: a row of words beside
 a chart may well be meant as text.
 
-Grouping only, like the rest of ``check``. A shell module; the pipeline never
-imports it.
+Grouping only, like the rest of ``check``, but for a chart's header kept from
+its list: whether the two share a ``[ ]`` group is in the lines, not the tree,
+so that note reads them to say which and to offer the lines as they chart. A
+shell module; the pipeline never imports it.
 """
 
 from __future__ import annotations
@@ -16,6 +18,9 @@ from __future__ import annotations
 import copy
 import re
 
+from md2ui.check_marks import prose_lines
+from md2ui.pipeline.grouper_cards import _scan_links
+from md2ui.pipeline.grouper_groups import scan_groups
 from md2ui.pipeline.grouper_charts import (
     LINE_ASCII,
     LINE_PLAIN,
@@ -332,12 +337,67 @@ def _charts_with(header: MarkdownGroupNode, below: MarkdownGroupNode) -> bool:
     )
 
 
-def headers_apart(ast: MarkdownGroupNode) -> list[str]:
-    """Each ``(unit)`` or ``Name, Name:`` line that a blank line keeps from the
-    list below it, where the two would chart together: the header declares only
-    the rows right under it."""
+# ``check._issue``'s fix: ``(line, text as written, [replacement])``.
+Fix = tuple[int, str, list[str]]
+_ITEM_RE = re.compile(r"([-*+]|\d+[.)])\s")
+_PLAIN_RE = re.compile(r"[*_`]")
+# Why a header and the list it would chart are apart, as the lines show it.
+_NOT_GROUPED = (
+    "they are not in one group, and a header declares only the rows right under "
+    "it, in its group. Write both between a `[` line and a `]` line, the header "
+    "directly above the list"
+)
+_BLANK_BETWEEN = (
+    "a blank line parts them, and a header declares only the rows right under "
+    "it. Remove the blank line"
+)
+
+
+def _group_spans(markdown: str) -> list[tuple[int, int]]:
+    """``(open line, close line)`` of every ``[ ]`` group, nested ones too,
+    numbered from 1; fenced code is no group."""
+    shown = {number for number, _ in prose_lines(markdown)}
+    lines = markdown.splitlines()
+    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
+    spans: list[tuple[int, int]] = []
+
+    def walk(first: int, body: str) -> None:
+        for g in scan_groups(body, _scan_links(body))[0]:
+            opened = first + body.count("\n", 0, g.start)
+            spans.append((opened, first + body.count("\n", 0, g.end - 1)))
+            walk(opened + 1, g.inner)
+
+    walk(1, text)
+    return spans
+
+
+def _list_below(lines: list[str], at: int, items: int) -> tuple[int, int] | None:
+    """``(first, end)`` indices of the list of *items* rows that the header at
+    *lines[at]* stands over, past blank lines; None when the lines do not
+    show one."""
+    first = at + 1
+    while first < len(lines) and not lines[first].strip():
+        first += 1
+    end = first
+    while end < len(lines) and lines[end].strip() not in ("", "[", "]", "]["):
+        end += 1
+    rows = sum(bool(_ITEM_RE.match(line)) for line in lines[first:end])
+    return (first, end) if end > first and rows == items else None
+
+
+def headers_apart(
+    ast: MarkdownGroupNode, markdown: str
+) -> list[tuple[str, str, Fix | None]]:
+    """``(header, advice, fix)`` for each ``(unit)`` or ``Name, Name:`` line
+    kept from the list below it, where the two would chart together: the header
+    declares only the rows right under it, in its group. Read off the lines:
+    the two are not in one ``[ ]`` group, or a blank line parts them there. The
+    *fix* is the header and its list as they chart; None when one replacement
+    cannot write it (the header closes a group the list is outside), or the
+    lines were not found. Of two headers spelled alike, the one whose lines do
+    not chart is the one named."""
     ast = paired(ast)
-    found: list[str] = []
+    pairs: list[tuple[str, int]] = []
 
     def walk(node: MarkdownGroupNode) -> None:
         kids = node.children
@@ -345,11 +405,48 @@ def headers_apart(ast: MarkdownGroupNode) -> list[str]:
             header = kid.children[-1] if kid.children else kid
             declares = _header_unit(header) or _series_header_names(header)
             if declares and _charts_with(header, below):
-                found.append(_subtree_text(header).rstrip(":"))
+                pairs.append((_subtree_text(header).strip(), len(below.children)))
         for kid in kids:
             walk(kid)
 
     walk(ast)
+    lines = markdown.splitlines()
+    spans = _group_spans(markdown)
+
+    def group(line: int) -> tuple[int, int] | None:
+        held = [s for s in spans if s[0] < line + 1 < s[1]]
+        return min(held, key=lambda s: s[1] - s[0], default=None)
+
+    def apart(at: int, items: int) -> tuple[str, Fix | None] | None:
+        """Why the header on *lines[at]* is kept from its list, and the fix;
+        None when the lines there chart, or show no such list."""
+        below = _list_below(lines, at, items)
+        if below is None:
+            return None
+        first, end = below
+        one = group(at) == group(first) == group(end - 1)
+        grouped = one and group(at) is not None
+        if grouped and first == at + 1:
+            return None
+        chart = "\n".join([lines[at], *lines[first:end]])
+        text = "\n".join(lines[at:end])
+        if grouped:
+            return _BLANK_BETWEEN, (at + 1, text, [chart])
+        return _NOT_GROUPED, (at + 1, text, ["[\n" + chart + "\n]"]) if one else None
+
+    found: list[tuple[str, str, Fix | None]] = []
+    shown = [n - 1 for n, _ in prose_lines(markdown)]
+    cursor = 0
+    for header, items in pairs:
+        plain = _PLAIN_RE.sub("", header)
+        for at in (i for i in shown if i >= cursor):
+            if _PLAIN_RE.sub("", lines[at].strip()) == plain:
+                if (why := apart(at, items)) is not None:
+                    found.append((header.rstrip(":"), *why))
+                    cursor = at + 1
+                    break
+        else:
+            found.append((header.rstrip(":"), _NOT_GROUPED, None))
     return found
 
 
