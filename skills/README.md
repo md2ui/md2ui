@@ -65,6 +65,8 @@ it:
 | a fraction alone on its line: `3/4` | a ratio bar | `3\/4` |
 | a list nested inside another | one flat list | a `###` or a bold line over each group's items |
 | YAML front matter (`---`, `title: …`, `---`) | two rules around a line of text | leave it out |
+| a card's lines one under another: a picture, a title, its text, a button | each line a block of its own, in no card | a `[` line above and a `]` line below; `][` between two cards |
+| a `[` or `]` alone on a line | the edge of a group; one with no partner prints, and `check` names it | `\[`, `\]` |
 
 Everything else that looks like a separator is text, written freely: a tight colon
 (`Day one: the old town`, `10:30`), `well-known`, `10–12`, a spaced dash in a sentence
@@ -72,7 +74,7 @@ Everything else that looks like a separator is text, written freely: a tight col
 ` + `, commas, parentheses. A colon between two numbers never draws (`Opens: 14:30`,
 `Ratio: 3:4`): a ring is written with a slash, `3/4`. Every escape and what it declines is one table:
 [`structure/every-escape-and-what-it-declines`](structure.md#every-escape-and-what-it-declines).
-A label over its value is two lines: `_Owner_` above `Alex`.
+A label over its value is one group of two lines: `[`, `_Owner_`, `Alex`, `]`.
 
 Names your tools return count too: a page title or a product name often carries its own
 ` | `. Escape it to show the name as its source spells it (`Pricing \| Acme`). A dash in a
@@ -81,8 +83,38 @@ name that is a button's label needs nothing.
 
 A badge beside words is set off with ` | `, as any element is: ``Jennifer Martinez | `Verified` ``,
 ``- `Love` | Excellent build quality``, ``**Frost Denim Jacket** | `Sale 12%` ``, `⭐ | Popular`.
-Glued to the words with a plain space (``Jennifer Martinez `Verified` ``), a chip stays a
+Joined to the words by a plain space (``Jennifer Martinez `Verified` ``), a chip stays a
 marker inside the text and an emoji a glyph: no badge.
+
+**Brackets hold a card.** Every line is its own block; a list, a quote and a table stay
+whole. Lines that make one card — a picture, a title, its text, a button, a label over its
+value — go between a `[` line and a `]` line, each alone on its line, and blank lines inside
+are free. `][` ends one card and starts the next:
+
+```md
+[
+![Harbour Lights](cover.jpg)
+### Harbour Lights
+_The Tides, 2024_
+
+Their first record in six years.
+[Play](agent:play?id=7)
+][
+![Night Ferry](ferry.jpg)
+### Night Ferry
+_Coastline, 2023_
+
+Recorded live on the crossing.
+[Play](agent:play?id=8)
+]
+```
+
+A group belongs to its highest-ranking heading: with one, the whole group is that heading's
+card, the picture above the title included. Write **one group per card**, each with its own
+heading. With several headings in one group, each is its own card and a line between two of
+them ends the card before, so a picture meant for the next card needs `][` above it (`check`
+says so); see [`structure.md`](structure.md#brackets-hold-a-group). `[` … `](url)` is the same
+group, clickable. A group of one line is just that line.
 
 The rest of this section is the few other things that change an ordinary
 answer and do not show in the source; everything after it is something you look up when you
@@ -128,8 +160,7 @@ need it.
 - **A page you sent earlier holds what your tools returned then.** Under each section a tool
   filled, say where it came from and how long that stays true:
   `<!-- from: calendar.list_events; fresh: 10m -->`, on the line straight under its heading.
-  A comment draws nothing, but on a line of its own between two glued lines it ends their
-  block, as a blank line would ([`structure.md`](structure.md)). To go back,
+  A comment draws nothing and groups nothing. To go back,
   check before you send: `showing(message_id=…)` names the sections past their `fresh:` as
   `stale`, without changing the window. Re-read only those and `patch` each one, which also
   brings the page back. With nothing stale, `show(message_id=…)` re-sends the page as it was.
@@ -155,25 +186,25 @@ it means.
 | emoji badge | `⭐ \| Popular`, or `⭐` on its own line | an item's identity, drawn as a badge. Its wrapper is its size, and the size follows where it sits — `guide("theme")` lists which size goes where with this theme — and `~~⭐~~` is the same badge muted. An icon that belongs to a number goes inside its tier, `___🔋 82%___`; one between two values stands between them, `__Lisbon__ ... 🚆 ... __Porto__`; one that labels a word stays in its text, `🎧 Listeners: 4,210` — [`elements/what-the-icon-does-decides-how-you-write-it`](elements.md#what-the-icon-does-decides-how-you-write-it) | decoration on lines that read clearly without it |
 | icon button | by its place, below: `[▶️](/x)` | an action a glyph already names — call, message, share, like, play, close — where the page is not about it; the item's own main action keeps its words — [`elements/words-an-icon-or-both`](elements.md#words-an-icon-or-both) | anything needing a word to be clear |
 | choice set | `[Yes](agent:a) *[No](agent:b)*`; in a form, with `md2ui.choice`, above | a question the user answers by tapping; peers share one wrapper | links inside a sentence |
-| tappable card | the block inside `[ … ](agent:open?id=7)`: two or more glued lines, such as a bold title over its caption (one line is a button) | one item the user opens or picks | a card with several actions |
+| tappable card | two or more lines between a `[` line and a `](agent:open?id=7)` line, such as a bold title over its caption (one line is a button) | one item the user opens or picks | a card with several actions |
 | list row | `- 🎙️ \| **Hard Fork** : _Today, 58 min_ ... _[▶️](agent:play?id=41)_`: a badge or picture, a title over its detail, a value or action at the edge; `1.` items when the order is a rank | one of many items the user scans down — a transaction, a track, a message, a setting | the same attributes compared across items, which is a table |
 | task | `- [ ] Review the numbers` | something the user completes | a setting's state |
 | toggle | `Notifications ... [x]` | a setting that is on or off | a task |
 | slider, quantity | `Volume: [65%]`, `Quantity: ➖ [3/10] ➕` | a value the user drags — a percentage, or a count whose denominator is the range | static progress—use `Elapsed: 65%`; ➖ ➕ buttons, a turn per press |
-| stat | `_Revenue_` on its own line, then `$129,201.40` under it — or on one line, `_Revenue_ : $129,201.40` | a measured value with its label above it; a run of them grids as tiles | a sentence, which keeps its colon as written: `Day one: the old town` |
+| stat | `_Revenue_` over `$129,201.40`, the two between a `[` line and a `]` line — or on one line, `_Revenue_ : $129,201.40` | a measured value with its label above it; a run of them grids as tiles | a sentence, which keeps its colon as written: `Day one: the old town` |
 | hero number | `___$12,480.55___` | the one number the section is about | several numbers |
 | heading-style line | `= ## $12` — `= #` to `= ######`, a space, then the text | a line in that heading's text style that opens no section and draws no box: a large price or figure inside a card, a headline over a run | a section's title, which is `## Title` |
 | progress bar | `Elapsed: 45%` | progress toward a known whole | a lone number; a figure with no whole (a price, a count, a total), which stays a stat, never rescaled into a percentage to draw a bar |
-| chart | three or more `- Key: value` list items in one unit (`40%`, `$220.06`, `5K`), each value alone; any other unit, a count included, as bare numbers right under `Storage (GB):`, no blank line between | one measure compared across items; signed values draw gains and losses from zero | two values; ports, years or versions |
+| chart | three or more `- Key: value` list items in one unit (`40%`, `$220.06`, `5K`), each value alone; any other unit, a count included, as bare numbers right under a `Storage (GB):` line, the line and the list in one `[` … `]` | one measure compared across items; signed values draw gains and losses from zero | two values; ports, years or versions |
 | ring | `Disk: 61/128 GB` | a part of a whole that is not a percentage | a part over a whole with no key or unit, which draws a ratio bar |
-| grouped chart | a `Revenue, Cost:` line naming the series, then right under it two or more `- Q1: $10K, $8K` items, one value per series, in one unit | several measures compared across the same items, with a legend | one measure — use a chart; measures in different units |
+| grouped chart | a `Revenue, Cost:` line naming the series, then right under it two or more `- Q1: $10K, $8K` items, one value per series, in one unit, the line and the list in one `[` … `]` | several measures compared across the same items, with a legend | one measure — use a chart; measures in different units |
 | line | `Price: $710 (Apr 13) → $713 → $777 (Now)` — three or more values in one unit joined by `→`; a `(label)` after a value names that point — words, a date, `(Q1)`, `(6 PM)`; a unit a line does not take goes in the key, its numbers bare: `High (°C): 24 → 23 → 21` | one value over time | items with no order; a before-and-after of two values; a sequence of states |
 | several lines | a `- SPY: $710 → $756 → $767` item per line, each with the same number of points in one unit | a few things compared over the same steps, on one axis with a legend | one value over time — use a line |
 | table | a Markdown table | the same attributes across items | one item |
 | code block | a fenced or four-space-indented block | literal source, with an explicit fence language when syntax colour helps | a status or short label—use inline backticks |
 | caption | `_Available balance_` | a quiet label over or under a value | a heading |
 | image | `![Harbour Lights](https://…/cover.jpg)` | a picture the data came with — a cover, a photo, a logo, a map, raster or SVG. The user's window loads it, so when your data has one, show it. Its shapes are patterns: `people`, `picture-rows`, `listing`, `photo-card` (one featured item drawn over its own photo), `profile`, `split`, `article`, `guide` | a picture you would have to invent a URL for |
-| card / section | `## Title` and its lines | one topic, or one item | a single line: a `## ` over one `___x___` line boxes that line as a card of its own, and `= ## x` is the large line with no box |
+| card / section | `## Title` and its lines; with a picture above the title or blank lines inside, all of it between a `[` line and a `]` line | one topic, or one item | a single line: a `## ` over one `___x___` line boxes that line as a card of its own, and `= ## x` is the large line with no box |
 
 For a whole section of a reply (a status list, choices, an agenda, an inbox), its pattern is
 a place to start: `guide("patterns")` lists them. A pattern is a reference, not a template —
@@ -188,8 +219,8 @@ where it sits (a headline, a card, a row), a second kind of tag — and lists th
 **Whitespace, separators and heading level are not decoration — they are the layout.** These
 are the ones that draw something you did not expect, and none of them shows in the source:
 
-- a blank line ends a block;
-- no blank line glues consecutive lines into one element;
+- every line is its own block: lines that make one card go between a `[` line and a `]` line
+  (below), while a list, a quote and a table are one block each;
 - a heading owns everything until the next heading of its level or above, and `***` alone on
   a line ends its section early, so what follows stands outside the card;
 - a `:::` row reaches as far as its run: a `___` above and below it bounds it, and a blank
@@ -201,7 +232,7 @@ are the ones that draw something you did not expect, and none of them shows in t
   the same cut with a line drawn in the gap. A spaced ` : ` stacks the pieces either side.
   `\|` `\:` decline them. A comma never divides, and neither does a dash: write ` - ` and
   ` — ` freely in prose. `check` notes a ` - ` beside an emoji, a chip or a link, and a
-  chip glued to words by a space, where a ` | ` was likely meant;
+  chip joined to words by a space, where a ` | ` was likely meant;
 - a value is **drawn** — a chip, a bar, a ring — when its line is nothing but elements and
   values; escaping its own punctuation (`45\%`, `\$412M`) keeps it text.
 
@@ -216,7 +247,7 @@ reads one section, named by its heading — the form `lookup` points with.
 | File | When |
 |---|---|
 | [`lookup.md`](lookup.md) | you know the result you want and need the Markdown for it |
-| [`structure.md`](structure.md) | sections, blank lines, how a heading swallows, `:::` rows, springs and separators |
+| [`structure.md`](structure.md) | `[ ]` groups, sections, how a heading swallows, `:::` rows, springs and separators |
 | [`repetition.md`](repetition.md) | you want cards in a row / a grid |
 | [`elements.md`](elements.md) | any button, CTA, chip or emoji badge — separation, quoting one back to text, variants, an icon inside a button |
 | [`images.md`](images.md) | any image, icon, logo, or image-as-background card |

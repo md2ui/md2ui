@@ -1,8 +1,10 @@
 ## 
 📶 ... [↗️](agent:open-network)
 
+[
 __Bluetooth__
 _On · desk\_speaker_
+]
 
 ... [x]
 
@@ -28,9 +30,11 @@ _10m left_
 
 ## 
 
+[
 ___B14___ ... **[↗️](/platform)**
 __Platform Ready__
 _Train leaves in 22 min_
+]
 
 ## 
 __Voice Memo__ ... [⚙️](/memo)
@@ -59,21 +63,27 @@ _~ 5hours_
 ## 
 ![Copper Fields](https://example.com/copper-fields-cover.jpg?md2ui.max_width=64&md2ui.aspect_ratio=1:1)
 :::1
+[
 __Copper Fields__ ... 🎧
 _The Lantern Choir_
+]
 :::4
 ___
 
+[
 1:15 ... -2:40
 Elapsed: 32%
+]
 
 ... [🔀](agent:shuffle-songs) [⏮️](agent:prev-song) [⏸️](agent:pause-song) [⏭️](agent:next-song) [🔁](agent:loop-song) ...
 
 ## 
 📹
 
+[
 __Doorbell__
 _Live_
+]
 
 00.03.21 ... *[⏹️](agent:stop-stream)*
 
@@ -83,8 +93,10 @@ GMT -5 - Nov 10
 
 Elapsed: 70%
 
+[
 _PM_
 ___04:25___ ... `+6H`
+]
 
 ## 
 Lantern Hill\, Marrow Vale
@@ -92,8 +104,10 @@ GMT +1 | Nov 10
 
 Elapsed: 30%
 
+[
 _PM_
 ___10:25___ ... `-6H`
+]
 
 ## 
 ___Pickup___ ... `5 min`
@@ -101,8 +115,10 @@ ___Pickup___ ... `5 min`
 ___
 ![Blue hatchback](https://example.com/blue-hatchback.jpg?md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 :::0
+[
 __Wait by the north entrance__
 _Blue hatchback_ | _RV 2093_
+]
 
 ## 
 🔌 | __Charging...__
@@ -113,8 +129,10 @@ _Blue hatchback_ | _RV 2093_
 ## 
 ![Folding bike](https://example.com/folding-bike.jpg?md2ui.max_width=88&md2ui.aspect_ratio=1:1)
 :::1
+[
 __Folding Bike__ ... 🍃
 _9 Nov 2026_
+]
 :::4
 ___
 

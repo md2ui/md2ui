@@ -10,9 +10,11 @@ description: Reviews of one product, a score summary first and then each review 
 ```markdown
 ## Reviews
 
+[
 ___4.6___
 ★★★★½
 _Based on 212 reviews_
+]
 
 ### 
 ![Sam Ortiz](https://images.example.com/people/sam-ortiz.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Sam Ortiz** : _3 days ago_

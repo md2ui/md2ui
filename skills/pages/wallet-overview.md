@@ -1,7 +1,9 @@
 ![Profile photo](https://example.com/profile-photo.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ... **Wallet** ... *[🔔](agent:notifications)* @ct
 
+[
 Available balance
 ___$7,318.46___
+]
 
 ## 
 🛜 | _`**** **** **** 8064`_
@@ -26,8 +28,10 @@ _Statement due_ : **$94.75** ... [Pay now](agent:pay-now?card=8064)
 
 ## 📈 Portfolio growth ... _Last 7 days_
 
+[
 _Total growth_
 __$2,826.16__ | `+2.1%`
+]
 
 - T: $85
 - W: $140

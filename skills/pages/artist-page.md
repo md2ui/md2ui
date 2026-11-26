@@ -1,8 +1,10 @@
 ![
 +++++
+[
 `Verified artist`
 # The Meadow Lamps
 2,764,051 monthly listeners
+]
 ](https://example.com/meadow-lamps-banner.jpg)
 
 [▶️](agent:play?artist=meadow-lamps) *[Following](agent:unfollow?artist=meadow-lamps)*
@@ -23,8 +25,10 @@ ___
 ![Tour poster](https://example.com/meadow-lamps-tour-poster.jpg?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
 ::: 1 >
 ...
+[
 ![The Meadow Lamps](https://example.com/meadow-lamps-avatar.jpg?md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Winter tour dates are up!** @ct
 ![THE MEADOW LAMPS ON THE ROAD](https://example.com/on-the-road-playlist.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | [`THE MEADOW LAMPS ON THE ROAD`](/playlist/on-the-road) : _Playlist_ @ct
+]
 ...
 ___
 
@@ -64,8 +68,10 @@ _2005 • Album_
 
 ## About
 
+[
 ___#2,087___
 _in the world_
+]
 
 __2,764,051 monthly listeners__
 

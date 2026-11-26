@@ -1,65 +1,86 @@
 ---
 name: md2ui-structure
-description: How document shape becomes layout in md2ui — blank lines, heading sections, section stops, and empty heading markers. The highest-leverage file.
+description: How document shape becomes layout in md2ui — bracket groups, heading sections, section stops, and empty heading markers. The highest-leverage file.
 ---
 
 # Structure: how the document shape becomes the layout
 
-## Blank lines decide what belongs to what
+## Brackets hold a group
 
-Consecutive lines with **no blank line between them** are glued into one element (a
-"card"). A blank line ends it.
-
-This is the single most common authoring bug, and it is silent:
-
-```md
-![Beauty](beauty.jpg)
-## Beauty essentials
-Get all your beauty needs delivered.
-[Shop beauty](/beauty)
-![Flowers](flowers.jpg)      ← NO blank line above: glues to the BEAUTY card
-                              
-## Flowers for any occasion
-```
-
-Every card ends up carrying the *next* card's image, and the first carries none. Rendered,
-it looks like the images are randomly offset by one. Put a blank line before each block
-that starts something new:
+Every line is its own block. A list, a quote and a table stay one block each, as in any
+Markdown; anything else that belongs together — a card's picture, title, text and button, a
+label over its value — is a **group**, written between a `[` line and a `]` line. `][` closes
+one group and opens the next:
 
 ```md
+[
 ![Beauty](beauty.jpg)
-## Beauty essentials
+### Beauty essentials
 Get all your beauty needs delivered.
-[Shop beauty](/beauty)
 
+Same-day delivery in most cities.
+[Shop beauty](/beauty)
+][
 ![Flowers](flowers.jpg)
-## Flowers for any occasion
+### Flowers for any occasion
+Bouquets picked the morning you order.
+
+Free delivery over $40.
+[Shop flowers](/flowers)
+]
 ```
 
-The image and the heading stay glued (no blank line between them), which is what makes the
-icon part of the card.
+Two cards, side by side, each with its picture above its title.
 
-**That is how anything joins the section below it.** A block glued to a heading — no blank
-line between them, and a blank line above the block — opens that heading's section and draws
-above its title: a picture, an eyebrow line, a badge. It is the only way to put something
-above a section's title:
+- **`[` and `]` stand alone on their lines, in column 0.** Blank lines inside never split the
+  group. An indented bracket is text, so a group never sits inside a list item.
+- **`[` … `](url)` is the same group, clickable**: the whole card is the target
+  ([`elements.md`](elements.md)).
+- **A group needs two or more lines.** A one-line group is just its line.
+- **A group made only of groups** (or of link cards) draws nothing: no fill, no padding. It only
+  keeps its groups together.
+- **An unmatched `[` or `]` prints as text**, and `check` names it. `\[` keeps a bracket
+  literal.
+
+### A group belongs to its heading
+
+A group is owned by its highest-ranking heading (the one with the fewest `#`):
+
+- **With one such heading, the whole group is that heading's card**: the picture or the line
+  above the title draws inside it, above the title, and deeper headings nest in it. That is the
+  only way to put something above a section's title.
+- **With several, the group splits into sibling section cards**, one per heading, and adds
+  nothing of its own.
+
+So write **one group per card**: `[` … `][` … `]`, each group owned by its heading, as above.
+
+One group around several sections is legal, but **a line between two sections belongs to the
+one before**, as everywhere on a page. A picture written right above the second heading ends
+the first card instead of opening the second, and `check` notes it (`line-before-next-section`,
+"did you mean `][`?"). Write `][` above the picture, or close the first section with `***`
+before it:
 
 ```md
-## Alpha
+[
+### Alpha
 Read the full report.
-
-New this week                ← blank line above, glued to the heading: opens Beta's card
-## Beta
+][
+New this week
+### Beta
 Ships on Friday.
+]
 ```
 
-Leave out the blank line above `New this week` and it stays in Alpha's card, under
-`Read the full report.`
+The same holds outside brackets: a picture written above a heading with no group around the
+two stays in the section before.
 
-**Blockquotes glue the same way, and it decides how many gutter markers you get.** Consecutive
-`>` lines are *one* blockquote, so a gutter bar, where the theme draws one, spans all of them
-as a single rule. A blank line between them makes each row its own quote with its own bar — which
-is the agenda / timeline row (see [`dashboards.md`](dashboards.md)):
+**A line `= ## x` inside a group** is a heading's look with no section: it does not own the
+group ([`text.md`](text.md)).
+
+**Quotes are one block the same way.** Consecutive `>` lines are *one* blockquote, so a gutter
+bar, where the theme draws one, spans all of them as a single rule. A blank line between them
+makes each row its own quote with its own bar — which is the agenda / timeline row (see
+[`dashboards.md`](dashboards.md)):
 
 ```md
 > 4:00 PM | Finish packing        ┐
@@ -77,30 +98,17 @@ Both shapes, and the list-token version, are in `renders/gutter-rows-900.png`.
 
 ## A leaf is not a group — and several features need a group
 
-Grouping happens before repetition: first form a meaningful group from consecutive
-lines, then repeat that shape as siblings. [Repetition](repetition.md#what-counts-as-a-run)
-shows a minimal example of the two steps.
+Grouping happens before repetition: first form a meaningful group, then repeat that shape as
+siblings. [Repetition](repetition.md#what-counts-as-a-run) shows a minimal example of the two
+steps.
 
-### Comments must preserve the grouping whitespace
-
-HTML comments are hidden, but whitespace outside them still counts. When annotating
-a card, preserve the blank lines that join or separate its content. For example,
-this comment leaves the title and description consecutive after removal:
-
-```md
-### Design critique<!-- Exercises: heading and body glued into one card.
-Tip: keep the next line adjacent to the heading. -->
-Bring one screen and one open question.
-```
-
-Putting a comment on a new line between those two lines can leave a blank line
-when it is removed. For documentation-only edits, compare the comment-stripped
-Markdown, including whitespace, and the rendered output; see [verifying](verifying.md).
+A comment draws nothing and groups nothing: put it on any line.
 
 ### What needs a group
 
-One line is a **leaf**. Two or more consecutive lines glue into a **group**. That distinction is
-the requirement behind three features; a leaf gets the ordinary behaviour:
+One line is a **leaf**. Two or more lines between `[` and `]` are a **group**; a section is one
+too. That distinction is the requirement behind three features; a leaf
+gets the ordinary behaviour:
 
 | feature | needs |
 |---|---|
@@ -108,8 +116,8 @@ the requirement behind three features; a leaf gets the ordinary behaviour:
 | `Emoji aside` | a group of more than one source line ([`elements.md`](elements.md)) |
 | `Layout: Bento` | three or more sections at one level ([`dashboards.md`](dashboards.md)) |
 
-Two pieces on **one** line never count: a line has no consecutive lines to glue, so
-`___A___ | ___B___` is one leaf split into segments, and a segment is not a sibling.
+Two pieces on **one** line never count: a line is one leaf, so `___A___ | ___B___` is one leaf
+split into segments, and a segment is not a sibling.
 
 The **styling** does survive the split, so do not restructure to protect it. Each segment keeps
 whatever tier wrapped it, and so does a segment that had a badge peeled off the front:
@@ -220,9 +228,11 @@ Free over $50.
 ```md
 ## 
 
+[
 ![icon.svg](icon.svg)
 ### Feature one
 …
+]
 ```
 
 Its use: **giving a footer, a band or a card its own painted container** without inventing
@@ -245,19 +255,21 @@ marker: `= ## text` ([`text.md`](text.md)).
 `---` paints a visible rule, with or without a blank line above it: straight under a line it
 is still a rule, never a heading for that line. Where it stands decides whether it also cuts.
 
-**Written tight between two lines, `---` divides one block.** With no blank line on either side,
-the lines and their rules stay one block — one card, one `:::` cell — with each rule drawn under
-the line above it, the way `- ---` divides list items:
+**Inside a group, `---` divides the group.** The lines and their rules stay one block — one
+card, one `:::` cell — with each rule drawn under the line above it, the way `- ---` divides
+list items:
 
 ```md
+[
 Subtotal ... $42.50
 ---
 Tax ... $3.40
 ---
 Total ... $45.90
+]
 ```
 
-With a blank line on either side, a `---` is a block of its own.
+Outside a group, a `---` is a block of its own.
 
 The two marks look interchangeable and are not, because a heading owns everything down to the
 next heading:
@@ -351,8 +363,8 @@ Springfield, IL 62701
 
 The next line must follow directly and not start a block (a list item, heading, quote or
 table row); otherwise the backslash is drawn. Two trailing spaces are harmless and add
-nothing: lines written with no blank line between them are already separate lines of one card.
-What starts a new card is a blank line.
+nothing: every line is already a line of its own. Lines that make one card are a group,
+`[` … `]`.
 
 Dividing a line is not the same as drawing its pieces. A sentence cut at a ` | ` gives two
 sentences; each piece is then read on its own, and a piece that reads as prose keeps its
@@ -491,8 +503,10 @@ Two things to know:
   gets a spring on each of its lines:
 
   ```md
+  [
   ... ___$28.75___ ...
   ... _Add money_ ...
+  ]
   ```
 
   It costs one line's worth of typing per line, and the tier, the muted style and any badge on
@@ -672,14 +686,18 @@ Three things worth knowing:
   ___
   ⭐
   :::0
+  [
   **Fast delivery**
   In under 30 minutes.
+  ]
 
   ___
   ⭐
   :::0
+  [
   **Free returns**
   Within 30 days.
+  ]
   ```
 
   Two rows, each an icon shrink-to-fit beside its text. Note what `___` costs: it cuts the
@@ -774,9 +792,11 @@ says how large. Alone on a line the space runs **down**; spaced inside a line it
 **across**:
 
 ```md
+[
 Title
 +++++
 Body pushed a large step down.
+]
 
 Price +++ `€12` ++++ [Buy](/buy)
 +++ Indented line.
@@ -807,9 +827,11 @@ line, in its box. A cell with spacers
   ```md
   ++++
   :::
+  [
   Subtotal ... $42.50
   Tax ... $3.40
   Total ... $45.90
+  ]
   :::
   ++++
   ```
@@ -858,20 +880,24 @@ freely:
 ```md
 # {#hero-1}
 
+[
 ___Everything you crave\
 delivered to your door___
 [Find restaurants](/restaurants) *[Learn more](/about)*
+]
 ___
 
 # {#features-1}
 
+[
 ![](a.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
 #### Feature one
 Copy.
-
+][
 ![](b.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
 #### Feature two
 Copy.
+]
 ___
 
 # {#split-1}
@@ -893,8 +919,6 @@ ___
   before it, so write `***` only when content, not a heading, follows a band: one per open
   section, and the `##` inside a split band is one of them, so content after the split band
   above takes two ([`ends-a-section`](#ends-a-section)).
-- **Leave a blank line under the band's `# ` line**, so its first block belongs to what
-  follows rather than to the band itself.
 - **Fill each band with the construct its content asks for:** a row of cards
   ([`repetition.md`](repetition.md)), text beside a picture (`patterns/split`), columns of links
   (`patterns/directory`), a photo with words on it (an image card between two bands, with

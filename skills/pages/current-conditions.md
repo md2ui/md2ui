@@ -32,15 +32,19 @@ Highest between noon and two.
 
 ## 💨 WIND
 ___
+[
 Wind ... 12 km/h
 ---
 Gusts ... 28 km/h
 ---
 Direction ... 135° SE
+]
 :::
+[
 🧭
 ___12___
 _km/h_
+]
 ___
 
 ## 🌅 SUNSET
@@ -60,11 +64,13 @@ The dew point is 15° right now.
 
 ## 🌖 WANING GIBBOUS
 ___
+[
 Illumination ... 81%
 ---
 Next Moonset ... 9:25 A.M.
 ---
 Next New Moon ... 11 DAYS
+]
 :::
 🌕
 ___
@@ -85,5 +91,7 @@ Low ... High
 
 Open in Maps ... [↗️](https://maps.example.com/?q=Ollenbrook)
 
+[
 __Weather for Ollenbrook__
 _Learn more about [weather data](https://weather.example.com/sources) and [map data](https://maps.example.com/legal)_
+]

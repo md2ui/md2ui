@@ -11,7 +11,7 @@ best — the ones this conversation or the user's recent activity points to, suc
 your memory or the session says is still pending, and two or three of the connected tools that
 hold what is new today, such as the calendar, the mail that just came in, the weather where
 they are or what they last played — and give every source you read a card of
-its own, however many came back, led by what matters most in it, as the tiles of a dashboard
+its own (its `##` section, or its lines between `[` and `]`), however many came back, led by what matters most in it, as the tiles of a dashboard
 are (`pages/widget-board`). Leading is size, not
 selection: every figure a source returned stays on its card, smaller lines under the lead (a
 delivery's three stops under its arrival time, a meeting's room and dial-in under its hour).

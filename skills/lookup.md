@@ -10,7 +10,9 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 
 | I want | Write | More |
 |---|---|---|
-| a row / grid of cards | repeated **groups** of the same shape — a heading with its lines, or 2+ glued lines | [`repetition/only-repeated-groups-grid-and-that-is-the-control`](repetition.md#only-repeated-groups-grid-and-that-is-the-control) |
+| a row / grid of cards | repeated **groups** of the same shape — a heading with its lines, or 2+ lines between `[` and `]` | [`repetition/only-repeated-groups-grid-and-that-is-the-control`](repetition.md#only-repeated-groups-grid-and-that-is-the-control) |
+| lines that make one card — a picture, a title, its text, a button | a `[` line above them and a `]` line below; `][` between two cards | [`structure/brackets-hold-a-group`](structure.md#brackets-hold-a-group) |
+| a picture above a card's title | the picture, the heading and its lines in one `[ ]` | [`structure/a-group-belongs-to-its-heading`](structure.md#a-group-belongs-to-its-heading) |
 | a row of short items | put them on **one line**, separated | [`repetition/choose-the-arrangement-by-the-spelling`](repetition.md#choose-the-arrangement-by-the-spelling) |
 | one-line items as a column, or as a grid | `A \| B` lines stack; the same as list items `- A \| B` grid | [`repetition/choose-the-arrangement-by-the-spelling`](repetition.md#choose-the-arrangement-by-the-spelling) |
 | a mosaic | 3+ `##` sections, in a theme that turns on Bento | [`dashboards/the-mosaic`](dashboards.md#the-mosaic) |
@@ -24,7 +26,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a paragraph held narrower than the page | `+++++ +++++` on both sides of it, on its line | [`structure/adds-space`](structure.md#adds-space) |
 | the big number | `___$12,480.55___` | [`text/three-tiers-you-can-pick-directly`](text.md#three-tiers-you-can-pick-directly) |
 | two words of a headline in the accent colour | `` # 4 ways `50,000+ teams` use Weave `` | [`text/one-phrase-of-a-headline-in-the-brand-colour`](text.md#one-phrase-of-a-headline-in-the-brand-colour) |
-| a stat with a label | `_Revenue_` above `$129,201.40`, or `_Revenue_ : $129,201.40` | [`text/a-label-and-its-value-write-the-label-above-it`](text.md#a-label-and-its-value-write-the-label-above-it) |
+| a stat with a label | `[`, `_Revenue_` above `$129,201.40`, `]`, or `_Revenue_ : $129,201.40` | [`text/a-label-and-its-value-write-the-label-above-it`](text.md#a-label-and-its-value-write-the-label-above-it) |
 | a caption | `_Available balance_` | [`text/three-tiers-you-can-pick-directly`](text.md#three-tiers-you-can-pick-directly) |
 | a value pushed to the right edge | `Subtotal ... $42.50` | [`structure/pushes-content-apart`](structure.md#pushes-content-apart) |
 | one card centred while its siblings are not | `... x ...` on each of its lines | [`structure/pushes-content-apart`](structure.md#pushes-content-apart) |
@@ -38,7 +40,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | the **current** or the **off** badge in a run | `🌙` ordinary · `~~🏖️~~` off · the current one bare, its emphasis in the text beside it, unless `guide("theme")` declares a spelling | [`elements/a-badges-state-is-the-same-spelling-or-muted`](elements.md#a-badges-state-is-the-same-spelling-or-muted) |
 | an icon button | `[▶️](/play)`, in the spelling for its place | [`elements/icon-buttons`](elements.md#icon-buttons) |
 | the user to answer you | one button per answer: `[Yes](agent:generate-report) *[No](agent:cancel)*` | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
-| a whole card the user taps | the block wrapped in `[ … ](agent:choose-plan?plan=team)`, two or more glued lines; one line is a button | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
+| a whole card the user taps | two or more lines between a `[` line and a `](agent:choose-plan?plan=team)` line; one line is a button | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
 | a link that scrolls to a section | `[Pricing](#pricing)` + `## Pricing {#pricing}` | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
 | tasks the user ticks and you hear about | `- [ ] Review the numbers`, or `- [[ ]](agent:toggle-task?id=3) Send it` for your own action | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
 | to go back to an earlier page | note each section's source and how long it stays true under its heading, `<!-- from: calendar.list_events; fresh: 10m -->`; going back, `showing(message_id=…)` names the `stale` sections without changing the window: re-read those and `patch` each, or `show(message_id=…)` when none is stale | — |
@@ -46,8 +48,8 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | to know your answer is sound before you send it | the `check` tool, or a render | [`verifying.md`](verifying.md) |
 | a chip / tag row | `` `Draft` `In review` `Shipped` `` | [`text/inline-code-has-two-forms`](text.md#inline-code-has-two-forms) |
 | syntax-highlighted source code | a fenced block such as ```` ```python ```` | [`code-blocks/fence-it-and-name-the-language`](code-blocks.md#fence-it-and-name-the-language) |
-| a code block with a title | a `###` heading glued above the fence | [`code-blocks/fence-it-and-name-the-language`](code-blocks.md#fence-it-and-name-the-language) |
-| a table with a title | a `###` heading glued above the table | — |
+| a code block with a title | a `###` heading above the fence | [`code-blocks/fence-it-and-name-the-language`](code-blocks.md#fence-it-and-name-the-language) |
+| a table with a title | a `###` heading above the table | — |
 | tabs, a selector, "show more" | `agent:` buttons; you re-send the page in the new state | [`elements/tabs-a-selector-show-more`](elements.md#tabs-a-selector-show-more) |
 | the figure the user is not looking at, beside the one they are | its key muted, its value kept: `_🛌 Sleep_: ___7h 10m___` beside `👟 Steps: ___8,204___` | [`elements/tabs-a-selector-show-more`](elements.md#tabs-a-selector-show-more) |
 | a day tile — weekday over the number | `Mon-15` — detected, not marked up | [`dashboards/a-token-grid-calendars-heatmaps-seat-maps`](dashboards.md#a-token-grid-calendars-heatmaps-seat-maps) |
@@ -73,8 +75,8 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a bar that moves while the page stays | `mark(message_id, key="Elapsed", value=60)` | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
 | a value a process you run changes while the page is shown: a stage, an arrival time | `[3:53 PM](feed:arrives)`, `` [`Preparing`](feed:status) ``, then `feed` | [`elements/a-value-a-process-changes-while-the-page-is-shown`](elements.md#a-value-a-process-changes-while-the-page-is-shown) |
 | which figure a number draws | the spelling picks it: *Which figure each spelling draws* | [`dashboards/which-figure-each-spelling-draws`](dashboards.md#which-figure-each-spelling-draws) |
-| a bar chart | three or more `- Key: value` list items in one unit (`40%`, `$220.06`, `5K`); any other unit, a count included: bare numbers under `Storage (GB):` | [`dashboards/stats-bars-and-charts`](dashboards.md#stats-bars-and-charts) |
-| several measures per item, as a grouped bar chart | a `Revenue, Cost:` line, then two or more `- Q1: $10K, $8K` items, one value per series | [`dashboards/stats-bars-and-charts`](dashboards.md#stats-bars-and-charts) |
+| a bar chart | three or more `- Key: value` list items in one unit (`40%`, `$220.06`, `5K`); any other unit, a count included: bare numbers right under `Storage (GB):`, the line and the list in one `[ ]` | [`dashboards/stats-bars-and-charts`](dashboards.md#stats-bars-and-charts) |
+| several measures per item, as a grouped bar chart | a `Revenue, Cost:` line, then right under it two or more `- Q1: $10K, $8K` items, one value per series, all in one `[ ]` | [`dashboards/stats-bars-and-charts`](dashboards.md#stats-bars-and-charts) |
 | a share of a whole, as a ring | `Disk: 61/128 GB` — a part over a whole with a unit or key; `68/100` alone is a ratio bar | [`dashboards/which-figure-each-spelling-draws`](dashboards.md#which-figure-each-spelling-draws) |
 | a value over time, as a line | `Price: $710 (Apr 13) → $713 → $777 (Now)` | [`dashboards/which-figure-each-spelling-draws`](dashboards.md#which-figure-each-spelling-draws) |
 | several values over time, on one axis | a `- Key: a → b → c` item per line, each with the same number of points | [`dashboards/which-figure-each-spelling-draws`](dashboards.md#which-figure-each-spelling-draws) |
@@ -91,7 +93,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 
 ## Which mark ends what
 
-Four marks end something, and each ends one thing. A blank line ends a block and none of these:
+Four marks end something, and each ends one thing. A blank line ends none of these:
 below a `:::` row, the next paragraph after a blank line is still part of the row's last cell.
 
 | To end | Write |

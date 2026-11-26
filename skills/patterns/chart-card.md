@@ -9,8 +9,10 @@ description: One measure over time or across items, under its title, with its to
 ```markdown
 ## Steps
 
+[
 ___61.4K___ | `▲ 9%`
 _This week, against last week_
+]
 
 Steps: 8.2K (Mon) → 9.6K → 7.1K → 10.4K → 8.8K → 11.2K → 6.1K (Sun)
 

@@ -20,5 +20,5 @@ __A planting plan for your light, your space and the season you start in.__
 - The icon is the one the headline is about, above it, in the theme's spelling: `guide("theme")`.
 - `__…__` is the Lead tier: the tagline, one line on what the user gets — `text.md`.
 - The lead action is the main button, and one alternative beside it is quieter; the spellings are the theme's.
-- No blank lines: icon, headline, tagline and actions are one group.
+- Icon, headline, tagline and actions are the `# ` section's lines: the section holds them as one card, with no brackets needed.
 - A step that needs the user's details, such as an email for updates, is an action too: an `agent:` action you handle with your own tools, or a `mailto:` or `https:` link to the platform's own form.

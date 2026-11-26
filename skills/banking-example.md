@@ -34,8 +34,10 @@ ___$12,458.75___
 
 `**** **** **** 9012`
 
+[
 _Card Holder:_ SARAH ANDERSON
 _Expires:_ 12\/26
+]
 
 ## Recent Transactions
 

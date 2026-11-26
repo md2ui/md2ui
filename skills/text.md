@@ -49,15 +49,17 @@ sentence that holds one. To show a label and its value as a pair, write the labe
 own line, muted, and the value under it:
 
 ```md
+[
 _Revenue_
 $129,201.40
-
+][
 _Wealth Management_
 __$412M__
+]
 ```
 
-The value takes whatever weight you give it — plain, `__Lead__` or `___Display___` — and a
-blank line between pairs makes each one a group, so a run of them repeats as a set
+The value takes whatever weight you give it — plain, `__Lead__` or `___Display___` — and
+each pair in its own `[ ]` is a group, so a run of them repeats as a set
 ([`repetition.md`](repetition.md)). On one line, a spaced colon stacks the same pair:
 `_Revenue_ : $129,201.40`, and ` | ` puts several side by side,
 `_Duration_ : 11:05 | _Calories_ : 182 kcal`. A chip goes on the value's line the same way:
@@ -93,14 +95,16 @@ So one colon draws four ways, decided by how it is spaced and what follows it:
 For a large balance with smaller supporting stats, write:
 
 ```md
+[
 ___$12,480___
 _Available this month_
-
+][
 _Income_
 $4,250
-
+][
 _Expenses_
 $1,180
+]
 ```
 
 Use underscore wrappers for these authored tiers; asterisk emphasis
@@ -144,7 +148,7 @@ tier when a figure must shout; repetition alone does not make a number a hero.
 ## Emphasis is styling, never structure
 
 Do not use `**bold**` or `*italic*` to signal "these belong together" or "this is a new
-section". Grouping comes from blank lines and headings only
+section". Grouping comes from `[ ]` groups and headings only
 (see [`structure.md`](structure.md)). Emphasis inside a line never changes how the line is
 grouped — but wrapping a *whole* line changes its style tier, which may not be what you
 meant.

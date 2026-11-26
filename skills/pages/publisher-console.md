@@ -15,10 +15,12 @@ ___
 # 
 
 ___
+[
 ___Harbor Maker Console___
 Put your apps and games on the Harbor store and grow an audience that stays. Get tools to test every build, find new players, earn from what you make, and more.
 +++++
 [Sign in](https://harbor.example.com/console/) ***[See how it works](https://harbor.example.com/console/about/)***
+]
 :::1.3
 +++++
 ...
@@ -31,6 +33,7 @@ ___
 
 # 
 
+[
 ![](https://example.com/icon-quality.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Make an app people return to
@@ -38,7 +41,7 @@ Win installs that last by getting the core right: what the app does, how it feel
 ++++
 ...
 *[Read the guide](https://harbor.example.com/console/guides/quality/)*
-
+][
 ![](https://example.com/icon-release.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ## Release with a safety net
@@ -46,9 +49,10 @@ Roll each version out in stages, check it against a pre-launch list and choose w
 ++++
 ...
 *[Read the guide](https://harbor.example.com/console/guides/release/)*
-***
+]
 ___
 
+[
 ![](https://example.com/icon-audience.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Reach a wider audience
@@ -56,7 +60,7 @@ Learn where your players find you with plain reports, listing experiments and tr
 ++++
 ...
 *[Read the guide](https://harbor.example.com/console/guides/audience/)*
-
+][
 ![](https://example.com/icon-earn.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Get paid for what you build
@@ -64,7 +68,7 @@ Sell the app outright, or offer extras and subscriptions from inside it
 ++++
 ...
 *[Read the guide](https://harbor.example.com/console/guides/earn/)*
-
+][
 ![](https://example.com/icon-retain.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
 ++++
 ### Bring players back
@@ -72,17 +76,19 @@ Seasonal events, deals and nudges keep people playing between releases. See the 
 ++++
 ...
 *[Read the guide](https://harbor.example.com/console/guides/retain/)*
-***
+]
 ___
 
 # 
 
+[
 ![](https://example.com/maker-console-badge.png?md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.fit=contain&md2ui.content_align=center)
 ++++
 ___Publish on Harbor\
 starting today___
 +++++
 ... [Sign in](https://harbor.example.com/console/) ...
+]
 ***
 ___
 
@@ -91,25 +97,27 @@ ___
 
 # 
 
+[
 ![Social](https://example.com/icon-social.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Social**
 Follow @HarborMakers for updates and help
-
+][
 ![Notebook](https://example.com/icon-notebook.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Notebook**
 Stories and changelogs from the Harbor team
-
+][
 ![Circles](https://example.com/icon-circles.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Circles**
 Find other makers who ship on Harbor
-
+][
 ![Maker Forum](https://example.com/icon-forum.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 +++
 **Maker Forum**
 Get answers from the Harbor community
+]
 ___
 
 # 

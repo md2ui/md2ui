@@ -73,7 +73,7 @@ other as `link-param`, and it never leaves the link.
 
 ## A quick pass on a first render
 
-- [ ] each card holds what you meant (blank lines — [`structure.md`](structure.md))
+- [ ] each card holds what you meant (`[ ]` groups and headings — [`structure.md`](structure.md))
 - [ ] the runs you wanted side by side gridded ([`repetition.md`](repetition.md))
 - [ ] symbols render as intended in the configured fonts, with no missing-glyph boxes;
       use ordinary `+` for addition or words such as “up” when a decorative symbol is unavailable

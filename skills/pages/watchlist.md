@@ -10,20 +10,24 @@ _Thursday, March 12 · after hours_
 
 ## QVL
 
+[
 ___$131.06___ | `+2.66`
 _Quillvale Robotics, past 6 months_
+]
 
 *[1D](agent:range?r=1D)* *[1M](agent:range?r=1M)* **[6M](agent:range?r=6M)** *[1Y](agent:range?r=1Y)*
 
 QVL (USD): 104 (Oct) → 109 → 112 (Nov) → 107 → 115 (Dec) → 119 → 116 (Jan) → 122 → 125 (Feb) → 121 → 127 → 131.06 (Mar)
 
+[
 _Open_ ... $128.52
 _High_ ... $131.40
 _Low_ ... $127.65
-
+][
 _Volume_ ... 18.2M
 _52-week high_ ... $133.90
 _52-week low_ ... $88.17
+]
 
 ### Quillvale Robotics lifts its yearly guidance after a record quarter
 

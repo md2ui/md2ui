@@ -11,24 +11,27 @@ to each other, and put them somewhere that can grid".
 
 ## What counts as a run
 
-Think in two steps: **consecutive lines form one group; repeated similar groups
-form a run that can grid.** A blank line separates groups; their matching internal
-structure makes them candidates for the same row:
+Think in two steps: **the lines between a `[` line and a `]` line form one group; repeated
+similar groups form a run that can grid.** Their matching internal structure makes them
+candidates for the same row:
 
 ```md
+[
 **Design critique**
 Bring one screen and one open question.
-
+][
 **Peer practice**
 Work through a small challenge together.
-
+][
 **Tool exchange**
 Share one shortcut that saves you time.
+]
 ```
 
-Each pair is one group, and the three groups repeat. Removing the blank lines
-makes one larger group; inserting a blank line inside every pair leaves isolated
-lines. Available width determines how many columns fit.
+Each pair is one group, and the three groups repeat. Without the brackets the six lines are
+six leaves, and they stack. `][` closes one group and opens the next; a `]` and a `[` on lines
+of their own, with or without a blank line between them, do the same. Available width
+determines how many columns fit.
 
 A run is **contiguous siblings with the same shape**. Same child types, same order, similar
 size. Three cards each `image + heading + paragraph + link` are a run. A card may carry one
@@ -51,7 +54,7 @@ lines is a shape of its own: it runs with other two-line blocks, never beside a 
 
 ## Only repeated GROUPS grid — and that is the control
 
-A leaf is one line; a group is a heading with its lines, or two or more lines glued together.
+A leaf is one line; a group is a heading with its lines, or two or more lines between `[` and `]`.
 **Leaves stay vertical, and only repeated groups start a grid.** Four identical items:
 
 | item | result |
@@ -61,7 +64,7 @@ A leaf is one line; a group is a heading with its lines, or two or more lines gl
 | `- ![](a.png) \| **Alpha**` (list item of two pieces) | grids |
 | `[Alpha](/a)` alone on its line | **stacks** |
 | `![](a.png)` alone on its line | **stacks** |
-| `Alpha` + a second line | grids |
+| `[`, `Alpha`, a second line, `]` | grids |
 | `### Alpha` + a line | grids |
 
 **A list item is a leaf or a group by what it holds**, so items of two or more pieces — split
@@ -76,8 +79,8 @@ side by side, those do not".
 put the title in bold under the picture, so every picture starts at the same height
 ([`images.md`](images.md), question 5).
 
-**A group does not have to be glued.** A heading owns the lines under it, so this is three
-groups of the same shape, and it grids three across with blank lines throughout:
+**A section needs no brackets.** A heading owns the lines under it, so this is three groups of
+the same shape, and it grids three across:
 
 ```md
 ## Heading
@@ -124,8 +127,8 @@ items at 1024px:
 |---|---|---|
 | a column of one-line items | lines `**Wi-Fi** \| Free in every room`, spring lines `Check-in ... 3 PM`, or spring list items `- Check-in ... 3 PM` | stacks |
 | a grid of one-line items | the same as list items, `- **Wi-Fi** \| Free in every room`, or `:::` rows closed with `;;;` | grids |
-| stat tiles | a label over its value, `_Revenue_` above `$129,201.40`, a blank line between tiles | grids |
-| a grid of rich items | glued blocks (a title line + a body line), or `:::` rows closed with `;;;` | grids |
+| stat tiles | a label over its value, `_Revenue_` above `$129,201.40`, each tile in its own `[ ]` | grids |
+| a grid of rich items | `[ ]` groups (a title line + a body line), or `:::` rows closed with `;;;` | grids |
 | a column of blocks that would grid | a `___` between them | stacks |
 
 Pick the row for the arrangement; never reshape the content to get it.

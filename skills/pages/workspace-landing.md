@@ -25,9 +25,11 @@ ___
 ___
 ![Tandem in place of many tools](https://example.com/tandem-replaces-tools.png?md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 :::1
+[
 __"You write in it like a page and query it like a spreadsheet, with none of the mess of either."__
 _- The Office Review_
 [See how Tandem compares](/compare)
+]
 :::2
 
 
@@ -44,8 +46,10 @@ Tandem reads like a page and behaves like an app, so people pick it up without a
 [Open a sample proposal](https://example.com/tandem/templates/proposal)
 
 
+[
 _Instead of_
 ![What Briefs replace](https://example.com/briefs-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -68,8 +72,10 @@ A team moves quicker from a single page. Put the targets, the timeline and the o
 
 [Open a sample team board](https://example.com/tandem/templates/team-board)
 
+[
 _Instead of_
 ![What Boards replace](https://example.com/boards-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -92,8 +98,10 @@ Connected tables stay in sync, every view refreshes together, each person keeps 
 
 [Open a sample release plan](https://example.com/tandem/templates/release-plan)
 
+[
 _Instead of_
 ![What Tables replace](https://example.com/tables-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -116,8 +124,10 @@ Anyone in Tandem can turn a formula, a button or a rule into a small working too
 
 [Open a sample content calendar](https://example.com/tandem/templates/content-calendar)
 
+[
 _Instead of_
 ![What Automations replace](https://example.com/automations-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
+]
 
 :::
 
@@ -139,8 +149,10 @@ ___
 ___
 ![Tandem Templates](https://example.com/tandem-templates.png?md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
 :::1
+[
 The template library holds hundreds of setups from teams who plan in Tandem — sprint boards, weekly rituals, trackers and onboarding guides to copy and make your own.
 *[Browse templates](/templates)*
+]
 :::2
 
 
@@ -148,17 +160,19 @@ The template library holds hundreds of setups from teams who plan in Tandem — 
 
 A helper that knows what your team has written and can act on it.
 
+[
 ![Ask, don't dig.](https://example.com/assist-ask.png?md2ui.aspect_ratio=16:9)
 ### Ask, don't dig.
 Talk to Tandem Assist to rough out an idea, draft a page or find a past decision.
-
+][
 ![Begin with a draft.](https://example.com/assist-draft.png?md2ui.aspect_ratio=16:9)
 ### Begin with a draft.
 Tandem Assist writes the first pass, summarises a discussion or sets up a table, so you share sooner.
-
+][
 ![Fill a column in one go.](https://example.com/assist-column.png?md2ui.aspect_ratio=16:9)
 ### Fill a column in one go.
 Sort feedback, label rows or summarise hundreds of entries in a single step.
+]
 
 
 # 
@@ -168,8 +182,10 @@ Sort feedback, label rows or summarise hundreds of entries in a single step.
 ___
 ![Connectors and integrations](https://example.com/tandem-connectors.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 :::1
+[
 Sync calendars into the team handbook, send updates to your chat on their own, embed mockups in a project plan, file tickets from a feedback table, and more through 500+ connectors.
 [Browse](/templates?filter=Connectors)
+]
 :::2
 
 
@@ -177,23 +193,25 @@ Sync calendars into the team handbook, send updates to your chat on their own, e
 
 Choose a starting point built for the kind of team you are.
 
+[
 ![Product](https://example.com/team-product.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Product ...
-
+][
 ![Sales](https://example.com/team-sales.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Sales ...
-
+][
 ![Engineering](https://example.com/team-engineering.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Engineering ...
-
+][
 ![Design](https://example.com/team-design.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Design ...
-
+][
 ![Marketing](https://example.com/team-marketing.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... Marketing ...
-
+][
 ![People](https://example.com/team-people.png?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.content_align=center)
 ... People ...
+]
 
 ## For product teams
 
@@ -242,8 +260,10 @@ ___"With everything on one page, we cut close to three hours of status calls eve
 ___
 ![Mateo Lindqvist](https://example.com/person-mateo-lindqvist.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 :::0
+[
 **Mateo Lindqvist**
 _Director of Product Operations\, Fernway_
+]
 
 
 # 
@@ -257,8 +277,10 @@ Charging per seat holds teams back. Tandem is priced so a growing team never has
 
 # 
 
+[
 __tandem__
 _Pages that get work done._
+]
 
 ###### Company
 [`About`](/about)

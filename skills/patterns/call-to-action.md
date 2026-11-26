@@ -17,5 +17,5 @@ Twelve teachers near you have openings this week, from beginner to grade 8.
 - The title is the invitation itself, and the line under it is the reason, from the user's own data.
 - A project may give the closing call its own section style; its styles, if any, are in `guide("theme")`.
 - The main button is the action the page is for, at the section's foot; one quieter alternative may sit beside it.
-- No blank lines: the three lines are one group, so the card stays one block.
+- The heading owns the lines under it, so the title, the reason and the buttons are one card.
 - Signing up is the button itself: an `agent:` action you complete with your own tools, or an `https:` or `mailto:` link that opens the platform's own sign-up.

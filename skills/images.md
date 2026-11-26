@@ -78,13 +78,15 @@ Logos line up by height, whatever their shape. Give each one `max_height` and it
 `aspect_ratio`; its width is the height times that ratio:
 
 ```md
+[
 ![Microblog](microblog.svg?md2ui.max_height=36&md2ui.aspect_ratio=1:1)
 **Microblog**
 Short posts
-
+][
 ![Shelf for Developers](lockup.svg?md2ui.max_height=36&md2ui.aspect_ratio=7:1)
 **Shelf for Developers**
 Docs and tools
+]
 ```
 
 The two cards are one run: they share the height and each logo keeps its own ratio, so the
@@ -168,8 +170,10 @@ of four come out the same height. `>` puts the large picture above the four on a
 ___
 ![Pool](pool.jpg?md2ui.aspect_ratio=4:3)
 ::: 1 >
+[
 ![Room](room.jpg?md2ui.aspect_ratio=4:3) ![Bar](bar.jpg?md2ui.aspect_ratio=4:3)
 ![Terrace](terrace.jpg?md2ui.aspect_ratio=4:3) ![Lobby](lobby.jpg?md2ui.aspect_ratio=4:3)
+]
 :::1
 ___
 ```
@@ -180,10 +184,12 @@ A looser gallery is lines of pictures, each line a band across the width. Vary h
 pictures each line holds, and the shorter bands of three set off the taller bands of one:
 
 ```md
+[
 ![Tacos](tacos.jpg)
 ![Mole](mole.jpg) ![Lobby](lobby.jpg)
 ![Street](street.jpg) ![Guitar](guitar.jpg) ![Tee](tee.jpg)
 ![Pozole](pozole.jpg)
+]
 ```
 
 Lines stay a mosaic on a phone, scaled down. A line of three gets short there, so keep the
@@ -264,9 +270,11 @@ a different nesting structure. This is the title-first pattern:
 #### Sunset by the bay
 ... [🔖](agent:save?id=walk)
 
+[
 Leave the studio behind for an evening walk.
 *`Close to home`*
 *[Plan a walk](agent:plan?id=walk)*
+]
 ](photo.jpg)
 ```
 
@@ -384,9 +392,11 @@ circle. A product stays square.
   a product. Give it a `max_width` of about a third of the page and its caption under it:
 
   ```md
+  [
   ![Bedroom](bedroom.jpg?md2ui.aspect_ratio=3:2&md2ui.max_width=360)
   **Bedroom**
   _1 queen bed_
+  ]
   ```
 
 **4. How many lines does a small picture carry → above or beside.**
@@ -404,8 +414,10 @@ One line centred under a picture: `content_align=center` on the picture, and a `
 each side of the line (`structure.md`):
 
 ```md
+[
 ![Ann](ann.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Ann ...
+]
 ```
 
 Two or three short lines beside: write them as **one line**. ` : ` stacks the pieces beside the
@@ -434,17 +446,21 @@ them as written in an indented `:::0` row, between a `...` above and below (`str
 A profile, centred: the same `content_align=center` and springs, line by line:
 
 ```md
+[
 ![Alex Foster](alex.jpg?md2ui.max_width=250&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... **Alex Foster** ...
 ... _CEO at Meta_ ...
+]
 ```
 
 An artist, at the left: nothing to add, since the left is where a picture and its text start:
 
 ```md
+[
 ![Fuerza Regida](band.jpg?md2ui.max_width=250&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 **Fuerza Regida**
 _Artist_
+]
 ```
 
 **5. Is it repeated?** Write every item the same way and the run grids (`repetition.md`). Wide
@@ -452,18 +468,20 @@ rows centre up and down with `@ct`. Tall tiles, a picture above one line, centre
 as above:
 
 ```md
+[
 ![Gladyce](gladyce.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Gladyce ...
-
+][
 ![Elbert](elbert.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... Elbert ...
+]
 ```
 
 **A card about an item with a picture leads with the picture.** Covers, products and places
 start every card at the same height that way, however long the titles are; a title above the
-picture pushes each one down by its own number of lines. Glue the picture to the line above
-the card's heading — `![…](cover.jpg)` then `### Title` — or open the card with an untitled
-`### ` and write the title in bold under the picture:
+picture pushes each one down by its own number of lines. Put the picture above the card's
+heading inside the card's group — `[`, `![…](cover.jpg)`, `### Title`, … `]` — or open the card
+with an untitled `### ` and write the title in bold under the picture:
 
 ```md
 ### 
@@ -491,8 +509,10 @@ paragraphs, never beside them. A credit goes under it, muted, with its colon esc
 ```md
 ### Design and displays
 
+[
 ![The open phone held in one hand](phone.jpg?md2ui.aspect_ratio=4:3,16:9@768)
 _Image credit: Future_
+]
 
 The phone features a 5.4-inch cover display and a 7.6-inch main screen.
 ```
@@ -519,8 +539,10 @@ the weight. Both stack in narrow space (*Text beside an image*):
 ```md
 ___
 ...
+[
 **Street food that defines a city**
 Begin at any neighborhood taquería, where the pastor has been perfected since 1959.
+]
 ...
 ::: 1.5 >
 ![Tacos al pastor](tacos.jpg?md2ui.aspect_ratio=4:3)
@@ -532,8 +554,10 @@ ___
 ![A plate at Pujol](plate.jpg?md2ui.aspect_ratio=4:3)
 ::: 1.5 >
 ...
+[
 **The tasting menu, reimagined**
 Pujol reopens with a menu built around its mole madre.
+]
 ...
 ___
 ```

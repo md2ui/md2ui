@@ -9,8 +9,10 @@ description: What is playing now, its progress, and transport controls that come
 ```markdown
 ## Now playing
 
+[
 __Evening Tide__
 _The Harbor Lights_ | _Coastal Nights_
+]
 
 Elapsed: 45%
 

@@ -11,16 +11,20 @@ description: Items each with a picture and a few lines of text, side by side in 
 ;;;
 ![Picturing Restful Sleep](sleep.jpg?md2ui.aspect_ratio=5:4)
 :::1
+[
 **Picturing Restful Sleep**
 🔉 Expert Guidance
 `5 min`
+]
 :::2
 ;;;
 ![Breathing for Calm](calm.jpg)
 :::1
+[
 **Breathing for Calm**
 🔉 Guided
 `10 min`
+]
 :::2
 ;;;
 ```

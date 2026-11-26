@@ -17,22 +17,28 @@ ___
 
 ___$184.00___ | ~~$230.00~~
 
+[
 **Available Color**
 [🟢](agent:pick-color?color=olive&md2ui.choice=color) | *[🔵](agent:pick-color?color=navy&md2ui.choice=color)*
+]
 
 Quantity: ➖ [1/10] ➕
 
 ___
+[
 **Available Size**
 *[XS](agent:pick-size?size=xs&md2ui.choice=size)* | *[S](agent:pick-size?size=s&md2ui.choice=size)* | [M](agent:pick-size?size=m&md2ui.choice=size) | *[L](agent:pick-size?size=l&md2ui.choice=size)* | *[XL](agent:pick-size?size=xl&md2ui.choice=size)* | *[XXL](agent:pick-size?size=xxl&md2ui.choice=size)*
+]
 
 [BUY IT NOW](agent:buy-now?md2ui.commit=1) *[ADD TO BAG](agent:add-to-bag?md2ui.commit=1)*
 
 ---
 
+[
 **SKU\:** FG-88102-OLV
 **Tags\:** Men, Jacket, Quilted, Outerwear
 **Share\:** | _[📘](https://example.com/share/a)_ _[🐦](https://example.com/share/b)_ _[📷](https://example.com/share/c)_ _[💼](https://example.com/share/d)_
+]
 :::2.4
 ___
 
@@ -66,8 +72,10 @@ ___
 ### Add your review
 _Tell other buyers how it fits and wears. Your email address is never shown._
 
+[
 **Your rating**
 *[⭐ 1](agent:rate?stars=1)* *[⭐ 2](agent:rate?stars=2)* *[⭐ 3](agent:rate?stars=3)* *[⭐ 4](agent:rate?stars=4)* *[⭐ 5](agent:rate?stars=5)*
+]
 ***
 
 [Write your review](agent:write-review)

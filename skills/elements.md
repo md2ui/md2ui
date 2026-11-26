@@ -36,7 +36,7 @@ Read more | [docs](/d)     Read more [BUTTON docs]
 ```
 
 A badge beside a name or a title, or at the head of a list item, is the same case: write
-``**Frost Denim Jacket** | `Sale 12%` ``, not a space; `check` notes a chip glued by one.
+``**Frost Denim Jacket** | `Sale 12%` ``, not a space; `check` notes a chip joined by one.
 
 **This is the control.** If your icons are rendering as tiny inline glyphs when you wanted
 badges, you did not separate them. If a word is turning into a chip when you wanted it to
@@ -177,12 +177,14 @@ every flow.
 ### An icon INSIDE a button
 
 `⭐ | [Saved](/saved)` is a badge beside a button; `[🔖 Saved](/saved)` is one button with the
-icon inside. Lines of these glue into one card and stack, a sidebar or a menu: links to another
+icon inside. Lines of these in one `[ ]` group are one card and stack, a sidebar or a menu: links to another
 place, the page the user is on as the main action. In the demo project's spellings, for example:
 
 ```md
+[
 [🟧 Dashboard](/dashboard)
 [`🎧 My Sessions`](/sessions)
+]
 ```
 
 When the icon labels a block rather than a button, separate it instead.
@@ -215,8 +217,10 @@ An icon action with its word has three targets. Over its word, only the button i
 (the demo project's spelling, for example):
 
 ```md
+[
 ... *[🔖](agent:save?id=4)* ...
 ... Save ...
+]
 ```
 
 Both lines inside `[ … ](agent:save?id=4)` are a tile, the glyph a badge over its word, and the
@@ -227,16 +231,18 @@ whole tile is the target. `[🔖 Save](agent:save?id=4)` is one button, the icon
 Wrapped links back to back run their markers together, and `check` flags each; a space keeps
 each its own button: `**[A](/a)** **[B](/b)**`. Bare `[A](/a)[B](/b)` is fine.
 
-Links on one line wrap into rows. One per line, they stack into a list; lists with a blank line
-between them stand side by side as columns, a bold line titling each. Links to another place, in
+Links on one line wrap into rows. One per line, they stack into a list; each list in its own
+`[ ]` group, a bold line titling it, stands beside the next as a column. Links to another place, in
 the demo project's spelling for example:
 
 ```md
+[
 **Company**
 [`About`](/about)
-
+][
 **Support**
 [`Help`](/help)
+]
 ```
 
 ## What a click does
@@ -285,8 +291,10 @@ and drags send nothing; the press reports `with size: M`. With no commit press, 
 turn. Tabs that change the page, and actions such as `Book Lyft` or `Book UberX`, stay buttons.
 
 ```md
+[
 _Size_
 [M](agent:pick?size=m&md2ui.choice=size) | *[L](agent:pick?size=l&md2ui.choice=size)*
+]
 
 Quantity: ➖ [2/9] ➕
 
@@ -296,7 +304,7 @@ Quantity: ➖ [2/9] ➕
 **A whole card can be the button**: a block inside `[ … ](url)` reports that url. The brackets
 style nothing, so a state goes on the content: an unavailable card has a `_…_` caption and a
 `` ~~`Tag`~~ `` chip saying why. A button inside clicks through to the card's, so give the card
-the action. Two glued lines are enough, each keeping its style, and same-shaped cards grid like
+the action. Two lines are enough, each keeping its style, blank lines inside are free, and same-shaped cards grid like
 any run; a list item works too. A label of one line is a button.
 
 ```md
@@ -363,8 +371,10 @@ their place. At a section's foot in the demo project's spellings, for example:
 and its value, the keys the user is not looking at muted.
 
 ```md
+[
 👟 Steps: ___8,204___
 _🛌 Sleep_: ___7h 10m___
+]
 ```
 
 "Show more" is an action at the heading's edge, and the next page has the rows open:
@@ -427,9 +437,11 @@ item that is off is the same badge muted:
 | on, current, selected | `💡`, with its emphasis in the text beside it — unless `guide("theme")` declares a spelling for it |
 
 ```md
+[
 🎬 | **Movie night** : __Running__
 🌙 | **Bedtime** : _10:30 PM_
 ~~🏖️~~ | **Away** : _Off_
+]
 ```
 
 Where the state has its own glyph — `✅` done, `⭐` against `☆` in a rating — the glyph

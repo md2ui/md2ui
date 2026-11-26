@@ -7,11 +7,13 @@ description: One person, artist, album or podcast as the subject, its big pictur
 **Use for:** one someone or one cover the answer is about, such as a contact, an artist or an album. **Not for:** several people in a list, where each picture is small and beside its name (`people`).
 
 ```markdown
+[
 ![Alex Foster](alex.jpg?md2ui.max_width=250&md2ui.aspect_ratio=1:1&md2ui.shape=circle&md2ui.content_align=center)
 ... **Alex Foster** ...
 ... alex.foster@mail.example ...
 ... _CEO at Brightline_ ...
 ... [📞](agent:call?id=alex) *[✉️](agent:mail?id=alex)* *[💬](agent:message?id=alex)* ...
+]
 ```
 
 **Why each marker**

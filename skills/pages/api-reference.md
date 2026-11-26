@@ -32,26 +32,40 @@ https://api.example.com
 #### CLIENT LIBRARIES
 
 ___
+[
 ... ![Ruby](https://example.com/icons/ruby.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
+]
 :::
+[
 ... ![Python](https://example.com/icons/python.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Python ...
+]
 :::
+[
 ... ![PHP](https://example.com/icons/php.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... PHP ...
+]
 :::
+[
 ... ![Java](https://example.com/icons/java.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Java ...
+]
 :::
+[
 ... ![Node.js](https://example.com/icons/nodejs.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Node.js ...
+]
 :::
+[
 ... ![Go](https://example.com/icons/go.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Go ...
+]
 :::
+[
 ... ![.NET](https://example.com/icons/dotnet.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
+]
 ___
 
 ---
@@ -124,33 +138,45 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=errors&answer=yes)**
 
 ---
 
+[
 ***`code`*** | _nullable string_
 For errors your integration can recover from, a short string giving the [error code](/error-codes).
+]
 
 ---
 
+[
 ***`venue_code`*** | _nullable string_
 For holds a venue declined, a short string with the [venue’s own reason](/venues#declines) when it gives one.
+]
 
 ---
 
+[
 ***`message`*** | _nullable string_
 A human-readable message explaining the error in more detail. For availability errors, it is safe to show to your guests.
+]
 
 ---
 
+[
 ***`param`*** | _nullable string_
 If the error is about one parameter, that parameter’s name. Use it to place the message next to the matching form field.
+]
 
 ---
 
+[
 ***`booking`*** | _nullable hash_
 The [Booking object](/api/bookings/object) for errors returned by a request that touches a booking.
+]
 
 ---
 
+[
 ***`type`*** | _enum_
 The category of the error. One of `api_error`, `availability_error`, `idempotency_error`, or `invalid_request_error`
+]
 
 | Possible enum values |
 | --- |
