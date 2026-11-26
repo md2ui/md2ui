@@ -152,8 +152,8 @@ in `renders/chart-spellings-900.png`.
 | `68/100` | a **ratio bar**, the number beside it | a part over a whole, alone on its line, no key |
 | `Disk: 61/128 GB` · `Disk (GB): 61/128` · `Files: 3/10` | a **ring** filled to the share, the unit under the number — or the key, when the ratio has no unit | a part over a whole with a unit or a key |
 | `- Mon: 40%` ×3 or more | a **bar chart**, one bar per item | list items in one unit, each value alone |
-| `Storage (GB):` over `- Photos: 61` ×3 or more, both in one `[ ]` | a **bar chart** of bare numbers | the unit declared on the line directly above, in the same group |
-| `Revenue, Cost:` over `- Q1: $10K, $8K` ×2 or more, both in one `[ ]` | a **grouped bar chart**: one bar per series in every row, and a legend | a header naming as many series as each row has values |
+| `Storage (GB):` over `- Photos: 61` ×3 or more | a **bar chart** of bare numbers | the unit declared on the line directly above the list |
+| `Revenue, Cost:` over `- Q1: $10K, $8K` ×2 or more | a **grouped bar chart**: one bar per series in every row, and a legend | a header naming as many series as each row has values |
 | `SPY: $710 → $713 → $777` · `High (°C): 24 → 23 → 21` | a **line**, the key and last value above it | three or more values in one unit, joined by `→`; a bare number's unit declared in the key |
 | `- SPY: $710 → $756 → $767` ×2 or more | **several lines on one axis**, under a legend of each name and its last value | list items, each a line, with the same number of points in one unit |
 
@@ -162,16 +162,14 @@ in `renders/chart-spellings-900.png`.
 **Every other value is a bare number with its unit declared once** — on the line above a bar
 chart's rows, or in a line's key. That includes plain counts and every other unit: `61 GB`,
 `12 kg` and `24°C` written in a row keep it out of the chart. Each value is drawn as you wrote
-it, and signed values draw gains and losses from zero. The header line and its list are one
-group, `[` … `]`, the header right above the first row:
+it, and signed values draw gains and losses from zero. The header line goes right above the
+list, a blank line between or not, and titles the chart:
 
 ```md
-[
 Temperature (°C):
 - Wed: 24
 - Thu: 23
 - Fri: 21
-]
 ```
 
 Orientation is the renderer's, not yours: four rows or fewer draw horizontal bars with the
@@ -181,12 +179,10 @@ label and value above each bar; five or more, given room, stand vertical with la
 names the series, comma-separated, and each row lists one value per series in that order:
 
 ```md
-[
 Revenue, Cost:
 - Q1: $10K, $8K
 - Q2: $12K, $9K
 - Q3: $15K, $11K
-]
 ```
 
 The header becomes the legend. All values share one unit; for bare numbers, declare it in the
@@ -230,7 +226,7 @@ Each of these is one character or one line away from a figure, and draws somethi
 | `Users: 900 → 1.2K → 5K` | text | a bare number in a line needs its unit in the key: `Users (count):` |
 | `- Mon: 40% (holiday)` among chart rows | that row leaves the chart | a chart row is the value alone; move the words into the key |
 | `- Q1: $10K, $8K` with no header line | a plain list | a grouped chart needs its series named above it |
-| `Storage (GB):` or `Sales, Profit:` over the rows with no `[ ]` around both, or a blank line between | a plain list | a header declares only the rows right under it, in its group |
+| `Storage (GB):` or `Sales, Profit:`, then a heading or a line of prose, then the rows | a plain list | a heading or a line of prose between the title and the list keeps it a plain list |
 | `Price: $10 → $12` | text | two values are a before-and-after, not a line |
 | `Price: $10 -> $12 -> $14` | text | only `→` joins a line |
 | `SPY: …` and `QQQ: …` on lines of their own, no `- ` | separate lines, each with its own axis | lines share an axis when they are list items |
@@ -238,8 +234,8 @@ Each of these is one character or one line away from a figure, and draws somethi
 | `- SPY: … (Apr)` and `- QQQ: … (April)` at the same point | separate lines | two labels for one position; label it once, on any line |
 | `3/10` and `Files: 3/10` | a ratio bar, then a ring | the key turns a ratio bar into a ring |
 
-`md2ui check` names a row that left its chart, a `→` chain that drew no line, and a header a
-blank line kept from its rows, with the reason.
+`md2ui check` names a row that left its chart, a `→` chain that drew no line, and a header
+that closes a `[ ]` its rows are outside, with the reason.
 
 **A value that draws when you wanted text is declined in the document**, one instance at a
 time: do not separate the value, or escape its punctuation (see
