@@ -39,7 +39,7 @@ instead of writing it yourself.
 You control one thing: **structure** — what is grouped with what, what repeats, what goes
 beside what. How it is painted is the user's `THEME.md`, set up once, outside your reply.
 You are the composer, not the performer: the engine lays the piece out at every width the
-user has, so a `:::` row, a spacer or a spring that exists only to make one width look like a
+user has, so a `|||` row, a spacer or a spring that exists only to make one width look like a
 picture you have in mind is placement; write what the content is instead.
 
 It is harmless by construction. Markdown is text: nothing in it runs, and a link or an action
@@ -223,9 +223,9 @@ are the ones that draw something you did not expect, and none of them shows in t
   (below), while a list, a quote and a table are one block each;
 - a heading owns everything until the next heading of its level or above, and `***` alone on
   a line ends its section early, so what follows stands outside the card;
-- a `:::` row reaches as far as its run: a `___` above and below it bounds it, and a blank
-  line does not, so without the cuts the paragraphs above and below become cells of the row
-  too;
+- a `|||` row reaches as far as its run: write it inside `[` … `]` and it ends at the `]`.
+  A blank line ends nothing, so an open row takes the paragraphs after it into its last cell,
+  and under a heading its first cell is everything from the heading down to the first `|||`;
 - only repeated **groups** grid — single lines stay stacked, by design, and a one-line list
   item that a separator divides is a group;
 - a spaced ` | ` divides its line, a sentence too: it is the only inline cut, and ` || ` is
@@ -247,7 +247,7 @@ reads one section, named by its heading — the form `lookup` points with.
 | File | When |
 |---|---|
 | [`lookup.md`](lookup.md) | you know the result you want and need the Markdown for it |
-| [`structure.md`](structure.md) | `[ ]` groups, sections, how a heading swallows, `:::` rows, springs and separators |
+| [`structure.md`](structure.md) | `[ ]` groups, sections, how a heading swallows, `|||` rows, springs and separators |
 | [`repetition.md`](repetition.md) | you want cards in a row / a grid |
 | [`elements.md`](elements.md) | any button, CTA, chip or emoji badge — separation, quoting one back to text, variants, an icon inside a button |
 | [`images.md`](images.md) | any image, icon, logo, or image-as-background card |

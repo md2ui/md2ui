@@ -42,7 +42,7 @@ draws a quiet box the size of its siblings' pictures, so every line below it lin
 Practical consequence: **keep repeated items structurally identical.** If one card needs a
 footnote, either give every card one or put it outside the run. Members of a run also share
 their arrangement: if one tile has to stack its key over its value, every tile in the run does,
-and if one `:::` row wraps its cells, every row puts one cell per line. Repeated lines do the same:
+and if one `|||` row wraps its cells, every row puts one cell per line. Repeated lines do the same:
 when one line of a run has to break its pieces onto a second row, every line of the run breaks at
 the same piece, lines inside one card included. A line of only links or chips wraps like words.
 
@@ -68,7 +68,7 @@ A leaf is one line; a group is a heading with its lines, or two or more lines be
 | `### Alpha` + a line | grids |
 
 **A list item is a leaf or a group by what it holds**, so items of two or more pieces — split
-from one line, or an indented `:::` row — grid like any other group. To keep such a list in
+from one line, or an indented `|||` row — grid like any other group. To keep such a list in
 one column, put a `___` between the items.
 
 That distinction is the whole of your control over the page. If leaves gridded too, every line
@@ -126,9 +126,9 @@ items at 1024px:
 | you want | write | the run |
 |---|---|---|
 | a column of one-line items | lines `**Wi-Fi** \| Free in every room`, spring lines `Check-in ... 3 PM`, or spring list items `- Check-in ... 3 PM` | stacks |
-| a grid of one-line items | the same as list items, `- **Wi-Fi** \| Free in every room`, or `:::` rows closed with `;;;` | grids |
+| a grid of one-line items | the same as list items, `- **Wi-Fi** \| Free in every room`, or `|||` rows, each in its own `[ ]` | grids |
 | stat tiles | a label over its value, `_Revenue_` above `$129,201.40`, each tile in its own `[ ]` | grids |
-| a grid of rich items | `[ ]` groups (a title line + a body line), or `:::` rows closed with `;;;` | grids |
+| a grid of rich items | `[ ]` groups (a title line + a body line), or `|||` rows, each in its own `[ ]` | grids |
 | a column of blocks that would grid | a `___` between them | stacks |
 
 Pick the row for the arrangement; never reshape the content to get it.
@@ -263,7 +263,7 @@ run whose cards do not wrap — lists of short lines or links, a number with a r
 its value — keeps its columns: a wider column would only add empty space beside each item.
 
 So you do not shorten text to keep columns, and a footer of four link lists stays four
-across wherever four fit. To place items side by side whatever their height, write them as a `:::` row.
+across wherever four fit. To place items side by side whatever their height, write them as a `|||` row.
 
 ## What happens to blocks that are NOT repeated
 

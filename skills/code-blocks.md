@@ -64,7 +64,7 @@ copy button that copies its whole source, including the lines below the cut. So 
 really is: do not break long lines or shorten a listing to make it fit. A render shows each block
 unscrolled, with its cut and fade; that is the block working, not something to fix.
 
-In a `:::` row a code block is a cell like any other. Beside a taller neighbour it takes the
+In a `|||` row a code block is a cell like any other. Beside a taller neighbour it takes the
 row's height and shows more of its lines.
 
 **A code block with a title** is a heading over the fence:

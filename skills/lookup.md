@@ -53,22 +53,22 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | tabs, a selector, "show more" | `agent:` buttons; you re-send the page in the new state | [`elements/tabs-a-selector-show-more`](elements.md#tabs-a-selector-show-more) |
 | the figure the user is not looking at, beside the one they are | its key muted, its value kept: `_🛌 Sleep_: ___7h 10m___` beside `👟 Steps: ___8,204___` | [`elements/tabs-a-selector-show-more`](elements.md#tabs-a-selector-show-more) |
 | a day tile — weekday over the number | `Mon-15` — detected, not marked up | [`dashboards/a-token-grid-calendars-heatmaps-seat-maps`](dashboards.md#a-token-grid-calendars-heatmaps-seat-maps) |
-| **blocks side by side** | a `:::` between them, and a `___` above and below | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
-| one cell wider than another | `:::2` — the number sizes the cell above it; close the row with `___` | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
-| a label that just fits, beside a body | `:::0` — no share, shrink to content; close the row with `___` | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
-| text beside a picture | the picture, a `:::`, then the text, then a `___` to close the row | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| **blocks side by side** | a `|||` between them, the row inside `[` … `]` | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| one cell wider than another | `|||2` — the number sizes the cell above it | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| a label that just fits, beside a body | `|||0` — no share, shrink to content | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| text beside a picture | `[`, the picture, a `|||`, the text, `]` — a heading in the text keeps the picture in its card | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | a long answer in sections that each look different | one untitled `# {#name-1}` band per section, each cut with `___` | [`structure/a-page-of-sections-that-each-look-different`](structure.md#a-page-of-sections-that-each-look-different) |
 | columns of links — a site map, a footer | `###### Title` + one link per line, per column | `patterns/directory` |
-| an icon beside a label, **inside a list item** | indent the `:::0` to the item's column — the item ends the row | [`structure/a-acts-on-the-level-it-is-written-at`](structure.md#a-acts-on-the-level-it-is-written-at) |
-| a row that stops swallowing what follows | a `___` after it — a row ends at a cut, never at a blank line | [`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule) |
-| the same row repeated, as a grid | close each row with `;;;`, not `___` — `___` stops the grid | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| an icon beside a label, **inside a list item** | indent the `|||0` to the item's column — the item ends the row | [`structure/a-acts-on-the-level-it-is-written-at`](structure.md#a-acts-on-the-level-it-is-written-at) |
+| a row that stops swallowing what follows | the row inside `[` … `]`, or a `___` after it — never a blank line | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| the same row repeated, as a grid | each row in its own `[` … `]`, with no `___` between — `___` stops the grid | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | blocks at the **top and bottom** of a cell | a `...` line between them | [`structure/on-its-own-line-pushes-blocks-apart`](structure.md#on-its-own-line-pushes-blocks-apart) |
 | a photo card with a title on it | markdown in the alt slot, styled on the **heading level** | [`images/image-as-background-cards`](images.md#image-as-background-cards) |
 | a bookmark in a photo's corner | a link as the alt slot's **first child**, on a `...` spring | [`images/a-badge-over-the-photo`](images.md#a-badge-over-the-photo) |
 | an icon at its real size | `?md2ui.max_width=56&md2ui.aspect_ratio=1:1` | [`images/an-icon-needs-two-params-not-one`](images.md#an-icon-needs-two-params-not-one) |
 | an album, playlist or podcast cover | `?md2ui.aspect_ratio=1:1`, the cover first in its card | [`images/a-picture-card-the-user-opens`](images.md#a-picture-card-the-user-opens) |
 | cards that each have a picture | an untitled `### `, the picture, then the title in `**bold**` — every picture starts at the same height | [`images/choosing-the-pictures-treatment`](images.md#choosing-the-pictures-treatment) |
-| a gallery: several pictures of one subject | one large beside four, `::: 1 >`, every picture `4:3`; or lines of one, two, three pictures | [`images/a-mosaic-of-pictures`](images.md#a-mosaic-of-pictures) |
+| a gallery: several pictures of one subject | one large beside four, `||| 1 >`, every picture `4:3`; or lines of one, two, three pictures | [`images/a-mosaic-of-pictures`](images.md#a-mosaic-of-pictures) |
 | a photo's ratio, circle, size and place | seven questions on the context: what the item is, is it someone, is it the subject, how many lines, repeated, what kind of answer it is, how far it may widen | [`images/choosing-the-pictures-treatment`](images.md#choosing-the-pictures-treatment) |
 | a progress bar | `Elapsed: 45%` | [`dashboards/which-figure-each-spelling-draws`](dashboards.md#which-figure-each-spelling-draws) |
 | a form's quantity and options, sent by its one `md2ui.commit=1` press | `Quantity: ➖ [2/9] ➕`, never ➖ ➕ buttons; each option with `md2ui.choice=size`, ` \| ` between them; tabs, toggles and actions stay plain buttons | [`elements/what-a-click-does`](elements.md#what-a-click-does) |
@@ -94,14 +94,15 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 ## Which mark ends what
 
 Four marks end something, and each ends one thing. A blank line ends none of these:
-below a `:::` row, the next paragraph after a blank line is still part of the row's last cell.
+below a `|||` row, the next paragraph after a blank line is still part of the row's last cell.
 
 | To end | Write |
 |---|---|
 | a section, so what follows stands outside its card | `***` |
 | a run, so the cards above and below grid apart (paints nothing) | `___` |
-| a `:::` row, the next row continuing the run | `;;;` |
-| a `:::` row and its run | `___` |
+| a `|||` row | `]`, when the row opened with `[` |
+| a `|||` row, the next row continuing the run | `;;;` |
+| a `|||` row and its run | `___` |
 | a band: its section, and the run after it | `***` then `___` — the `***` only when content, not a heading, follows |
 
 `---` draws a rule; between blocks with no heading over them it also ends the run

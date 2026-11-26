@@ -152,8 +152,8 @@ Words too long for one row wrap piece by piece. To put a picture above or below 
 it its own line.
 
 For side-by-side **blocks** rather than one line — a picture beside a heading with its own
-body and a button under it — use `:::`, and close the row with a `___` or it keeps taking
-what follows as further cells (`structure.md`). One line is for one line.
+body and a button under it — use `|||`, and write the row inside `[` … `]` or it keeps taking
+what follows into its last cell (`structure.md`). One line is for one line.
 
 ## A mosaic of pictures
 
@@ -169,12 +169,12 @@ of four come out the same height. `>` puts the large picture above the four on a
 ```md
 ___
 ![Pool](pool.jpg?md2ui.aspect_ratio=4:3)
-::: 1 >
+||| 1 >
 [
 ![Room](room.jpg?md2ui.aspect_ratio=4:3) ![Bar](bar.jpg?md2ui.aspect_ratio=4:3)
 ![Terrace](terrace.jpg?md2ui.aspect_ratio=4:3) ![Lobby](lobby.jpg?md2ui.aspect_ratio=4:3)
 ]
-:::1
+|||1
 ___
 ```
 
@@ -197,21 +197,21 @@ busiest pictures out of it.
 
 ## Text beside an image
 
-Put the picture and the text in two cells of a `:::` row (`structure.md`). Picture first
+Put the picture and the text in two cells of a `|||` row, inside `[` … `]` (`structure.md`). Picture first
 puts it on the left, picture last on the right:
 
 ```md
+[
 ![](photo.jpg?md2ui.min_width=200)
-::: 1 >
+||| 0.5 >
 ## Everything you crave, delivered.
 Some copy.
 [Find restaurants](/x)
-:::2
-___
+]
 ```
 
 On a wide screen the picture takes a third and the text two thirds; in narrow space the
-picture sits above the text (`::: 1 >`, see *narrow and wide* in `structure.md`).
+picture sits above the text (`||| 0.5 >`, see *narrow and wide* in `structure.md`).
 
 **The picture's own limits clamp its cell.** The weight proposes a width; `max_width` is a
 ceiling and `min_width` a floor, and the other cells take up the difference.
@@ -219,7 +219,7 @@ ceiling and `min_width` a floor, and the other cells take up the difference.
 - `min_width` is what keeps a picture legible. Below its floor the picture cannot stay beside
   the text, so the row stacks instead of squeezing it.
 - `min_width=N&max_width=N` is a picture of exactly N pixels at every width — pair it with
-  `:::0` beside a flexible text cell.
+  `|||0` beside a flexible text cell.
 - If `min_width` is larger than `max_width`, `max_width` wins.
 - When the row stacks, the picture takes the width it is given, still capped by `max_width`.
 
@@ -430,11 +430,11 @@ because it splits it again; a comma, a dot or a dash keeps it whole:
 ```
 
 When the lines carry their own ` | ` runs, or a bar, keep
-them as written in an indented `:::0` row, between a `...` above and below (`structure.md`):
+them as written in an indented `|||0` row, between a `...` above and below (`structure.md`):
 
 ```md
 - ![Santorini](santorini.jpg?md2ui.max_width=160&md2ui.aspect_ratio=3:4)
-  :::0
+  |||0
   ...
   **Santorini**
   _Greece • Aegean Sea_
@@ -544,7 +544,7 @@ ___
 Begin at any neighborhood taquería, where the pastor has been perfected since 1959.
 ]
 ...
-::: 1.5 >
+||| 1.5 >
 ![Tacos al pastor](tacos.jpg?md2ui.aspect_ratio=4:3)
 ___
 ```
@@ -552,7 +552,7 @@ ___
 ```md
 ___
 ![A plate at Pujol](plate.jpg?md2ui.aspect_ratio=4:3)
-::: 1.5 >
+||| 1.5 >
 ...
 [
 **The tasting menu, reimagined**
@@ -607,8 +607,8 @@ keeps its own (*Several images side by side*).
 | an icon at a real size | `?md2ui.max_width=56&md2ui.aspect_ratio=1:1` |
 | a raster logo, uncropped | `…&md2ui.fit=contain` |
 | logos of different shapes at one height | `?md2ui.max_height=36&md2ui.aspect_ratio=<its own>` |
-| picture beside text | picture, `:::`, text — the picture first puts it on the left |
-| beside it in wide space only | `::: 1 >` |
+| picture beside text | `[`, picture, `|||`, text, `]` — the picture first puts it on the left |
+| beside it in wide space only | `||| 1 >` |
 | a picture never narrower than N | `?md2ui.min_width=N` |
 | a circular avatar | `?md2ui.shape=circle` |
 | one picture's corners rounded by its own amount, not the theme's | `?md2ui.corner_radius=12`, in px |

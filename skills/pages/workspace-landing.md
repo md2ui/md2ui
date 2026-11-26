@@ -24,21 +24,22 @@ ___
 
 ___
 ![Tandem in place of many tools](https://example.com/tandem-replaces-tools.png?md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
-:::1
+|||1
 [
 __"You write in it like a page and query it like a spreadsheet, with none of the mess of either."__
 _- The Office Review_
 [See how Tandem compares](/compare)
 ]
-:::2
+|||2
 
 
 # 4 ways `40,000+ teams` use Tandem to finish more each week.
 
 ___
 
+[
 ![](https://example.com/icon-briefs.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
-:::0
+|||0
 ## Briefs
 
 Tandem reads like a page and behaves like an app, so people pick it up without a course, leave comments where they read, and keep a record of what was agreed.
@@ -51,21 +52,23 @@ _Instead of_
 ![What Briefs replace](https://example.com/briefs-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Tandem brief](https://example.com/tandem-brief.png?md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-:::
+|||
 
 
 ---
+]
 
 ___
 
+[
 ![](https://example.com/icon-boards.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
-:::0
+|||0
 ## Boards
 
 A team moves quicker from a single page. Put the targets, the timeline and the open questions side by side where the whole team sees them.
@@ -77,21 +80,23 @@ _Instead of_
 ![What Boards replace](https://example.com/boards-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Tandem board](https://example.com/tandem-board.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-:::
+|||
 
 
 ---
+]
 
 ___
 
+[
 ![](https://example.com/icon-tables.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
-:::0
+|||0
 ## Tables
 
 Connected tables stay in sync, every view refreshes together, each person keeps their own filters, and the stitched-up sheets can be retired.
@@ -103,21 +108,23 @@ _Instead of_
 ![What Tables replace](https://example.com/tables-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Tandem table](https://example.com/tandem-table.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-:::
+|||
 
 
 ---
+]
 
 ___
 
+[
 ![](https://example.com/icon-automations.png?md2ui.max_width=60&md2ui.aspect_ratio=1:1)
-:::0
+|||0
 ## Automations
 
 Anyone in Tandem can turn a formula, a button or a rule into a small working tool. And drop one-job apps as they go.
@@ -129,16 +136,17 @@ _Instead of_
 ![What Automations replace](https://example.com/automations-replaces.png?md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Tandem automation](https://example.com/tandem-automation.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-:::
+|||
 
 
 ---
+]
 
 ___
 
@@ -148,12 +156,12 @@ ___
 
 ___
 ![Tandem Templates](https://example.com/tandem-templates.png?md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
-:::1
+|||1
 [
 The template library holds hundreds of setups from teams who plan in Tandem — sprint boards, weekly rituals, trackers and onboarding guides to copy and make your own.
 *[Browse templates](/templates)*
 ]
-:::2
+|||2
 
 
 # Let Tandem Assist take the routine work.
@@ -181,12 +189,12 @@ Sort feedback, label rows or summarise hundreds of entries in a single step.
 
 ___
 ![Connectors and integrations](https://example.com/tandem-connectors.png?md2ui.max_width=560&md2ui.aspect_ratio=16:10)
-:::1
+|||1
 [
 Sync calendars into the team handbook, send updates to your chat on their own, embed mockups in a project plan, file tickets from a feedback table, and more through 500+ connectors.
 [Browse](/templates?filter=Connectors)
 ]
-:::2
+|||2
 
 
 # And it takes minutes to set up.
@@ -220,30 +228,30 @@ ___
 #### 
 
 - ![Product team board](https://example.com/template-team-board.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Product team board**
 ___
 
 - ![Proposal doc](https://example.com/template-proposal.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Proposal doc**
 ___
 
 - ![Priority poker](https://example.com/template-priority-poker.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Priority poker**
 ___
 
 - ![Weekly sync](https://example.com/template-weekly-sync.png?md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Weekly sync**
 
 ***
-:::
+|||
 
 ![](https://example.com/product-teams-collage.png)
 
-:::3
+|||3
 
 # Wondering how other teams run `product on Tandem?`
 
@@ -259,7 +267,7 @@ ___"With everything on one page, we cut close to three hours of status calls eve
 
 ___
 ![Mateo Lindqvist](https://example.com/person-mateo-lindqvist.jpg?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-:::0
+|||0
 [
 **Mateo Lindqvist**
 _Director of Product Operations\, Fernway_
@@ -271,9 +279,9 @@ ___
 ## Collaboration costs (much) less in Tandem.
 Charging per seat holds teams back. Tandem is priced so a growing team never has to choose who gets access.
 [Try Tandem for free](/signup) *[See pricing](/pricing)*
-:::1
+|||1
 ![Meet Tandem](https://example.com/meet-tandem.png?md2ui.max_width=560&md2ui.aspect_ratio=16:9)
-:::
+|||
 
 # 
 

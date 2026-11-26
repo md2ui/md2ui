@@ -36,32 +36,32 @@ ___
 ... ![Ruby](https://example.com/icons/ruby.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
 ]
-:::
+|||
 [
 ... ![Python](https://example.com/icons/python.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Python ...
 ]
-:::
+|||
 [
 ... ![PHP](https://example.com/icons/php.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... PHP ...
 ]
-:::
+|||
 [
 ... ![Java](https://example.com/icons/java.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Java ...
 ]
-:::
+|||
 [
 ... ![Node.js](https://example.com/icons/nodejs.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Node.js ...
 ]
-:::
+|||
 [
 ... ![Go](https://example.com/icons/go.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Go ...
 ]
-:::
+|||
 [
 ... ![.NET](https://example.com/icons/dotnet.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
@@ -74,9 +74,9 @@ ___
 ```console
 $ gem install plinth-sdk
 ```
-:::
+|||
 ... [🐙 PLINTH-RUBY](https://code.example.com/plinth/plinth-ruby)
-:::0
+|||0
 ___
 ___
 

@@ -59,13 +59,13 @@ _in 6 min_
 ... _Next tram departs in 9 minutes_ ...
 ]
 
-:::1 <
+|||1 <
 
 ...
 
 ... ![Walking route](https://example.com/walking-route.jpg)
 
-:::
+|||
 
 ## 
 
@@ -102,9 +102,9 @@ _Tap to refresh_
 ___Red Line to the terminal___
 _4 stops until destination_
 ]
-:::1
+|||1
 ![Metro map](https://example.com/metro-map.jpg)
-:::1
+|||1
 
 ## 
 

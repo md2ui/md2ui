@@ -23,7 +23,7 @@
 
 ___
 ![Tour poster](https://example.com/meadow-lamps-tour-poster.jpg?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
-::: 1 >
+||| 1 >
 ...
 [
 ![The Meadow Lamps](https://example.com/meadow-lamps-avatar.jpg?md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **Winter tour dates are up!** @ct

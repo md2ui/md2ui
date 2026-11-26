@@ -32,4 +32,4 @@ _© 2026 Example_ ... [`Privacy`](/privacy) [`Terms`](/terms)
 - Each link goes to another place, in the theme's spelling for a list of links: `guide("theme")`.
 - `***` closes the last column, so the closing line is not part of it — `structure.md`.
 - The `...` spring sends the small print to one edge and the links to the other — `structure.md`.
-- A long list with no titles is a `:::` row instead: one cell per column of links, a `:::1` after each, and a `___` above and below — `structure.md`.
+- A long list with no titles is a `|||` row instead: each column's links in a `[ ]` of their own, a `|||1` after each, the whole row inside `[` … `]` — `structure.md`.

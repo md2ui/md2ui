@@ -62,12 +62,12 @@ _~ 5hours_
 
 ## 
 ![Copper Fields](https://example.com/copper-fields-cover.jpg?md2ui.max_width=64&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Copper Fields__ ... 🎧
 _The Lantern Choir_
 ]
-:::4
+|||4
 ___
 
 [
@@ -114,7 +114,7 @@ ___Pickup___ ... `5 min`
 
 ___
 ![Blue hatchback](https://example.com/blue-hatchback.jpg?md2ui.max_width=220&md2ui.aspect_ratio=16:9)
-:::0
+|||0
 [
 __Wait by the north entrance__
 _Blue hatchback_ | _RV 2093_
@@ -128,12 +128,12 @@ _Blue hatchback_ | _RV 2093_
 
 ## 
 ![Folding bike](https://example.com/folding-bike.jpg?md2ui.max_width=88&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Folding Bike__ ... 🍃
 _9 Nov 2026_
 ]
-:::4
+|||4
 ___
 
 _Distance_ : 12.3km | _Average speed_ : 18.4km/h | _Energy_ : 290kcal

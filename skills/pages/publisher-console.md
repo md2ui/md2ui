@@ -21,13 +21,13 @@ Put your apps and games on the Harbor store and grow an audience that stays. Get
 +++++
 [Sign in](https://harbor.example.com/console/) ***[See how it works](https://harbor.example.com/console/about/)***
 ]
-:::1.3
+|||1.3
 +++++
 ...
 ... ![Harbor Maker Console](https://example.com/maker-console-logo.png?md2ui.max_width=160&md2ui.aspect_ratio=1:1) ...
 ...
 +++++
-:::1
+|||1
 ___
 ___
 

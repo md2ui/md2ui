@@ -4,11 +4,11 @@
 
 ___
 ![Quilted field jacket, front](https://example.com/field-jacket-front.jpg?md2ui.aspect_ratio=4:5)
-::: 2 >
+||| 2 >
 
 ![Front](https://example.com/field-jacket-front.jpg?md2ui.max_width=120&md2ui.aspect_ratio=1:1) ![Side](https://example.com/field-jacket-side.jpg?md2ui.max_width=120&md2ui.aspect_ratio=1:1) ![Back](https://example.com/field-jacket-back.jpg?md2ui.max_width=120&md2ui.aspect_ratio=1:1) ![Lining](https://example.com/field-jacket-lining.jpg?md2ui.max_width=120&md2ui.aspect_ratio=1:1)
 
-::: 0.6 >
+||| 0.6 >
 
 `Jacket`
 
@@ -39,7 +39,7 @@ ___
 **Tags\:** Men, Jacket, Quilted, Outerwear
 **Share\:** | _[📘](https://example.com/share/a)_ _[🐦](https://example.com/share/b)_ _[📷](https://example.com/share/c)_ _[💼](https://example.com/share/d)_
 ]
-:::2.4
+|||2.4
 ___
 
 *[Details](agent:show-tab?tab=details)* [Reviews](agent:show-tab?tab=reviews) *[Questions](agent:show-tab?tab=questions)*
@@ -49,7 +49,7 @@ ___
 _Showing 1-3 of 24 results_ ... _Sort by_ | __[Newest 🔽](agent:sort-reviews)__
 
 - ![Dana Whitlock](https://example.com/reviewer-dana.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-  :::0
+  |||0
   **Dana Whitlock** _Today_
   ⭐⭐⭐⭐⭐
   Light enough for the train, warm enough for the dog walk.
@@ -57,14 +57,14 @@ _Showing 1-3 of 24 results_ ... _Sort by_ | __[Newest 🔽](agent:sort-reviews)_
 
 ___
 - ![Felix Amaro](https://example.com/reviewer-felix.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-  :::0
+  |||0
   **Felix Amaro** _3 days ago_
   ⭐⭐⭐⭐
   The pockets are deep and the snaps feel solid.
   [`Reply`](agent:reply?review=2) [`👍 14`](agent:like?review=2) [`👎 0`](agent:dislike?review=2)
   ___
   - ![Noor Haddad](https://example.com/reviewer-noor.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-    :::0
+    |||0
     **Noor Haddad** _5 days ago_
     Same here, and the sleeves are a good length.
     [`Reply`](agent:reply?review=3) [`👍 9`](agent:like?review=3) [`👎 0`](agent:dislike?review=3)
@@ -80,7 +80,7 @@ _Tell other buyers how it fits and wears. Your email address is never shown._
 
 [Write your review](agent:write-review)
 ***
-::: 2 >
+||| 2 >
 ### 
 ... ___4.7___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
@@ -91,7 +91,7 @@ __Partner workshops\
 10% Off__
 ![Birchwick](https://example.com/logo-birchwick.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Saltmarsh](https://example.com/logo-saltmarsh.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Hartwell](https://example.com/logo-hartwell.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Ostrow](https://example.com/logo-ostrow.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
 __[View details ➡️](agent:open-partners)__
-:::1
+|||1
 ___
 
 ## You may also like ... ~~_[⬅️](agent:products-page?page=prev)_~~ _[➡️](agent:products-page?page=next)_

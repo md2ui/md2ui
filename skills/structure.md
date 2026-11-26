@@ -166,7 +166,7 @@ __Explore__ | [➡️](/web-design)
 **Each `***` leaves one enclosing section.** Write as many as the levels you want to climb.
 Write none before a heading of the same or higher level, or at the end of the document: there
 is nothing left for them to close. **A `##` under a `#` band is one more level, wherever it is
-written** — on its own line, or as the first cell of a `:::` row.
+written** — on its own line, or as the first cell of a `|||` row.
 
 Count the open sections at the point you write it:
 
@@ -256,7 +256,7 @@ marker: `= ## text` ([`text.md`](text.md)).
 is still a rule, never a heading for that line. Where it stands decides whether it also cuts.
 
 **Inside a group, `---` divides the group.** The lines and their rules stay one block — one
-card, one `:::` cell — with each rule drawn under the line above it, the way `- ---` divides
+card, one `|||` cell — with each rule drawn under the line above it, the way `- ---` divides
 list items:
 
 ```md
@@ -288,7 +288,7 @@ child the next section does not, which can make it stop matching its twins. Give
 the run its own `---`, or cut with `___`.
 
 So **`___` is the cut** — for breaking a band of same-shaped sections so they stop
-gridding, and for ending a `:::` row. Reach for `---` when you want the line drawn, and
+gridding, and for ending a `|||` row. Reach for `---` when you want the line drawn, and
 write both when you want a divider you can see *and* that separates:
 
 ```md
@@ -305,13 +305,13 @@ A line holding nothing but one of these is structure, not text.
 | `---` | draws a rule |
 | `___` | cuts a run, paints nothing, costs no space |
 | `***` | closes the heading section holding it |
-| `:::` | puts what is above and below it **side by side** |
-| `;;;` | ends a `:::` row; the run goes on |
+| `|||` | puts what is above and below it **side by side** |
+| `;;;` | ends a `|||` row; the run goes on |
 | `...` | pushes what is above and below it to the **top and bottom** |
 | `+++` | adds **blank space** between what is above and below it |
 
-The first three END a run — except that a `---` never ends a `:::` row: inside one it is part of
-its cell. `;;;` ends one `:::` row and nothing more. The next two PARTITION one box — they say the pieces
+The first three END a run — except that a `---` never ends a `|||` row: inside one it is part of
+its cell. `;;;` ends one `|||` row and nothing more. The next two PARTITION one box — they say the pieces
 either side share a space, and divide it across or down. `+++` does neither: it is space
 inside the run, and a card holding one still matches its twins.
 
@@ -520,72 +520,96 @@ Two things to know:
   rather than a badge, and there the quotes are consumed rather than drawn. See *Quote an
   element to keep it text* in [`elements.md`](elements.md).
 
-## `:::` puts blocks side by side
+## `|||` puts blocks side by side
 
-A line of three colons divides a run of blocks into **cells of one row**. It is the
-block-level twin of ` : `, which stacks the pieces of a single line into columns.
+A line of three pipes, `|||`, alone on its line, divides a run of blocks into **cells of one
+row**. It is the block-level twin of ` | `, which sets the pieces of a single line side by
+side. Write it in column 0, or indented under a list item to divide that item (below).
+Exactly three: `||||` and `| | |` are table rows of empty cells, not dividers.
 
-**A row is a run, so you open it and you close it.** `:::` divides a run; it does not begin or
-end one. A row ends at `___`, at `;;;` (which ends the row and keeps the run going), at a
-heading of its level or above, or at the end of the document. `***` ends it by closing the section
-the row is in. A `---` does not end a row: it belongs to the cell it is written in, and `---` lines
-alone after the last `:::` draw under the row. That explains every surprise in this section, so
-the shape to write is:
+**A row ends where you end it, so write where.** There are two ways.
 
-```md
-___          the cut above: the row starts here, and takes nothing before it
-A
-:::
-B
-___          the cut below: the row ends here, and takes nothing after it
-```
-
-Leave the cuts out and the row reaches as far as the run does: a heading above it becomes cell 1
-(with the first block), and the paragraphs below it join the last cell. Neither is announced,
-and a blank line does not help — only a cut does.
-
-**`;;;` closes a row and keeps the run going.** `___` ends the run, so rows cut apart with it
-never grid. Close each row with `;;;` instead and the rows stay one run: rows of the same
-shape grid like any other repeated block.
+**In brackets**, `[` … `]`, the row is one group and ends at its `]`. Whatever follows the `]`
+is not in the row. Reach for brackets whenever more content follows the row, and whenever a
+picture or an icon sits beside or above a heading in the row: the bracket holds the heading,
+so the whole row is that heading's card.
 
 ```md
-## Artists
-;;;
-![](a.jpg)
-:::
-**Artist A**
-;;;
-![](b.jpg)
-:::
-**Artist B**
-;;;
-```
-
-The first `;;;` keeps the heading out of the first row. Use `___` where you want the
-repetition to stop.
-
-```md
+[
 ![](photo.jpg)
-:::
+|||
 ## Everything you crave
 Delivered in minutes.
-:::
+|||
 [Find restaurants](/x)
-___
+]
 ```
 
 That is one row of three cells: the picture, the heading with its line under it, and the
 button. Everything between two dividers is one cell, so a cell can hold as many blocks as
 you like — a heading, its body, a button, paragraphs with blank lines between them — and it
-stays one column. Only a `:::` adds a column; to start a new row, close the one before with
-`;;;`.
+stays one column. Only a `|||` adds a column. Lines written with no blank line between them
+sit side by side in their cell, as the pieces of a ` | ` line do: put a blank line between
+them, or hold them in a `[ ]` of their own, to stack them.
 
-`:::` is for cells that hold **blocks**. If each cell is one thing — a strip of logos, a
+Bracketed rows of one shape are one run, so they grid like any other repeated group, and the
+line after the last `]` stands under them:
+
+```md
+## Artists
+[
+![](a.jpg)
+|||
+**Artist A**
+
+12M listeners
+]
+[
+![](b.jpg)
+|||
+**Artist B**
+
+3M listeners
+]
+
+[See all artists](/artists)
+```
+
+**Without brackets, a row reaches as far as its run.** It ends at `___`, at `;;;` (which ends
+the row and keeps the run going), at a heading of its level or above, or at the end of the
+document. `***` ends it by closing the section the row is in. A `---` does not end a row: it
+belongs to the cell it is written in, and `---` lines alone after the last `|||` draw under the
+row. A blank line ends nothing.
+
+- **Under a heading, cell 1 is everything from the heading down to the first `|||`**, blank
+  lines or not: the heading, its line, its paragraphs. `## Title` + a line + `|||` + a button
+  is "title and text on the left, the button on the right".
+- **Nothing written above a heading joins its section.** A picture and a `|||` written above
+  a `##` make a row whose next cell is that whole section, card and all. To put the picture
+  inside the heading's card, write the row in brackets, as above.
+- **The last cell takes everything after it** until the row ends: the next paragraph, and at
+  the top level the next section too. A heading in the last cell owns what follows it, a
+  `___` included, so a row whose last cell opens a heading ends only at its `]`.
+
+So an unbracketed row with more after it needs a cut on each side:
+
+```md
+___          the cut above: the row starts here, and takes nothing before it
+A
+|||
+B
+___          the cut below: the row ends here, and takes nothing after it
+```
+
+**Written right under a table, `|||` ends the table**: the table is cell 1, and what follows
+is the next cell.
+
+`|||` is for cells that hold **blocks**. If each cell is one thing — a strip of logos, a
 picture beside a button — write them on **one line** instead and they stay on it; see
-`elements.md` and `images.md`. Reach for `:::` when a cell needs more than a line.
+`elements.md` and `images.md`. Reach for `|||` when a cell needs more than a line.
 
 **With no number, each cell is as wide as its content**, like the pieces of a ` | ` line:
-`A` `:::` `B` `:::` `C` sits the three side by side, packed, not stretched across the row.
+`A` `|||` `B` `|||` `C` sits the three side by side, packed, not stretched across the row.
 
 **A number sizes the cell ABOVE the divider**, and turns the row into proportions that
 fill it. Every cell but the last already has a divider under it, so the weight always has
@@ -594,23 +618,23 @@ unweighted cell is `1`.
 
 ```md
 ![](photo.jpg)
-:::1
+|||1
 ## Everything you crave
 Delivered in minutes.
-:::2
+|||2
 ```
 
-The picture takes a third, the text two thirds. Weights are ordinary numbers, so `:::0.5`
+The picture takes a third, the text two thirds. Weights are ordinary numbers, so `|||0.5`
 is half of what its neighbour gets and you never have to rescale the others to keep them
 whole.
 
-**`:::0` means "no share — just fit".** The cell shrinks to exactly what its content needs
+**`|||0` means "no share — just fit".** The cell shrinks to exactly what its content needs
 and the others flex around it. That is the shape for a label beside a body, or an icon
 beside a block:
 
 ```md
 **Status**
-:::0
+|||0
 The order was picked up and is on its way to you now.
 ```
 
@@ -620,30 +644,31 @@ a card in a two-column grid is in narrow space even on a wide screen.
 
 | Write | Narrow | Wide |
 |---|---|---|
-| `::: 1` | side by side, weight 1 | side by side, weight 1 |
-| `::: 1 >` | stacked | side by side, weight 1 |
-| `::: 1 <` | side by side, weight 1 | stacked |
-| `::: 1 1.5` | side by side, weight 1 | side by side, weight 1.5 |
+| `||| 1` | side by side, weight 1 | side by side, weight 1 |
+| `||| 1 >` | stacked | side by side, weight 1 |
+| `||| 1 <` | side by side, weight 1 | stacked |
+| `||| 1 1.5` | side by side, weight 1 | side by side, weight 1.5 |
 
-`::: >` and `::: <` alone carry no number, like a bare `:::`, and `::: 0 >` is "just fit, wide only". The most
+`||| >` and `||| <` alone carry no number, like a bare `|||`, and `||| 0 >` is "just fit, wide only". The most
 common use is a picture beside its text on a wide screen and above it on a narrow one:
 
 ```md
+[
 ![](photo.jpg)
-::: 1 >
+||| 0.5 >
 ## Everything you crave, delivered.
 Some copy.
 [Find restaurants](/x)
-:::2
-___
+]
 ```
 
 - Where a divider does not cut, the cells either side of it stack as one cell; the row's
   other dividers keep their own rule.
 - It only turns a cut off. A row that does not fit still wraps, in wide space too.
-- Written with the same characters but in any other shape — `::: 1 1.5 >`, `::: < >`,
-  `::: 1 2 3` — the line is read as a bare `:::`, and `check` names it. Words after the
-  colons (`::: note`) keep the line as text.
+- Written with the same characters but in any other shape — `||| 1 1.5 >`, `||| < >`,
+  `||| 1 2 3` — the line is read as a bare `|||`, and `check` names it.
+- A line of colons divides nothing: `:::` and `::: note` print as written, and `check` names
+  `|||` for one shaped like a divider.
 
 Three things worth knowing:
 
@@ -651,61 +676,62 @@ Three things worth knowing:
   width they are given moves to the next line, as a piece of a ` | ` line does; at a narrow
   width every cell can end up on its own line. It is why a row inside a narrow card
   behaves — you do not have to plan for it.
-- **A `:::` closes a heading opened inside the row**, so `## Title` in cell 2 does not
+- **A `|||` closes a heading opened inside the row**, so `## Title` in cell 2 does not
   swallow cell 3. A section's own heading rides in cell 1, which is how
-  `## Title` + `:::` + body reads as "title on the left, its text on the right".
+  `## Title` + `|||` + body reads as "title on the left, its text on the right".
 - **A row runs from one cut to the next — so close it, or it keeps eating.** A blank line
-  does not end a row; only the marks listed at the top of this section do. A row with no
-  cut after it goes on taking whatever follows as extra cells: the next paragraph, and then
-  the next section, silently. `___` is the cut to reach for, since it works everywhere.
+  does not end a row; only `]` and the marks listed at the top of this section do. A row with
+  no end after it goes on taking whatever follows into its last cell: the next paragraph,
+  and then the next section, silently. Brackets are the end to reach for, and the only one
+  when the last cell holds a heading: that heading owns the lines after it, a `___` too.
 
   ```md
   Left
-  :::
+  |||
   Right
 
-  A following paragraph.        ← becomes a THIRD CELL, not a paragraph
+  A following paragraph.        ← joins the LAST CELL, under Right
   ```
 
   ```md
+  [
   Left
-  :::
+  |||
   Right
-
-  ___
+  ]
 
   A following paragraph.        ← its own block, as written
   ```
 
-  A trailing `:::` does not close anything either — it only weights the last cell. If
+  A trailing `|||` does not close anything either — it only weights the last cell. If
   there is content after it, that content becomes another cell.
 
   The same rule is what gives each repeated shape its own row:
 
   ```md
-  ___
+  [
   ⭐
-  :::0
+  |||0
   [
   **Fast delivery**
   In under 30 minutes.
   ]
-
-  ___
+  ]
+  [
   ⭐
-  :::0
+  |||0
   [
   **Free returns**
   Within 30 days.
   ]
+  ]
   ```
 
-  Two rows, each an icon shrink-to-fit beside its text. Note what `___` costs: it cuts the
-  run, so these stack rather than sitting side by side — that is the same `___` that breaks
-  up a repeated-element grid, doing the one job it has. Leave the cuts out when you want
-  the cards to grid, and keep each card to a single group.
+  Two rows, each an icon shrink-to-fit beside its text, and each ended by its `]`. Rows of
+  one shape are one run, so they sit side by side where they fit; a `___` between them cuts
+  the run and stacks them — the same `___` that breaks up a repeated-element grid.
 
-### A `:::` acts on the level it is written at
+### A `|||` acts on the level it is written at
 
 The divider splits the **siblings around it**, wherever those are — it is not a top-level
 tool. Three places that matters.
@@ -716,7 +742,7 @@ sits inside it. A section's own heading rides in cell 1, so this is the two-cell
 ```md
 ## Everything you crave
 Delivered in minutes.
-:::
+|||
 ![](photo.jpg)
 ```
 
@@ -726,10 +752,10 @@ ends where the item ends, and neither the next item nor the heading above joins 
 
 ```md
 - ![](icon.svg)
-  :::0
+  |||0
   **Product team hub**
 - ![](icon.svg)
-  :::0
+  |||0
   **Decision doc**
 ```
 
@@ -737,7 +763,7 @@ Items like these are groups, so a run of them grids; a `___` between them
 keeps them in one column.
 
 **One level out, by closing the section first.** A `***` ends the heading section holding
-it, so a `:::` written after it divides the OUTER section's children instead of the inner
+it, so a `|||` written after it divides the OUTER section's children instead of the inner
 one's. Without the `***` below, the divider would land inside the `###` and the button
 would sit beside the screenshot; with it, the button sits beside the whole card:
 
@@ -749,7 +775,7 @@ Weave reads like a document.
 ![](screenshot.png)
 
 ***
-:::
+|||
 [Explore](/x)
 ```
 
@@ -759,11 +785,13 @@ The same spring, on the other axis. Written alone on a line it divides a column 
 regions and sends them to the top and bottom of the space they were given:
 
 ```md
+[
 ![](photo.jpg?md2ui.aspect_ratio=3:4)
-:::
+|||
 ## Everything you crave
 ...
 Delivered in minutes.
+]
 ```
 
 The heading sits at the top of the picture's height and the line drops to the bottom.
@@ -771,15 +799,15 @@ Positional, exactly like the inline spring: first region top, last bottom, anyth
 centred, and a spring at either end pushes the one block the other way.
 
 It needs a space to open into, so it does something only where a column was given a height
-— a `:::` cell beside something taller, a card in a grid. In a plain column the height is
+— a `|||` cell beside something taller, a card in a grid. In a plain column the height is
 the content, so there is no slack and the spring is quietly inert.
 
-**Indented under a list item, it belongs to that item**, as an indented `:::` does — this
+**Indented under a list item, it belongs to that item**, as an indented `|||` does — this
 centres the name beside the picture in every item:
 
 ```md
 - ![](photo.jpg)
-  :::
+  |||
   ...
   **The Weeknd**
   ...
@@ -803,9 +831,9 @@ Price +++ `€12` ++++ [Buy](/buy)
 ```
 
 - It stays in the container you wrote it in: at the end of a card's body it is space inside
-  that card, indented under a list item it is space inside that item, in a `:::` cell it is
-  space in that cell. Alone between two `:::` it is space between the two cells, across the
-  row. Above and below a card's only line or `:::` row, it is space above and below that row,
+  that card, indented under a list item it is space inside that item, in a `|||` cell it is
+  space in that cell. Alone between two `|||` it is space between the two cells, across the
+  row. Above and below a card's only line or `|||` row, it is space above and below that row,
   inside the card.
 - To put space **between** two sections rather than inside the first, close it first:
   `***` then `+++`.
@@ -815,8 +843,8 @@ Price +++ `€12` ++++ [Buy](/buy)
   to keep its minimum width — the same floors that size a grid column
   ([`repetition.md`](repetition.md)). So padded prose wraps more on a narrow screen, down to
   that width, and no further.
-- A `:::` row is one line in the same way, with or without numbers, so a spacer at the
-  edge of a one-line cell is space beside the cell — `Alpha +++` `:::` `Bravo` is the gap
+- A `|||` row is one line in the same way, with or without numbers, so a spacer at the
+  edge of a one-line cell is space beside the cell — `Alpha +++` `|||` `Bravo` is the gap
   of `Alpha +++ Bravo` — and when the row wraps it drops the same way. A spacer written as a
   whole cell at the row's start or end is that edge space, inside the card; beside a list
 item it sits outside the item's box, while `- +++ Item` puts the space inside the item's own
@@ -826,13 +854,13 @@ line, in its box. A cell with spacers
 
   ```md
   ++++
-  :::
+  |||
   [
   Subtotal ... $42.50
   Tax ... $3.40
   Total ... $45.90
   ]
-  :::
+  |||
   ++++
   ```
 - Spacers written together add up: `+++ +++` is two small steps.
@@ -906,9 +934,9 @@ ___
 ## Everything you crave
 Delivered in minutes.
 [Find restaurants](/restaurants)
-::: 1 >
+||| 1 >
 ![](photo.jpg?md2ui.min_width=320)
-:::1.6
+|||1.6
 ___
 ```
 

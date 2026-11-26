@@ -39,7 +39,7 @@ Gusts ... 28 km/h
 ---
 Direction ... 135° SE
 ]
-:::
+|||
 [
 🧭
 ___12___
@@ -71,7 +71,7 @@ Next Moonset ... 9:25 A.M.
 ---
 Next New Moon ... 11 DAYS
 ]
-:::
+|||
 🌕
 ___
 

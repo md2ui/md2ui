@@ -2,12 +2,12 @@
 
 ___
 ![The hayloft's sitting room](https://example.com/hayloft-sitting-room.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
-::: 1 >
+||| 1 >
 [
 ![The barn from the orchard](https://example.com/barn-from-orchard.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Bedroom under the beams](https://example.com/bedroom-under-beams.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ![Terrace over the apple trees](https://example.com/terrace-apple-trees.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Tiled bathroom](https://example.com/tiled-bathroom.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
-:::1
+|||1
 ___
 
 [🖼️ Show all photos](/show-all-photos)
@@ -24,7 +24,7 @@ Among the most highly rated stays here, according to guests.
 
 ___
 ![Orchard End](https://example.com/host-orchard-end.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-:::0
+|||0
 ...
 [
 **Hosted by Orchard End**

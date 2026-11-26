@@ -276,8 +276,8 @@ to write fewer cards.** The same document packs differently at each width.
 - **Do not add width to get a layout.** It constrains the solve rather than steering it.
 - **Write cards that read at any cell width.** Two identical cards can land at different
   widths, and a ` | `-separated stat row reflows into a stack in a narrow cell.
-- **Check what needs room at the width it ships at.** A `:::` row of a picture beside text
-  stacks in a narrow cell, and a `::: 1 >` divider treats that cell as narrow space; see
+- **Check what needs room at the width it ships at.** A `|||` row of a picture beside text
+  stacks in a narrow cell, and a `||| 1 >` divider treats that cell as narrow space; see
   [`structure.md`](structure.md).
 
 ## Checkboxes and switches
