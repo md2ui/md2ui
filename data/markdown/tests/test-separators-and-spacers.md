@@ -10,11 +10,11 @@ Alpha beta gamma | +++ | Delta epsilon zeta theta
 
 Alpha beta gamma 
 
-::: 
+||| 
 
 +++ 
 
-:::
+|||
 
 Delta epsilon zeta theta
 
@@ -30,7 +30,7 @@ Alpha beta gamma | +++ Delta epsilon zeta theta
 
 Alpha beta gamma 
 
-:::
+|||
 
 +++ Delta epsilon zeta theta
 
@@ -47,7 +47,7 @@ Alpha beta gamma +++ | Delta epsilon zeta theta
 
 Alpha beta gamma +++
 
-:::
+|||
 
 Delta epsilon zeta theta
 
@@ -64,7 +64,7 @@ Delta epsilon zeta theta
 
 +++  Alpha beta gamma 
 
-:::
+|||
 
 Delta epsilon zeta theta
 
@@ -81,6 +81,6 @@ Alpha beta gamma | Delta epsilon zeta theta +++
 
 Alpha beta gamma
 
-:::
+|||
 
 Delta epsilon zeta theta +++

@@ -14,7 +14,7 @@ ___
 🕒 | ___6:24___
 Global avg. read time for your progress 7:28
 **23% faster**
-:::1
+|||1
 ## STREAK ... [⬆️](/share/streak)
 ⚡ | ___7___
 Day streak, come back tomorrow to keep it up!
@@ -25,7 +25,7 @@ Day streak, come back tomorrow to keep it up!
 🔰 | ___2___
 145 reader points to level up!
 **Top 5% for this book**
-:::1
+|||1
 ## Badges ... [⬆️](/share/badges)
 
 +++

@@ -188,9 +188,9 @@
 Listo para disfrutar
 _[Ordena ya](/mx-en/feed)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/bp-assets/images/1/07a27139-a3a2-4909-a790-a6d329522a31-compressed.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-1}
 [
@@ -199,9 +199,9 @@ _Uber One Exclusive_
 🍗Siente el crujido
 _[Ordena ya](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_kfc_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-2}
 [
@@ -210,9 +210,9 @@ _Uber One Exclusive_
 🍩Tu glaseado favorito
 _[Ordena ya](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_krispykreme_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-2}
 [
@@ -220,9 +220,9 @@ _[Ordena ya](/mx-en/marketing)_
 Desayuna con Giornale
 _[¡Ordena aquí!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=468/height=452/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9kODEyMWM2MC1jYTE5LTQ3YmUtYmU3NS0wMjU1ODY1NmRhOGIucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-3}
 [
@@ -230,9 +230,9 @@ _[¡Ordena aquí!](/mx-en/marketing)_
 ¡Solo en Moshi Moshi, hasta un 30% de descuento!
 _[¡Pide tu rollo!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=479/height=427/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9lMjhmNTJlOC1lZDAyLTQxNTAtOWUxMS1kMzk4MWI5MGQyODgucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-3}
 [
@@ -241,9 +241,9 @@ _Uber One Exclusive_
 ☕️ Empieza el día con todo
 _[Ordena ya](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_starbucks_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-4}
 [
@@ -251,9 +251,9 @@ _[Ordena ya](/mx-en/marketing)_
 Pide en Maison Kayser
 _[¡Ordena aquí!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=3648/height=4096/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy85Zjk5YTg0NC1iOGNlLTRmNzYtODk0Zi04OWNjMjRkMmY1YjAucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-4}
 [
@@ -262,9 +262,9 @@ _Uber One Exclusive_
 Qué conveniente 😉
 _[Ordena ya](/mx-en/collection-page)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_7eleven_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-5}
 [
@@ -272,9 +272,9 @@ _[Ordena ya](/mx-en/collection-page)_
 Promo Panda
 _[¡Ordena ahora!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=600/height=600/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8xZmFiYTk3Yi04NGM4LTQ3MjUtYTE3Mi1kNTMzNjg3NTFjZjgucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-6}
 [
@@ -282,9 +282,9 @@ _[¡Ordena ahora!](/mx-en/marketing)_
 Descuentos desde el 15%
 _[¡Pide aquí!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=479/height=466/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy80MDVhZGVlZi1jZTI2LTRhYWYtYjY4Mi1iNjdiZTU3N2M5Y2UucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-5}
 [
@@ -293,18 +293,18 @@ _Uber One Exclusive_
 🎬Un plan perfecto
 _[Conoce más](/mx-en/mx-en/feed)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_cinépolis_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-7}
 [
 **Tu colección empieza en OXXO**
 _[Pedir ahora](/mx-en/closest/oxxo)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=jpeg/width=560/height=700/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8zMzdiNDc1NS04NGI3LTQ0YmEtODA4NC1lZjJlOTY2ZDI0OTQuanBlZw==?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-6}
 [
@@ -313,9 +313,9 @@ _Uber One Exclusive_
 🥛 La leche más rica
 _[Pide aquí](/mx-en/collection-page)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_lala_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-8}
 [
@@ -323,9 +323,9 @@ _[Pide aquí](/mx-en/collection-page)_
 Desde 15% de descuento
 _[¡Ordena aquí!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=468/height=452/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy80MDA5MWNiNi0wNTUzLTQ1NjgtYmJhYi1jNDllNWM4YWQzNGQucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-9}
 [
@@ -333,9 +333,9 @@ _[¡Ordena aquí!](/mx-en/marketing)_
 Solo en Frutos Prohibidos, descuentos desde 15%
 _[¡Pide tu pecado!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=479/height=427/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9mZThiYmI2NC0xNmVlLTQyZDYtOWY1Mi1jNzhkYTM0MjczYzQucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-7}
 [
@@ -344,9 +344,9 @@ _Uber One Exclusive_
 🥤 Y 25% OFF en packs
 _[Ordena ya](/mx-en/collection-page)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_cocacola_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#uber-one-8}
 [
@@ -355,9 +355,9 @@ _Uber One Exclusive_
 🛒 Llena tu refri fácil
 _[Pide aquí](/mx-en/collection-page)_
 ]
-:::1
+|||1
 ![](https://tb-static.uber.com/prod/membership-assets/Spotlight%20Card%20Assets/LatAm/MX/billboard_mx_chedraui_image01_3x.png?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 #### {#promo-10}
 [
@@ -365,9 +365,9 @@ _[Pide aquí](/mx-en/collection-page)_
 ¡Solo en La Crêpe Parisienne 🇫🇷, hasta un 30% de descuento!
 _[¡Pide aquí!](/mx-en/marketing)_
 ]
-:::1
+|||1
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=479/height=427/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8wYzczNDg0NS05ZmMxLTRkNjEtYmVkMS02NTgwOTY2NDNjZjgucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
-:::0
+|||0
 
 ***
 

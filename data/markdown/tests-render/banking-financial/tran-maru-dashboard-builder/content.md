@@ -10,7 +10,7 @@
        `{#selected-tile-1}`); the second tile is a bare `#### ` on the panel.
      - `___figure___ - \`chip\` : _caption_` puts the chip over its caption, beside the figure.
      - "View all" is a named placeholder (`more:→`) so it tiles with the avatars.
-     - Product view: `___` cuts the heading out of the `:::` row; the weights give the
+     - Product view: `___` cuts the heading out of the `|||` row; the weights give the
        figure a third and the bars the rest. -->
 
 # Dashboard ... [Create](/create) *[🔔](/notifications)* *[💬](/chat)* ![You](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle) @ct
@@ -73,7 +73,7 @@ _Send a welcome message to all new customers._
 
 ___
 ___$10.2m___
-:::1
+|||1
 - Mon: $1.4M
 - Tue: $1.9M
 - Wed: $1.2M
@@ -81,4 +81,4 @@ ___$10.2m___
 - Fri: $1.7M
 - Sat: $0.9M
 - Sun: $2.0M
-:::2.3
+|||2.3

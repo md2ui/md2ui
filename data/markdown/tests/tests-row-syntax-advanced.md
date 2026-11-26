@@ -28,8 +28,8 @@
        the finished tree. Use it to put content BESIDE a heading's box instead
        of inside it - which is how the screenshots below escape their `###`.
 
-  :::  makes the runs either side of it CELLS OF ONE ROW instead of a stack.
-       `:::N` weights the cell ABOVE it; `:::0` means "take no share of the
+  |||  makes the runs either side of it CELLS OF ONE ROW instead of a stack.
+       `|||N` weights the cell ABOVE it; `|||0` means "take no share of the
        spare width, just fit the content". Consumed like `***`.
 
   EDITING NOTE: these HTML comments are stripped before parsing, but each one
@@ -40,9 +40,9 @@
 # 4 ways `50,000+ teams` use Coda to supercharge their work days.
 <!-- `___` DIVIDES: it cuts this run so the `#` title is not part of the run below and cannot be arranged beside it. `---` here would be swallowed by the `#` section instead of cutting it. -->
 ___
-<!-- This image is attached to `## Writeups` by GLUE (consecutive non-blank lines are one segment). `:::` neither makes nor breaks glue - it only says the runs either side of it share a row. -->
+<!-- This image is attached to `## Writeups` by GLUE (consecutive non-blank lines are one segment). `|||` neither makes nor breaks glue - it only says the runs either side of it share a row. -->
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
-:::0
+|||0
 ## Writeups
 
 Coda is familiar like a doc and engaging like an app, so your team can jump in quickly, collaborate effectively, and make decisions that stick.
@@ -55,14 +55,14 @@ _Replaces_
 ![What Writeups replaces](https://sanity-images.imgix.net/production/dc6ecafdbf551e8b69d9ff2c721a5642b271fd08-360x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### {#screenshot-2}
 ![A Coda writeups doc](https://sanity-images.imgix.net/production/e1f7d03809351daa1e198e05b4faf8afeaeaf60d-1096x720.png?auto=format%2Ccompress&md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
-<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `:::` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
+<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `|||` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
 ***
-:::
+|||
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
@@ -70,7 +70,7 @@ _Replaces_
 ___
 
 ![](https://sanity-images.imgix.net/production/afc046fbcc9383ee58037d183acbba39a7db1590-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
-:::0
+|||0
 ## Hubs
 
 Teams move quicker together. So give them a place to get on the same page while centralizing everything from strategy to schedules.
@@ -82,14 +82,14 @@ _Replaces_
 ![What Hubs replaces](https://sanity-images.imgix.net/production/8de1d8cc679b2103c09a3ddc78558a0f1d22f9b6-246x96.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### {#screenshot-3}
 ![A Coda hubs doc](https://sanity-images.imgix.net/production/6b841f6760d03a82de7ebd9d1868050fe8996c87-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
-<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `:::` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
+<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `|||` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
 ***
-:::
+|||
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
@@ -97,7 +97,7 @@ _Replaces_
 ___
 
 ![](https://sanity-images.imgix.net/production/21def69429625ab15c36e596d21865359fa876ab-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
-:::0
+|||0
 ## Trackers
 
 Tables talk to each other, edits sync everywhere, views are personalized, and you can ditch the hacky spreadsheets.
@@ -109,14 +109,14 @@ _Replaces_
 ![What Trackers replaces](https://sanity-images.imgix.net/production/1edc9caac27582d93440c85423c3aae5d5c502b8-702x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### {#screenshot-4}
 ![A Coda trackers doc](https://sanity-images.imgix.net/production/3a73d607bcca00c98633b128ec3730725579ba94-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
-<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `:::` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
+<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `|||` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
 ***
-:::
+|||
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
@@ -124,7 +124,7 @@ _Replaces_
 ___
 
 ![](https://sanity-images.imgix.net/production/2a8e46b1bd02b102d2d8a08c8d551446fe410c80-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
-:::0
+|||0
 ## Applications
 
 With Coda, anyone can design a time-saving solution with a formula, button, or automation. And replace niche apps in your tool stack.
@@ -136,14 +136,14 @@ _Replaces_
 ![What Applications replaces](https://sanity-images.imgix.net/production/4e5ccd63d1c9fca2af7ae56bb4fe06e086591f77-468x98.png?auto=format%2Ccompress&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### {#screenshot-5}
 ![A Coda applications doc](https://sanity-images.imgix.net/production/20b61c57b5c0b43da81274dfce9f927f55c20a0e-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
-<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `:::` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
+<!-- `***` CLOSES the `###` section: the screenshot above is lifted OUT of it and becomes a sibling at `##` level, which is what lets the `|||` below close a row spanning the whole card. The marker itself is consumed and never reaches the tree. -->
 ***
-:::
+|||
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
@@ -159,38 +159,32 @@ ___
 #### 
 
 - ![Product team hub](https://sanity-images.imgix.net/production/28ef7164271ac6b83023f3a604e17f39968ff527-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-[
-  <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
-  :::0
+  <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
+  |||0
   **Product team hub**
-]
 ___
 
 - ![Decision doc](https://sanity-images.imgix.net/production/94b940aa7e28314ab9f8a0eb2b3387ff275ac06b-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-[
-  <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
-  :::0
+  <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
+  |||0
   **Decision doc**
-]
 ___
 
 - ![$100 voting exercise](https://sanity-images.imgix.net/production/9809fea622ebe88c3d400d958c8d39cd35897fc8-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-[
-  <!-- The indentation puts `:::0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `:::0` markers stop pairing icon with label, and the items grid instead. -->
-  :::0
+  <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
+  |||0
   **$100 voting exercise**
-]
 ___
 
 - ![Meeting forum](https://sanity-images.imgix.net/production/9089cf6533f1a9e52319d25d8d0a603c4aaafaac-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Meeting forum**
 
 <!-- `***` closes the `####` section so the row mark below lands outside it. -->
 ***
-<!-- With the section closed, this `:::` closes a 2-column row: the list of items on the left, the screenshot below on the right. -->
-:::
+<!-- With the section closed, this `|||` closes a 2-column row: the list of items on the left, the screenshot below on the right. -->
+|||
 
 ![](https://sanity-images.imgix.net/production/790addddeddb4b254864c57b547c780765f28232-1096x720.png?w=1500&auto=format%2Ccompress)
-<!-- `:::3` weights THIS cell: the image takes 3 shares of the spare width (`:::0` = take no share, just fit the content). -->
-:::3
+<!-- `|||3` weights THIS cell: the image takes 3 shares of the spare width (`|||0` = take no share, just fit the content). -->
+|||3

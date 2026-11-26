@@ -238,14 +238,14 @@ Body copy under a circular avatar.
 ![C](https://example.com/3.jpg?md2ui.max_width=96&md2ui.aspect_ratio=1:1)
 
 <!-- D3 -> the gap between a picture and the text beside it on the ROW axis, without them
-     on one source line (A2c is the same-line route). A `:::` row since 2026-09-26, when the
+     on one source line (A2c is the same-line route). A `|||` row since 2026-09-26, when the
      URL aside (`md2ui.arrangement=aside`) was retired; the `___` keeps the title out of
      cell 1. -->
 ## D3 aside picture left
 
 ___
 ![Side](https://example.com/one.jpg?md2ui.max_width=200&md2ui.aspect_ratio=3:2)
-:::0
+|||0
 Copy that sits beside the picture rather than under it, long enough to hold the column open.
 
 <!-- D4 -> the mirror of D3, picture last. -->
@@ -253,6 +253,6 @@ Copy that sits beside the picture rather than under it, long enough to hold the 
 
 ___
 Copy that sits beside the picture rather than under it, long enough to hold the column open.
-:::
+|||
 ![Side](https://example.com/one.jpg?md2ui.max_width=200&md2ui.aspect_ratio=3:2)
-:::0
+|||0

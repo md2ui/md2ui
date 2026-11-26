@@ -23,13 +23,13 @@ List your apps and games in Shelf Publisher Console and build a following across
 +++++
 [Sign in](//shelf.example.com/console/) ***[Learn More](//shelf.example.com/console/about/)***
 ]
-:::1.3
+|||1.3
 +++++
 ...
 ... ![Shelf Publisher Console](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=108&h=108&fit=crop&md2ui.max_width=160&md2ui.aspect_ratio=1:1) ...
 ...
 +++++
-:::1
+|||1
 ___
 ***
 ___

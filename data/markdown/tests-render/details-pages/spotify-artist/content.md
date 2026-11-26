@@ -24,7 +24,7 @@
 
 ___
 ![merch](https://image-cdn-ak.spotifycdn.com/image/ab6761700000591004d21c8fc8f19c3f5d3687f8?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
-::: 1 >
+||| 1 >
 ...
 [
 ![Pink Floyd](https://i.scdn.co/image/ab6761610000101f3c9e8c67b087ba0cb5923b78?md2ui.max_width=32&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | **8-Tracks Out Now!** @ct

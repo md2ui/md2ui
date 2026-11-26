@@ -312,9 +312,9 @@ _People and practices behind the work._
 
 ## A note from Maya
 <!-- Exercises: circular capped avatar and a natural-width column followed by a text group.
-Tip: :::0 ends the natural-width column. Keep the message copy on consecutive lines so it forms one group beside the portrait. -->
+Tip: |||0 ends the natural-width column. Keep the message copy on consecutive lines so it forms one group beside the portrait. -->
 ![Maya](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=85&md2ui.shape=circle&md2ui.max_width=72)
-:::0
+|||0
 [
 __Make the next step obvious.__
 Maya is reviewing the first-run experience today.

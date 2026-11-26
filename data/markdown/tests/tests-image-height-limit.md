@@ -80,6 +80,6 @@ ___
 ___
 
 ![Square](https://example.com/square.jpg?md2ui.aspect_ratio=1:1)
-:::1
+|||1
 **In a row cell** — the square takes one share of two, a narrow space, so it is not limited.
-:::1
+|||1

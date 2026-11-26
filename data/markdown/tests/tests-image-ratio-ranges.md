@@ -14,10 +14,10 @@ different range at each width.
 # Ratios the author chose
 
 <!-- The finding this was written for (findings/picture-weight-2-leaves-a-gap):
-     a 4:3 photo in a `::: 2 >` cell. A height limit used to narrow it and leave
+     a 4:3 photo in a `||| 2 >` cell. A height limit used to narrow it and leave
      a gap beside it; it now fills its cell at 4:3. -->
 ![Plate](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.aspect_ratio=4:3)
-::: 2 >
+||| 2 >
 [
 **The tasting menu, reimagined**
 Begin at any neighborhood taquería, where the pastor has been perfected since 1959.
@@ -34,9 +34,9 @@ ___
 <!-- The same ranges in a narrow cell of the row: the image's own width picks the
      ratio, so it stays 3:4 here on a wide page. -->
 ![Lake](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.aspect_ratio=3:4,1:1@600,16:9@960)
-:::1
+|||1
 **In a narrow cell** — the picture keeps its tall ratio.
-:::2
+|||2
 
 ___
 

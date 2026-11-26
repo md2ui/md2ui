@@ -1,5 +1,5 @@
 <!--
-Two mosaics on one page: a lines mosaic, then a `:::` row of one picture beside two stacked.
+Two mosaics on one page: a lines mosaic, then a `|||` row of one picture beside two stacked.
 Groups holding only pictures meet at Image spacing (default 0) -- inside a line, line to line,
 stacked in a cell -- so a theme whose cards paint nothing shows one gallery. Under this
 directory's theme the glued mosaics are cards that PAINT, and a card with a background is a
@@ -25,10 +25,10 @@ ___
 
 ___
 ![Mole](https://example.com/mole.jpg?md2ui.aspect_ratio=4:3)
-::: 1.5
+||| 1.5
 [
 ![Lobby](https://example.com/lobby.jpg?md2ui.aspect_ratio=3:2)
 ![Street](https://example.com/street.jpg?md2ui.aspect_ratio=3:2)
 ]
-:::1
+|||1
 ___

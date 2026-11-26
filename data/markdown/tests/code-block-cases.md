@@ -59,7 +59,7 @@ Nothing inside a block becomes document structure.
 **Not bold** and [not a link](/nowhere)
 <!-- not a comment -->
 +++ not a spacer
-::: not a column
+||| not a column
 | not | a table |
 - not a list
 ___
@@ -201,9 +201,9 @@ ___
 ```python
 ready = True
 ```
-:::1
+|||1
 A paragraph long enough to wrap onto several lines beside the code, so the row is taller than the block and the block has to stretch to meet it, ending where this paragraph ends.
-:::1
+|||1
 ___
 
 A block cut at twenty lines beside a short neighbour sets the row's height.
@@ -234,9 +234,9 @@ item_20 = 20
 item_21 = 21
 item_22 = 22
 ```
-:::1
+|||1
 A short neighbour.
-:::1
+|||1
 ___
 
 Two blocks side by side.
@@ -246,11 +246,11 @@ ___
 ```json
 { "left": true }
 ```
-:::1
+|||1
 ```json
 { "right": true }
 ```
-:::1
+|||1
 ___
 
 ## In a card

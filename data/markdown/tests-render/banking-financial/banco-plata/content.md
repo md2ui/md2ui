@@ -30,12 +30,12 @@ ___$78.44___ : Available in Crédito ... **`✓ Min paid`** : ![Mastercard](http
 ## {#promo-1}
 ___
 __Reduce your card payment with MSI__
-:::
+|||
 [
 ... *[✖️](agent:dismiss-offer?id=msi)*
 ![Silver coil](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=300&md2ui.max_width=80&md2ui.aspect_ratio=1:1)
 ]
-:::0
+|||0
 ___
 
 ## {#white-2}
@@ -49,21 +49,21 @@ ___
 ... 🏠 | *`1`* ...
 ... Home ...
 ](agent:open?tab=home)
-:::
+|||
 [
 ... ~~⏩~~ ...
 ... _Pay_ ...
 ](agent:open?tab=pay)
-:::
+|||
 [
 ... ~~📈~~ ...
 ... _Invest_ ...
 ](agent:open?tab=invest)
-:::
+|||
 [
 ... __$8,888__ ...
 ... _Invite_ ...
 ](agent:open?tab=invite)
-:::
+|||
 ... *[💬](agent:open-chat)* ...
 ___

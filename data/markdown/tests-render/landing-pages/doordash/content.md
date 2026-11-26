@@ -1,6 +1,6 @@
 <!--Source: https://www.doordash.com/ -->
 <!-- DoorDash landing page, re-authored 2026-09-27 against the current skills/:
-     one named band style per background ({#hero-1}, {#split-pink-1} …), `:::` rows for
+     one named band style per background ({#hero-1}, {#split-pink-1} …), `|||` rows for
      the text-beside-photo bands, `+++` spacers for band height, glued link lines for the
      city / category / footer columns. -->
 
@@ -57,9 +57,9 @@ ___
 __Your favorite local restaurants__
 Get a slice of pizza or the whole pie delivered, or pick up house lo mein from the Chinese takeout spot you've been meaning to try.
 [Find restaurants](https://www.doordash.com/restaurants-near-me/)
-::: 1 >
+||| 1 >
 ![Everything you crave, delivered.](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/download_the_app_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
-:::1.6
+|||1.6
 ___
 
 ***
@@ -68,11 +68,11 @@ ___
 
 ___
 ![DashPass is delivery for less](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/dashpass_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
-::: 1.6 >
+||| 1.6 >
 ## DashPass is delivery for less
 Members get a $0 delivery fee on DashPass orders, 5% back on pickup orders, and so much more. Plus, it's free for 30 days.
 [Get DashPass](https://www.doordash.com/dashpass/)
-:::1
+|||1
 ___
 
 ***
@@ -95,9 +95,9 @@ ___
 ## Convenience stores at your doorstep
 Stock up on snacks, household essentials, candy, or vitamins — all delivered in under an hour.
 [Shop Now](https://www.doordash.com/p/convenience-stores)
-::: 1 >
+||| 1 >
 ![Convenience stores at your doorstep](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/convenience_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
-:::1.6
+|||1.6
 ___
 
 ***
@@ -148,9 +148,9 @@ ___
 ## Sign up to dash and get paid
 Deliver with the #1 Food and Drink App in the U.S. As a delivery driver, you'll make money and work on your schedule. Sign up in minutes.
 [Become a Dasher](https://dasher.doordash.com/en-us/)
-::: 1 >
+||| 1 >
 ![Sign up to dash and get paid](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/become_a_dasher_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
-:::1.6
+|||1.6
 ___
 
 ***
@@ -159,11 +159,11 @@ ___
 
 ___
 ![Grow your business with DoorDash](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/work_with_doordash_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
-::: 1.6 >
+||| 1.6 >
 ## Grow your business with DoorDash
 Businesses large and small partner with DoorDash to reach new customers, increase order volume, and drive more sales.
 [Become a Partner](https://get.doordash.com/en-us/)
-:::1
+|||1
 ___
 
 ***
@@ -175,11 +175,11 @@ ___
 
 ___
 ... __Top Cities__ ...
-:::1
+|||1
 ... Top Cuisines ...
-:::1
+|||1
 ... Top Chains ...
-:::1
+|||1
 ___
 ---
 ___
@@ -196,7 +196,7 @@ ___
 **[San Francisco](https://www.doordash.com/food-delivery/san-francisco-ca-restaurants/)**
 **[Seattle](https://www.doordash.com/food-delivery/seattle-wa-restaurants/)**
 ]
-:::1
+|||1
 [
 **[Atlanta](https://www.doordash.com/food-delivery/atlanta-ga-restaurants/)**
 **[Queens](https://www.doordash.com/food-delivery/queens-ny-restaurants/)**
@@ -209,7 +209,7 @@ ___
 **[Tulsa](https://www.doordash.com/food-delivery/tulsa-ok-restaurants/)**
 **[Austin](https://www.doordash.com/food-delivery/austin-tx-restaurants/)**
 ]
-:::1
+|||1
 [
 **[Salt Lake City](https://www.doordash.com/food-delivery/salt-lake-city-ut-restaurants/)**
 **[Jacksonville](https://www.doordash.com/food-delivery/jacksonville-fl-restaurants/)**
@@ -222,7 +222,7 @@ ___
 **[Victoria](https://www.doordash.com/food-delivery/victoria-bc-restaurants/)**
 **[Columbia](https://www.doordash.com/food-delivery/columbia-sc-restaurants/)**
 ]
-:::1
+|||1
 [
 **[Scottsdale](https://www.doordash.com/food-delivery/scottsdale-az-restaurants/)**
 **[Augusta](https://www.doordash.com/food-delivery/augusta-ga-restaurants/)**
@@ -235,7 +235,7 @@ ___
 **[Quebec City](https://www.doordash.com/food-delivery/quebec-city-qc-restaurants/)**
 **[All Cities](https://www.doordash.com/food-delivery/)**
 ]
-:::1
+|||1
 
 ___
 

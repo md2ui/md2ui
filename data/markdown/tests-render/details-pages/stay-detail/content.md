@@ -3,12 +3,12 @@
 
 ___
 ![The cabin's lounge](https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
-::: 1 >
+||| 1 >
 [
 ![Cabins in the woods](https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Loft bedroom](https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ![Deck over the river](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Stone shower](https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
-:::1
+|||1
 ___
 
 [🏞️ Show all photos](/show-all-photos)
@@ -25,7 +25,7 @@ One of the most loved stays on this site, guests say.
 
 ___
 ![Willow Hollow](https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=720&h=673&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-:::0
+|||0
 ...
 [
 **Hosted by Willow Hollow**

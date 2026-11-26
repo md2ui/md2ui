@@ -26,13 +26,13 @@ ___
 
 ___
 ![Weave replaces your stack](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1525&h=612&fit=crop&md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
-:::1
+|||1
 [
 __"It writes like a document and works like a database, without the tangle of either."__
 _\- Workplace Weekly_
 [Compare Weave](/compare)
 ]
-:::2
+|||2
 
 
 # 4 ways `50,000+ teams` use Weave to get more done each week.
@@ -40,7 +40,7 @@ _\- Workplace Weekly_
 ___
 
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
-:::0
+|||0
 ## Writeups
 
 Weave reads like a document and responds like an app, so people start without training, comment in place, and record what they decided.
@@ -53,14 +53,14 @@ _Replaces_
 ![What Writeups replaces](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=360&h=96&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Weave writeups doc](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1096&h=720&fit=crop&md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
 ***
-:::
+|||
 
 
 ---
@@ -68,7 +68,7 @@ _Replaces_
 ___
 
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
-:::0
+|||0
 ## Hubs
 
 Teams work faster from one page. Keep the goals, the schedule and the open questions together where everyone can see them.
@@ -80,14 +80,14 @@ _Replaces_
 ![What Hubs replaces](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=246&h=96&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Weave hubs doc](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
 ***
-:::
+|||
 
 
 ---
@@ -95,7 +95,7 @@ _Replaces_
 ___
 
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
-:::0
+|||0
 ## Trackers
 
 Linked tables stay in step, every view updates at once, each person filters their own, and the patched-together spreadsheets can go.
@@ -107,14 +107,14 @@ _Replaces_
 ![What Trackers replaces](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=702&h=98&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Weave trackers doc](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
 ***
-:::
+|||
 
 
 ---
@@ -122,7 +122,7 @@ _Replaces_
 ___
 
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
-:::0
+|||0
 ## Applications
 
 In Weave, anyone can build a small tool from a formula, a button or a rule. And retire single-purpose apps along the way.
@@ -134,14 +134,14 @@ _Replaces_
 ![What Applications replaces](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=468&h=98&fit=crop&md2ui.max_width=210&md2ui.aspect_ratio=16:5&md2ui.fit=contain)
 ]
 
-:::
+|||
 
 ### 
 ![A Weave applications doc](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
 ***
-:::
+|||
 
 
 ---
@@ -154,12 +154,12 @@ ___
 
 ___
 ![Weave Gallery](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=320&h=280&fit=crop&md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
-:::1
+|||1
 [
 The Gallery holds hundreds of setups shared by teams who run their week in Weave — planning boards, rituals, trackers and handbooks to copy and adapt.
 *[Explore the Gallery](/gallery)*
 ]
-:::2
+|||2
 
 
 # Hand the repetitive parts to Weave AI.
@@ -191,12 +191,12 @@ Classify feedback, tag rows or write summaries across hundreds of entries in one
 
 ___
 ![Packs and integrations](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
-:::1
+|||1
 [
 Pull calendars into the team wiki, post updates to your chat automatically, embed design files in a project brief, open tickets from feedback tables, and more with our 600+ integrations.
 [Browse](/gallery?filter=Packs)
 ]
-:::2
+|||2
 
 
 # And it takes minutes to begin.
@@ -240,30 +240,30 @@ ___
 #### 
 
 - ![Product team hub](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=160&h=160&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Product team hub**
 ___
 
 - ![Decision doc](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=160&h=160&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Decision doc**
 ___
 
 - ![$100 voting exercise](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=480&h=480&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **$100 voting exercise**
 ___
 
 - ![Meeting forum](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=480&h=480&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
-  :::0
+  |||0
   **Meeting forum**
 
 ***
-:::
+|||
 
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1500&h=985&fit=crop)
 
-:::3
+|||3
 
 # Curious how others run their `product team on Weave?`
 
@@ -279,7 +279,7 @@ ___"Once everything lived on one page, we dropped about three hours of status me
 
 ___
 ![Noor Haddad](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=200&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-:::0
+|||0
 [
 **Noor Haddad**
 _Head of Product Operations\, Brightline_
@@ -291,9 +291,9 @@ ___
 ## Working together costs (far) less in Weave.
 Paying for every seat slows teams down. We price Weave so a growing team never has to ration who gets in.
 [Get started for free](/signup) *[Explore pricing](/pricing)*
-:::1
+|||1
 ![Meet Weave](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:9)
-:::
+|||
 
 # 
 

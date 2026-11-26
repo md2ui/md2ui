@@ -50,13 +50,13 @@ ___
 
 ___
 > Figma helps us paint the north star for the whole company. It keeps everyone aligned and excited.
-:::2
+|||2
 +++++
 [
 ![Perplexity logo](https://cdn.sanity.io/images/599r6htc/regionalized/de3717bbf05134da0b92f1104c1027228e998fae-171x48.svg?q=75&fit=max&auto=format&md2ui.max_width=72&md2ui.aspect_ratio=3:1)
 ![Henry Modisett](https://cdn.sanity.io/images/599r6htc/regionalized/4b1d8b9d27cbb85f931c4a67cbdd7abad42e06bc-600x600.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Henry Modisett : Head of Design
 ]
-:::1
+|||1
 ___
 ***
 ___
@@ -71,13 +71,13 @@ ___
 **Share libraries and design systems across teams.** Create reusable components, variables, and brand assets to keep your entire organization building with the same visual language.
 "[Explore design systems](https://www.figma.com/design-systems/)"
 ]
-:::1
+|||1
 [
 ![Multiple assets surrounding button to "Export assets"](https://cdn.sanity.io/images/599r6htc/regionalized/d2d61daa22d944ec3cd62677c2adf8394496f903-1260x944.png?w=1260&h=944&q=75&fit=max&auto=format&md2ui.aspect_ratio=4:3)
 **Unlock your team with on-brand templates.** Share templates with your organization so anyone can quickly create social media assets, display ads, one-pagers, and more.
 "[Explore Figma Buzz](https://www.figma.com/buzz/)"
 ]
-:::1
+|||1
 ___
 
 ## {#narrow-1}
@@ -114,9 +114,9 @@ __Ship products faster with AI__
 
 ---
 ***
-:::1
+|||1
 ![A design-to-code interface with completed API calls and a user profile page for Julia Simmons.](https://cdn.sanity.io/images/599r6htc/regionalized/24e122cd8a5089bd145f3fd46a35554bae2780b4-1560x1248.png?rect=0,1,1560,1247&w=908&h=726&q=75&fit=max&auto=format&md2ui.aspect_ratio=5:4)
-:::1.2
+|||1.2
 ___
 ***
 ***
@@ -126,13 +126,13 @@ ___
 
 ___
 > Nearly everything that designers and developers need is available in Figma.
-:::2
+|||2
 +++++
 [
 ![GitHub](https://cdn.sanity.io/images/599r6htc/regionalized/a9bfb23cca986ee16b0547274bcd7461ffd373aa-67x18.svg?q=75&fit=max&auto=format&md2ui.max_width=72&md2ui.aspect_ratio=3:1)
 ![Diana Mounter](https://cdn.sanity.io/images/599r6htc/regionalized/e544a94ec97a332ceed274228d79ef658b36c49f-640x640.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Diana Mounter : Head of Design
 ]
-:::1
+|||1
 ___
 ***
 ___
@@ -308,7 +308,7 @@ _PRODUCT_
 [`Downloads`](/downloads)
 [`Release notes`](/release-notes)
 ]
-:::1
+|||1
 [
 _USE CASES_
 [`UI design`](/ui-design-tool)
@@ -326,7 +326,7 @@ _USE CASES_
 [`AI prototype generator`](/ai-prototype-generator)
 [`AI website builder`](/ai-website-builder)
 ]
-:::1
+|||1
 [
 _RESOURCES_
 [`Blog`](/blog)
@@ -344,7 +344,7 @@ _RESOURCES_
 [`Affiliate program`](/affiliates)
 [`Resource library`](/resource-library)
 ]
-:::1
+|||1
 [
 _COMPANY_
 [`Events`](/events)
@@ -354,5 +354,5 @@ _COMPANY_
 [`Investors`](/investors)
 [`Figma Ventures`](/ventures)
 ]
-:::1
+|||1
 ___

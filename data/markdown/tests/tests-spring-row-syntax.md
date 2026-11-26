@@ -26,8 +26,8 @@ Text sample
 ]
 ...
 
-::: 2 >
+||| 2 >
 
 ![Image](?w=900&md2ui.aspect_ratio=9:16)
-:::1
+|||1
 ___

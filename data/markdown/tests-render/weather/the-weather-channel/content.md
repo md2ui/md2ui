@@ -138,12 +138,12 @@ Ecatepec, Mexico, Mexico
 
 ___
 Air Quality Index: 69/500
-:::0
+|||0
 [
 __Moderate__
 _Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution._
 ]
-:::2
+|||2
 [
 **Primary Pollutant\:**
 PM2.5 (Particulate matter less than 2.5 microns)

@@ -1,5 +1,5 @@
 <!-- Where a list item's edge space goes: inside its own box when written in
-     the item's line, beside the box when written as a `:::` cell of its own
+     the item's line, beside the box when written as a `|||` cell of its own
      (findings/spacers-not-placed-as-leaves, claim 2).
      Expect: in the first card, both items' boxes span the space, which sits
      between each box's edge and its label. In the second card, the space is
@@ -17,7 +17,7 @@
 
 +++++ +++++
 
-:::
+|||
 
 - First line of the item
   second line of the item

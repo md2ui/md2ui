@@ -27,7 +27,7 @@
 
 ## {#hero-1}
 ![Mia listening](https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D&md2ui.max_width=180&md2ui.aspect_ratio=172:186)
-:::0
+|||0
 [
 ___Good Morning, Mia! ☀️___
 _Let's enjoy some music today!_

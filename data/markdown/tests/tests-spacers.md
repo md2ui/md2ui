@@ -120,14 +120,14 @@ Body over the photo.
 
 # Rows and columns
 
-<!-- In a `:::` cell: vertical space inside that cell only. A row is opened and
+<!-- In a `|||` cell: vertical space inside that cell only. A row is opened and
      closed with `___`, or the heading above joins its first cell. -->
 ___
 Left cell
-:::
+|||
 +++++
 Right cell, pushed down
-:::
+|||
 Third cell
 ___
 

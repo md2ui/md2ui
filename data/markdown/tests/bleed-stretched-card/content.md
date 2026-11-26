@@ -34,9 +34,9 @@ Beside a short column of text.
 ...
 _A muted line_
 ]
-::: 1
+||| 1
 ![Photo](https://example.com/two.jpg?md2ui.aspect_ratio=1:1)
-:::1
+|||1
 
 ## Captioned photo
 

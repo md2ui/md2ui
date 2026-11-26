@@ -38,32 +38,32 @@ ___
 ... ![Ruby](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
 ]
-:::
+|||
 [
 ... ![Python](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Python ...
 ]
-:::
+|||
 [
 ... ![PHP](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... PHP ...
 ]
-:::
+|||
 [
 ... ![Java](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Java ...
 ]
-:::
+|||
 [
 ... ![Node.js](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Node.js ...
 ]
-:::
+|||
 [
 ... ![Go](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Go ...
 ]
-:::
+|||
 [
 ... ![.NET](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
@@ -76,9 +76,9 @@ ___
 ```console
 $ gem install stripe
 ```
-:::
+|||
 ... [🐙 STRIPE-RUBY](https://github.com/stripe/stripe-ruby)
-:::0
+|||0
 ___
 ***
 ***

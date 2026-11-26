@@ -69,12 +69,12 @@ _~ 7hours_
 
 ## 
 ![Low Tide Glow](https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=300&md2ui.max_width=64&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Low Tide Glow__ ... 🎧
 _The Paper Boats_
 ]
-:::4
+|||4
 ___
 
 [
@@ -125,7 +125,7 @@ ___Ride___ ... `3 min`
 
 ___
 ![Silver sedan](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
-:::0
+|||0
 [
 __Meet at the pickup point__
 _Silver sedan_ | _KT 4471_
@@ -141,12 +141,12 @@ _Silver sedan_ | _KT 4471_
 
 ## 
 ![Electric Scooter](https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600&md2ui.max_width=88&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Electric Scooter__ ... 🍃
 _3 Apr 2025_
 ]
-:::4
+|||4
 ___
 
 _Distance_ : 4.6km | _Average speed_ : 15.1km/h | _Energy_ : 160kcal

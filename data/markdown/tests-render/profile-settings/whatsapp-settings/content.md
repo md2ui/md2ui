@@ -32,9 +32,9 @@ ___
 [__♾️ Meta__
 Accounts Center
 _Control your experience across WhatsApp, Facebook, Instagram and more._](/accounts-center)
-:::1
+|||1
 **[❯](/accounts-center)**
-:::0
+|||0
 ___
 
 ## {#apps-1}
@@ -43,13 +43,13 @@ Also from Meta
 ___
 [... *📷* ...
 ... Instagram ...](/apps/instagram)
-:::
+|||
 [... *👍* ...
 ... Facebook ...](/apps/facebook)
-:::
+|||
 [... *🧵* ...
 ... Threads ...](/apps/threads)
-:::
+|||
 [... *✨* ...
 ... Meta AI App ...](/apps/meta-ai-app)
 ___

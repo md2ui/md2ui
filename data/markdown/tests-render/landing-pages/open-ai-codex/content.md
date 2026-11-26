@@ -33,21 +33,21 @@ ___
 __Built to drive real engineering work__
 From routine pull requests to your hardest problems, Codex reliably completes tasks end to end, like building features, complex refactors, migrations, and more, powered by OpenAI’s frontier coding models.
 ]
-::: 1 >
+||| 1 >
 ![Codex interface showing an engineering task with progress details and a changed-files review panel on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/3VNkIvFSqReRhjyqqBUOjd/cea1689f7e9ce0215dd3699e7befd6b0/Built.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
-:::2.1
+|||2.1
 ___
 +++++ +++++
 
 ___
 ![Codex workspace showing multiple coding agents working in parallel across app and code contexts on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/UtVI8zlaSGX2kpwGW6pYH/d55ba8e59b2acf5758001feaf46a0449/Designed.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
-::: 2.1 >
+||| 2.1 >
 ...
 [
 __Designed for multi-agent workflows__
 Codex in ChatGPT is a command center for agentic coding. With built-in worktrees and cloud environments, agents work in parallel across projects, completing weeks of work in days.
 ]
-:::1
+|||1
 ___
 +++++ +++++
 
@@ -57,21 +57,21 @@ ___
 __Adapts to how your team builds__
 With Skills, you can teach Codex your team’s standards, workflows, and ways of working. Codex applies them consistently across tasks, so it can contribute more effectively with less supervision.
 ]
-::: 1 >
+||| 1 >
 ![Codex interface showing connected development context and output panels for team workflows on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/6ZHpURIvfkGDl4gt6WMCPc/a87365519609598bdf5d89cf6126eab7/Adapts_v2.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
-:::2.1
+|||2.1
 ___
 +++++ +++++
 
 ___
 ![Codex automation workflow showing an inbox panel and generated work for always-on background tasks on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/6F8UWSzmwmGiAla39KwMI8/7e13f917ea442cbb07cf42d520fea8ca/Made_for.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
-::: 2.1 >
+||| 2.1 >
 ...
 [
 __Made for always-on background work__
 Schedule Codex to pick up routine but important work like issue triage, alert monitoring, CI/CD, and more, so your team can stay focused on building.
 ]
-:::1
+|||1
 ___
 +++++ +++++
 
@@ -81,9 +81,9 @@ ___
 __Raises the bar across your team__
 Codex raises baseline quality with more thorough designs, comprehensive testing, and high-signal code review—so issues are caught early and your team ships with confidence.
 ]
-::: 1 >
+||| 1 >
 ![Codex interface showing review and quality-focused engineering work with supporting panels on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/7eEkHwSfjAAJMP20Dcjh50/df2a67569f3f931dff3492c9993fef8d/Raise_the_bar.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
-:::2.1
+|||2.1
 ___
 ***
 ___

@@ -42,7 +42,7 @@ Gusts ... 37 km/h
 ---
 Direction ... 240° SW
 ]
-:::
+|||
 [
 🧭
 ___19___
@@ -74,7 +74,7 @@ Next Moonrise ... 2:10 P.M.
 ---
 Next Full Moon ... 6 DAYS
 ]
-:::
+|||
 🌒
 ___
 

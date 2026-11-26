@@ -13,22 +13,22 @@ Secluded, by boat or a 20-minute hike.
 ## Beaches and bays
 
 - ![Santa Cruz Bay](https://example.com/santa-cruz.jpg?md2ui.aspect_ratio=4:3)
-  :::1
+  |||1
   **Santa Cruz Bay**
   The busiest bay, with the cruise dock.
-  :::2
+  |||2
 
 - ![Cacaluta Bay]()
-  :::1
+  |||1
   **Cacaluta Bay**
   Secluded, by boat or a hike.
-  :::2
+  |||2
 
 - ![La Entrega](https://example.com/la-entrega.jpg)
-  :::1
+  |||1
   **La Entrega**
   The most photogenic of the bays.
-  :::2
+  |||2
 
 ## Cove
 

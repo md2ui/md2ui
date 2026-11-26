@@ -69,12 +69,12 @@ _~ 5hours_
 
 ## 
 ![Love On The Brain](https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=300&md2ui.max_width=64&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Love On The Brain__ ... 🎧
 _Rihanna_
 ]
-:::4
+|||4
 ___
 
 [
@@ -125,7 +125,7 @@ ___Uber___ ... `2 min`
 
 ___
 ![Mercedes-Benz](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
-:::0
+|||0
 [
 __Meet at the pickup point__
 _Mercedes-Benz_ | _S00121_
@@ -141,12 +141,12 @@ _Mercedes-Benz_ | _S00121_
 
 ## 
 ![Electric Scooter](https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600&md2ui.max_width=88&md2ui.aspect_ratio=1:1)
-:::1
+|||1
 [
 __Electric Scooter__ ... 🍃
 _12 Aug 2024_
 ]
-:::4
+|||4
 ___
 
 Distance: 3.2km | Vitesse moyenne: 18.4km/h | Duree: 134kcal

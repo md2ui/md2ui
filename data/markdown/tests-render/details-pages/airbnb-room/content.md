@@ -4,12 +4,12 @@
 
 ___
 ![The dome's lounge](https://a0.muscache.com/im/pictures/09dba4c5-d694-481e-90bc-a2ff5d963858.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
-::: 1 >
+||| 1 >
 [
 ![Domes among the trees](https://a0.muscache.com/im/pictures/00e745ed-1e10-4184-98e7-29aec5f726f8.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Bedroom in the dome](https://a0.muscache.com/im/pictures/3283cffe-e789-4c12-ab80-cbee78c01273.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ![Pool with mountain view](https://a0.muscache.com/im/pictures/4d09fb4b-3c24-41cf-af7e-8bb9acff94bd.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Outdoor bathroom](https://a0.muscache.com/im/pictures/f4da0c15-ef3e-48ff-922d-33c24996932f.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
-:::1
+|||1
 ___
 
 [▙ Show all photos](/show-all-photos)
@@ -20,30 +20,30 @@ ___
 ## {#outlined-1}
 ___
 ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=20&md2ui.aspect_ratio=1:2&md2ui.fit=contain)
-:::0
+|||0
 [
 ... **Guest** ...
 ... **favorite** ...
 ]
-:::0
+|||0
 One of the most loved homes on Airbnb, according to guests
-:::1
+|||1
 [
 ... **4.88** ...
 ... ★★★★★ ...
 ]
-:::0
+|||0
 [
 ... **354** ...
 ... Reviews ...
 ]
-:::0
+|||0
 ___
 ***
 
 ___
 ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
-:::0
+|||0
 [
 **Hosted by Aldea Makaua**
 _Superhost · 3 years hosting_
@@ -130,7 +130,7 @@ ___
 | `14` | `15` | `16` | `17` | ~~`18`~~ | `19` | `20` |
 | `21` | `22` | `23` | `24` | `25` | `26` | `27` |
 | `28` | `29` | `30` |   |   |   |   |
-:::
+|||
 ... ... **July 2026** ... ❯ ...
 
 | S | M | T | W | T | F | S |
@@ -164,43 +164,43 @@ ___
 2: 0%
 1: 0%
 ]
-:::1
+|||1
 [
 **Cleanliness**
 **4.9**
 🧹
 ]
-:::1
+|||1
 [
 **Accuracy**
 **4.9**
 ✅
 ]
-:::1
+|||1
 [
 **Check-in**
 **4.8**
 🔑
 ]
-:::1
+|||1
 [
 **Communication**
 **4.9**
 💬
 ]
-:::1
+|||1
 [
 **Location**
 **4.8**
 🗺️
 ]
-:::1
+|||1
 [
 **Value**
 **4.8**
 🏷️
 ]
-:::1
+|||1
 ___
 
 _`🏊 Pool`_ _`🎁 Hospitality`_ _`📍 Location`_ _`🧽 Cleanliness`_ _`🛋️ Comfort`_ _`🪑 Indoor spaces`_ _`🖼️ View`_ _`🛏️ Sleep quality`_ _`🛁 Bathroom`_ _`🧺 Amenities`_
@@ -286,7 +286,7 @@ ___
 ... ___Aldea Makaua___ ...
 ... _🏆 Superhost_ ...
 ]
-:::1
+|||1
 [
 **3591**
 _Reviews_
@@ -297,7 +297,7 @@ _Rating_
 **3**
 _Years hosting_
 ]
-:::0
+|||0
 ___
 ***
 
@@ -307,7 +307,7 @@ ___
 ]
 
 Aldea Makaua is a project of four friends who love Nature and who are looking for ways of life in harmony with it. It is a place to stay very close to downtown Tepoztlán that promotes the concept of community and self-management thanks to its many shared areas. Five rooms in the Villa and 6 Eco Domos form this unique accommodation in the area. A quiet space. Ideal to rest and enjoy all the good that Tepoztlán has to offer.
-:::1
+|||1
 ### Aldea Makaua is a Superhost
 Superhosts are experienced, highly rated hosts who are committed to providing great stays for guests.
 
@@ -323,7 +323,7 @@ Responds within an hour
 ---
 
 🛡️ | _To help protect your payment, always use Airbnb to send money and communicate with hosts._
-:::1.4
+|||1.4
 ___
 
 ---

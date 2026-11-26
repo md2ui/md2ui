@@ -84,7 +84,7 @@ _BATCHES_
 
 ...
 
-:::
+|||
 
 ... Capacity: 24/30 batches ...
 

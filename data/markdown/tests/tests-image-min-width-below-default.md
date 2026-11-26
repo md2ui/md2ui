@@ -14,5 +14,5 @@ matters.
 -->
 
 ![Photo](photo.jpg?md2ui.min_width=80)
-:::
+|||
 `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`

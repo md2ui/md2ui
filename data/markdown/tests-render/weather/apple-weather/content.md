@@ -45,7 +45,7 @@ Gusts ... 31 km/h
 ---
 Direction ... 6° N
 ]
-:::
+|||
 [
 🧭
 ___13___
@@ -77,7 +77,7 @@ Next Moonrise ... 12:35 P.M.
 ---
 Next Full Moon ... 10 DAYS
 ]
-:::
+|||
 🌒
 ___
 

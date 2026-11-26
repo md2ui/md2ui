@@ -27,27 +27,27 @@ ___
 
 Word 
 
-:::
+|||
 
 ✅ 
 
-:::
+|||
 
 `Chip`
 
-:::
+|||
 
 [Button](/x) 
 
-:::
+|||
 
 ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50)
 
-:::
+|||
 
 [ ]
 
-:::
+|||
 
 [65%]
 
@@ -75,48 +75,48 @@ Group line 1
 Group line 2
 ]
 
-:::
+|||
 
 ✅ 
 
-:::
+|||
 
 [
 Group line 1
 Group line 2
 ]
 
-:::
+|||
 
 `Chip`
 
-:::
+|||
 
 [
 Group line 1
 Group line 2
 ]
 
-:::
+|||
 
 [Button](/x) 
 
-:::
+|||
 
 ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50)
 
-:::
+|||
 
 [ ]
 
-:::
+|||
 
 [
 Group line 1
 Group line 2
 ]
 
-:::
+|||
 
 [65%]
 
@@ -181,31 +181,31 @@ ___
 <!--It's supposed that is group level aware, this split should not be required and don't swallow the heading group-->
 ___
 - Word 
-  :::
+  |||
   ✅ 
-  :::
+  |||
   `Chip`
-  :::
+  |||
   [Button](/x) 
-  :::
+  |||
   ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50)
-  :::
+  |||
   [ ]
-  :::
+  |||
   [65%]
 
 <!--It's supposed that is group level aware, this split should not be required-->
 ___
 - Word 
-  :::
+  |||
   ✅ 
-  :::
+  |||
   `Chip`
-  :::
+  |||
   [Button](/x) 
-  :::
+  |||
   ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50)
-  :::
+  |||
   [ ]
-  :::
+  |||
   [65%]

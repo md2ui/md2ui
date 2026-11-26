@@ -2,7 +2,7 @@
      `md2ui.choice` name: one segmented control, S chosen (the main button). Milk is
      space-divided: separate pills, Oat chosen. Cabin's run is too long for its column
      and falls back to separate pills. Each count is its digits between two round
-     buttons on one line — on a key line, in a `:::` row and in a table cell; Children
+     buttons on one line — on a key line, in a `|||` row and in a table cell; Children
      at 0 shows its ➖ muted. Before ADR-405 every count drew as a slider between the
      signs, wrapping ➕ and stacking in the table. -->
 
@@ -30,7 +30,7 @@ ___
 _Adults_
 ➖ [2/9] ➕
 ]
-:::
+|||
 [
 _Children_
 ➖ [0/6] ➕

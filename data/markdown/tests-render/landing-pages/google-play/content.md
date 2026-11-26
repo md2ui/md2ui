@@ -24,13 +24,13 @@ Publish your apps and games with Google Play Console and grow your business on G
 +++++
 [Sign in](//play.google.com/console/) ***[Learn More](//play.google.com/console/about/)***
 ]
-:::1.3
+|||1.3
 +++++
 ...
 ... ![Google Play Console](https://developer.android.com/static/distribute/console/images/play-console.svg?md2ui.max_width=160&md2ui.aspect_ratio=1:1) ...
 ...
 +++++
-:::1
+|||1
 ___
 ***
 ___

@@ -10,7 +10,7 @@ Left line 3
 Left line 4
 Left line 5
 ]
-:::
+|||
 [
 Top
 ...
