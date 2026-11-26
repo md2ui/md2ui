@@ -152,8 +152,8 @@ Words too long for one row wrap piece by piece. To put a picture above or below 
 it its own line.
 
 For side-by-side **blocks** rather than one line — a picture beside a heading with its own
-body and a button under it — use `|||`, and write the row inside `[` … `]` or it keeps taking
-what follows into its last cell (`structure.md`). One line is for one line.
+body and a button under it — use `|||`, and write the row inside `[` … `]`: it runs until its `]`, so what
+follows goes after the `]` (`structure.md`). One line is for one line.
 
 ## A mosaic of pictures
 

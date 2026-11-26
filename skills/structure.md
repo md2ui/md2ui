@@ -288,7 +288,7 @@ child the next section does not, which can make it stop matching its twins. Give
 the run its own `---`, or cut with `___`.
 
 So **`___` is the cut** — for breaking a band of same-shaped sections so they stop
-gridding, and for ending a `|||` row. Reach for `---` when you want the line drawn, and
+gridding. Reach for `---` when you want the line drawn, and
 write both when you want a divider you can see *and* that separates:
 
 ```md
@@ -527,12 +527,14 @@ row**. It is the block-level twin of ` | `, which sets the pieces of a single li
 side. Write it in column 0, or indented under a list item to divide that item (below).
 Exactly three: `||||` and `| | |` are table rows of empty cells, not dividers.
 
-**A row ends where you end it, so write where.** There are two ways.
+**A row runs until its closing `]`.** A `|||` row keeps everything that follows it, at its
+level, until a stop: write the row between `[` and `]`, and put whatever is meant to sit
+below the row after the `]`. A blank line stops nothing, and neither does a heading inside
+the row: a `## Title` in the last cell is still in the row, with everything after it, until
+the `]`.
 
-**In brackets**, `[` … `]`, the row is one group and ends at its `]`. Whatever follows the `]`
-is not in the row. Reach for brackets whenever more content follows the row, and whenever a
-picture or an icon sits beside or above a heading in the row: the bracket holds the heading,
-so the whole row is that heading's card.
+In brackets the row is one group: whatever follows the `]` is not in it, and when the row
+holds a heading the bracket holds the heading too, so the whole row is that heading's card.
 
 ```md
 [
@@ -575,11 +577,9 @@ line after the last `]` stands under them:
 [See all artists](/artists)
 ```
 
-**Without brackets, a row reaches as far as its run.** It ends at `___`, at `;;;` (which ends
-the row and keeps the run going), at a heading of its level or above, or at the end of the
-document. `***` ends it by closing the section the row is in. A `---` does not end a row: it
-belongs to the cell it is written in, and `---` lines alone after the last `|||` draw under the
-row. A blank line ends nothing.
+**A row with no `[` runs to the end of what holds it**: the end of its section, or of the
+document. A `---` does not end a row: it belongs to the cell it is written in, and `---` lines
+alone after the last `|||` draw under the row.
 
 - **Under a heading, cell 1 is everything from the heading down to the first `|||`**, blank
   lines or not: the heading, its line, its paragraphs. `## Title` + a line + `|||` + a button
@@ -587,19 +587,8 @@ row. A blank line ends nothing.
 - **Nothing written above a heading joins its section.** A picture and a `|||` written above
   a `##` make a row whose next cell is that whole section, card and all. To put the picture
   inside the heading's card, write the row in brackets, as above.
-- **The last cell takes everything after it** until the row ends: the next paragraph, and at
-  the top level the next section too. A heading in the last cell owns what follows it, a
-  `___` included, so a row whose last cell opens a heading ends only at its `]`.
-
-So an unbracketed row with more after it needs a cut on each side:
-
-```md
-___          the cut above: the row starts here, and takes nothing before it
-A
-|||
-B
-___          the cut below: the row ends here, and takes nothing after it
-```
+- **The last cell takes everything after it**: the next paragraph, and at the top level the
+  next section too. So a row with anything after it is written in brackets.
 
 **Written right under a table, `|||` ends the table**: the table is cell 1, and what follows
 is the next cell.
@@ -679,11 +668,9 @@ Three things worth knowing:
 - **A `|||` closes a heading opened inside the row**, so `## Title` in cell 2 does not
   swallow cell 3. A section's own heading rides in cell 1, which is how
   `## Title` + `|||` + body reads as "title on the left, its text on the right".
-- **A row runs from one cut to the next — so close it, or it keeps eating.** A blank line
-  does not end a row; only `]` and the marks listed at the top of this section do. A row with
-  no end after it goes on taking whatever follows into its last cell: the next paragraph,
-  and then the next section, silently. Brackets are the end to reach for, and the only one
-  when the last cell holds a heading: that heading owns the lines after it, a `___` too.
+- **A row runs until its `]` — so close it, or it keeps eating.** A blank line does not end
+  a row. A row with no `]` goes on taking whatever follows into its last cell: the next
+  paragraph, and then the next section, silently.
 
   ```md
   Left

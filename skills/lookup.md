@@ -60,7 +60,7 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a long answer in sections that each look different | one untitled `# {#name-1}` band per section, each cut with `___` | [`structure/a-page-of-sections-that-each-look-different`](structure.md#a-page-of-sections-that-each-look-different) |
 | columns of links — a site map, a footer | `###### Title` + one link per line, per column | `patterns/directory` |
 | an icon beside a label, **inside a list item** | indent the `|||0` to the item's column — the item ends the row | [`structure/a-acts-on-the-level-it-is-written-at`](structure.md#a-acts-on-the-level-it-is-written-at) |
-| a row that stops swallowing what follows | the row inside `[` … `]`, or a `___` after it — never a blank line | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| a row that stops swallowing what follows | the row inside `[` … `]`, what follows after the `]` — never a blank line | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | the same row repeated, as a grid | each row in its own `[` … `]`, with no `___` between — `___` stops the grid | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | blocks at the **top and bottom** of a cell | a `...` line between them | [`structure/on-its-own-line-pushes-blocks-apart`](structure.md#on-its-own-line-pushes-blocks-apart) |
 | a photo card with a title on it | markdown in the alt slot, styled on the **heading level** | [`images/image-as-background-cards`](images.md#image-as-background-cards) |
@@ -100,9 +100,7 @@ below a `|||` row, the next paragraph after a blank line is still part of the ro
 |---|---|
 | a section, so what follows stands outside its card | `***` |
 | a run, so the cards above and below grid apart (paints nothing) | `___` |
-| a `|||` row | `]`, when the row opened with `[` |
-| a `|||` row, the next row continuing the run | `;;;` |
-| a `|||` row and its run | `___` |
+| a `|||` row, so what follows stands below it | `]`, the row opened with `[` |
 | a band: its section, and the run after it | `***` then `___` — the `***` only when content, not a heading, follows |
 
 `---` draws a rule; between blocks with no heading over them it also ends the run

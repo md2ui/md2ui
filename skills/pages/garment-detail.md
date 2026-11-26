@@ -2,7 +2,7 @@
 
 [`Menswear`](/men) | › | [`Winter Layers`](/men/winter) | › | [`Outerwear`](/outerwear) | › | Jackets
 
-___
+[
 ![Quilted field jacket, front](https://example.com/field-jacket-front.jpg?md2ui.aspect_ratio=4:5)
 ||| 2 >
 
@@ -40,11 +40,11 @@ ___
 **Share\:** | _[📘](https://example.com/share/a)_ _[🐦](https://example.com/share/b)_ _[📷](https://example.com/share/c)_ _[💼](https://example.com/share/d)_
 ]
 |||2.4
-___
+]
 
 *[Details](agent:show-tab?tab=details)* [Reviews](agent:show-tab?tab=reviews) *[Questions](agent:show-tab?tab=questions)*
 
-___
+[
 ## Review List
 _Showing 1-3 of 24 results_ ... _Sort by_ | __[Newest 🔽](agent:sort-reviews)__
 
@@ -92,7 +92,7 @@ __Partner workshops\
 ![Birchwick](https://example.com/logo-birchwick.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Saltmarsh](https://example.com/logo-saltmarsh.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Hartwell](https://example.com/logo-hartwell.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain) +++ ![Ostrow](https://example.com/logo-ostrow.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.fit=contain)
 __[View details ➡️](agent:open-partners)__
 |||1
-___
+]
 
 ## You may also like ... ~~_[⬅️](agent:products-page?page=prev)_~~ _[➡️](agent:products-page?page=next)_
 

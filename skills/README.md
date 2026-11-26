@@ -223,9 +223,10 @@ are the ones that draw something you did not expect, and none of them shows in t
   (below), while a list, a quote and a table are one block each;
 - a heading owns everything until the next heading of its level or above, and `***` alone on
   a line ends its section early, so what follows stands outside the card;
-- a `|||` row reaches as far as its run: write it inside `[` … `]` and it ends at the `]`.
-  A blank line ends nothing, so an open row takes the paragraphs after it into its last cell,
-  and under a heading its first cell is everything from the heading down to the first `|||`;
+- a `|||` row runs until its closing `]`: write it inside `[` … `]` and put what belongs
+  below it after the `]`. A blank line or a heading ends nothing, so an open row takes what
+  follows into its last cell, and under a heading its first cell is everything from the
+  heading down to the first `|||`;
 - only repeated **groups** grid — single lines stay stacked, by design, and a one-line list
   item that a separator divides is a group;
 - a spaced ` | ` divides its line, a sentence too: it is the only inline cut, and ` || ` is
