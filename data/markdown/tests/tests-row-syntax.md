@@ -104,8 +104,8 @@ Text
 
 ___
 
-[
 <!-- The image and the Heading text leaf should be moved aside of the Text-->
+[
 ![This is an image](https://example.com/image.jpg) <!--this image belongs to the next heading since it's glued. - OK-->
 ## Heading 2 context
 |||
@@ -115,17 +115,20 @@ Text
 ___
 
 <!-- Image aside to the left, heading leaf and text to the right -->
+[
 ![This is an image](https://example.com/image.jpg) <!-- this image belongs to the next heading since it's glued. - Fails.-->
 |||
 ## Heading 2 context
 
 Text
+]
 
 ___
 
 <!-- 3 rows, image aside the left, heading leaf node and the text n the middle, links at the right -->
 
 
+[
 ![This is an image](https://example.com/image.jpg) <!-- this image belongs to the next heading since it's glued. - Fails.-->
 |||
 ...
@@ -139,6 +142,7 @@ Text
 [
 [Link](/link) 
 [Link](/link)
+]
 ]
 
 ___
@@ -169,12 +173,15 @@ Text
 ![This is an image](https://example.com/image.jpg)
 |||
 
+[
 ⭐
 |||0
 ## Heading 2
 **Root level group with emoji**
 Glued text
+]
 
+[
 ...
 ⭐
 ...
@@ -182,13 +189,16 @@ Glued text
 ## Heading 2
 **Root level group with emoji**
 Glued text
+]
 
+[
 ...
 ⭐
 |||0
 ## Heading 2
 **Root level group with emoji**
 Glued text
+]
 
 ## Glued groups
 
@@ -260,6 +270,7 @@ ___
 
 # 
 
+[
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=80)
 |||0
 ## Writeups
@@ -281,6 +292,7 @@ _Replaces_
 |||
 
 ---
+]
 
 
 ## Recently played

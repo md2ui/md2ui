@@ -39,6 +39,7 @@ _\- Fast Company_
 
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Writeups
@@ -64,9 +65,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/afc046fbcc9383ee58037d183acbba39a7db1590-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Hubs
@@ -91,9 +94,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/21def69429625ab15c36e596d21865359fa876ab-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Trackers
@@ -118,9 +123,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/2a8e46b1bd02b102d2d8a08c8d551446fe410c80-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Applications
@@ -145,6 +152,7 @@ _Replaces_
 
 
 ---
+]
 
 ___
 

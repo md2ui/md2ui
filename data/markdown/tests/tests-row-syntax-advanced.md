@@ -41,6 +41,7 @@
 <!-- `___` DIVIDES: it cuts this run so the `#` title is not part of the run below and cannot be arranged beside it. `---` here would be swallowed by the `#` section instead of cutting it. -->
 ___
 <!-- This image is attached to `## Writeups` by GLUE (consecutive non-blank lines are one segment). `|||` neither makes nor breaks glue - it only says the runs either side of it share a row. -->
+[
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Writeups
@@ -66,9 +67,11 @@ _Replaces_
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
+]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/afc046fbcc9383ee58037d183acbba39a7db1590-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Hubs
@@ -93,9 +96,11 @@ _Replaces_
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
+]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/21def69429625ab15c36e596d21865359fa876ab-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Trackers
@@ -120,9 +125,11 @@ _Replaces_
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
+]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
 ___
 
+[
 ![](https://sanity-images.imgix.net/production/2a8e46b1bd02b102d2d8a08c8d551446fe410c80-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
 |||0
 ## Applications
@@ -147,6 +154,7 @@ _Replaces_
 
 <!-- `---` PAINTS the divider and nothing else. It does NOT separate the cards: a heading swallows to the next heading, so this lands INSIDE the card above as its last child. -->
 ---
+]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
 ___
 

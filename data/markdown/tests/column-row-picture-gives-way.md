@@ -5,6 +5,7 @@
      whole between the two pictures; the row wraps only once they are at their
      floor. Before, the pictures kept their caps and the button ran under the
      second one. -->
+[
 ![Listening](?md2ui.placeholder=mia&md2ui.max_width=300&md2ui.aspect_ratio=4:3)
 |||0
 ### Good Morning, Mia!
@@ -13,3 +14,4 @@ _Let's enjoy some music today!_
 |||1
 ![Plant](?md2ui.placeholder=plant&md2ui.max_width=260&md2ui.aspect_ratio=2:3)
 |||0
+]

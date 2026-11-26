@@ -306,10 +306,12 @@ ___
 🌐 | Speaks English and Spanish
 ]
 
+[
 Aldea Makaua is a project of four friends who love Nature and who are looking for ways of life in harmony with it. It is a place to stay very close to downtown Tepoztlán that promotes the concept of community and self-management thanks to its many shared areas. Five rooms in the Villa and 6 Eco Domos form this unique accommodation in the area. A quiet space. Ideal to rest and enjoy all the good that Tepoztlán has to offer.
 |||1
 ### Aldea Makaua is a Superhost
 Superhosts are experienced, highly rated hosts who are committed to providing great stays for guests.
+]
 
 ### Co-hosts
 ![Ramon](?md2ui.placeholder=avatar:R&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Ramon](/users/profile/1462650308376391904?previous_page_name=PdpHomeMarketplace)" | ![Aldea](?md2ui.placeholder=avatar:A&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Aldea](/users/profile/1599265859822959672?previous_page_name=PdpHomeMarketplace)"

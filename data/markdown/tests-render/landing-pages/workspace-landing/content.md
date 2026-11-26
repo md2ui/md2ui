@@ -39,6 +39,7 @@ _\- Workplace Weekly_
 
 ___
 
+[
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
 |||0
 ## Writeups
@@ -64,9 +65,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
 |||0
 ## Hubs
@@ -91,9 +94,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
 |||0
 ## Trackers
@@ -118,9 +123,11 @@ _Replaces_
 
 
 ---
+]
 
 ___
 
+[
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
 |||0
 ## Applications
@@ -145,6 +152,7 @@ _Replaces_
 
 
 ---
+]
 
 ___
 

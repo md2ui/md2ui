@@ -96,12 +96,14 @@ _Write your review_
 
 [Submit](agent:submit-review)
 ***
+[
 ||| 2 >
 ### {#rating-1}
 [
 ... ___4.8___ | out of 5 ...
 ... ⭐⭐⭐⭐⭐ ...
 ... (107 Reviews) ...
+]
 ]
 
 ### {#brands-1}
