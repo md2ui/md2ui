@@ -320,10 +320,7 @@ def _split_colon_columns(
         # pass ran long ago, so here it is only text — minting one now would
         # leak the type into the finished tree.
         kind = _break_node_type(raw) if raw else None
-        if kind is not None and kind not in (
-            NodeType.SECTION_STOP,
-            NodeType.ROW_CLOSER,
-        ):
+        if kind is not None and kind != NodeType.SECTION_STOP:
             parts.append((kind, raw))
             continue
         piece = _balance_markdown_markers(raw, content, start)

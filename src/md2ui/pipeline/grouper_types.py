@@ -73,10 +73,6 @@ class NodeType(StrEnum):
     # COLUMN_DIVIDER -- ``build_vertical_springs`` consumes every one of these,
     # so the type never reaches the finished tree.
     VERTICAL_SPRING = "vertical_spring"
-    # A ``;;;`` line: closes a ``|||`` row WITHOUT ending the run, so rows that
-    # repeat stay siblings and grid. ``___`` ends the run; this ends one row
-    # inside it. A Phase 1 instruction -- ``build_column_rows`` consumes every one.
-    ROW_CLOSER = "row_closer"
     # A line holding nothing but ``+++`` / ``++++`` / ``+++++``: blank space the
     # author asked for (ADR-203). ``grouper_spacers`` puts it into the tree
     # after every grouping decision, and the fingerprint silences it, so a

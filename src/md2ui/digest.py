@@ -49,7 +49,6 @@ _ARRANGEMENT = {
     NodeType.SECTION_STOP,
     NodeType.COLUMN_DIVIDER,
     NodeType.VERTICAL_SPRING,
-    NodeType.ROW_CLOSER,
     NodeType.HORIZONTAL_RULE,
 }
 

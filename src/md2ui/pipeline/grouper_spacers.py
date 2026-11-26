@@ -224,7 +224,6 @@ _ROW_CUTS = (
     NodeType.HORIZONTAL_RULE,
     NodeType.CONTENT_BREAK,
     NodeType.SECTION_STOP,
-    NodeType.ROW_CLOSER,
 )
 _COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 _HEADING_LINE_RE = re.compile(r"^#{1,6}(?:\s|$)")

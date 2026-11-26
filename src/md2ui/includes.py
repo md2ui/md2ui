@@ -59,7 +59,7 @@ _FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 _LIST_ITEM = re.compile(r"^ {0,3}(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)")
 _HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]|$)")
 # The lines that end a `|||` row's run of siblings (grouper_column_rows).
-_ROW_BOUNDS = (NodeType.CONTENT_BREAK, NodeType.SECTION_STOP, NodeType.ROW_CLOSER)
+_ROW_BOUNDS = (NodeType.CONTENT_BREAK, NodeType.SECTION_STOP)
 _FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n?", re.DOTALL)
 UNKNOWN = "unknown"  # a region's ``failed`` when no include has its name
 

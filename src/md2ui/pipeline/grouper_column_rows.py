@@ -62,11 +62,7 @@ from md2ui.pipeline.grouper_types import (
 # and must grid are each written in brackets, `[` … `|||` … `]`. Not `---` or
 # `___`: they paint a line and cut nothing, so a rule inside a row is content of
 # the cell it is written in.
-_OTHER_BREAKS = (
-    NodeType.CONTENT_BREAK,
-    NodeType.SECTION_STOP,
-    NodeType.ROW_CLOSER,
-)
+_OTHER_BREAKS = (NodeType.CONTENT_BREAK, NodeType.SECTION_STOP)
 
 
 def _is_divider(node: MarkdownGroupNode) -> bool:
@@ -450,8 +446,6 @@ def build_column_rows(node: MarkdownGroupNode) -> None:
             out.append(row)
             out.extend(under)
         node.children = out
-    # Every `;;;` has bounded its row by now; one outside any row cut nothing.
-    node.children = [c for c in node.children if c.type != NodeType.ROW_CLOSER]
 
     for child in node.children:
         build_column_rows(child)
