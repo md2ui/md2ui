@@ -20,6 +20,8 @@ Pinned here:
   * a group of groups is no card (no flag), yet still a node: two outer pairs
     of the same tiles are two runs;
   * groups nest past the card depth limit;
+  * a row's edge cell that is only `+++` spacers stays that row's space when
+    the row is bracketed, as it does unbracketed;
   * a link label of two lines with a blank line between is a card, not a pill;
   * an unmatched `[` or `]` prints as text, and ``check`` names it; an indented,
     fenced or escaped bracket and `[A] [B]` on a line stay text.
@@ -266,7 +268,31 @@ def test_check_offers_a_closer_for_a_picture_above_the_next_section():
         assert "line-before-next-section" not in codes, doc
 
 
+def _spaces(node: MarkdownGroupNode) -> list[tuple]:
+    """Every node's content and the space it carries beside or inside it."""
+    return [
+        (n.type, n.content, n.spacer_lead, n.spacer_trail, n.spacer_beside)
+        for n in _walk(node)
+    ]
+
+
+def test_a_spacer_cell_stays_a_cell_inside_brackets():
+    # A cell that is only `+++++` at a row's edge is the row's space, written
+    # or not in brackets: the bracketed row is the unbracketed one.
+    item = "\n\n|||\n\n- Item | [Link](/x)\n"
+    for row, bracketed in (
+        ("+++++ +++++\n|||\nAlpha\n", "[\n+++++ +++++\n|||\nAlpha\n]\n"),
+        ("Alpha\n|||\n+++++\n", "[\nAlpha\n|||\n+++++\n]\n"),
+        (f"+++++ +++++{item}", f"[\n+++++ +++++{item}]\n"),
+    ):
+        assert _spaces(_group(bracketed)) == _spaces(_group(row)), bracketed
+    # Under a heading, where only the brackets keep the title out of cell 1.
+    card = _group(f"#### T\n\n[\n+++++ +++++{item}]\n").children[0]
+    assert _spaces(card)[2] == ("list_item", "", "+++++ +++++", None, True)
+
+
 TESTS = [
+    test_a_spacer_cell_stays_a_cell_inside_brackets,
     test_check_offers_a_closer_for_a_picture_above_the_next_section,
     test_the_scanner_matches_a_stack_and_names_the_rest,
     test_a_group_of_groups_survives_the_collapse,

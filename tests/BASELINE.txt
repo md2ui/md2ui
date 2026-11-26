@@ -11,4 +11,3 @@
 
 column_divider_tests::test_every_spelling_of_one_arrangement_is_one_kind
 skills_patterns_tests::test_every_snippet_is_clean
-spacer_tests::test_spacer_cells_run_as_the_leaf_cells_they_stand_for

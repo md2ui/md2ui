@@ -30,6 +30,7 @@ import re
 from md2ui.pipeline.grouper_node_reads import iter_leaves
 from md2ui.pipeline.grouper_block_splits import SPACER_RE, _break_node_type
 from md2ui.pipeline.grouper_content_edits import edit_content, regex_edits
+from md2ui.pipeline.grouper_groups import group_marks
 from md2ui.pipeline.grouper_inline_marks import (
     INLINE_MARKS,
     INLINE_RULE,
@@ -246,9 +247,13 @@ def _cell_spacers(lines: list[str], spacers: set[int]) -> set[int]:
         return line is not None and _break_node_type(line) == NodeType.COLUMN_DIVIDER
 
     def ends(line: str | None, step: int) -> bool:
-        # Where a row stops: the document's edge, another break, or a heading
-        # below (above, only an empty `## ` marker: a title is cell content).
+        # Where a row stops: the document's edge, another break, the `[`
+        # above or the `]` below a bracketed row (a group inside a cell is
+        # cell content), or a heading below (above, only an empty `## `
+        # marker: a title is cell content).
         if line is None or _break_node_type(line) in _ROW_CUTS:
+            return True
+        if group_marks(line)[step < 0]:
             return True
         return bool(_HEADING_LINE_RE.match(line)) and (
             step > 0 or not line.strip("# \t")
