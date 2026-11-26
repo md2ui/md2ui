@@ -416,9 +416,9 @@ def test_an_include_inside_a_list_or_a_row_is_not_expanded_and_warned():
     includes = _includes(Shop())
     nested = {
         "between list items": "- Burger\n- Fries\n\n{{cart}}\n\n- Drink\n",
-        "a middle cell": "___\n\nLeft\n\n|||\n\n{{cart}}\n\n|||\n\nRight\n\n___\n",
-        "the last cell": "___\n\nLeft\n\n|||\n\n{{cart}}\n\n___\n\nAfter.\n",
-        "a cell's section": "Left\n\n|||\n\n## Plan\n\n{{cart}}\n\n___\n\nAfter.\n",
+        "a middle cell": ";;;\n\nLeft\n\n|||\n\n{{cart}}\n\n|||\n\nRight\n\n;;;\n",
+        "the last cell": ";;;\n\nLeft\n\n|||\n\n{{cart}}\n\n;;;\n\nAfter.\n",
+        "a cell's section": "Left\n\n|||\n\n## Plan\n\n{{cart}}\n\n;;;\n\nAfter.\n",
         "an unbounded last cell": "# T\n\nLeft\n\n|||\n\nRight\n\n{{cart}}\n",
         "a section's first cell": "# T\n\n## B\n\n{{cart}}\n\n|||\n\nRight\n",
     }
@@ -431,7 +431,7 @@ def test_an_include_inside_a_list_or_a_row_is_not_expanded_and_warned():
     top = {
         "after a list": "- Burger\n- Fries\n\n{{cart}}\n\n## Next\n",
         "a later section": "## A\n\nLeft\n\n|||\n\nRight\n\n## B\n\n{{cart}}\n",
-        "after a row": "___\n\nLeft\n\n|||\n\nRight\n\n___\n\n{{cart}}\n",
+        "after a row": ";;;\n\nLeft\n\n|||\n\nRight\n\n;;;\n\n{{cart}}\n",
     }
     for where, page in top.items():
         out, regions = expand(page, includes)

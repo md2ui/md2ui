@@ -4,9 +4,10 @@ The coarsest cut the grouper makes, and the first: blank lines end a block, a
 newline inside one does not, a list is a run of markers, a blockquote is a run of
 ``>`` lines, an image on its own line is its own block.
 
-A thematic break is here for the same reason: ``---`` / ``___`` / ``***`` are
-whole lines that mint a node, and ``_break_node_type`` is the single place that
-maps a break's spelling to its meaning.
+A thematic break is here for the same reason: ``---`` / ``___`` / ``***`` and
+md2ui's own ``;;;`` and ``|||`` are whole lines that mint a node, and
+``_break_node_type`` is the single place that maps a break's spelling to its
+meaning.
 
 Everything here works on **whole lines**. The finer cuts — separators, colon
 columns, key-values, inline elements — happen afterwards, inside a block, and
@@ -391,31 +392,33 @@ def _split_images(content: str):
 # long before any ``*``/``_`` styling runs, so ``***`` and ``___`` are
 # unambiguous here.
 #
-# Markdown gives us three of these; ``|||`` is md2ui's own fourth. It is not
-# a CommonMark spelling at all, which is exactly why it was free to take: no
-# GFM table row is three bare pipes, and a ``|||`` written right under a table
+# Markdown gives us three of these; ``;;;`` and ``|||`` are md2ui's own. Neither
+# is a CommonMark spelling at all, which is exactly why they were free to take:
+# no GFM table row is three bare pipes, and a ``|||`` written right under a table
 # is a break line, so it ends the table instead of joining it.
 #
 #   ``---``  a painted rule (## Horizontal Rule). The common spelling gets
-#            the common meaning: every markdown author, human or LLM,
+#   ``___``  the common meaning: every markdown author, human or LLM,
 #            reaches for dashes when it wants a visible divider,
 #            so a document written without knowing this syntax still reads
-#            the way its author meant it to
-#   ``___``  an invisible break: it only cuts, which is what breaking up a
-#            repeated-element grid needs. Rare on purpose — you have to mean
-#            it
+#            the way its author meant it to. ``___`` is CommonMark's other
+#            spelling of it, and draws the same line (until 2026-11-26 it was
+#            the stop, now ``;;;``)
+#   ``;;;``  THE STOP, an invisible break: it only cuts, which is what
+#            breaking up a repeated-element grid needs. It ends the run it
+#            sits in, and the ``|||`` row it closes. A semicolon ends a clause
 #   ``***``  a section stop: it closes the heading section holding it
-#   ``|||``  a COLUMN DIVIDER: it cuts like ``___`` and paints nothing, but
+#   ``|||``  a COLUMN DIVIDER: it cuts like ``;;;`` and paints nothing, but
 #            the runs either side of it become CELLS OF ONE ROW rather than a
 #            stack. The block-level twin of the same-line ` | ` cut: one pipe
 #            cuts a line into pieces, three cut a block into side-by-side
 #            cells. An optional number (``|||2``) weights the cell ABOVE the
 #            divider, and an optional condition limits the cut to narrow or
 #            wide space. ``:::`` was its spelling until 2026-11-25: now text
-HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*-(?:[ \t]*-){2,}[ \t]*$")
+HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*(?:-(?:[ \t]*-){2,}|_(?:[ \t]*_){2,})[ \t]*$")
 
 
-CONTENT_BREAK_RE = re.compile(r"^[ \t]*_(?:[ \t]*_){2,}[ \t]*$")
+CONTENT_BREAK_RE = re.compile(r"^[ \t]*;(?:[ \t]*;){2,}[ \t]*$")
 
 
 SECTION_STOP_RE = re.compile(r"^[ \t]*\*(?:[ \t]*\*){2,}[ \t]*$")
@@ -485,11 +488,6 @@ _DIVIDER_WHEN = {"<": "narrow", ">": "wide"}
 # line that is nothing but springs ("`...` alone says nothing about content that
 # is not there"), so this token claims a spelling that otherwise means nothing.
 VERTICAL_SPRING_RE = re.compile(r"^[ \t]*\.\.\.[ \t]*$")
-
-
-# The ROW CLOSER: ``;;;`` ends a ``|||`` row and leaves the run going, where
-# ``___`` ends both. A semicolon ends a clause and the sentence continues.
-ROW_CLOSER_RE = re.compile(r"^[ \t]*;(?:[ \t]*;){2,}[ \t]*$")
 
 
 # The SPACER: three to five ``+`` and nothing else — small, medium, large
@@ -599,8 +597,9 @@ def _break_node_type(line: str) -> str | None:
     """The BREAK node *line* mints, or ``None`` when it is ordinary text.
 
     The single place that maps a break spelling to its meaning: ``---`` a
-    painted rule, ``___`` an invisible break, ``***`` a section stop, ``|||``
-    a column divider, ``;;;`` a row closer, ``...`` a vertical spring, ``+++`` a spacer. Every caller that needs to know "is this line
+    and ``___`` a painted rule, ``;;;`` the stop (an invisible break), ``***`` a
+    section stop, ``|||`` a column divider, ``...`` a vertical spring, ``+++`` a
+    spacer. Every caller that needs to know "is this line
     structural?" asks here rather than testing the regexes itself.
 
     ``|||`` is tested with the other three and not behind a flag, because
@@ -635,8 +634,6 @@ def _break_node_type(line: str) -> str | None:
         return NodeType.COLUMN_DIVIDER
     if VERTICAL_SPRING_RE.match(line):
         return NodeType.VERTICAL_SPRING
-    if ROW_CLOSER_RE.match(line):
-        return NodeType.ROW_CLOSER
     if SPACER_RE.match(line):
         return NodeType.SPACER
     if LIST_MARKER_BREAK_RE.match(line):
@@ -644,7 +641,7 @@ def _break_node_type(line: str) -> str | None:
     return None
 
 
-# The BREAK leaves: a painted `---` rule, an invisible `___` break, the `***`
+# The BREAK leaves: a painted `---` rule, the invisible `;;;` stop, the `***`
 # section stop that only lives between _segment_lines_with_hrs and
 # _apply_section_stops, and the `|||` column divider that lives between
 # _segment_lines_with_hrs and _build_column_rows. All are kept by every prune
@@ -656,7 +653,6 @@ _BREAK_TYPES = (
     NodeType.SECTION_STOP,
     NodeType.COLUMN_DIVIDER,
     NodeType.VERTICAL_SPRING,
-    NodeType.ROW_CLOSER,
     # Listed for what the breaks share: a spelling no splitter may read, a
     # leaf every prune keeps, and its own line in the text around it. It does
     # NOT cut a run of matching siblings — it is outside every fingerprint.

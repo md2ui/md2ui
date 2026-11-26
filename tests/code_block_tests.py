@@ -367,11 +367,11 @@ def test_a_code_cell_fills_its_row():
     prose = "A paragraph long enough to wrap onto several lines beside the code. " * 5
     # Weighted so the prose's drawn share still holds its wrapping floor, or
     # the line would not keep it beside the code (a cell wraps below it).
-    short = f"```\nok = True\n```\n|||1\n{prose}\n|||2\n___\n"
+    short = f"```\nok = True\n```\n|||1\n{prose}\n|||2\n;;;\n"
     code, text, _t, _f = _row_boxes(short)
     bottom = max(b.y + b.height for b in text)
     assert abs((code.y + code.height) - bottom) < 1.0, (code, bottom)
-    tall = f"```\n{_source(40)}\n```\n|||1\nA short neighbour.\n|||1\n___\n"
+    tall = f"```\n{_source(40)}\n```\n|||1\nA short neighbour.\n|||1\n;;;\n"
     code, text, theme, fonts = _row_boxes(tall)
     face = fonts.code_block or fonts.mono or fonts.typeface
     plan = code_block_plan(_source(40), None, face, theme.code_blocks)

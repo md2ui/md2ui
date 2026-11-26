@@ -32,11 +32,11 @@ def _image(url_params: str, name: str) -> str:
 
 
 def _artist_rows(heading: str, params: str, names: tuple[str, ...]) -> str:
-    """A section of ``|||`` rows, picture beside name, closed by ``;;;``."""
+    """A section of ``|||`` rows, picture beside name, each in brackets."""
     rows = "".join(
-        f"{_image(params, n.replace(' ', '-'))}\n|||\n**{n}**\n;;;\n" for n in names
+        f"[\n{_image(params, n.replace(' ', '-'))}\n|||\n**{n}**\n]\n" for n in names
     )
-    return f"## {heading}\n;;;\n{rows}\n"
+    return f"## {heading}\n{rows}\n"
 
 
 def _column_rows(node: MarkdownGroupNode) -> list[MarkdownGroupNode]:

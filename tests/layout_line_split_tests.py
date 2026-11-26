@@ -552,17 +552,17 @@ def _doc_height(src: str) -> float:
 
 
 def test_content_break_costs_no_vertical_space():
-    # A `___` break is structural, not visual: it cuts the run of siblings but
+    # A `;;;` stop is structural, not visual: it cuts the run of siblings but
     # the boundary keeps the ONE gap it would have had. A zero-height node
     # otherwise takes a gap on each side and the boundary is spaced twice.
     a, b = "key: one | key: one", "key: three | key: three"
     plain = _doc_height(f"{a}\n\n{b}")
-    assert _doc_height(f"{a}\n\n___\n\n{b}") == plain
+    assert _doc_height(f"{a}\n\n;;;\n\n{b}") == plain
     # A RUN of breaks collapses to the same one boundary…
-    assert _doc_height(f"{a}\n\n___\n\n___\n\n{b}") == plain
+    assert _doc_height(f"{a}\n\n;;;\n\n;;;\n\n{b}") == plain
     # …and one that opens the document has nothing before it to space against.
-    assert _doc_height(f"___\n\n{a}\n\n{b}") == plain
-    print("  ✓  a '___' break adds no height, however many, wherever placed")
+    assert _doc_height(f";;;\n\n{a}\n\n{b}") == plain
+    print("  ✓  a ';;;' stop adds no height, however many, wherever placed")
 
 
 def test_painted_rule_still_takes_its_gaps():

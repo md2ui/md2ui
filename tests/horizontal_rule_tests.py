@@ -12,12 +12,13 @@ Four behaviours, all consumed by layout_render:
   4. rule paint can be partially overridden at each authored Styling & Spacing
      level, then its resolved stroke color follows the normal replacement path.
 
-Plus the ``___`` invisible break, whose whole job is the one thing ``---`` must
-NOT do: a ``___`` that ends a heading section is lifted out as that section's
-next SIBLING, so it can cut a run of repeated sections apart. A break trapped
+Plus the ``;;;`` stop, an invisible break whose whole job is the one thing
+``---`` must NOT do: a ``;;;`` that ends a heading section is lifted out as that
+section's next SIBLING, so it can cut a run of repeated sections apart. A break trapped
 inside one group cannot separate that group from the next.
 
-``---`` deliberately stays put. It is the spelling every markdown generator
+``---`` deliberately stays put, and so does ``___``, CommonMark's other spelling
+of the same drawn line (it was md2ui's stop until 2026-11-26). It is the spelling every markdown generator
 reaches for when it wants a visible divider, so documents written by authors who
 never heard of this project are full of them. Lifting those would
 break up card boards nobody asked to break up. The rare, deliberate spelling is
@@ -495,16 +496,12 @@ def test_a_rule_written_as_a_list_item_is_still_a_rule():
     ], leaves
 
 
-def test_the_invisible_break_spellings_are_untouched():
-    """``_ _ _`` works because no splitter matches underscores; the type skip
-    must not disturb it."""
+def test_the_underscore_spellings_are_rules_too():
+    """``___`` and ``_ _ _`` draw the line ``---`` draws: one rule leaf, its
+    spelling kept, whatever the splitters make of underscores."""
     for spelling in ("___", "_ _ _"):
-        leaves = _leaves(f"x\n\n{spelling}\n\ny\n")
-        assert [t for t, _ in leaves] == [
-            "text",
-            "content_break",
-            "text",
-        ], leaves
+        src = f"x\n\n{spelling}\n\ny\n"
+        assert _rules(src) == [spelling], _leaves(src)
 
 
 def test_a_real_list_is_still_a_list():
@@ -541,8 +538,8 @@ def test_a_uniform_run_keeps_its_own_spelling():
         ("- - -", "horizontal_rule"),
         ("- --", "horizontal_rule"),
         ("- ---", "horizontal_rule"),
-        ("_ _ _", "content_break"),
-        ("___", "content_break"),
+        ("_ _ _", "horizontal_rule"),
+        ("___", "horizontal_rule"),
     ):
         leaves = _leaves(f"x\n\n{line}\n\ny\n")
         assert [t for t, _ in leaves] == ["text", kind, "text"], (line, leaves)
@@ -586,7 +583,7 @@ def test_a_trailing_content_break_is_lifted_out_of_its_section():
     from md2ui.pipeline.grouper_types import NodeType
     from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 
-    g = MarkdownGrouper("## A\nx\n___\n## B\ny\n")
+    g = MarkdownGrouper("## A\nx\n;;;\n## B\ny\n")
     g.to_ast()
     assert g.ast is not None
     kinds = [c.type for c in g.ast.children]
@@ -598,16 +595,17 @@ def test_a_trailing_content_break_is_lifted_out_of_its_section():
 
 
 def test_a_content_break_stops_two_sections_gridding():
-    # The one job `___` exists for: it only cuts, which is what breaking up a
+    # The one job `;;;` exists for: it only cuts, which is what breaking up a
     # repeated-element grid needs.
     assert _sections_grid("## A\nx\n## B\ny\n"), "no break: should grid"
-    assert not _sections_grid("## A\nx\n___\n## B\ny\n"), "`___` should cut"
+    assert not _sections_grid("## A\nx\n;;;\n## B\ny\n"), "`;;;` should cut"
 
 
 def test_a_trailing_rule_is_left_where_it_was():
     # `---` is the common spelling and must not restructure a document written
-    # by someone who does not know this syntax.
+    # by someone who does not know this syntax, and `___` is the same line.
     assert _sections_grid("## A\nx\n---\n## B\ny\n"), "`---` must not cut"
+    assert _sections_grid("## A\nx\n___\n## B\ny\n"), "`___` must not cut"
 
 
 def _top(src: str) -> list:
@@ -622,7 +620,7 @@ def _top(src: str) -> list:
 
 
 def test_a_tight_rule_divides_one_glued_block():
-    # `---` paints and `___` cuts: written tight between two lines, a rule is a
+    # `---` paints and `;;;` cuts: written tight between two lines, a rule is a
     # divider under the line above, and the run it divides stays one block.
     assert _top("[\nAlpha one\n---\nBeta two\n---\nGamma three\n]\n") == [
         (
@@ -662,7 +660,7 @@ TESTS = [
     test_a_gridded_rows_rules_stay_in_their_own_cells,
     test_a_spaced_dash_rule_is_still_a_rule,
     test_a_rule_written_as_a_list_item_is_still_a_rule,
-    test_the_invisible_break_spellings_are_untouched,
+    test_the_underscore_spellings_are_rules_too,
     test_a_real_list_is_still_a_list,
     test_a_break_behind_a_list_marker_is_a_rule,
     test_a_uniform_run_keeps_its_own_spelling,

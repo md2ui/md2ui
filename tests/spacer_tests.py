@@ -1021,7 +1021,7 @@ def test_a_held_cell_keeps_its_spacers():
     )
     prose = "A sentence of plain words that runs on past the width of the row. " * 2
     for divider in ("|||0", "|||"):
-        doc = f"Label\n{divider}\n+++++ +++++ {prose}+++++ +++++\n___\n"
+        doc = f"Label\n{divider}\n+++++ +++++ {prose}+++++ +++++\n;;;\n"
         row = _row(doc)
         cell = row.children[1]
         assert (cell.spacer_lead, cell.spacer_trail) == ("+++++ +++++",) * 2
@@ -1133,9 +1133,9 @@ def test_spacers_beside_a_cards_only_line_are_above_and_below_it():
 
 
 def test_spacers_beside_a_cards_only_column_row_are_above_and_below_it():
-    """The same with a `;;;`-closed `|||` row: the spacers are outside the
+    """The same with a bracketed `|||` row: the spacers are outside the
     row, not at the start of its first cell and the end of its last."""
-    doc = "#### \n\n+++++\n\n;;;\n\nAlpha\n\n|||\n\nBravo\n\n;;;\n\n+++++\n"
+    doc = "#### \n\n+++++\n\n[\nAlpha\n\n|||\n\nBravo\n]\n\n+++++\n"
     row, card = _down_around_the_row(doc)
     assert row.column_row_group
     assert (row.spacer_above, row.spacer_below) == ("+++++", "+++++")
@@ -1213,11 +1213,16 @@ def test_spacer_cells_run_as_the_leaf_cells_they_stand_for():
     """A spacer cell beside an item is where a leaf cell would be, and the
     items run as they would with that leaf beside them: a cell on different
     sides keeps two rows apart (they stack), on the same side they run. The card holding them still twins one without them."""
-    apart = [n for n in walk(group(_spaced_items("lead", "trail"))) if n.spacer_beside]
+
+    def bracketed(first: str, second: str) -> str:
+        # Rows that may run are each bracketed: a `;;;` between them ends it.
+        doc = _spaced_items(first, second).removesuffix("\n\n;;;\n")
+        rows = doc.split("\n\n;;;\n\n")[1:]
+        return "#### T\n\n" + "".join(f"[\n{r}\n]\n" for r in rows)
+
+    apart = [n for n in walk(group(bracketed("lead", "trail"))) if n.spacer_beside]
     assert [n.run_key for n in apart] == [None, None], apart
-    together = [
-        n for n in walk(group(_spaced_items("lead", "lead"))) if n.spacer_beside
-    ]
+    together = [n for n in walk(group(bracketed("lead", "lead"))) if n.spacer_beside]
     assert len(together) == 2 and together[0].run_key is not None
     assert together[0].run_key == together[1].run_key
 

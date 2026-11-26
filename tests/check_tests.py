@@ -9,7 +9,7 @@ Pinned here:
     rewritten, one per meaning) — one for an escape that draws its backslash.
     Nothing is applied: the author chooses;
   * an issue with no mechanical fix carries its message alone;
-  * a picture that a pictureless `;;;` row cut off from its run's ratio is named,
+  * a picture that a pictureless row cut off from its run's ratio is named,
     and the same picture with its own params, cards and lone pictures are not;
   * a run broken by one card with a different number of buttons is named, and
     the same cards with one button each are not;
@@ -89,17 +89,17 @@ def test_an_issue_without_a_mechanical_fix_keeps_its_message_alone():
 
 
 def _rows(ratios: dict[str, str]) -> str:
-    """Two `##` sections of `;;;` picture rows, each picture with its ratio
+    """Two `##` sections of bracketed picture rows, each picture with its ratio
     from *ratios*."""
 
     def row(name: str) -> str:
         params = f"?md2ui.aspect_ratio={ratios[name]}" if name in ratios else ""
-        return f";;;\n![{name}](https://example.com/{name}.jpg{params})\n" + (
-            f"|||1\n**{name}**\n_Line_\n|||2\n"
+        return f"[\n![{name}](https://example.com/{name}.jpg{params})\n" + (
+            f"|||1\n**{name}**\n_Line_\n|||2\n]\n"
         )
 
     return "\n".join(
-        f"## {t}\n{row(a)}{row(b)};;;\n"
+        f"## {t}\n{row(a)}{row(b)}"
         for t, a, b in (("One", "A", "B"), ("Two", "C", "D"))
     )
 
@@ -197,27 +197,27 @@ def test_a_run_of_cards_only_partly_tappable_is_a_note():
 
 
 def test_a_picture_after_a_pictureless_row_is_named():
-    """An item without a picture ends the `;;;` run, so a later picture loses
-    the first one's ratio."""
+    """An item without a picture ends the run of bracketed rows, so a later
+    picture loses the first one's ratio."""
 
     def row(name: str, params: str = "", picture: bool = True) -> str:
         image = (
             f"![{name}](https://example.com/{name}.jpg{params})\n" if picture else ""
         )
-        return f";;;\n{image}|||1\n**{name}**\n_Line_\n|||2\n"
+        return f"[\n{image}|||1\n**{name}**\n_Line_\n|||2\n]\n"
 
     ratio = "?md2ui.aspect_ratio=4:3"
-    doc = "## Bays\n" + row("A", ratio) + row("B", picture=False) + row("C") + ";;;\n"
+    doc = "## Bays\n" + row("A", ratio) + row("B", picture=False) + row("C")
     [issue] = _coded(_check(doc), "image-ratio-after-break")
     assert issue["level"] == "warning", issue
     assert "`C`" in issue["message"] and "`A`" in issue["message"], issue
     # Two breaks: each picture past a break is named, not just the first.
-    twice = doc.removesuffix(";;;\n") + row("D", picture=False) + row("E") + ";;;\n"
+    twice = doc + row("D", picture=False) + row("E")
     named = _coded(_check(twice), "image-ratio-after-break")
     assert ["`C`" in i["message"] for i in named] == [True, False], named
     assert "`E`" in named[1]["message"], named
     # A run after the break is left to `image-ratio`: one report, one fix.
-    two = doc.removesuffix(";;;\n") + row("D") + ";;;\n"
+    two = doc + row("D")
     issues = _check(two)
     assert not _coded(issues, "image-ratio-after-break"), issues
     assert _coded(issues, "image-ratio"), issues
@@ -234,8 +234,8 @@ def test_a_picture_after_a_pictureless_row_is_named():
         "### B\nText.\n\n### C\n![C](https://example.com/c.jpg)\nText.\n"
     )
     lone = (
-        f"## Photos\n\n![A](https://example.com/a.jpg{ratio})\n\n___\n\n"
-        "**Text**\n\n___\n\n![C](https://example.com/c.jpg)\n"
+        f"## Photos\n\n![A](https://example.com/a.jpg{ratio})\n\n;;;\n\n"
+        "**Text**\n\n;;;\n\n![C](https://example.com/c.jpg)\n"
     )
     for silent in (cards, lone):
         assert not _coded(_check(silent), "image-ratio-after-break"), silent
@@ -250,21 +250,20 @@ def test_an_empty_picture_keeps_its_run():
     a fix; a run holding one is one run, to both run warnings."""
 
     def row(name: str, picture: str) -> str:
-        return f";;;\n{picture}\n|||1\n**{name}**\n_Line_\n|||2\n"
+        return f"[\n{picture}\n|||1\n**{name}**\n_Line_\n|||2\n]\n"
 
     ratio = "?md2ui.aspect_ratio=4:3"
     broken = (
         "## Bays\n"
         + row("A", f"![A](https://example.com/A.jpg{ratio})")
-        + ";;;\n|||1\n**B**\n_Line_\n|||2\n"
+        + "[\n|||1\n**B**\n_Line_\n|||2\n]\n"
         + row("C", "![C](https://example.com/C.jpg)")
-        + ";;;\n"
     )
     [issue] = _coded(_check(broken), "image-ratio-after-break")
     assert (
         "give the pictureless item an empty picture, `![Name]()`" in issue["message"]
     ), issue
-    kept = broken.replace(";;;\n|||1\n**B**", ";;;\n![B]()\n|||1\n**B**")
+    kept = broken.replace("[\n|||1\n**B**", "[\n![B]()\n|||1\n**B**")
     issues = _check(kept)
     assert not _coded(issues, "image-ratio-after-break"), issues
     assert not _coded(issues, "image-ratio"), issues

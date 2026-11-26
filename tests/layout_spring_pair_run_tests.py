@@ -105,7 +105,7 @@ def test_plain_pairs_are_one_text_each():
 
 
 def test_each_spelling_keeps_its_run_shape():
-    text = "\n\n".join(f"## {t}\n\n{body}\n\n___" for t, body in _SECTIONS.items())
+    text = "\n\n".join(f"## {t}\n\n{body}\n\n;;;" for t, body in _SECTIONS.items())
     ast, layout = _generate(text)
     drawn = _gridded_ids(layout)
     sections = [n for n in ast.children if n.heading_group]

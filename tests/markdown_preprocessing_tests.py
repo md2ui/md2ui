@@ -240,20 +240,20 @@ def test_no_headings_multiline():
     print("  ✓  to_ast: no headings, multiline → content preserved")
 
 
-def test_underscores_are_an_invisible_break():
-    # `___` cuts the document exactly as a rule does — same ordered
+def test_semicolons_are_an_invisible_break():
+    # `;;;`, the stop, cuts the document exactly as a rule does — same ordered
     # TEXT/BREAK/TEXT children — but as its own node type, so the renderer
     # paints nothing. It is the level-agnostic sibling of an empty `## `
     # marker: it splits a group in two without opening a section.
-    root = ast("Text before.\n\n___\n\nText after.")
+    root = ast("Text before.\n\n;;;\n\nText after.")
     types = [c.type for c in root.children]
     assert types == [
         NodeType.TEXT,
         NodeType.CONTENT_BREAK,
         NodeType.TEXT,
     ], types
-    assert root.children[1].content == "___"
-    print("  ✓  to_ast: a '___' line → an invisible CONTENT_BREAK child")
+    assert root.children[1].content == ";;;"
+    print("  ✓  to_ast: a ';;;' line → an invisible CONTENT_BREAK child")
 
 
 def test_a_lone_underscore_is_ordinary_text():
@@ -268,12 +268,12 @@ def test_a_lone_underscore_is_ordinary_text():
             if c.type in (NodeType.CONTENT_BREAK, NodeType.HORIZONTAL_RULE)
         ]
         assert not found, f"{src!r} must not produce a break: {root.to_dict()}"
-    # …and a whole-line `___` IS the break, even though `___x___` is a tier.
+    # …and a whole-line `___` IS a rule, even though `___x___` is a tier.
     (brk,) = [
-        c for c in ast("a\n\n___\n\nb").children if c.type == NodeType.CONTENT_BREAK
+        c for c in ast("a\n\n___\n\nb").children if c.type == NodeType.HORIZONTAL_RULE
     ]
     assert brk.content == "___"
-    print("  ✓  one or two underscores are text; three on their own line cut")
+    print("  ✓  one or two underscores are text; three on their own line a rule")
 
 
 def test_no_headings_with_hr():
@@ -471,13 +471,14 @@ def test_body_multiline_joined():
 
 
 def test_each_thematic_break_spelling_has_its_own_job():
-    # Markdown's three thematic-break spellings, three meanings. Three
+    # Markdown's three thematic-break spellings and md2ui's stop. Three
     # characters or more, interior spaces allowed, and each one cuts, tight
     # between two lines or not (a `---` that divides a card is written inside
     # its brackets).
     for markers, expected, gap in (
         (("---", "-----", "- - -"), NodeType.HORIZONTAL_RULE, "\n"),
-        (("___", "____", "_ _ _"), NodeType.CONTENT_BREAK, "\n"),
+        (("___", "____", "_ _ _"), NodeType.HORIZONTAL_RULE, "\n"),
+        ((";;;", ";;;;", "; ; ;"), NodeType.CONTENT_BREAK, "\n"),
         # A section stop leaves no node at all when nothing holds it.
         (("***", "****", "* * *"), None, "\n"),
     ):
@@ -488,7 +489,7 @@ def test_each_thematic_break_spelling_has_its_own_job():
             # The marker never leaks into the surrounding text either way.
             texts = [c.content for c in root.children if c.type == NodeType.TEXT]
             assert texts == ["Before.", "After."], (marker, texts)
-    print("  ✓  to_ast: --- rule / ___ break / *** stop, 3+ chars, spaced")
+    print("  ✓  to_ast: --- and ___ rule / ;;; break / *** stop, 3+ chars, spaced")
 
 
 def test_hr_inside_heading_section():
@@ -725,7 +726,7 @@ def test_a_code_span_keeps_its_backslashes():
 # ---------------------------------------------------------------------------
 
 TESTS = [
-    test_underscores_are_an_invisible_break,
+    test_semicolons_are_an_invisible_break,
     test_a_lone_underscore_is_ordinary_text,
     # preprocess
     test_fenced_code_backticks,

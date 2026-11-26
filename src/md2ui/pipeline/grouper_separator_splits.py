@@ -315,10 +315,10 @@ def _split_colon_columns(
         # belt-and-braces rather than load-bearing — keep it, and its test.
         #
         # Asked through _break_node_type so a stacked column cell means the
-        # same thing it would on its own line. A ``***`` stop and a ``;;;``
-        # closer are the exceptions: Phase 1 instructions whose passes ran
-        # long ago, so here they are only text — minting one now would leak
-        # the type into the finished tree.
+        # same thing it would on its own line: ``___`` a rule, ``;;;`` the
+        # stop. A ``***`` stop is the exception: a Phase 1 instruction whose
+        # pass ran long ago, so here it is only text — minting one now would
+        # leak the type into the finished tree.
         kind = _break_node_type(raw) if raw else None
         if kind is not None and kind not in (
             NodeType.SECTION_STOP,

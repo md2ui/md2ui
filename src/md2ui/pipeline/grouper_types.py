@@ -48,18 +48,18 @@ class NodeType(StrEnum):
     TABLE_ROW = "table_row"
     TABLE_CELL = "table_cell"
     HORIZONTAL_RULE = "horizontal_rule"
-    # A ``___`` line: splits a group in two and paints NOTHING. The
-    # level-agnostic sibling of an empty ``# `` / ``## `` marker — those open a
-    # section at their heading level (and take that level's card and spacing);
-    # this one only cuts, which is what breaking up a repeated-element grid
-    # needs.
+    # A ``;;;`` line, THE STOP (``___`` until 2026-11-26, now a drawn line):
+    # splits a group in two and paints NOTHING. The level-agnostic sibling of an
+    # empty ``# `` / ``## `` marker — those open a section at their heading level
+    # (and take that level's card and spacing); this one only cuts, ending the
+    # run it sits in and a ``|||`` row with it: what breaking up a grid needs.
     CONTENT_BREAK = "content_break"
     # A ``***`` line: closes the heading section holding it, so everything after
     # it is lifted out to the section's PARENT as its next sibling. Purely a
     # Phase 1 instruction — _apply_section_stops consumes every one of these, so
     # the type never reaches the finished tree and nothing downstream sees it.
     SECTION_STOP = "section_stop"
-    # A ``|||`` line: cuts like ``___`` and paints nothing, but the runs either
+    # A ``|||`` line: cuts like ``;;;`` and paints nothing, but the runs either
     # side of it become CELLS OF ONE ROW instead of a stack. The block-level
     # twin of the same-line ` : ` column split. Carries an optional
     # ``column_weight`` (``|||2``) that proportions the cell ABOVE it. Purely a

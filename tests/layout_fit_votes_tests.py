@@ -135,10 +135,10 @@ def test_the_votes_never_move_the_column_count():
 
 
 # The Artists shape (tests/tests-image-issues.md): two `|||` rows, a picture
-# beside a name, one name much longer than the other.
+# beside a name, one name much longer than the other, each in brackets.
 _ARTISTS = (
-    ";;;\nAlpha\n|||\n**Bad Bunny**\n\n"
-    ";;;\nAlpha\n|||\n**This Is Taylor Swift on tour**\n;;;\n"
+    "[\nAlpha\n|||\n**Bad Bunny**\n]\n"
+    "[\nAlpha\n|||\n**This Is Taylor Swift on tour**\n]\n"
 )
 
 

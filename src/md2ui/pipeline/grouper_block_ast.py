@@ -3,7 +3,7 @@
 Phase 1's first step, and the core every card and group body is grouped by
 too: lines split into heading sections (a section starts at its heading line),
 thematic breaks become their own leaves, ``***`` closes a section, ``|||`` and
-``...`` partition a box, and a trailing ``___`` is lifted out of the section it
+``...`` partition a box, and a trailing ``;;;`` is lifted out of the section it
 ends. Multi-line text is left on the nodes for the blank-line and newline
 splits to break up.
 """
@@ -64,7 +64,7 @@ def _build_block_ast(
     lines = scope_item_dividers(text.split("\n"))
 
     # Detect headings and BREAK lines. `hr_lines` holds every break kind — a
-    # painted `---` rule, an invisible `___` break, a `***` section stop and
+    # painted `---` rule, the invisible `;;;` stop, a `***` section stop and
     # the rest — which cut the document identically (they split the body's
     # children); they differ only in what they leave behind, which
     # _segment_lines_with_hrs decides by re-testing the line.
@@ -175,18 +175,18 @@ def _build_block_ast(
 
 
 def _lift_trailing_content_breaks(node: "MarkdownGroupNode") -> None:
-    """Move a ``___`` that ends a heading section out as its next SIBLING.
+    """Move a ``;;;`` that ends a heading section out as its next SIBLING.
 
     A heading swallows to the next heading, so a break written under a
     section's last line lands INSIDE that section — and a break inside one
-    group cannot separate that group from the next. Which makes ``___``
+    group cannot separate that group from the next. Which makes ``;;;``
     unable to do the one job it exists for: "it only cuts, which is what
     breaking up a repeated-element grid needs". Left inside, two identical
-    ``## `` sections with a ``___`` between them would grid side by side,
+    ``## `` sections with a ``;;;`` between them would grid side by side,
     exactly as if it were not written.
 
-    Only ``___``. ``---`` stays where it is on purpose: it is the spelling
-    every markdown generator reaches for when it wants a visible divider, so
+    Only ``;;;``. A drawn ``---`` or ``___`` stays where it is on purpose: it
+    is what every markdown generator writes for a visible divider, so
     a document written by someone who has never heard of this project is
     full of them, and lifting those would break up card boards nobody asked
     to break up. The rare, deliberate spelling is the one that may

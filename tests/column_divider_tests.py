@@ -1,10 +1,10 @@
 """
 Unit tests for the ``|||`` COLUMN DIVIDER and the rows it mints.
 
-Markdown gives the grouper three thematic-break spellings and this project gives
-each one a job: ``---`` paints a rule, ``___`` cuts invisibly, ``***`` closes the
-heading section holding it. ``|||`` is the fourth, and md2ui's own: it cuts like
-``___`` and paints nothing, but the runs either side of it become CELLS OF ONE
+Markdown gives the grouper three thematic-break spellings: ``---`` and ``___``
+paint a rule, ``***`` closes the heading section holding it. md2ui adds two of
+its own: ``;;;`` stops, cutting invisibly, and ``|||``, which cuts like ``;;;``
+and paints nothing, but the runs either side of it become CELLS OF ONE
 ROW rather than a stack. It is the block-level twin of the same-line ` | ` cut
 — one pipe cuts a line into pieces, three cut a block into side-by-side cells —
 and it carries an optional weight (``|||2``) that proportions the cell ABOVE it.
@@ -125,7 +125,7 @@ def test_a_divider_must_be_the_whole_line():
 
 def test_the_four_spellings_do_four_different_things():
     assert _break_node_type("---") == NodeType.HORIZONTAL_RULE
-    assert _break_node_type("___") == NodeType.CONTENT_BREAK
+    assert _break_node_type(";;;") == NodeType.CONTENT_BREAK
     assert _break_node_type("***") == NodeType.SECTION_STOP
     assert _break_node_type("|||") == NodeType.COLUMN_DIVIDER
 
@@ -512,9 +512,9 @@ def test_a_divider_is_never_re_parsed_as_content():
 
 
 def test_another_break_ends_the_row():
-    # `___` / `***` / `;;;` bound a row as they bound any run of siblings, so a
+    # `;;;` and `***` bound a row as they bound any run of siblings, so a
     # cut written under the last cell closes the row instead of joining it.
-    root = ast("A\n|||\nB\n___\nC\n")
+    root = ast("A\n|||\nB\n;;;\nC\n")
     row = the_row(root)
     assert [c.content for c in row.children] == ["A", "B"], shape(row)
     tail = [c.type for c in root.children]
@@ -523,7 +523,7 @@ def test_another_break_ends_the_row():
 
 
 def test_a_rule_does_not_end_the_row():
-    # `---` paints and `___` cuts: a rule under a cell, even a block of its own,
+    # `---` paints and `;;;` cuts: a rule under a cell, even a block of its own,
     # is content of that cell, and the row runs on past it.
     root = ast("A\n|||\nB\n\n---\n\nC\n")
     row = the_row(root)
@@ -779,50 +779,32 @@ def test_an_item_row_keeps_its_conditions():
 
 
 # ---------------------------------------------------------------------------
-# 9 — `;;;` closes a row and leaves the run going
+# 9 — `;;;` ends a row and its run; rows that grid are each bracketed
 # ---------------------------------------------------------------------------
+# Until 2026-11-26 `;;;` closed a row and left the run going. It is now the
+# stop (stop_tests.py), and the rows that must grid are each written in
+# brackets.
+
+_BRACKETED = "[\nA\n|||\nB\n]\n"
 
 
-def test_three_semicolons_close_a_row():
-    for line in (";;;", "; ; ;", "  ;;;;"):
-        assert _break_node_type(line) == NodeType.ROW_CLOSER, line
-    for line in (";;", "a;;;", ";;; b"):
-        assert _break_node_type(line) is None, line
-
-
-def test_a_closer_ends_the_row_and_leaves_nothing():
-    root = ast("A\n|||\nB\n;;;\nC\n")
-    assert [c.content for c in the_row(root).children] == ["A", "B"]
-    assert root.children[-1].content == "C", shape(root)
-    assert [n for n in walk(root) if n.type == NodeType.ROW_CLOSER] == []
-
-
-def test_closed_rows_stay_adjacent_siblings():
-    # The reason it exists: `___` leaves a break leaf between two rows, which
-    # ends the run and so the grid. `;;;` leaves nothing between them.
-    root = ast("A\n|||\nB\n;;;\nA\n|||\nB\n")
+def test_bracketed_rows_stay_adjacent_siblings():
+    root = processed(_BRACKETED * 2)
     assert [c.column_row_group for c in root.children] == [True, True], shape(root)
 
 
-def test_a_content_break_still_ends_the_run():
-    root = ast("A\n|||\nB\n___\nA\n|||\nB\n")
+def test_a_stop_still_ends_the_run():
+    root = ast("A\n|||\nB\n;;;\nA\n|||\nB\n")
     assert NodeType.CONTENT_BREAK in [c.type for c in root.children], shape(root)
 
 
-def test_repeated_closed_rows_share_a_kind():
-    root = processed("A\n|||\nB\n;;;\nA\n|||\nB\n;;;\nA\n|||\nB\n")
-    found = rows(root)
+def test_repeated_bracketed_rows_share_a_kind():
+    found = rows(processed(_BRACKETED * 3))
     assert len(found) == 3
     assert len({r.kind_hash for r in found}) == 1
 
 
-def test_a_closer_outside_a_row_leaves_nothing():
-    root = processed("A\n;;;\nB\n")
-    assert [n for n in walk(root) if n.type == NodeType.ROW_CLOSER] == []
-    assert ";;;" not in "".join(texts(root))
-
-
-def test_a_closer_bounds_the_heading_peel():
+def test_a_stop_bounds_the_heading_peel():
     # It ends a row, so nothing above it belongs to what follows.
     root = ast("![Logo](x.png)\n;;;\n## Heading\nText\n")
     assert root.children[0].content == "![Logo](x.png)", shape(root)
@@ -930,13 +912,10 @@ TESTS = [
     test_the_conditions_survive_the_json_round_trip,
     test_a_sole_child_row_keeps_its_conditions,
     test_an_item_row_keeps_its_conditions,
-    test_three_semicolons_close_a_row,
-    test_a_closer_ends_the_row_and_leaves_nothing,
-    test_closed_rows_stay_adjacent_siblings,
-    test_a_content_break_still_ends_the_run,
-    test_repeated_closed_rows_share_a_kind,
-    test_a_closer_outside_a_row_leaves_nothing,
-    test_a_closer_bounds_the_heading_peel,
+    test_bracketed_rows_stay_adjacent_siblings,
+    test_a_stop_still_ends_the_run,
+    test_repeated_bracketed_rows_share_a_kind,
+    test_a_stop_bounds_the_heading_peel,
     test_a_divider_makes_a_row_of_its_two_sides,
     test_no_divider_node_survives,
     test_an_unnumbered_row_records_no_weight,

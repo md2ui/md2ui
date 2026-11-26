@@ -11,7 +11,7 @@ The second Phase 1 instruction, and the sibling of ``_apply_section_stops``.
 That pass consumes every ``***``; this one consumes every ``|||``, and neither
 type survives into the finished tree.
 
-A ``|||`` cuts like ``___`` — it ends a run and suppresses heading detection on
+A ``|||`` cuts like ``;;;`` — it ends a run and suppresses heading detection on
 its own line, both of which it gets from being in
 ``_BREAK_TYPES``. What it adds is the reason it exists: **the runs either side of
 it are CELLS OF ONE ROW** rather than a stack, proportioned by the weight each
@@ -29,7 +29,7 @@ Two rules do all the work, and both are forced by the shape authors write:
   whose only ``|||`` is its last line is the exception: that divider cuts
   nothing inside it, so it closes the section as a cell of the row outside.
 
-* **The divider partitions the whole sibling run**, as ``___`` already
+* **The divider partitions the whole sibling run**, as ``;;;`` already
   does — cell 1 is everything from the start of the run to the first
   ``|||``, not just the block immediately above it. A cell may hold several
   blocks. The one exception is a section's own heading node: it stays the title
@@ -57,11 +57,11 @@ from md2ui.pipeline.grouper_types import (
 # and a row with any number as proportions, where ``None`` is an equal share.
 
 # The break spellings that BOUND a row. A `|||` divides one; these end it,
-# exactly as they end any other run of siblings -- so a `___` written under the
-# last cell closes the row instead of joining it. A `;;;` bounds it too, and is
-# then dropped: the row ends and the run does not, so rows that repeat stay
-# adjacent siblings and grid. Not `---`: it paints a line and cuts nothing, so
-# a rule inside a row is content of the cell it is written in.
+# exactly as they end any other run of siblings -- so a `;;;` written under the
+# last cell closes the row, and the run, instead of joining it. Rows that repeat
+# and must grid are each written in brackets, `[` … `|||` … `]`. Not `---` or
+# `___`: they paint a line and cut nothing, so a rule inside a row is content of
+# the cell it is written in.
 _OTHER_BREAKS = (
     NodeType.CONTENT_BREAK,
     NodeType.SECTION_STOP,
@@ -152,7 +152,7 @@ def _lift_dividers(node: MarkdownGroupNode) -> None:
         if child.type in _OTHER_BREAKS:
             # A row's scope ENDS at the other breaks, where ``_segments`` cuts
             # the run. The lift runs first, so it must close the row here too:
-            # otherwise a heading section after a ``___`` is still closed at its
+            # otherwise a heading section after a ``;;;`` is still closed at its
             # divider, and a card parses differently depending on whether ANY
             # earlier block in the document used a ``|||``.
             row_open = False
@@ -255,7 +255,7 @@ def _segments(
 ) -> list[tuple[bool, list[MarkdownGroupNode]]]:
     """Cut a sibling run at every break that bounds a row (``_OTHER_BREAKS``).
 
-    ``___`` / ``***`` / ``;;;`` bound a row the same way they bound anything
+    ``;;;`` and ``***`` bound a row the same way they bound anything
     else, so a cut written after the last cell closes the row instead of being
     swallowed into it. Returns ``(is_row_candidate, nodes)`` in document order;
     the bounding break comes back as a segment of its own so it keeps its place.
@@ -396,7 +396,7 @@ def build_column_rows(node: MarkdownGroupNode) -> None:
     BEFORE the children are visited, or a nested pass would have already wrapped
     the divider that needs raising and hidden it from view.
 
-    The run is cut first at the OTHER break spellings, so a ``___`` under the
+    The run is cut first at the OTHER break spellings, so a ``;;;`` under the
     last cell ends the row rather than joining it, and each bounded segment is
     partitioned on its own. A segment that yields fewer than two cells is not a
     row -- a lone ``|||`` at the end of a section cut nothing apart -- so its

@@ -169,7 +169,7 @@ def test_sample_7_is_a_card_wrapping_a_tinted_section_and_a_footer():
 
 def test_the_three_spellings_do_three_different_things():
     # The `---` stands alone: tight between two lines it would divide one block.
-    root = ast("## S\na\n\n---\n\nb\n___\nc\n***\nd\n")
+    root = ast("## S\na\n\n---\n\nb\n;;;\nc\n***\nd\n")
     section = root.children[0]
     assert [c.type for c in section.children] == [
         "heading2",
@@ -182,7 +182,7 @@ def test_the_three_spellings_do_three_different_things():
     assert [(c.type, c.content) for c in root.children[1:]] == [(NodeType.TEXT, "d")], (
         shape(root)
     )
-    print("  ✓  --- paints, ___ cuts, *** closes — all in one section")
+    print("  ✓  --- paints, ;;; cuts, *** closes — all in one section")
 
 
 def test_a_stop_is_not_bold_italic():

@@ -194,7 +194,7 @@ class MarkdownGrouper:
 
         Automatically runs ``preprocess`` (code blocks, escapes) and converts
         each thematic break into its
-        own leaf: ``---`` a ``horizontal_rule``, ``___`` a ``content_break``,
+        own leaf: ``---`` and ``___`` a ``horizontal_rule``, ``;;;`` a ``content_break``,
         ``***`` a ``section_stop`` (consumed before this method returns). The
         node's content is the marker line.
 

@@ -118,9 +118,9 @@ def test_a_row_with_no_number_is_a_line():
 
 # A row fenced off from the paragraph above it, so the gap between the two is
 # the row's own toward a neighbour. Leaf cells, then cells that are blocks.
-_LEAF_ROW = "Intro words here\n\n___\nAlpha\n|||\nBravo\n___\n"
+_LEAF_ROW = "Intro words here\n\n;;;\nAlpha\n|||\nBravo\n;;;\n"
 _BLOCK_ROW = (
-    "Intro words here\n\n___\n- Alpha\n- Alpha two\n|||\n- Bravo\n- Bravo two\n___\n"
+    "Intro words here\n\n;;;\n- Alpha\n- Alpha two\n|||\n- Bravo\n- Bravo two\n;;;\n"
 )
 
 
