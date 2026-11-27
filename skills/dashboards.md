@@ -48,11 +48,10 @@ Line by line, and each line is doing one job:
 | `___$x___ \| ⬆️ 5.9% \| … ... \`chip\`` | display tier + separators + spring | the big stat, its delta, and a period chip at the right edge |
 | `- Key: value` run | a **chart** | bars, from three or more rows in one unit |
 
-**For the rule under a header, use `---`.** `___` paints nothing — it is the run cut, the
-thing that stops a band of same-shaped cards gridding ([`repetition.md`](repetition.md)). This
-is the single easiest way to lose the rule under a card header, because `___` renders as a
-divider in every other Markdown tool. Write both, `---` then `___`, when you want a rule you
-can see that also separates.
+**For the rule under a header, use `---`** (`___` draws the same rule). `;;;` paints nothing —
+it is the run cut, the thing that stops a band of same-shaped cards gridding
+([`repetition.md`](repetition.md)). Write both, `---` then `;;;`, when you want a rule you can
+see that also separates.
 
 ## The two-column row
 
@@ -429,7 +428,7 @@ the construct is missing.
 ## Checklist
 
 - [ ] one `##` per card, three or more of them if you want a mosaic
-- [ ] `---` (not `___`) for the rule under each header
+- [ ] `---` for the rule under each header
 - [ ] `...` in the heading for title-left / actions-right
 - [ ] every badge emoji separated with ` | `
 - [ ] value runs uniform in kind, or chipped

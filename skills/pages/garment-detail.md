@@ -24,7 +24,7 @@ ___$184.00___ | ~~$230.00~~
 
 Quantity: ➖ [1/10] ➕
 
-___
+;;;
 [
 **Available Size**
 *[XS](agent:pick-size?size=xs&md2ui.choice=size)* | *[S](agent:pick-size?size=s&md2ui.choice=size)* | [M](agent:pick-size?size=m&md2ui.choice=size) | *[L](agent:pick-size?size=l&md2ui.choice=size)* | *[XL](agent:pick-size?size=xl&md2ui.choice=size)* | *[XXL](agent:pick-size?size=xxl&md2ui.choice=size)*
@@ -55,14 +55,14 @@ _Showing 1-3 of 24 results_ ... _Sort by_ | __[Newest 🔽](agent:sort-reviews)_
   Light enough for the train, warm enough for the dog walk.
   [`Reply`](agent:reply?review=1) [`👍 27`](agent:like?review=1) [`👎 1`](agent:dislike?review=1)
 
-___
+;;;
 - ![Felix Amaro](https://example.com/reviewer-felix.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
   |||0
   **Felix Amaro** _3 days ago_
   ⭐⭐⭐⭐
   The pockets are deep and the snaps feel solid.
   [`Reply`](agent:reply?review=2) [`👍 14`](agent:like?review=2) [`👎 0`](agent:dislike?review=2)
-  ___
+  ;;;
   - ![Noor Haddad](https://example.com/reviewer-noor.jpg?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
     |||0
     **Noor Haddad** _5 days ago_

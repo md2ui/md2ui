@@ -69,7 +69,7 @@ A leaf is one line; a group is a heading with its lines, or two or more lines be
 
 **A list item is a leaf or a group by what it holds**, so items of two or more pieces — split
 from one line, or an indented `|||` row — grid like any other group. To keep such a list in
-one column, put a `___` between the items.
+one column, put a `;;;` between the items.
 
 That distinction is the whole of your control over the page. If leaves gridded too, every line
 in the document would start arranging itself and there would be no way to say "these belong
@@ -129,7 +129,7 @@ items at 1024px:
 | a grid of one-line items | the same as list items, `- **Wi-Fi** \| Free in every room`, or `|||` rows, each in its own `[ ]` | grids |
 | stat tiles | a label over its value, `_Revenue_` above `$129,201.40`, each tile in its own `[ ]` | grids |
 | a grid of rich items | `[ ]` groups (a title line + a body line), or `|||` rows, each in its own `[ ]` | grids |
-| a column of blocks that would grid | a `___` between them | stacks |
+| a column of blocks that would grid | a `;;;` between them | stacks |
 
 Pick the row for the arrangement; never reshape the content to get it.
 
@@ -144,10 +144,10 @@ you want the band painted as its own section.
 
 `***` moves what follows one level up, which is fine.
 
-## `___` is the off switch — and the way to shape a run
+## `;;;` is the off switch — and the way to shape a run
 
 Gridding is automatic, and it groups **contiguous** siblings of the same shape. So the way to
-stop it, or to decide where it breaks, is to make two of them non-contiguous: a `___` between
+stop it, or to decide where it breaks, is to make two of them non-contiguous: a `;;;` between
 them cuts the run, paints nothing and costs no space.
 
 That is one control doing two jobs:
@@ -157,7 +157,7 @@ That is one control doing two jobs:
 …                 │  these two grid as a pair
 ## Card two       ┘
 …
-___
+;;;
 ## Card three     ┐
 …                 │
 ## Card four      │  and these three as a trio
@@ -165,26 +165,26 @@ ___
 ## Card five      ┘
 ```
 
-Five same-shaped cards, one `___`, and you get 2 + 3 instead of one run the packer arranges
+Five same-shaped cards, one `;;;`, and you get 2 + 3 instead of one run the packer arranges
 its own way.
 
 **It works at every level, page bands included.** A page written as a run of `# ` bands with
 one paragraph each is a run like any other, so it grids into columns — which is almost never
-what a page wants. A `___` between the bands stacks them:
+what a page wants. A `;;;` between the bands stacks them:
 
 ```md
 # Band one
 A paragraph.
 
-___
+;;;
 
 # Band two
 A paragraph.
 ```
 
-Use `---` when you also want the divider drawn; write both (`---` then `___`) for a rule you
-can see that separates too. Only `___` is lifted out of the section above, which is what lets
-it land *between* two sections — see [`structure.md`](structure.md).
+Use `---` (or `___`, the same rule) when you want a divider drawn; write both (`---` then
+`;;;`) for a rule you can see that separates too. Only `;;;` is lifted out of the section above,
+which is what lets it land *between* two sections — see [`structure.md`](structure.md).
 
 ## One long paragraph stacks the whole section
 
@@ -297,4 +297,4 @@ annotate several, give them the same values.
 - [ ] they are contiguous (nothing interleaved)
 - [ ] the copy is what the answer needs — not trimmed to make a row fit
 - [ ] the count is 2 or 3 if you need a single clean row
-- [ ] a `___` sits anywhere the run should stop or break
+- [ ] a `;;;` sits anywhere the run should stop or break

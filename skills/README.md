@@ -57,8 +57,8 @@ it:
 |---|---|---|
 | a spaced ` \| ` or ` : ` outside a table | two pieces, side by side or stacked | `\|`, `\:` |
 | a spaced ` ... ` | a spring: the pieces pushed to the two edges | `\...`, or an ellipsis `…` |
-| `---` between blocks that have no heading over them | a rule that also ends the grid there | `___` to cut with no rule; no mark at all to keep the grid |
-| steps as sections, `## 1. Install`, `## 2. Configure` | the steps side by side in a grid, as any repeated sections | a `___` between steps keeps them one under another |
+| `---` between blocks that have no heading over them | a rule that also ends the grid there | `;;;` to cut with no rule; no mark at all to keep the grid |
+| steps as sections, `## 1. Install`, `## 2. Configure` | the steps side by side in a grid, as any repeated sections | a `;;;` between steps keeps them one under another |
 | `[65%]`, `[3/10]`, `[ ]`, `[x]` anywhere in a line | a slider or a checkbox | `\[65%]`, `\[ ]` |
 | three or more `- Key: 45%` items in one unit | a bar chart | `45\%` in every row |
 | `Progress: 60%`, `Done: 3/4`, `Disk: 61/128 GB` — its line is nothing but the pair: a key, a tight colon, then only the value (and at most one unit word); two pairs cut by ` \| ` give two | a bar for the percentage, a ring for the `3/4` fraction — usually what progress wants, so write it this way to show it | `60\%`, `3\/4`, only to keep the value as text |
@@ -121,10 +121,10 @@ answer and do not show in the source; everything after it is something you look 
 need it.
 
 - **A `---` between cards joins the card above it,** so that card stops matching the others
-  and the run no longer grids. `___` cuts between them instead ([`structure.md`](structure.md)).
+  and the run no longer grids. `;;;` cuts between them instead ([`structure.md`](structure.md)).
 - **A list's look is the theme's.** The same `- ` items draw as a card each, as rows in one
   card with a rule between them, or as plain rows, whichever this theme draws. A `---` between
-  items adds a rule of its own beside the theme's, and a `___` cuts the list into separate
+  items adds a rule of its own beside the theme's, and a `;;;` cuts the list into separate
   lists ([`structure.md`](structure.md)).
 - **The data decides the shape, and one thing leads.** The item a page or a card is about gets
   the largest treatment, one hero number or one big picture, and everything else less. When the user asks about one of several items (the step they are on, the one stock they named), that one leads: its detail in the heaviest text, the others kept and quieter (`_…_`). Items

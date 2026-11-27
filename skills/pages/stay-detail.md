@@ -1,6 +1,6 @@
 # Hayloft 2. Lantern barn above the orchard ... [Share](/share) [❤️ Save](/save)
 
-___
+;;;
 ![The hayloft's sitting room](https://example.com/hayloft-sitting-room.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ||| 1 >
 [
@@ -8,7 +8,7 @@ ___
 ![Terrace over the apple trees](https://example.com/terrace-apple-trees.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Tiled bathroom](https://example.com/tiled-bathroom.jpg?md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
 |||1
-___
+;;;
 
 [🖼️ Show all photos](/show-all-photos)
 
@@ -22,7 +22,7 @@ Among the most highly rated stays here, according to guests.
 4.87 ⭐⭐⭐⭐⭐ | 164 Reviews
 ]
 
-___
+;;;
 ![Orchard End](https://example.com/host-orchard-end.jpg?md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 |||0
 ...
@@ -31,7 +31,7 @@ ___
 _Superhost · 7 years hosting_
 ]
 ...
-___
+;;;
 
 ## Listing highlights
 
@@ -44,7 +44,7 @@ The terrace faces west over the whole vale.
 ### 🔑 Self check-in
 Let yourself in with the key box by the barn door, at any hour.
 
-___
+;;;
 
 Some of this listing was translated automatically. [Show original](/show-original)
 
@@ -78,14 +78,14 @@ Quiet hours begin at ten.
 
 [Show more](/show-more)
 
-___
+;;;
 
 ## Where you’ll sleep
 
 *   ![Bedroom](https://example.com/hayloft-bedroom.jpg?md2ui.max_width=312&md2ui.aspect_ratio=3:2&md2ui.corner_radius=12)
     **Bedroom**
     1 queen bed
-___
+;;;
 
 ## What this place offers
 
@@ -118,7 +118,7 @@ Sep 10, 2026 - Sep 13, 2026
 
 [Clear dates](/clear-dates)
 
-___
+;;;
 
 ## Rated 4.87 out of 5 from 164 reviews.
 
@@ -289,7 +289,7 @@ Smoke alarm
 [Learn more](/learn-more)
 ]
 
-___
+;;;
 
 1.  [Home](/)
 2.  [Uplands](/uplands/stays)

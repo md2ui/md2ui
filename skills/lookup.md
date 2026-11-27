@@ -57,11 +57,11 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | one cell wider than another | `|||2` — the number sizes the cell above it | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | a label that just fits, beside a body | `|||0` — no share, shrink to content | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | text beside a picture | `[`, the picture, a `|||`, the text, `]` — a heading in the text keeps the picture in its card | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
-| a long answer in sections that each look different | one untitled `# {#name-1}` band per section, each cut with `___` | [`structure/a-page-of-sections-that-each-look-different`](structure.md#a-page-of-sections-that-each-look-different) |
+| a long answer in sections that each look different | one untitled `# {#name-1}` band per section, each cut with `;;;` | [`structure/a-page-of-sections-that-each-look-different`](structure.md#a-page-of-sections-that-each-look-different) |
 | columns of links — a site map, a footer | `###### Title` + one link per line, per column | `patterns/directory` |
 | an icon beside a label, **inside a list item** | indent the `|||0` to the item's column — the item ends the row | [`structure/a-acts-on-the-level-it-is-written-at`](structure.md#a-acts-on-the-level-it-is-written-at) |
 | a row that stops swallowing what follows | the row inside `[` … `]`, what follows after the `]` — never a blank line | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
-| the same row repeated, as a grid | each row in its own `[` … `]`, with no `___` between — `___` stops the grid | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
+| the same row repeated, as a grid | each row in its own `[` … `]`, with no `;;;` between — `;;;` stops the grid | [`structure/puts-blocks-side-by-side`](structure.md#puts-blocks-side-by-side) |
 | blocks at the **top and bottom** of a cell | a `...` line between them | [`structure/on-its-own-line-pushes-blocks-apart`](structure.md#on-its-own-line-pushes-blocks-apart) |
 | a photo card with a title on it | markdown in the alt slot, styled on the **heading level** | [`images/image-as-background-cards`](images.md#image-as-background-cards) |
 | a bookmark in a photo's corner | a link as the alt slot's **first child**, on a `...` spring | [`images/a-badge-over-the-photo`](images.md#a-badge-over-the-photo) |
@@ -86,22 +86,22 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a coloured rule beside or above each row | a `> ` blockquote per row, blank lines between | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
 | a tinted / alternating row | a `- ` item per row | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
 | a coloured token beside or above each list item | a `- ` list | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
-| a divider | `---`; between blocks with no heading over them it also cuts the run — `___` cuts and paints nothing | [`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule) |
-| these cards NOT to grid / to break 5 into 2+3 | a `___` between them | [`repetition/is-the-off-switch-and-the-way-to-shape-a-run`](repetition.md#is-the-off-switch-and-the-way-to-shape-a-run) |
+| a divider | `---` (or `___`, the same rule); between blocks with no heading over them it also cuts the run — `;;;` cuts and paints nothing | [`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule) |
+| these cards NOT to grid / to break 5 into 2+3 | a `;;;` between them | [`repetition/is-the-off-switch-and-the-way-to-shape-a-run`](repetition.md#is-the-off-switch-and-the-way-to-shape-a-run) |
 | cards that refuse to grid | check every item is a group — a long body takes the full width by design | [`repetition/the-orphan-rule-4-items-often-become-2-2`](repetition.md#the-orphan-rule-4-items-often-become-2-2) |
 | this band to end here | `***` | [`structure/ends-a-section`](structure.md#ends-a-section) |
 
 ## Which mark ends what
 
-Four marks end something, and each ends one thing. A blank line ends none of these:
+Three marks end something: `***`, `;;;` and `]`. A blank line ends none of these:
 below a `|||` row, the next paragraph after a blank line is still part of the row's last cell.
 
 | To end | Write |
 |---|---|
 | a section, so what follows stands outside its card | `***` |
-| a run, so the cards above and below grid apart (paints nothing) | `___` |
-| a `|||` row, so what follows stands below it | `]`, the row opened with `[` |
-| a band: its section, and the run after it | `***` then `___` — the `***` only when content, not a heading, follows |
+| a run, so the cards above and below grid apart (paints nothing) | `;;;` |
+| a `|||` row, so what follows stands below it | `]`, the row opened with `[`; or `;;;`, which ends the run too |
+| a band: its section, and the run after it | `***` then `;;;` — the `***` only when content, not a heading, follows |
 
-`---` draws a rule; between blocks with no heading over them it also ends the run
+`---` draws a rule, and so does `___`; between blocks with no heading over them it also ends the run
 ([`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule)).

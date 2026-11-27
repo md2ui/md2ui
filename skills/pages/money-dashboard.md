@@ -59,13 +59,13 @@ _Monthly expenses_
 ## Recent Transactions ... [`View All`](agent:transactions)
 
 - ↙️ | **Salary** : _Today\, 8:00 AM_ ... `+$5,600.00` : _Income_
-___
+;;;
 - 🛍️ | **Hardware Store** : _Yesterday\, 4:35 PM_ ... -$128.60 : _Home_
-___
+;;;
 - 🍴 | **Noodle Bar** : _Yesterday\, 7:50 PM_ ... -$42.15 : _Food & Dining_
-___
+;;;
 - ⚡ | **Electricity Bill** : _Nov 6\, 9:10 AM_ ... -$87.30 : _Utilities_
-___
+;;;
 - 🎬 | **Film Rental** : _Nov 5\, 9:30 PM_ ... -$5.99 : _Entertainment_
 
 ## 

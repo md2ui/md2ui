@@ -143,7 +143,7 @@ entire page takes that paint.
 
 **A numbered heading is a numbered item at the heading's size.** `## 1. Install` draws its
 number as a list's would. Steps written as `## 1.`, `## 2.` sections are repeated sections, so
-they grid side by side like any others; a `___` between them keeps them one under another, in
+they grid side by side like any others; a `;;;` between them keeps them one under another, in
 reading order ([`repetition.md`](repetition.md)).
 
 ## `***` ends a section
@@ -249,11 +249,12 @@ text and prints as a stray `#` or `##`. This is easy to get wrong and gives no w
 A title in a heading's look that should open no section at all is a line, not an empty
 marker: `= ## text` ([`text.md`](text.md)).
 
-## `___` cuts a run; `---` draws a rule
+## `;;;` cuts a run; `---` draws a rule
 
-`___` alone on a line is a content break: it splits a run of siblings and paints nothing.
+`;;;` alone on a line is the stop: it splits a run of siblings and paints nothing.
 `---` paints a visible rule, with or without a blank line above it: straight under a line it
-is still a rule, never a heading for that line. Where it stands decides whether it also cuts.
+is still a rule, never a heading for that line. `___` is the same rule, spelled with
+underscores. Where a rule stands decides whether it also cuts.
 
 **Inside a group, `---` divides the group.** The lines and their rules stay one block — one
 card, one `|||` cell — with each rule drawn under the line above it, the way `- ---` divides
@@ -274,26 +275,26 @@ Outside a group, a `---` is a block of its own.
 The two marks look interchangeable and are not, because a heading owns everything down to the
 next heading:
 
-| written between | `___` | `---` |
+| written between | `;;;` | `---` |
 |---|---|---|
 | two `##` sections | **lifted out of the section above**, so it lands between them and cuts | **swallowed by the section above** as its last child — it paints inside that card |
 | two blocks with no heading over them | cuts | stands between them as a block of its own, so it cuts too: the blocks above and below it grid apart, and a `---` between every block keeps them in one column |
 
-Only `___` is lifted, and deliberately: `---` is the spelling every generator emits for a
+Only `;;;` is lifted, and deliberately: `---` is the spelling every generator emits for a
 divider, so lifting those would break up card boards nobody asked to break up. The rare
 spelling is the one allowed to restructure.
 
 **Swallowed is not the same as unchanged.** The section that swallowed a `---` now carries a
 child the next section does not, which can make it stop matching its twins. Give every card in
-the run its own `---`, or cut with `___`.
+the run its own `---`, or cut with `;;;`.
 
-So **`___` is the cut** — for breaking a band of same-shaped sections so they stop
+So **`;;;` is the cut** — for breaking a band of same-shaped sections so they stop
 gridding. Reach for `---` when you want the line drawn, and
 write both when you want a divider you can see *and* that separates:
 
 ```md
 ---
-___
+;;;
 ```
 
 ## The whole-line tools
@@ -302,16 +303,15 @@ A line holding nothing but one of these is structure, not text.
 
 | Spelling | Does |
 |---|---|
-| `---` | draws a rule |
-| `___` | cuts a run, paints nothing, costs no space |
+| `---` | draws a rule; `___` is the same rule |
+| `;;;` | cuts a run, and ends the `|||` row it follows; paints nothing, costs no space |
 | `***` | closes the heading section holding it |
 | `|||` | puts what is above and below it **side by side** |
-| `;;;` | ends a `|||` row; the run goes on |
 | `...` | pushes what is above and below it to the **top and bottom** |
 | `+++` | adds **blank space** between what is above and below it |
 
 The first three END a run — except that a `---` never ends a `|||` row: inside one it is part of
-its cell. `;;;` ends one `|||` row and nothing more. The next two PARTITION one box — they say the pieces
+its cell. The next two PARTITION one box — they say the pieces
 either side share a space, and divide it across or down. `+++` does neither: it is space
 inside the run, and a card holding one still matches its twins.
 
@@ -436,8 +436,8 @@ a word — one next to a space or another underscore, as in `_leading \_undersco
 underscore is kept as text and the line draws in italic rather than muted; a literal
 underscore inside a word or in a chip keeps the line muted.
 
-**Inside a list all three are just a rule.** `- ---`, `* ___`, `1. ***` each paint a
-divider with no bullet beside it — the three tools are a top-level distinction. Careful:
+**Inside a list each is just a rule.** `- ---`, `* ___`, `1. ***` each paint a
+divider with no bullet beside it — closing a section is a top-level distinction. Careful:
 `* ***` is four matching stars, so it is one thematic break and still closes the section.
 
 Between list items, `- ---` is a row divider: a rule under one item, and every item keeps its
@@ -578,8 +578,10 @@ line after the last `]` stands under them:
 ```
 
 **A row with no `[` runs to the end of what holds it**: the end of its section, or of the
-document. A `---` does not end a row: it belongs to the cell it is written in, and `---` lines
-alone after the last `|||` draw under the row.
+document, or a `;;;`. A `;;;` after the last cell ends the row and its run, so the line after
+it stands under the row and the rows either side of it never grid; rows that should grid are
+each written in brackets, as above. A `---` does not end a row: it belongs to the cell it is
+written in, and `---` lines alone after the last `|||` draw under the row.
 
 - **Under a heading, cell 1 is everything from the heading down to the first `|||`**, blank
   lines or not: the heading, its line, its paragraphs. `## Title` + a line + `|||` + a button
@@ -715,8 +717,8 @@ Three things worth knowing:
   ```
 
   Two rows, each an icon shrink-to-fit beside its text, and each ended by its `]`. Rows of
-  one shape are one run, so they sit side by side where they fit; a `___` between them cuts
-  the run and stacks them — the same `___` that breaks up a repeated-element grid.
+  one shape are one run, so they sit side by side where they fit; a `;;;` between them cuts
+  the run and stacks them — the same `;;;` that breaks up a repeated-element grid.
 
 ### A `|||` acts on the level it is written at
 
@@ -746,7 +748,7 @@ ends where the item ends, and neither the next item nor the heading above joins 
   **Decision doc**
 ```
 
-Items like these are groups, so a run of them grids; a `___` between them
+Items like these are groups, so a run of them grids; a `;;;` between them
 keeps them in one column.
 
 **One level out, by closing the section first.** A `***` ends the heading section holding
@@ -900,7 +902,7 @@ ___Everything you crave\
 delivered to your door___
 [Find restaurants](/restaurants) *[Learn more](/about)*
 ]
-___
+;;;
 
 # {#features-1}
 
@@ -913,23 +915,23 @@ Copy.
 #### Feature two
 Copy.
 ]
-___
+;;;
 
 # {#split-1}
 
-___
+;;;
 ## Everything you crave
 Delivered in minutes.
 [Find restaurants](/restaurants)
 ||| 1 >
 ![](photo.jpg?md2ui.min_width=320)
 |||1.6
-___
+;;;
 ```
 
 - **One name per look.** `{#split-1}`, `{#split-2}` and `{#split-3}` all take `#### Split`; the
   number only keeps each id unique ([`colour.md`](colour.md)).
-- **Cut every band with `___`** so each band takes the full width rather than sharing a line
+- **Cut every band with `;;;`** so each band takes the full width rather than sharing a line
   with the next ([`repetition.md`](repetition.md)). The next `# ` band already closes the one
   before it, so write `***` only when content, not a heading, follows a band: one per open
   section, and the `##` inside a split band is one of them, so content after the split band

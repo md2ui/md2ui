@@ -2,19 +2,19 @@
 
 __Makers__ | [`Create ▾`](https://harbor.example.com/create) [`Explore ▾`](https://harbor.example.com/explore) ... **[🔍 Search](https://harbor.example.com/search)** | ☀️ | [`🌐 English ▾`](https://harbor.example.com/language) ***[Harbor Workbench](https://harbor.example.com/workbench)***
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # 
 
 [`HARBOR`](https://harbor.example.com/publish)
-___
+;;;
 
 # 
 
-___
+;;;
 [
 ___Harbor Maker Console___
 Put your apps and games on the Harbor store and grow an audience that stays. Get tools to test every build, find new players, earn from what you make, and more.
@@ -28,8 +28,8 @@ Put your apps and games on the Harbor store and grow an audience that stays. Get
 ...
 +++++
 |||1
-___
-___
+;;;
+;;;
 
 # 
 
@@ -50,7 +50,7 @@ Roll each version out in stages, check it against a pre-launch list and choose w
 ...
 *[Read the guide](https://harbor.example.com/console/guides/release/)*
 ]
-___
+;;;
 
 [
 ![](https://example.com/icon-audience.png?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
@@ -77,7 +77,7 @@ Seasonal events, deals and nudges keep people playing between releases. See the 
 ...
 *[Read the guide](https://harbor.example.com/console/guides/retain/)*
 ]
-___
+;;;
 
 # 
 
@@ -90,10 +90,10 @@ starting today___
 ... [Sign in](https://harbor.example.com/console/) ...
 ]
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # 
 
@@ -118,7 +118,7 @@ Find other makers who ship on Harbor
 **Maker Forum**
 Get answers from the Harbor community
 ]
-___
+;;;
 
 # 
 
@@ -171,14 +171,14 @@ ___
 [`Report a docs issue`](https://harbor.example.com/issues/new?area=docs)
 [`Harbor help`](https://harbor.example.com/help)
 [`Take part in research`](https://harbor.example.com/research)
-___
+;;;
 
 # 
 
 ---
 +++++
 ![Harbor for Makers](https://example.com/harbor-makers-wordmark.png?md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Harbor`](https://harbor.example.com/) [`Web`](https://harbor.example.com/web) [`Server`](https://harbor.example.com/server) [`Hosting`](https://harbor.example.com/hosting) [`Every product`](https://harbor.example.com/products)
-___
+;;;
 
 # 
 

@@ -167,7 +167,7 @@ every picture the same ratio and the two cells equal weight, and the large pictu
 of four come out the same height. `>` puts the large picture above the four on a phone:
 
 ```md
-___
+;;;
 ![Pool](pool.jpg?md2ui.aspect_ratio=4:3)
 ||| 1 >
 [
@@ -175,7 +175,7 @@ ___
 ![Terrace](terrace.jpg?md2ui.aspect_ratio=4:3) ![Lobby](lobby.jpg?md2ui.aspect_ratio=4:3)
 ]
 |||1
-___
+;;;
 ```
 
 With three pictures, put the two others stacked in the second cell the same way.
@@ -537,7 +537,7 @@ them. Copy first puts the picture on the right; picture first puts it on the lef
 the weight. Both stack in narrow space (*Text beside an image*):
 
 ```md
-___
+;;;
 ...
 [
 **Street food that defines a city**
@@ -546,11 +546,11 @@ Begin at any neighborhood taquería, where the pastor has been perfected since 1
 ...
 ||| 1.5 >
 ![Tacos al pastor](tacos.jpg?md2ui.aspect_ratio=4:3)
-___
+;;;
 ```
 
 ```md
-___
+;;;
 ![A plate at Pujol](plate.jpg?md2ui.aspect_ratio=4:3)
 ||| 1.5 >
 ...
@@ -559,7 +559,7 @@ ___
 Pujol reopens with a menu built around its mole madre.
 ]
 ...
-___
+;;;
 ```
 
 Either order works for a hero: copy first puts the headline first on a phone, picture first puts

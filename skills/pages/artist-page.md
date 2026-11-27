@@ -21,7 +21,7 @@
 
 ## Artist pick
 
-___
+;;;
 ![Tour poster](https://example.com/meadow-lamps-tour-poster.jpg?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
 ||| 1 >
 ...
@@ -30,7 +30,7 @@ ___
 ![THE MEADOW LAMPS ON THE ROAD](https://example.com/on-the-road-playlist.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | [`THE MEADOW LAMPS ON THE ROAD`](/playlist/on-the-road) : _Playlist_ @ct
 ]
 ...
-___
+;;;
 
 ## Discography ... [`Show all`](/artist/meadow-lamps/discography)
 

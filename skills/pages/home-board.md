@@ -3,9 +3,9 @@
 Tue 10
 
 - 8:30 AM | Design Sync
-___
+;;;
 - 11:00 AM | Lunch with Odile
-___
+;;;
 - 2:00 PM | Budget Walkthrough
 
 ## 

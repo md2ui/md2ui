@@ -68,7 +68,7 @@ __Copper Fields__ ... 🎧
 _The Lantern Choir_
 ]
 |||4
-___
+;;;
 
 [
 1:15 ... -2:40
@@ -112,7 +112,7 @@ ___10:25___ ... `-6H`
 ## 
 ___Pickup___ ... `5 min`
 
-___
+;;;
 ![Blue hatchback](https://example.com/blue-hatchback.jpg?md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 |||0
 [
@@ -134,7 +134,7 @@ __Folding Bike__ ... 🍃
 _9 Nov 2026_
 ]
 |||4
-___
+;;;
 
 _Distance_ : 12.3km | _Average speed_ : 18.4km/h | _Energy_ : 290kcal
 

@@ -16,7 +16,7 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer
 
 Start with the [first booking](/get-started/first-booking) guide.
 
-___
+;;;
 
 ## Not writing code?
 
@@ -31,7 +31,7 @@ https://api.example.com
 
 #### CLIENT LIBRARIES
 
-___
+;;;
 [
 ... ![Ruby](https://example.com/icons/ruby.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
@@ -66,19 +66,19 @@ ___
 ... ![.NET](https://example.com/icons/dotnet.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
 ]
-___
+;;;
 
 ---
 
-___
+;;;
 ```console
 $ gem install plinth-sdk
 ```
 |||
 ... [🐙 PLINTH-RUBY](https://code.example.com/plinth/plinth-ruby)
 |||0
-___
-___
+;;;
+;;;
 
 # Authentication
 
@@ -122,7 +122,7 @@ booking.confirm() # Sends the same one-request API key.
 #### YOUR TEST KEY
 
 The examples on this page are filled in with your own test secret key, so each one runs as written. Only you can see it.
-___
+;;;
 
 # Errors
 
@@ -231,7 +231,7 @@ The category of the error. One of `api_error`, `availability_error`, `idempotenc
 | `availability_error` | Availability errors are the ones you should expect most. They occur when a guest asks for dates or a room that is already taken. |
 | `idempotency_error` | Idempotency errors occur when an `Idempotency-Key` is sent again with a different endpoint or different parameters from the first request. |
 | `invalid_request_error` | Invalid request errors occur when a request includes parameters that are not valid. |
-___
+;;;
 
 # Handling errors
 
@@ -276,7 +276,7 @@ rescue => e
   # A failure that has nothing to do with Plinth
 end
 ```
-___
+;;;
 
 # Expanding Responses
 

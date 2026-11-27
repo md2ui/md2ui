@@ -31,7 +31,7 @@ __High__
 Highest between noon and two.
 
 ## 💨 WIND
-___
+;;;
 [
 Wind ... 12 km/h
 ---
@@ -45,7 +45,7 @@ Direction ... 135° SE
 ___12___
 _km/h_
 ]
-___
+;;;
 
 ## 🌅 SUNSET
 ___8:41 P.M.___
@@ -63,7 +63,7 @@ Clear for now, dropping in the storm.
 The dew point is 15° right now.
 
 ## 🌖 WANING GIBBOUS
-___
+;;;
 [
 Illumination ... 81%
 ---
@@ -73,7 +73,7 @@ Next New Moon ... 11 DAYS
 ]
 |||
 🌕
-___
+;;;
 
 ## 📈 AVERAGES
 ___+3°___
