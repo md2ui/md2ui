@@ -144,7 +144,7 @@ Short copy, so the run can fit three across.
 
 [Discover how](/three)
 
-***
+<<<
 
 Icons\: Spectrums by [Sachin Dhyani](https://spectrums.framer.website/).
 

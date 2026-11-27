@@ -43,6 +43,8 @@ ___Display \- a bigger emphasis.___
 Plain body text with a **bold** word, an *italic* word, an ***bold italic*** word, and an `inline code` marker sitting.
 inside the sentence.
 
+;;;
+
 <!--Heading leafs-->
 
 ---
@@ -52,115 +54,96 @@ inside the sentence.
 ---
 
 
-# `😃` Heading one text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= # `😃` Heading one text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
-## `😃` Heading two text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= ## `😃` Heading two text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
-### `✅` Heading three text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= ### `✅` Heading three text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
-#### `✅` Heading four text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= #### `✅` Heading four text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
-##### ✅ Heading five text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= ##### ✅ Heading five text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
-###### ✅ Heading six text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
-***
+= ###### ✅ Heading six text with a **bold** word, an *italic* word, a ***bold italic*** word, and an `inline code` marker sitting.
 
 
 <!-- Heading groups -->
 
 # Heading groups
 
----
+;;;
 
 # Heading one
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
+
 
 # Heading one
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
+
 
 # Heading one
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
-
+<<<
 ---
 
 ## Heading two 
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ## Heading two 
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ## Heading two 
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
+<<<
 ---
 
 ### Heading three
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ### Heading three
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ### Heading three
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
+<<<
 ---
 
 #### Heading four
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
-
 
 #### Heading four
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
-
 
 #### Heading four
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
+<<<
 ---
 
 ##### Heading five
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ##### Heading five
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ##### Heading five
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
+<<<
 ---
 
 ###### Heading six
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ###### Heading six
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
 ###### Heading six
 Body copy at the default size, long enough to wrap and show the measure. A sentence or two is what most themes are tuned for.
-***
 
+<<<
 --- 
 
 
@@ -217,7 +200,7 @@ Text
 
 _Text_
 
-***
+<<<
 
 This is the footer
 
@@ -231,7 +214,7 @@ Text
 
 _Text_
 
-***
+<<<
 
 This is the footer
 
@@ -245,73 +228,63 @@ Text
 
 _Text_
 
-***
+<<<
 
 This is the footer
 
 
 # Key-value groups
 
+[
+_Revenue_
+__$129,201.40__
+]
 
-Revenue: $129,201.40
+[
+_Wealth Management_
+__$412M__
+]
 
-Wealth Management: $412M
-
-Available balance: 1,204 items
+[
+_Available balance_
+__1,204 items__
+]
 
 ## Metrics
 
-#### Revenue: \$129,201.40
+[
+= #### Revenue
+= ### $129,201.40
+]
+
+[
+= #### Wealth Management
+= ### $412M
+]
+
+[
+= #### Available balance
+= ### $1,204
+]
 
 
-#### Wealth Management: \$412M
-
-
-#### Available balance: \$1,204
-
-
-
-<!-- A `Key: value` on a HEADING line keeps the value at the heading size and drops the key
-     to the size below, from `Heading{N} Overline`. Nothing else in this specimen draws
-     those blocks. -->
-
-
-# Key-values in headings
-
----
-
-# HEADING 1 KEY: Heading 1 value
-***
-
-## HEADING 2 KEY: Heading 2 value
-***
-
-### HEADING 3 KEY: Heading 3 value
-***
-
-#### HEADING 4 KEY: Heading 4 value
-***
-
-##### HEADING 5 KEY: Heading 5 value
-***
-
-###### HEADING 6 KEY: Heading 6 value
-***
 
 ---
 
+[
 _HEADING 1 OVERLINE_
 # Heading 1 value
-***
+]
 
-
+[
 _HEADING 2 OVERLINE_
 ## Heading 2 value
-***
+]
 
+[
 _HEADING 3 OVERLINE_
 ### Heading 3 value
-***
+]
 
 ---
 
@@ -423,7 +396,7 @@ ___[OK action](/x)___ ___[Accept action](/x)___ ___[Approve action](/x)___
 
 ***[`Bold-italic`](/text)***
 
-***
+<<<
 
 ---
 <!--👤 Male | 📍 Elshiekh zayed,Giza | 💼 Accountant | 📅 12 Dec 1992 (38 years)-->
@@ -461,7 +434,7 @@ ___[OK action](/x)___ ___[Accept action](/x)___ ___[Approve action](/x)___
 
 ***[💬 Chat](/chat)*** ***[✉ Mail](/mail)*** ***[📞 Call](/call)*** ***[⭐ Star](/star)*** ***[❤️ Like](/like)*** ***[👤 Contact](/contact)*** ***[➡️ Next](/next)***
 
-___
+;;;
 
 **Plain text links**
 
@@ -619,7 +592,7 @@ Content
 3. Three
 4. Four
 
-***
+<<<
 
 ### Heading group
 
@@ -628,7 +601,7 @@ Content
 3. Three
 4. Four
 
-***
+<<<
 
 #### Heading group
 
@@ -652,7 +625,7 @@ Content
 - Three
 - Four
 
-***
+<<<
 
 ### Heading group
 
@@ -661,7 +634,7 @@ Content
 - Three
 - Four
 
-***
+<<<
 
 #### Heading group
 
@@ -722,7 +695,9 @@ Content
   Second task item
 - [ ] Third task item 🙂
 - [X] ... Label
+
 ---
+
 <!--This is turned into unordered lists since it loses the `- [ ]` pattern to identify them as task lists-->
 - ... [ ] ... Label
 - ... [ ] Label
@@ -758,21 +733,7 @@ The smaller heading ordinal shares the first text baseline with its heading titl
 
 # Separators
 
-## Separators
-
-Alpha - Beta - Gamma
-
-Alpha • Beta • Gamma
-
 Alpha | Beta | Gamma
-
-Key : Value
-
-
-## Column separators
-
-
-## Row separators
 
 ---
 
@@ -791,8 +752,10 @@ This paragraph is a separate element, because a blank line ended the one above.
 
 **Wide image**
 
+[
 ![Mountain lake postcard](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85&md2ui.aspect_ratio=2.35:1)
 _Image credit\: [Luca Bravo](https://unsplash.com/@lucabravo)\, Unsplash [link](https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg)._
+]
 
 ## 
 
@@ -816,11 +779,11 @@ The heading rides in cell one and this copy with it, while the picture takes the
 [Read more](/more)
 ...
 
-:::1
+|||1
 
 ![Aside](https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1200)
 
-:::1
+|||1
 
 
 ## 
@@ -844,8 +807,7 @@ Two of them, so the pair grids as a run.
 [Act now](/act)
 ](https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1200)
 
-
-***
+<<<
 
 **Placeholders**
 
@@ -925,7 +887,7 @@ ___
 ___
 
 ## Day chips
-Mon-15 - Jun-15 - Mon-15 - Jun-15
+Mon-15 | Jun-15 | Mon-15 | Jun-15
 
 
 ## Rows painted by level
@@ -967,15 +929,3 @@ narrow width Stacking cards turns each row into a card titled by its first cell
 | #1044 | Mia Chen | `🔄 Packing` | 5 | +30% | $412.95 |
 | #1045 | Omar Haddad | `✕ Cancelled` | 2 | -100% | $0.00 |
 | #1046 | Sara Lind | `✓ Shipped` | 4 | +8% | "[$219.10](/orders/1046)" |
-
-## Orders on a dark card {#dark-1}
-
-<!-- Exercises: the same table on a dark surface. Header and cell fills are
-replaced against the card (Color Replacements on #26262B), and the cell text
-then keys on the replaced fill. -->
-
-| Order | Customer | Status | Total |
-|---|---|:-:|--:|
-| #1042 | Ana Ruiz | `✓ Shipped` | $128.40 |
-| #1043 | Leo Park | `⏳ Pending` | $36.00 |
-| #1044 | Mia Chen | `🔄 Packing` | $412.95 |
