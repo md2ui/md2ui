@@ -718,7 +718,7 @@ add missing styling without replacing their fonts or palette.
 |---|---|
 | A box around content | A heading level (`### Heading N`) or a named fixed style. `### Elements` only pads and spaces the cards inside it; it draws no fill, stroke, radius or shadow |
 | `##` sections used as cards | `Heading 2` owns the surface; an ordinary card never paints, so nothing doubles it |
-| Nested panel | Its heading level or named fixed style owns its surface; close the section with `***` if following content belongs outside it |
+| Nested panel | Its heading level or named fixed style owns its surface; close the section with `<<<` if following content belongs outside it |
 | Photo card | Identify the owning heading/card style before setting the scrim, radius and padding (the room for the photo is `Spacer large` under `### Image Cards`); keep photo-only gradients off shared plain-panel styles |
 | Text on a photo | `On background color: image` provides readable text; a filled child button or chip uses its own surface context |
 | Hero, lead and caption | `Display`, `Lead` and `Muted` style whole-leaf underscore wrappers |

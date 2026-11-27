@@ -142,7 +142,7 @@ top-level `##` sections go 3-across, and a longer run tiles under `Layout: Bento
 shifts every background-rotation slot after it ([`colour.md`](colour.md)). Wrap only when
 you want the band painted as its own section.
 
-`***` moves what follows one level up, which is fine.
+`<<<` moves what follows one level up, which is fine.
 
 ## `;;;` is the off switch — and the way to shape a run
 

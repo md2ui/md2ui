@@ -246,7 +246,7 @@ Choose a starting point built for the kind of team you are.
   |||0
   **Weekly sync**
 
-***
+<<<
 |||
 
 ![](https://example.com/product-teams-collage.png)

@@ -86,22 +86,23 @@ the one section it names: `guide("elements/icon-buttons")` reads that section, n
 | a coloured rule beside or above each row | a `> ` blockquote per row, blank lines between | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
 | a tinted / alternating row | a `- ` item per row | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
 | a coloured token beside or above each list item | a `- ` list | [`dashboards/a-row-with-a-coloured-gutter`](dashboards.md#a-row-with-a-coloured-gutter) |
-| a divider | `---` (or `___`, the same rule); between blocks with no heading over them it also cuts the run — `;;;` cuts and paints nothing | [`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule) |
+| a divider | `---` (or `___` or `***`, the same rule); between blocks with no heading over them it also cuts the run — `;;;` cuts and paints nothing | [`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule) |
 | these cards NOT to grid / to break 5 into 2+3 | a `;;;` between them | [`repetition/is-the-off-switch-and-the-way-to-shape-a-run`](repetition.md#is-the-off-switch-and-the-way-to-shape-a-run) |
 | cards that refuse to grid | check every item is a group — a long body takes the full width by design | [`repetition/the-orphan-rule-4-items-often-become-2-2`](repetition.md#the-orphan-rule-4-items-often-become-2-2) |
-| this band to end here | `***` | [`structure/ends-a-section`](structure.md#ends-a-section) |
+| this band to end here | `<<<` | [`structure/ends-a-section`](structure.md#ends-a-section) |
+| two sets of alike cards stacked, a line across the page between them | `<<<` then `---`, each set's cards in `[ ]` | [`structure/ends-a-section`](structure.md#ends-a-section) |
 
 ## Which mark ends what
 
-Three marks end something: `***`, `;;;` and `]`. A blank line ends none of these:
+Three marks end something: `<<<`, `;;;` and `]`. A blank line ends none of these:
 below a `|||` row, the next paragraph after a blank line is still part of the row's last cell.
 
 | To end | Write |
 |---|---|
-| a section, so what follows stands outside its card | `***` |
+| a section, so what follows stands outside its card | `<<<`, one level per line |
 | a run, so the cards above and below grid apart (paints nothing) | `;;;` |
 | a `|||` row, so what follows stands below it | `]`, the row opened with `[`; or `;;;`, which ends the run too |
-| a band: its section, and the run after it | `***` then `;;;` — the `***` only when content, not a heading, follows |
+| a band: its section, and the run after it | `<<<` then `;;;` — the `<<<` only when content, not a heading, follows |
 
-`---` draws a rule, and so does `___`; between blocks with no heading over them it also ends the run
+`---` draws a rule, and so do `___` and `***`; between blocks with no heading over them it also ends the run
 ([`structure/cuts-a-run-draws-a-rule`](structure.md#cuts-a-run-draws-a-rule)).

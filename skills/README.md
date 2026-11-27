@@ -221,8 +221,12 @@ are the ones that draw something you did not expect, and none of them shows in t
 
 - every line is its own block: lines that make one card go between a `[` line and a `]` line
   (below), while a list, a quote and a table are one block each;
-- a heading owns everything until the next heading of its level or above, and `***` alone on
-  a line ends its section early, so what follows stands outside the card;
+- a heading owns everything until the next heading of its level or above, and `<<<` alone on
+  a line ends its section early, so what follows stands outside the card; `***` is a drawn
+  line, as `---` is, and ends nothing;
+- two `##` sets of alike cards grid side by side, and a `---` between them draws inside the
+  first set: to stack them with a line across the page between, write `<<<` then `---`, with
+  each set's cards in `[ ]`;
 - a `|||` row runs until its closing `]`: write it inside `[` … `]` and put what belongs
   below it after the `]`. A blank line or a heading ends nothing, so an open row takes what
   follows into its last cell, and under a heading its first cell is everything from the

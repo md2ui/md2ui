@@ -21,7 +21,7 @@ Start with the [first booking](/get-started/first-booking) guide.
 ## Not writing code?
 
 Try Plinth’s [no-code dashboard](/no-code) or a tool from [our app directory](https://apps.example.com/) to start taking bookings with Plinth and get more from your account—no programming required.
-***
+<<<
 
 #### BASE URL ... [📋](agent:copy?block=base-url) [✨](agent:ask?block=base-url)
 
@@ -206,7 +206,7 @@ The category of the error. One of `api_error`, `availability_error`, `idempotenc
 - ***`deposit`*** | _nullable hash_
 - ---
 - ***`waitlist_entry`*** | _nullable hash_
-***
+<<<
 
 #### HTTP STATUS CODE SUMMARY
 

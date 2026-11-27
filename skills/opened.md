@@ -29,11 +29,11 @@ is left out: not one that needs a sign-in, not one unrelated to what you found, 
 whose own rules say to read it only when asked. Their shape follows what you have for them, as
 any section's does: a few actions can stand in a row, tools that each need a word on what they
 do are a list or tiles (`shortcuts`). Close with a centred row of suggestions drawn from what
-you found, after `***`, which ends the section above it (the row would otherwise join it); it
+you found, after `<<<`, which ends the section above it (the row would otherwise join it); it
 closes one heading level, so after `###` cards inside a `##` write it twice:
 
 ```md
-***
+<<<
 
 ... [Plan my week](agent:suggest?q=week) [Reply to Ana](agent:suggest?q=reply-ana) ...
 ```

@@ -76,10 +76,10 @@ _Tell other buyers how it fits and wears. Your email address is never shown._
 **Your rating**
 *[⭐ 1](agent:rate?stars=1)* *[⭐ 2](agent:rate?stars=2)* *[⭐ 3](agent:rate?stars=3)* *[⭐ 4](agent:rate?stars=4)* *[⭐ 5](agent:rate?stars=5)*
 ]
-***
+<<<
 
 [Write your review](agent:write-review)
-***
+<<<
 ||| 2 >
 ### 
 ... ___4.7___ | out of 5 ...

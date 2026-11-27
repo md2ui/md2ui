@@ -217,7 +217,7 @@ Easy stay, the host showed us around on arrival, so we knew where everything was
 I only wish the barbecue had a cover for rain, but otherwise, everything was simple and comfortable.
 [Show more](/show-more/review-6)
 
-***
+<<<
 
 [Show all 164 reviews](/show/all/reviewers)
 

@@ -57,7 +57,7 @@ So write **one group per card**: `[` … `][` … `]`, each group owned by its h
 One group around several sections is legal, but **a line between two sections belongs to the
 one before**, as everywhere on a page. A picture written right above the second heading ends
 the first card instead of opening the second, and `check` notes it (`line-before-next-section`,
-"did you mean `][`?"). Write `][` above the picture, or close the first section with `***`
+"did you mean `][`?"). Write `][` above the picture, or close the first section with `<<<`
 before it:
 
 ```md
@@ -146,12 +146,12 @@ number as a list's would. Steps written as `## 1.`, `## 2.` sections are repeate
 they grid side by side like any others; a `;;;` between them keeps them one under another, in
 reading order ([`repetition.md`](repetition.md)).
 
-## `***` ends a section
+## `<<<` ends a section
 
-`***` alone on a line closes the section holding it. Everything after is lifted out as that
-section's **sibling**.
+`<<<` alone on a line, in column 0, closes the section holding it. Everything after is lifted
+out as that section's **sibling**.
 
-A heading of the same level or above already closes everything before it, so `***` right before
+A heading of the same level or above already closes everything before it, so `<<<` right before
 one changes nothing. It earns its place **inside** a section, where what follows it would
 otherwise stay in: here it lifts the footer line out of the card's tinted panel.
 
@@ -159,11 +159,11 @@ otherwise stay in: here it lifts the footer line out of the card's tinted panel.
 ### Web Design
 Crafts engaging, user-friendly websites.
 `Landing Page` | `One Page` | `Website`
-***
+<<<
 __Explore__ | [➡️](/web-design)
 ```
 
-**Each `***` leaves one enclosing section.** Write as many as the levels you want to climb.
+**Each `<<<` leaves one enclosing section.** Write as many as the levels you want to climb.
 Write none before a heading of the same or higher level, or at the end of the document: there
 is nothing left for them to close. **A `##` under a `#` band is one more level, wherever it is
 written** — on its own line, or as the first cell of a `|||` row.
@@ -178,26 +178,27 @@ Count the open sections at the point you write it:
 $9 a month
 ### Pro
 $29 a month
-***
+<<<
 [Compare plans](/compare)
-***
-***
+<<<
+<<<
 Prices include tax.
 ```
 
 | at | open sections | so |
 |---|---|---|
-| the first `***` | `#`, `##`, `### Pro` | it leaves `### Pro`: the link stands in `## Plans`, under the cards, not inside the last one |
+| the first `<<<` | `#`, `##`, `### Pro` | it leaves `### Pro`: the link stands in `## Plans`, under the cards, not inside the last one |
 | the next two | `#`, `##` | they leave `##` and the band: the last line stands at the top level, outside the band's paint |
 
 Three behaviours follow from the count:
 
-- **A deeper heading after `***` starts outside the section it closed.** `# Hero`, its text,
-  `***`, then `##` cards: the cards are siblings of the hero at the top level, not inside it.
-- **Extra closers at the top level are ignored.** Once nothing is open, another `***` changes
-  nothing.
+- **A deeper heading after `<<<` starts outside the section it closed.** `# Hero`, its text,
+  `<<<`, then `##` cards: the cards are siblings of the hero at the top level, not inside it.
+- **Extra closers at the top level do nothing.** Once nothing is open, another `<<<` changes
+  nothing, and `check` names it (`return-nothing-open`). Inside a `[ ]` group, a section ends
+  at `]`, so a `<<<` there never leaves the group.
 - **Extra closers inside a wrapper close the wrapper.** Under `## Group`, `### C1` then
-  `***` `***` leaves `### C1` *and* `## Group`, so a `### C2` written next stands outside the
+  `<<<` `<<<` leaves `### C1` *and* `## Group`, so a `### C2` written next stands outside the
   group, as a card of its own. Count to the level you want, not one more.
 
 Symptom of too few: content that should start a new band stays inside the previous one and
@@ -207,18 +208,48 @@ inherits its background, or a footer line rides inside the last card.
 a run tolerates ([`repetition.md`](repetition.md)) — a rule, a block of stranded content — ends
 the grid there. That is by design. A footer line left inside the last card by a missing
 closer, even after a blank line, makes that card a different kind, and it drops out of the
-grid; one `***` before the footer puts it back.
+grid; one `<<<` before the footer puts it back.
 
-**`***` draws nothing.** In CommonMark it is a horizontal rule; here it only closes. For a
-line, write `---`. For a line between sections, each on its own row, write `***` then `---`:
+**`<<<` draws nothing; `***` draws a line.** `***` is CommonMark's horizontal rule, the same
+rule as `---`, and closes nothing: written after cards, it draws a line inside the last card
+and the footer stays there. For a line between sections, each on its own row, write `<<<`
+then `---`:
 
 ```md
 ## Shipping
 Free over $50.
-***
+<<<
 ---
 ## Returns
 30 days.
+```
+
+**Two sets of alike cards, one under the other, with a line between.** Two `##` sections that
+hold the same kind of cards are alike, so they grid side by side, and a `---` written between
+them is the first section's last line: it draws inside the first set and stacks nothing. Put
+each set's cards in `[ ]`, then `<<<` then `---` between the sets: the `<<<` leaves the first
+`##`, so the `---` stands between the two sections, they stack, and the line runs across the
+page. (With `###` cards and no brackets, one `<<<` only leaves the last card: it takes two.)
+
+```md
+## Popular in your area
+[
+### Zampar
+⭐ 4.8 | 31 min
+][
+### Oppa
+⭐ 4.8 | 39 min
+]
+<<<
+---
+## National favorites
+[
+### KFC
+⭐ 4.4 | 10 min
+][
+### Panda Express
+⭐ 4.6 | 11 min
+]
 ```
 
 ## An empty heading marker opens a section with no title
@@ -303,9 +334,9 @@ A line holding nothing but one of these is structure, not text.
 
 | Spelling | Does |
 |---|---|
-| `---` | draws a rule; `___` is the same rule |
+| `---` | draws a rule; `___` and `***` are the same rule |
 | `;;;` | cuts a run, and ends the `|||` row it follows; paints nothing, costs no space |
-| `***` | closes the heading section holding it |
+| `<<<` | closes the heading section holding it, one level per line |
 | `|||` | puts what is above and below it **side by side** |
 | `...` | pushes what is above and below it to the **top and bottom** |
 | `+++` | adds **blank space** between what is above and below it |
@@ -437,8 +468,7 @@ underscore is kept as text and the line draws in italic rather than muted; a lit
 underscore inside a word or in a chip keeps the line muted.
 
 **Inside a list each is just a rule.** `- ---`, `* ___`, `1. ***` each paint a
-divider with no bullet beside it — closing a section is a top-level distinction. Careful:
-`* ***` is four matching stars, so it is one thematic break and still closes the section.
+divider with no bullet beside it, and so does `* ***`.
 
 Between list items, `- ---` is a row divider: a rule under one item, and every item keeps its
 marker — the divided rows of a settings or reference list.
@@ -751,9 +781,9 @@ ends where the item ends, and neither the next item nor the heading above joins 
 Items like these are groups, so a run of them grids; a `;;;` between them
 keeps them in one column.
 
-**One level out, by closing the section first.** A `***` ends the heading section holding
+**One level out, by closing the section first.** A `<<<` ends the heading section holding
 it, so a `|||` written after it divides the OUTER section's children instead of the inner
-one's. Without the `***` below, the divider would land inside the `###` and the button
+one's. Without the `<<<` below, the divider would land inside the `###` and the button
 would sit beside the screenshot; with it, the button sits beside the whole card:
 
 ```md
@@ -763,7 +793,7 @@ Weave reads like a document.
 ### {#screenshot}
 ![](screenshot.png)
 
-***
+<<<
 |||
 [Explore](/x)
 ```
@@ -825,7 +855,7 @@ Price +++ `€12` ++++ [Buy](/buy)
   row. Above and below a card's only line or `|||` row, it is space above and below that row,
   inside the card.
 - To put space **between** two sections rather than inside the first, close it first:
-  `***` then `+++`.
+  `<<<` then `+++`.
 - Inside a line it divides the line like ` | ` does and draws blank space in the gap. When the
   window narrows, the line wraps first: a piece that does not fit moves to the next line,
   spacers at full size. Only then do spacers shrink, and only enough for the text beside them
@@ -933,7 +963,7 @@ Delivered in minutes.
   number only keeps each id unique ([`colour.md`](colour.md)).
 - **Cut every band with `;;;`** so each band takes the full width rather than sharing a line
   with the next ([`repetition.md`](repetition.md)). The next `# ` band already closes the one
-  before it, so write `***` only when content, not a heading, follows a band: one per open
+  before it, so write `<<<` only when content, not a heading, follows a band: one per open
   section, and the `##` inside a split band is one of them, so content after the split band
   above takes two ([`ends-a-section`](#ends-a-section)).
 - **Fill each band with the construct its content asks for:** a row of cards

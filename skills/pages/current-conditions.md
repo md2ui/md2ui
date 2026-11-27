@@ -4,7 +4,7 @@ ___21°___
 _Partly cloudy_
 H\:24°  L\:14°
 
-***
+<<<
 
 ## 
 Clouds build this afternoon, and a thunderstorm is possible after six.
@@ -87,7 +87,7 @@ ___758___
 _mmHg_
 Low ... High
 
-***
+<<<
 
 Open in Maps ... [↗️](https://maps.example.com/?q=Ollenbrook)
 
