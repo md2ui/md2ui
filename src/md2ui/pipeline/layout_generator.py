@@ -1962,7 +1962,7 @@ class LayoutGenerator:
 
         A ``---`` that ends a heading group stays that group's last child and
         paints inside it, where it was written; a rule between two groups is
-        written after a ``***`` that closes the first.
+        written after a ``<<<`` that closes the first.
         """
         children: list[LayoutNode] = []
         for child in node.children:

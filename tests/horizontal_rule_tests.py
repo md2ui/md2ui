@@ -6,7 +6,7 @@ Four behaviours, all consumed by layout_render:
      never inherits the tight element gap from a leaf neighbour;
   2. a rule stays where it was written: one that ends a heading group is that
      group's last child and paints INSIDE its background box, and a rule meant
-     to lie between two groups is written after a ``***`` that closes the first;
+     to lie between two groups is written after a ``<<<`` that closes the first;
   3. a rule is drawn WHERE IT WAS PLACED — never widened, moved or suppressed to
      line up with a sibling cell's;
   4. rule paint can be partially overridden at each authored Styling & Spacing
@@ -406,16 +406,16 @@ def test_a_trailing_rule_paints_inside_its_section():
 
 
 def test_a_rule_after_a_section_stop_lies_between_the_boxes():
-    # To divide two sections, close the first with `***` and write the rule
+    # To divide two sections, close the first with `<<<` and write the rule
     # after it: the rule is then a sibling of the two boxes, between them.
     theme = _theme_from(_BOXED_SECTIONS)
-    src = _FIRST + "***\n\n---\n\n" + _NEXT
+    src = _FIRST + "<<<\n\n---\n\n" + _NEXT
     assert _trailing_rules_inside(src, theme) == 0
     gaps = _dividing_rule_gaps(src, theme)
     assert len(gaps) == 1, gaps
     above, below = gaps[0]
     assert above == below and above > 0, gaps
-    print("  ✓  `***` then `---` puts the rule between the two boxes")
+    print("  ✓  `<<<` then `---` puts the rule between the two boxes")
 
 
 # ---------------------------------------------------------------------------
@@ -540,14 +540,15 @@ def test_a_uniform_run_keeps_its_own_spelling():
         ("- ---", "horizontal_rule"),
         ("_ _ _", "horizontal_rule"),
         ("___", "horizontal_rule"),
+        # The star spellings too, since 2026-11-26 (until then a section stop):
+        # `* ***` is four matching stars, not a bullet carrying `***`.
+        ("* * *", "horizontal_rule"),
+        ("* **", "horizontal_rule"),
+        ("* ***", "horizontal_rule"),
+        ("***", "horizontal_rule"),
     ):
         leaves = _leaves(f"x\n\n{line}\n\ny\n")
         assert [t for t, _ in leaves] == ["text", kind, "text"], (line, leaves)
-    # ...and the star spellings stay SECTION STOPS, which are consumed whole —
-    # `* ***` is four matching stars, not a bullet carrying `***`.
-    for line in ("* * *", "* **", "* ***", "***"):
-        leaves = _leaves(f"x\n\n{line}\n\ny\n")
-        assert [t for t, _ in leaves] == ["text", "text"], (line, leaves)
 
 
 def test_a_marker_before_ordinary_text_is_still_a_list():

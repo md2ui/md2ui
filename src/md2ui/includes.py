@@ -175,7 +175,7 @@ def _unfenced(lines: list[str]) -> list[bool]:
 
 def _in_rows(lines: list[str], text: list[bool]) -> list[bool]:
     """Whether each line is in a cell of a ``|||`` row: the run around a divider,
-    from its section's heading (or the last ``;;;`` or ``***``) to the next
+    from its section's heading (or the last ``;;;`` or ``<<<``) to the next
     bound, or the next heading that closes its section. A heading in that run
     opens a section inside a cell, as ``grouper_column_rows`` builds it."""
     kinds = [_break_node_type(line) if ok else None for line, ok in zip(lines, text)]

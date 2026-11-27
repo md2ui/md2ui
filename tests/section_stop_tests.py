@@ -1,9 +1,10 @@
 """
-Unit tests for the ``***`` SECTION STOP — the marker that tells a heading group
-where to stop swallowing.
+Unit tests for the ``<<<`` SECTION STOP — the marker that tells a heading group
+where to stop swallowing (``***`` until 2026-11-26, now a drawn line; the return
+mark's own tests are ``return_mark_tests.py``).
 
 A heading otherwise owns everything up to the next heading, so a footer row can
-only ever sit *inside* that section's painted box. ``***`` closes the section
+only ever sit *inside* that section's painted box. ``<<<`` closes the section
 where it is written; whatever follows is re-parented as the section's next
 sibling, keeping source order. Paired with an empty ``## `` marker as the
 wrapper, that is how a card gets a tinted upper block and a plain footer.
@@ -52,7 +53,7 @@ def shape(node: MarkdownGroupNode) -> list:
 
 
 def test_a_stop_lifts_the_tail_out_to_the_parent():
-    root = ast("# Doc\n## Section\nbody\n***\nfooter\n")
+    root = ast("# Doc\n## Section\nbody\n<<<\nfooter\n")
     (doc,) = root.children
     assert doc.heading_level == 1
     section, footer = doc.children[1], doc.children[2]
@@ -61,18 +62,18 @@ def test_a_stop_lifts_the_tail_out_to_the_parent():
     assert shape(section) == [("heading2", "Section"), (NodeType.TEXT, "body")]
     # The footer is a SIBLING of the section, under the same parent, after it.
     assert (footer.type, footer.content) == (NodeType.TEXT, "footer"), shape(doc)
-    print("  ✓  a '***' lifts the rest of the section out to its parent")
+    print("  ✓  a '<<<' lifts the rest of the section out to its parent")
 
 
 def test_the_stop_itself_leaves_no_node():
-    root = ast("## Section\nbody\n***\nfooter\n")
+    root = ast("## Section\nbody\n<<<\nfooter\n")
     stops = [n for n in walk(root) if n.type == NodeType.SECTION_STOP]
     assert not stops, [(n.type, n.content) for n in walk(root)]
     print("  ✓  no section_stop node survives to_ast")
 
 
 def test_a_stop_right_after_the_heading_empties_the_section():
-    root = ast("## Section\n***\nall out\n")
+    root = ast("## Section\n<<<\nall out\n")
     section, tail = root.children
     assert shape(section) == [("heading2", "Section")]
     assert (tail.type, tail.content) == (NodeType.TEXT, "all out")
@@ -81,7 +82,7 @@ def test_a_stop_right_after_the_heading_empties_the_section():
 
 def test_source_order_is_preserved_across_the_lift():
     # The tail slots in between the section it left and whatever came next.
-    root = ast("## S\na\n***\nb\n\n## T\nc\n")
+    root = ast("## S\na\n<<<\nb\n\n## T\nc\n")
     s, tail, t = root.children
     assert shape(s) == [("heading2", "S"), (NodeType.TEXT, "a")]
     assert (tail.type, tail.content) == (NodeType.TEXT, "b")
@@ -97,7 +98,7 @@ def test_source_order_is_preserved_across_the_lift():
 def test_a_stop_with_no_section_only_cuts():
     # Nothing to close, so it is dropped — but it still ends the glued run,
     # which is what keeps the two paragraphs from becoming one TEXT node.
-    root = ast("alpha\n***\nbeta\n")
+    root = ast("alpha\n<<<\nbeta\n")
     assert [(c.type, c.content) for c in root.children] == [
         (NodeType.TEXT, "alpha"),
         (NodeType.TEXT, "beta"),
@@ -108,7 +109,7 @@ def test_a_stop_with_no_section_only_cuts():
 def test_a_stopped_section_cannot_be_re_entered():
     # `### Deeper` nests into `## Sec` while the tree is built, but it lands
     # after the stop, so it rides out with the rest of the tail.
-    root = ast("## Sec\nbody\n***\n\n### Deeper\nmore\n")
+    root = ast("## Sec\nbody\n<<<\n\n### Deeper\nmore\n")
     sec, deeper = root.children
     assert sec.heading_level == 2 and shape(sec) == [
         ("heading2", "Sec"),
@@ -122,7 +123,7 @@ def test_a_stopped_section_cannot_be_re_entered():
 def test_stops_compose_up_the_levels():
     # A stop that ends up first in a lifted tail becomes the PARENT's stop, so
     # `footer` climbs one level further than `mid` does.
-    root = ast("# Doc\n## Card\n### T\nbody\n***\nmid\n***\nfooter\n")
+    root = ast("# Doc\n## Card\n### T\nbody\n<<<\nmid\n<<<\nfooter\n")
     (doc,) = root.children
     card = doc.children[1]
     assert card.heading_level == 2
@@ -130,7 +131,7 @@ def test_stops_compose_up_the_levels():
     assert [c.content for c in doc.children if c.type == NodeType.TEXT] == ["footer"], (
         shape(doc)
     )
-    print("  ✓  a second '***' closes the level the first one lifted into")
+    print("  ✓  a second '<<<' closes the level the first one lifted into")
 
 
 # ---------------------------------------------------------------------------
@@ -169,7 +170,7 @@ def test_sample_7_is_a_card_wrapping_a_tinted_section_and_a_footer():
 
 def test_the_three_spellings_do_three_different_things():
     # The `---` stands alone: tight between two lines it would divide one block.
-    root = ast("## S\na\n\n---\n\nb\n;;;\nc\n***\nd\n")
+    root = ast("## S\na\n\n---\n\nb\n;;;\nc\n<<<\nd\n")
     section = root.children[0]
     assert [c.type for c in section.children] == [
         "heading2",
@@ -182,11 +183,11 @@ def test_the_three_spellings_do_three_different_things():
     assert [(c.type, c.content) for c in root.children[1:]] == [(NodeType.TEXT, "d")], (
         shape(root)
     )
-    print("  ✓  --- paints, ;;; cuts, *** closes — all in one section")
+    print("  ✓  --- paints, ;;; cuts, <<< closes — all in one section")
 
 
 def test_a_stop_is_not_bold_italic():
-    # `***` is only a stop when it is the whole line. Emphasis is untouched.
+    # `***` is emphasis inside a line, and a drawn line alone; never a stop.
     root = ast("## S\n***emphasised***\nbody\n")
     section = root.children[0]
     assert [c.type for c in section.children] == ["heading2", NodeType.TEXT]
@@ -194,26 +195,12 @@ def test_a_stop_is_not_bold_italic():
     print("  ✓  '***text***' is emphasis, not a stop")
 
 
-def test_a_stop_behind_a_list_marker_is_a_rule_not_a_stop():
-    """Inside a list every break spelling is just a divider, so `- ***` paints a
-    rule and leaves the section open. `* ***` is NOT this case — four matching
-    stars are one thematic break, so it stays a stop."""
-    from md2ui.pipeline.grouper_types import NodeType
-
-    for line in ("- ***", "+ ***", "1. ***"):
-        assert _break_node_type(line) == NodeType.HORIZONTAL_RULE, line
-    for line in ("***", "* ***", "* * *", "* **"):
-        assert _break_node_type(line) == NodeType.SECTION_STOP, line
-
-
-def test_indentation_does_not_disarm_a_stop():
-    """CommonMark treats up to three spaces as insignificant, so a lone `***`
-    closes its section at any indent. Four or more is a code block, consumed
-    upstream by INDENTED_CODE_RE."""
-    from md2ui.pipeline.grouper_types import NodeType
-
-    for line in ("***", " ***", "  ***", "   ***", "\t***"):
-        assert _break_node_type(line) == NodeType.SECTION_STOP, repr(line)
+def test_a_stop_is_column_zero_and_alone():
+    """`<<<` is md2ui's own mark, so it takes no CommonMark latitude: column 0,
+    unspaced, exactly three, as `|||` is. Behind a list marker it is text."""
+    assert _break_node_type("<<<") == NodeType.SECTION_STOP
+    for line in (" <<<", "\t<<<", "- <<<", "* <<<", "< < <", "<<<<"):
+        assert _break_node_type(line) is None, repr(line)
 
 
 TESTS = [
@@ -227,8 +214,7 @@ TESTS = [
     test_sample_7_is_a_card_wrapping_a_tinted_section_and_a_footer,
     test_the_three_spellings_do_three_different_things,
     test_a_stop_is_not_bold_italic,
-    test_a_stop_behind_a_list_marker_is_a_rule_not_a_stop,
-    test_indentation_does_not_disarm_a_stop,
+    test_a_stop_is_column_zero_and_alone,
 ]
 
 if __name__ == "__main__":

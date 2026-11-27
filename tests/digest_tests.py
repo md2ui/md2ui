@@ -85,7 +85,7 @@ def test_titled_cards_are_one_run_and_a_trailing_row_its_own_line():
         card.format(n, d) for n, d in (("A", 3), ("B", 1))
     )
     assert _digest(doc) == 'Pick one: 2 tappable cards ("A")', _digest(doc)
-    trailing = "# Page\n\n## One\n\nText here.\n\n***\n\n[A](agent:a) [B](agent:b)\n"
+    trailing = "# Page\n\n## One\n\nText here.\n\n<<<\n\n[A](agent:a) [B](agent:b)\n"
     lines = _digest(trailing).splitlines()
     assert lines[-1] == "row: 2 buttons", lines
     print(

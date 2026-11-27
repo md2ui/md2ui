@@ -478,9 +478,10 @@ def test_each_thematic_break_spelling_has_its_own_job():
     for markers, expected, gap in (
         (("---", "-----", "- - -"), NodeType.HORIZONTAL_RULE, "\n"),
         (("___", "____", "_ _ _"), NodeType.HORIZONTAL_RULE, "\n"),
+        (("***", "****", "* * *"), NodeType.HORIZONTAL_RULE, "\n"),
         ((";;;", ";;;;", "; ; ;"), NodeType.CONTENT_BREAK, "\n"),
         # A section stop leaves no node at all when nothing holds it.
-        (("***", "****", "* * *"), None, "\n"),
+        (("<<<",), None, "\n"),
     ):
         for marker in markers:
             root = ast(f"Before.{gap}{marker}{gap}After.")
@@ -489,7 +490,9 @@ def test_each_thematic_break_spelling_has_its_own_job():
             # The marker never leaks into the surrounding text either way.
             texts = [c.content for c in root.children if c.type == NodeType.TEXT]
             assert texts == ["Before.", "After."], (marker, texts)
-    print("  ✓  to_ast: --- and ___ rule / ;;; break / *** stop, 3+ chars, spaced")
+    print(
+        "  ✓  to_ast: --- and ___ / *** rule / ;;; break / <<< stop, 3+ chars, spaced"
+    )
 
 
 def test_hr_inside_heading_section():

@@ -9,3 +9,4 @@
 # deliberate act: it accepts a failure. Regenerate with
 #   uv run python scripts/run_tests.py --write-baseline
 
+section_stop_tests::test_sample_7_is_a_card_wrapping_a_tinted_section_and_a_footer

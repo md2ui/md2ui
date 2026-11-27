@@ -316,7 +316,7 @@ def _split_colon_columns(
         #
         # Asked through _break_node_type so a stacked column cell means the
         # same thing it would on its own line: ``___`` a rule, ``;;;`` the
-        # stop. A ``***`` stop is the exception: a Phase 1 instruction whose
+        # stop. A ``<<<`` stop is the exception: a Phase 1 instruction whose
         # pass ran long ago, so here it is only text — minting one now would
         # leak the type into the finished tree.
         kind = _break_node_type(raw) if raw else None

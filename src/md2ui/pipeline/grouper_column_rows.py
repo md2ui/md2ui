@@ -8,7 +8,7 @@ level down, and ``grouper_separate._promote_align_regions`` is the pass this one
 mirrors.
 
 The second Phase 1 instruction, and the sibling of ``_apply_section_stops``.
-That pass consumes every ``***``; this one consumes every ``|||``, and neither
+That pass consumes every ``<<<``; this one consumes every ``|||``, and neither
 type survives into the finished tree.
 
 A ``|||`` cuts like ``;;;`` — it ends a run and suppresses heading detection on
@@ -23,7 +23,7 @@ Two rules do all the work, and both are forced by the shape authors write:
   containing it.** For the cells to be a row they have to be siblings, and a
   ``#`` heading in cell 2 would otherwise swallow cell 3. So the row forms at
   the depth of the run's FIRST divider, and later dividers are lifted to it —
-  taking their tail with them, exactly as ``***`` re-parents a tail. A node with
+  taking their tail with them, exactly as ``<<<`` re-parents a tail. A node with
   no divider of its own lifts nothing, which is what keeps ``## Card / A / ||| /
   B`` a row *inside* the card rather than one that escapes it. A section
   whose only ``|||`` is its last line is the exception: that divider cuts
@@ -131,7 +131,7 @@ def _lift_dividers(node: MarkdownGroupNode) -> None:
     siblings, so a second divider inside that tail lifts on the same pass.
 
     Mirrors ``_apply_section_stops``' re-parenting, with one difference — that
-    pass DROPS the ``***`` it consumes, while the divider must survive the lift
+    pass DROPS the ``<<<`` it consumes, while the divider must survive the lift
     or the row loses the cut it names.
 
     Time: O(nodes at this level), Space: O(width).
@@ -251,7 +251,7 @@ def _segments(
 ) -> list[tuple[bool, list[MarkdownGroupNode]]]:
     """Cut a sibling run at every break that bounds a row (``_OTHER_BREAKS``).
 
-    ``;;;`` and ``***`` bound a row the same way they bound anything
+    ``;;;`` and ``<<<`` bound a row the same way they bound anything
     else, so a cut written after the last cell closes the row instead of being
     swallowed into it. Returns ``(is_row_candidate, nodes)`` in document order;
     the bounding break comes back as a segment of its own so it keeps its place.

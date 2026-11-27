@@ -54,10 +54,10 @@ class NodeType(StrEnum):
     # (and take that level's card and spacing); this one only cuts, ending the
     # run it sits in and a ``|||`` row with it: what breaking up a grid needs.
     CONTENT_BREAK = "content_break"
-    # A ``***`` line: closes the heading section holding it, so everything after
-    # it is lifted out to the section's PARENT as its next sibling. Purely a
-    # Phase 1 instruction — _apply_section_stops consumes every one of these, so
-    # the type never reaches the finished tree and nothing downstream sees it.
+    # A ``<<<`` line, THE RETURN (``***`` until 2026-11-26, now a drawn line):
+    # closes the heading section holding it, lifting what follows out to the
+    # section's PARENT as its next sibling. Purely a Phase 1 instruction —
+    # _apply_section_stops consumes every one, so nothing downstream sees it.
     SECTION_STOP = "section_stop"
     # A ``|||`` line: cuts like ``;;;`` and paints nothing, but the runs either
     # side of it become CELLS OF ONE ROW instead of a stack. The block-level

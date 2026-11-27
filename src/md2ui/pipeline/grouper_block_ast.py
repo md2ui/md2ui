@@ -2,7 +2,7 @@
 
 Phase 1's first step, and the core every card and group body is grouped by
 too: lines split into heading sections (a section starts at its heading line),
-thematic breaks become their own leaves, ``***`` closes a section, ``|||`` and
+thematic breaks become their own leaves, ``<<<`` closes a section, ``|||`` and
 ``...`` partition a box, and a trailing ``;;;`` is lifted out of the section it
 ends. Multi-line text is left on the nodes for the blank-line and newline
 splits to break up.
@@ -64,7 +64,7 @@ def _build_block_ast(
     lines = scope_item_dividers(text.split("\n"))
 
     # Detect headings and BREAK lines. `hr_lines` holds every break kind — a
-    # painted `---` rule, the invisible `;;;` stop, a `***` section stop and
+    # painted `---` rule, the invisible `;;;` stop, a `<<<` section stop and
     # the rest — which cut the document identically (they split the body's
     # children); they differ only in what they leave behind, which
     # _segment_lines_with_hrs decides by re-testing the line.
@@ -88,7 +88,7 @@ def _build_block_ast(
     if not headings:
         if hr_lines:
             root.children = _segment_lines_with_hrs(lines, hr_lines, 0, len(lines))
-            # No section for a `***` to close, so it only ever cut.
+            # No section for a `<<<` to close, so it only ever cut.
             _apply_section_stops(root)
             # ... and with no heading anywhere, a `|||` has nothing to lift
             # out of; it only partitions this one run.
@@ -212,10 +212,10 @@ def _lift_trailing_content_breaks(node: "MarkdownGroupNode") -> None:
 
 
 def _apply_section_stops(node: "MarkdownGroupNode") -> None:
-    """Close every heading section at its ``***`` and lift the tail out.
+    """Close every heading section at its ``<<<`` and lift the tail out.
 
     The second split, run once the headings' own split has built the tree:
-    a ``***`` says "this section ends here", so everything after it inside
+    a ``<<<`` says "this section ends here", so everything after it inside
     that section is re-parented as the section's next SIBLING, keeping
     source order. That is the whole feature — a footer row that must sit
     beside the heading's box rather than inside it.
@@ -224,7 +224,7 @@ def _apply_section_stops(node: "MarkdownGroupNode") -> None:
     can hold what a section gives up. So a stop sitting directly under a
     heading section is deliberately left in place here and consumed one
     level up; that is also what makes stops compose. Lift a tail whose
-    first item is another ``***`` and it becomes the parent's stop, closing
+    first item is another ``<<<`` and it becomes the parent's stop, closing
     the parent too, exactly as if it had been authored there.
 
     Consequences worth naming, all of them falling out of the walk:

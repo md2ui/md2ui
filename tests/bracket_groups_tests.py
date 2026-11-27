@@ -161,7 +161,7 @@ def test_sections_at_one_rank_split_a_group():
     assert a.heading_group and b.heading_group, "each section is its heading's card"
     assert a.children[-1].type == "image", "a line between two is the one before's"
     assert section.children[-1].content == "after"
-    closed = _group(page.replace("a\n\n![b]", "a\n***\n![b]")).children[0]
+    closed = _group(page.replace("a\n\n![b]", "a\n<<<\n![b]")).children[0]
     assert closed.children[1].children[1].children[0].type == "image"
 
 
@@ -257,7 +257,7 @@ def test_check_offers_a_closer_for_a_picture_above_the_next_section():
     assert named[0]["line"] == 7 and named[0]["text"] == "![B](b.png)"
     assert named[0]["replacements"] == ["][\n![B](b.png)"]
     quiet = [
-        _BETWEEN.replace("card.\n\n![B]", "card.\n***\n![B]"),  # closed first
+        _BETWEEN.replace("card.\n\n![B]", "card.\n<<<\n![B]"),  # closed first
         _BETWEEN.replace("card.\n\n![B]", "card.\n][\n![B]"),  # one group each
         _BETWEEN.replace("### A", "Intro.").replace("The first card.", "x"),
         _BETWEEN.replace("![B](b.png)\n", ""),  # nothing above B

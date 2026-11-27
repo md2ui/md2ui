@@ -15,7 +15,7 @@ Pinned here:
   * ``stale`` names only sections past their own ``fresh:``;
   * ``MessageLog.record`` carries a page across a replacement and a re-send;
   * a heading of markers that never close is named in linear time;
-  * a patch adds whole sections after or before a named one, past its ``***``,
+  * a patch adds whole sections after or before a named one, past its ``<<<``,
     or removes one, and refuses with the call to make instead.
 
 Run with: uv run python tests/agent_records_tests.py
@@ -64,9 +64,9 @@ BANDS = """![hero](https://example.com/a.png)
 body
 ### Sub
 sub body
-***
+<<<
 still the repo's
-***
+<<<
 lifted out of the repo
 
 ## Songs
@@ -149,7 +149,7 @@ def test_the_log_carries_a_page_across_a_replacement_and_a_resend():
 
 def test_a_section_ends_where_the_grouper_ends_it():
     """The lines a patch replaces are the lines the grouper puts in the section:
-    nothing written above the heading is its, a `***` closes the innermost section,
+    nothing written above the heading is its, a `<<<` closes the innermost section,
     and the next heading of its level or above ends it."""
     lines = BANDS.split("\n")
     spans = {
@@ -157,22 +157,22 @@ def test_a_section_ends_where_the_grouper_ends_it():
         for s in sections(BANDS)
     }
     assert spans["home"][0].startswith("# Home"), spans["home"]
-    assert spans["Sub"] == ("### Sub\nsub body\n***", True), spans["Sub"]
+    assert spans["Sub"] == ("### Sub\nsub body\n<<<", True), spans["Sub"]
     repo, closed = spans["repo"]
-    assert closed and repo.endswith("still the repo's\n***"), repo
+    assert closed and repo.endswith("still the repo's\n<<<"), repo
     assert spans["Songs"][0].endswith("Song B") and not spans["Songs"][1]
-    print("  ✓  a section ends where the grouper ends it: heading, *** and level")
+    print("  ✓  a section ends where the grouper ends it: heading, <<< and level")
 
 
 def test_a_patch_changes_one_section_and_nothing_else():
     kit = _kit()
     body, renewed = patch_section_markdown(BANDS, "repo", "new body", kit)
-    assert "## Repo {#repo}\nnew body\n***\nlifted out" in body, body
+    assert "## Repo {#repo}\nnew body\n<<<\nlifted out" in body, body
     assert renewed == ["repo"], renewed
-    card = "# Home\n\n## Repo\n### main\nold\n\n***\n\n## Also connected\ntiles\n"
+    card = "# Home\n\n## Repo\n### main\nold\n\n<<<\n\n## Also connected\ntiles\n"
     kept, _renewed = patch_section_markdown(card, "Repo", "new", kit)
-    assert kept == card.replace("### main\nold", "new"), "the body's *** stays"
-    closed, _renewed = patch_section_markdown(BANDS, "repo", "new body\n***", kit)
+    assert kept == card.replace("### main\nold", "new"), "the body's <<< stays"
+    closed, _renewed = patch_section_markdown(BANDS, "repo", "new body\n<<<", kit)
     assert closed == body, "a closer it writes itself takes the page's place"
     whole, renewed = patch_section_markdown(
         BANDS, "#repo", "## Repo {#repo}\nfresh\n### Sub\nnew sub", kit
@@ -180,7 +180,7 @@ def test_a_patch_changes_one_section_and_nothing_else():
     assert "lifted out of the repo" in whole and renewed == ["repo", "Sub", "repo"]
     for name, replacement in (
         ("repo", "## Repo\nx\n## Two\ny"),  # a second section
-        ("repo", "body\n***\n***"),  # one closer too many: Home closes too
+        ("repo", "body\n<<<\n<<<"),  # one closer too many: Home closes too
         ("Songs", "# Top\nz"),  # a heading above its level
         ("missing", "x"),
     ):
@@ -254,9 +254,9 @@ def test_a_patch_adds_sections_after_or_before_one():
     assert "make check\n\n## A\na\n\n## B\nb\n### B1\nb1\n\n## Deploy" in two
     assert renewed == ["A", "B", "B1"], renewed
     closed, renewed = insert_section_markdown(BANDS, "repo", "after", "## N\nn", kit)
-    assert "still the repo's\n***\n\n## N\nn\n***\n\nlifted out" in closed, closed
+    assert "still the repo's\n<<<\n\n## N\nn\n<<<\n\nlifted out" in closed, closed
     assert renewed == ["N"], "closed as the repo is, so Home keeps its words"
-    print("  ✓  a patch adds whole sections after or before one, past its ***")
+    print("  ✓  a patch adds whole sections after or before one, past its <<<")
 
 
 def test_an_addition_is_refused_with_the_call_to_make():

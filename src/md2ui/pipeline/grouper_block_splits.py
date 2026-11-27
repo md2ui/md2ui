@@ -5,7 +5,7 @@ newline inside one does not, a list is a run of markers, a blockquote is a run o
 ``>`` lines, an image on its own line is its own block.
 
 A thematic break is here for the same reason: ``---`` / ``___`` / ``***`` and
-md2ui's own ``;;;`` and ``|||`` are whole lines that mint a node, and
+md2ui's own ``;;;``, ``<<<`` and ``|||`` are whole lines that mint a node, and
 ``_break_node_type`` is the single place that maps a break's spelling to its
 meaning.
 
@@ -392,22 +392,24 @@ def _split_images(content: str):
 # long before any ``*``/``_`` styling runs, so ``***`` and ``___`` are
 # unambiguous here.
 #
-# Markdown gives us three of these; ``;;;`` and ``|||`` are md2ui's own. Neither
-# is a CommonMark spelling at all, which is exactly why they were free to take:
+# Markdown gives us three of these; ``;;;``, ``<<<`` and ``|||`` are md2ui's own.
+# None is a CommonMark spelling at all, which is exactly why they were free to take:
 # no GFM table row is three bare pipes, and a ``|||`` written right under a table
 # is a break line, so it ends the table instead of joining it.
 #
 #   ``---``  a painted rule (## Horizontal Rule). The common spelling gets
 #   ``___``  the common meaning: every markdown author, human or LLM,
-#            reaches for dashes when it wants a visible divider,
+#   ``***``  reaches for dashes when it wants a visible divider,
 #            so a document written without knowing this syntax still reads
-#            the way its author meant it to. ``___`` is CommonMark's other
-#            spelling of it, and draws the same line (until 2026-11-26 it was
-#            the stop, now ``;;;``)
+#            the way its author meant it to. ``___`` and ``***`` are
+#            CommonMark's other spellings of it, and draw the same line (until
+#            2026-11-26 they were the stop, now ``;;;``, and the section
+#            stop, now ``<<<``)
 #   ``;;;``  THE STOP, an invisible break: it only cuts, which is what
 #            breaking up a repeated-element grid needs. It ends the run it
 #            sits in, and the ``|||`` row it closes. A semicolon ends a clause
-#   ``***``  a section stop: it closes the heading section holding it
+#   ``<<<``  THE RETURN, a section stop: it leaves the heading section holding
+#            it, one level per line. Column 0 and unspaced, as ``|||`` is
 #   ``|||``  a COLUMN DIVIDER: it cuts like ``;;;`` and paints nothing, but
 #            the runs either side of it become CELLS OF ONE ROW rather than a
 #            stack. The block-level twin of the same-line ` | ` cut: one pipe
@@ -415,13 +417,13 @@ def _split_images(content: str):
 #            cells. An optional number (``|||2``) weights the cell ABOVE the
 #            divider, and an optional condition limits the cut to narrow or
 #            wide space. ``:::`` was its spelling until 2026-11-25: now text
-HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*(?:-(?:[ \t]*-){2,}|_(?:[ \t]*_){2,})[ \t]*$")
+HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*([-_*])(?:[ \t]*\1){2,}[ \t]*$")
 
 
 CONTENT_BREAK_RE = re.compile(r"^[ \t]*;(?:[ \t]*;){2,}[ \t]*$")
 
 
-SECTION_STOP_RE = re.compile(r"^[ \t]*\*(?:[ \t]*\*){2,}[ \t]*$")
+SECTION_STOP_RE = re.compile(r"^<<<[ \t]*$")
 
 
 # The column divider, with its optional cell weight: exactly three pipes in
@@ -583,7 +585,7 @@ def scope_item_dividers(lines: list[str]) -> list[str]:
 # A thematic break carried by a LIST MARKER. CommonMark's rule is "three or
 # more MATCHING characters", and it outranks a list item — so a uniform run
 # is a break however much it looks like a bullet (`* ***` and `- ---` are
-# breaks, not marked ones), while a marker followed by a DIFFERENT break
+# rules of their own, not marked ones), while a marker followed by a DIFFERENT break
 # character is a list item holding a break (`* ---`, `- ___`, `1. ***`).
 # This matches only the second shape, because it is tested LAST, after the
 # three uniform patterns above have had their turn.
@@ -596,10 +598,10 @@ LIST_MARKER_BREAK_RE = re.compile(
 def _break_node_type(line: str) -> str | None:
     """The BREAK node *line* mints, or ``None`` when it is ordinary text.
 
-    The single place that maps a break spelling to its meaning: ``---`` a
-    and ``___`` a painted rule, ``;;;`` the stop (an invisible break), ``***`` a
-    section stop, ``|||`` a column divider, ``...`` a vertical spring, ``+++`` a
-    spacer. Every caller that needs to know "is this line
+    The single place that maps a break spelling to its meaning: ``---``,
+    ``___`` and ``***`` a painted rule, ``;;;`` the stop (an invisible break),
+    ``<<<`` a section stop, ``|||`` a column divider, ``...`` a vertical spring,
+    ``+++`` a spacer. Every caller that needs to know "is this line
     structural?" asks here rather than testing the regexes itself.
 
     ``|||`` is tested with the other three and not behind a flag, because
@@ -608,19 +610,17 @@ def _break_node_type(line: str) -> str | None:
     leaf — is what a column divider wants too. Phase 1 of the grouper is where
     it earns all of that for free.
 
-    Behind a LIST MARKER all three collapse to a painted rule: the three
-    tools are a top-level distinction, and inside a list what is wanted is a
-    divider. That test comes LAST so CommonMark's precedence holds — a
-    uniform run of one character is a break however much it looks like a
-    bullet, so ``* ***`` stays a section stop and ``- ---`` a rule, while
-    ``* ---`` and ``- ___`` (marker, then a DIFFERENT character) are the
-    marked shape and become rules.
+    Behind a LIST MARKER a rule spelling is still a painted rule. That test
+    comes LAST so CommonMark's precedence holds — a uniform run of one
+    character is a break however much it looks like a bullet, so ``* ***``
+    and ``- ---`` are rules of their own (``* ***`` closed a section until
+    2026-11-26), while ``* ---`` and ``- ___`` (marker, then a DIFFERENT
+    character) are the marked shape and become rules.
 
-    Indentation carries no meaning here, matching CommonMark, which treats
-    up to three spaces as insignificant — a lone ``***`` is a section stop
-    at any indent; only ``|||`` is column 0, as a bracket is (an indented one
-    is a list item's, ``scope_item_dividers``). Four or more spaces is a code
-    block, already taken out by ``grouper_code_blocks.extract_code_blocks``.
+    Indentation carries no meaning here, matching CommonMark, which treats up
+    to three spaces as insignificant; only ``|||`` and ``<<<`` are column 0, as
+    a bracket is (an indented ``|||`` is a list item's, ``scope_item_dividers``).
+    Four or more spaces is a code block, taken out by ``extract_code_blocks``.
 
     Time: O(len(line)), Space: O(1).
     """
@@ -641,7 +641,7 @@ def _break_node_type(line: str) -> str | None:
     return None
 
 
-# The BREAK leaves: a painted `---` rule, the invisible `;;;` stop, the `***`
+# The BREAK leaves: a painted `---` rule, the invisible `;;;` stop, the `<<<`
 # section stop that only lives between _segment_lines_with_hrs and
 # _apply_section_stops, and the `|||` column divider that lives between
 # _segment_lines_with_hrs and _build_column_rows. All are kept by every prune

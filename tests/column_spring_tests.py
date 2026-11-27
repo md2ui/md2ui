@@ -105,7 +105,7 @@ def test_the_container_is_flagged():
 
 
 def test_no_spring_node_survives():
-    # A Phase 1 instruction, like `***` and `|||`.
+    # A Phase 1 instruction, like `<<<` and `|||`.
     root = ast("A\n...\nB\n")
     assert [n for n in walk(root) if n.type == NodeType.VERTICAL_SPRING] == []
 
@@ -173,9 +173,9 @@ def test_a_spring_above_a_heading_is_written_in_its_group():
 
 
 def test_the_ending_breaks_still_bound_the_peel():
-    # Only the two PARTITION tokens are transparent. `---` / `___` / `***` end a
+    # Only the two PARTITION tokens are transparent. `---` / `___` / `<<<` end a
     # run, and an image above one of those stays where it was written.
-    for brk in ("---", "___", "***"):
+    for brk in ("---", "___", "<<<"):
         root = ast(f"![Logo](x.png)\n{brk}\n## Heading\nText\n")
         assert root.children[0].content == "![Logo](x.png)", (
             brk,

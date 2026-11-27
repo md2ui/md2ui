@@ -10,8 +10,11 @@ not mean what it was written for.
   was written for is not made.
 - **A line before the next section**: in a group whose top rank holds several
   headings, a line written right above one of them, after the section before
-  and with no ``***`` closing it, draws at the end of that section, not above
+  and with no ``<<<`` closing it, draws at the end of that section, not above
   the next heading. One group per card (``][``) was likely meant.
+- **A return with nothing to leave**: a ``<<<`` where no heading section is
+  open (at the page's top level or a group's, before any heading, or past the
+  last one an earlier ``<<<`` left) does nothing (ADR-2xx).
 
 Read off the lines, not the tree: a mark is gone by the time the tree exists.
 Fenced code is skipped, where a line is only text.
@@ -60,7 +63,7 @@ _COLON_DIVIDER_RE = re.compile(r"^[ \t]*:(?:[ \t]*:){2,}([ \t\d.<>]*)$")
 
 def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
     """``(line number, line)`` for each line right above a top-rank heading of
-    a group holding several, after the section before and no ``***``."""
+    a group holding several, after the section before and no ``<<<``."""
     lines = markdown.splitlines()
     shown = {number for number, _ in prose_lines(markdown)}
     text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
@@ -97,6 +100,42 @@ def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
     for g in scan_groups(text, _scan_links(text))[0]:
         walk(text.count("\n", 0, g.start) + 2, g.inner)
     return found
+
+
+def _returns_with_nothing_open(markdown: str) -> list[int]:
+    """The line number of each ``<<<`` no open heading section holds.
+
+    Each group, and each link card's label, is a level of its own: a section
+    inside one ends at its ``]``, and one outside does not reach in. A heading
+    opens a section and closes those at its level or deeper; a ``<<<`` closes
+    the innermost, as ``grouper_block_ast._apply_section_stops`` does."""
+    lines = markdown.splitlines()
+    shown = {number for number, _ in prose_lines(markdown)}
+    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
+    found: list[int] = []
+
+    def walk(first: int, body: str) -> None:
+        links = _scan_links(body)
+        inner = scan_groups(body, links)[0] + [c for c in links if "\n" in c.inner]
+        at, levels = 0, []
+        for i, line in enumerate(body.split("\n")):
+            if any(c.start <= at < c.end for c in inner):
+                pass
+            elif m := _HEADING_RE.match(line):
+                levels = [lv for lv in levels if lv < len(m.group(1))]
+                levels.append(len(m.group(1)))
+            elif SECTION_STOP_RE.match(line):
+                if levels:
+                    levels.pop()
+                else:
+                    found.append(first + i)
+            at += len(line) + 1
+        for c in inner:
+            # A group's lines start under its `[`; a link's label on its line.
+            walk(first + body.count("\n", 0, c.start) + (c.url is None), c.inner)
+
+    walk(1, text)
+    return sorted(found)
 
 
 def problems(markdown: str) -> list[tuple]:
@@ -143,6 +182,17 @@ def problems(markdown: str) -> list[tuple]:
                 "line and a `]` line, each alone in column 0.",
             )
         )
+    for number in _returns_with_nothing_open(markdown):
+        found.append(
+            (
+                "warning",
+                "return-nothing-open",
+                f"The `<<<` on line {number} leaves no section: none is open "
+                "there, so it does nothing. A `<<<` leaves the heading section it "
+                "is written in, one level per line; delete this one, or write "
+                "`---` if a line was meant.",
+            )
+        )
     for number, line in _lines_before_sections(markdown):
         found.append(
             (
@@ -151,7 +201,7 @@ def problems(markdown: str) -> list[tuple]:
                 f"`{line.strip()}` on line {number} stands right above the next "
                 "section's heading, but the section before has not ended, so it "
                 "draws at the end of that one: did you mean `][`? One group per "
-                "card puts it above its heading (`***` first also ends the one "
+                "card puts it above its heading (`<<<` first also ends the one "
                 "before).",
                 None,
                 (number, line, ["][\n" + line]),

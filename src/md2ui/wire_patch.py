@@ -87,7 +87,7 @@ def patch_section_markdown(
 
     *replacement* is the whole section, its heading first at the same level, or
     only its body, and then the heading stays. Blank lines around it stay. A
-    section its ``***`` closed stays closed: a closer the replacement writes takes
+    section its ``<<<`` closed stays closed: a closer the replacement writes takes
     that one's place, and a subsection it leaves open is closed before it. An
     empty *replacement* removes the section, its heading and its closer too."""
     k, section = _named(markdown, name)
@@ -120,12 +120,12 @@ def patch_section_markdown(
     end, still = section.end, 1
     if section.closed:  # as many closers as it leaves open; the page's is last
         still = _still_open(new, section.level, whole)
-        new += ["***"] * (still - 1) if still else []
+        new += ["<<<"] * (still - 1) if still else []
         end -= bool(still)  # it wrote its own closer: that one replaces the page's
     while still and end > section.line + 1 and not lines[end - 1].strip():
         end -= 1
     if not whole and not section.closed and not _is_stop(new[-1]):
-        # A `***` closing a subsection at the body's end is the page's shape,
+        # A `<<<` closing a subsection at the body's end is the page's shape,
         # not the body's words: it stays unless the new body writes its own.
         while end > section.line + 1 and (
             _is_stop(lines[end - 1]) or not lines[end - 1].strip()
@@ -158,7 +158,7 @@ def insert_section_markdown(
     """*markdown* with *block*, one or more whole sections at *anchor*'s level,
     added *side* it, and the names of the sections it added, whose clocks start.
 
-    After a section is past its subsections and its ``***`` closer, if it has
+    After a section is past its subsections and its ``<<<`` closer, if it has
     one, and then the block is closed too, so the words after it stay where
     they were; before one is above its heading and any run glued to it.
     Every word of the page must come out unchanged, at the same depth: a block
@@ -210,7 +210,7 @@ def insert_section_markdown(
                 "the section that holds them by patch(section=…)",
             )
     if side == "after" and section.closed:  # closed as the anchor is
-        new += ["***"] * max(_still_open(new, level, False) - 1, 0)
+        new += ["<<<"] * max(_still_open(new, level, False) - 1, 0)
     lines = markdown.split("\n")
     at = section.end if side == "after" else section.start
     candidate = _joined(markdown, lines[:at], new, lines[at:])

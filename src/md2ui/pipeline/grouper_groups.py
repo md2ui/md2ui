@@ -115,7 +115,7 @@ def mark_group(
     heading's section card (lines above the heading join it, deeper headings
     nest in it); with several, none owns it: they are sibling sections, each
     its heading's card, that may run by kind, bounded by the brackets. A line
-    between two belongs to the one before, as on a page, unless a ``***``
+    between two belongs to the one before, as on a page, unless a ``<<<``
     closed it. A group of other content is a card.
 
     Runs on the card's direct children while each nested group is still its
@@ -124,7 +124,7 @@ def mark_group(
     """
     kids = card.children
     # What stands above a section and in none (the group's first lines, or the
-    # lines after a `***` closed the section before) opens it.
+    # lines after a `<<<` closed the section before) opens it.
     loose: list[MarkdownGroupNode] = []
     for child in list(kids):
         if child.heading_group and loose:

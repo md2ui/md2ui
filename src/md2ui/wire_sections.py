@@ -46,7 +46,7 @@ class Section:
     fresh: str | None  # the comment's ``fresh:``, as written
     start: int  # the section's first line: its heading
     end: int  # past its last line, as the grouper closes it
-    closed: bool  # ended by its own ``***``, the line before ``end``
+    closed: bool  # ended by its own ``<<<``, the line before ``end``
 
     @property
     def fresh_s(self) -> float | None:
@@ -116,7 +116,7 @@ def _end(
     starts: list[int],
 ) -> tuple[int, bool]:
     """Where heading *k*'s section ends: at the next heading of its level or
-    above, less the row cells written above that heading, or past the ``***`` that closes it.
+    above, less the row cells written above that heading, or past the ``<<<`` that closes it.
     A stop closes the innermost open section, as ``_apply_section_stops`` does."""
     line, level, _text = headings[k]
     open_levels = [level]

@@ -1,9 +1,9 @@
 """
 Unit tests for the ``|||`` COLUMN DIVIDER and the rows it mints.
 
-Markdown gives the grouper three thematic-break spellings: ``---`` and ``___``
-paint a rule, ``***`` closes the heading section holding it. md2ui adds two of
-its own: ``;;;`` stops, cutting invisibly, and ``|||``, which cuts like ``;;;``
+Markdown gives the grouper three thematic-break spellings, ``---``, ``___`` and
+``***``, and each paints a rule. md2ui adds three of its own: ``<<<`` closes the
+heading section holding it, ``;;;`` stops, cutting invisibly, and ``|||``, which cuts like ``;;;``
 and paints nothing, but the runs either side of it become CELLS OF ONE
 ROW rather than a stack. It is the block-level twin of the same-line ` | ` cut
 — one pipe cuts a line into pieces, three cut a block into side-by-side cells —
@@ -126,7 +126,7 @@ def test_a_divider_must_be_the_whole_line():
 def test_the_four_spellings_do_four_different_things():
     assert _break_node_type("---") == NodeType.HORIZONTAL_RULE
     assert _break_node_type(";;;") == NodeType.CONTENT_BREAK
-    assert _break_node_type("***") == NodeType.SECTION_STOP
+    assert _break_node_type("<<<") == NodeType.SECTION_STOP
     assert _break_node_type("|||") == NodeType.COLUMN_DIVIDER
 
 
@@ -512,7 +512,7 @@ def test_a_divider_is_never_re_parsed_as_content():
 
 
 def test_another_break_ends_the_row():
-    # `;;;` and `***` bound a row as they bound any run of siblings, so a
+    # `;;;` and `<<<` bound a row as they bound any run of siblings, so a
     # cut written under the last cell closes the row instead of joining it.
     root = ast("A\n|||\nB\n;;;\nC\n")
     row = the_row(root)
