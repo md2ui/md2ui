@@ -7,7 +7,7 @@
 Crafts engaging, user-friendly websites.
 +++
 `Landing Page` | `Website` | `One Page`
-***
+<<<
 +++ __Explore__ ... [➡️](/web-design) +++
 
 ## 
@@ -16,7 +16,7 @@ Crafts engaging, user-friendly websites.
 Creates impactful visuals and branding.
 +++
 `Packaging` | `Brand Identity` | `Illustrations` | `Logo` | `Signage`
-***
+<<<
 +++ __Explore__ ... [➡️](/graphic-design) +++
 
 ## 
@@ -25,7 +25,7 @@ Creates impactful visuals and branding.
 Builds functional and scalable solutions.
 +++
 `Web Applications` | `Mobile Apps` | `Database` | `Add-ons`
-***
+<<<
 +++ __Explore__ ... [➡️](/developers) +++
 
 ## 
@@ -34,5 +34,5 @@ Builds functional and scalable solutions.
 Delivers persuasive and creative content.
 +++
 `Blog Posts` | `Video Scripts` | `Sales Pages` | `Slogans`
-***
+<<<
 +++ __Explore__ ... [➡️](/copywriting) +++

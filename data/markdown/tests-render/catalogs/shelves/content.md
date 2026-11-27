@@ -33,8 +33,6 @@ _4.7 ⭐ (5,000+), 10 min_
 _4.8 ⭐ (1,000+), 39 min_
 ]
 
-***
-
 ## Today's offers ... [`See all`](agent:see-all?shelf=offers)
 
 ### 
@@ -68,8 +66,6 @@ _4.1 ⭐ (400+), 21 min_
 **Harbor Noodle Bar** ... *[🤍](agent:save?store=harbor-noodle&shelf=offers)*
 _4.8 ⭐ (800+), 31 min_
 ]
-
-***
 
 ## Fastest to you ... [`See all`](agent:see-all?shelf=fastest)
 

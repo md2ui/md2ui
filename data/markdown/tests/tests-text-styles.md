@@ -378,7 +378,7 @@ Lorem ***ipsum***
 
 # ⭐ | Popular | `heading 1` | regular
 
-***
+<<<
 
 ## ***⭐ Popular `heading 2` bold italic***
 
@@ -396,7 +396,7 @@ Lorem ***ipsum***
 
 ## ⭐ | Popular | `heading 2` | regular
 
-***
+<<<
 
 ### ***⭐ Popular `heading 3` bold italic***
 
@@ -413,8 +413,6 @@ Lorem ***ipsum***
 ### ⭐ Popular `heading 3` regular
 
 ### ⭐ | Popular | `heading 3` | regular
-
-***
 
 # ***⭐ Popular `bold` segment*** | 🚀 entrepreneurship | ⚛️ science
 

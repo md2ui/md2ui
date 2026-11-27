@@ -68,8 +68,6 @@ Beside the label at every width, with no weights.
 <!-- Words after the pipes keep the line as text: it draws, and nothing is cut. -->
 ||| note
 
-***
-
 # Image floors
 
 A minimum width is a floor and a maximum width a ceiling on the picture's cell, and the ceiling wins.
@@ -100,8 +98,6 @@ A minimum width is a floor and a maximum width a ceiling on the picture's cell, 
 |||0
 **The ceiling wins** — the minimum is above the maximum, so 160px.
 
-***
-
 # Rows inside grid cards
 
 Two cards side by side — each row is offered about half the page, so it is in narrow space at both widths and stacks.
@@ -117,8 +113,6 @@ Under the picture at 1280px too.
 ![Photo](https://example.com/image.jpg)
 ||| 1 >
 Under the picture at 1280px too.
-
-***
 
 # In list items
 

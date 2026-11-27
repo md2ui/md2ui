@@ -35,7 +35,7 @@ Bean temp (°F):
 ]
 
 *[DRY](agent:phase?batch=941&p=dry)* *[MAILLARD](agent:phase?batch=941&p=maillard)* [DEV](agent:phase?batch=941&p=dev)
-***
+<<<
 
 #### {#tile-1}
 [
@@ -54,7 +54,7 @@ _FAN_
 __64%__
 _GAS_
 ]
-***
+<<<
 
 - ● 0:00 ... CHARGE
 ---
@@ -137,7 +137,6 @@ __396__ | _°F_
 _Week 34_
 
 __38__ | _orders_
-***
 ]
 [
 ## {#phone-3}
@@ -190,7 +189,7 @@ __96.8%__
 
 ### WASTE RATE ... ♻️ {#card-5}
 __1.7%__
-***
+<<<
 
 TOP PRODUCTS ... REVENUE
 

@@ -88,8 +88,6 @@ _17–19 de sep_
 _$2,440 MXN en total_ · _★ 4.77_
 ]
 
-***
-
 ## Descubre experiencias cercanas | [➡️](agent:open?section=experiencias) ... *[❮](agent:prev?section=experiencias)* *[❯](agent:next?section=experiencias)*
 
 [
@@ -141,8 +139,6 @@ Avión
 ![Espectáculos](https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600)
 Espectáculos
 ]
-
-***
 
 ## Hospédate en Acapulco | [➡️](agent:open?section=acapulco) ... *[❮](agent:prev?section=acapulco)* *[❯](agent:next?section=acapulco)*
 

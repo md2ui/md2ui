@@ -63,7 +63,7 @@ Text
 
 ;;;
 <!-- Group end -->
-***
+<<<
 
 <!-- This behaves to the root -->
 ![This is an image](https://example.com/image.jpg) <!--Image alone, not glued.-->

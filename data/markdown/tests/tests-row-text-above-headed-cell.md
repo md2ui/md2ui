@@ -17,7 +17,6 @@ Two seats
 ### Support
 Email only
 |||
-***
 ;;;
 
 <!-- The same card with nothing after it: its closing `|||2` makes it a cell,
@@ -27,7 +26,6 @@ Links
 ### Plan
 Two seats
 |||2
-***
 ;;;
 
 <!-- A row already open when the heading arrives: Lead | Links | Plan. Once
@@ -40,7 +38,7 @@ Links
 |||
 ### Plan
 Two seats
-***
+<<<
 ;;;
 
 <!-- No closing `|||`: still Links beside the Plan section. Until 2026-11-26

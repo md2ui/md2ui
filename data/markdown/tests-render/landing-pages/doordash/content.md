@@ -24,8 +24,6 @@ _Other fees apply_
 
 +++++
 
-***
-
 # {#plain-1}
 
 [
@@ -62,8 +60,6 @@ Get a slice of pizza or the whole pie delivered, or pick up house lo mein from t
 |||1.6
 ;;;
 
-***
-
 # {#split-pink-1}
 
 ;;;
@@ -75,8 +71,8 @@ Members get a $0 delivery fee on DashPass orders, 5% back on pickup orders, and 
 |||1
 ;;;
 
-***
-***
+<<<
+<<<
 
 ![
 +++++
@@ -99,8 +95,6 @@ Stock up on snacks, household essentials, candy, or vitamins — all delivered i
 ![Convenience stores at your doorstep](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/convenience_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 |||1.6
 ;;;
-
-***
 
 # {#gift-1}
 
@@ -134,13 +128,10 @@ _\*Must be 21+. Enjoy responsibly._
 Finally, something cat people and dog people agree on — pet supplies delivery. Shop pet food, chew toys, and even costumes.
 [Get Pet Supplies](https://www.doordash.com/p/pet-store-near-me)
 ]
-***
 
 # {#plain-2}
 
 ## Unlocking opportunity for Dashers and businesses
-
-***
 
 # {#split-3}
 
@@ -153,8 +144,6 @@ Deliver with the #1 Food and Drink App in the U.S. As a delivery driver, you'll 
 |||1.6
 ;;;
 
-***
-
 # {#split-pink-2}
 
 ;;;
@@ -165,9 +154,6 @@ Businesses large and small partner with DoorDash to reach new customers, increas
 [Become a Partner](https://get.doordash.com/en-us/)
 |||1
 ;;;
-
-***
-***
 
 # {#split-4}
 
@@ -241,8 +227,6 @@ Businesses large and small partner with DoorDash to reach new customers, increas
 
 ... **[See more](/see-more)** ...
 
-***
-
 # {#footer-1}
 
 ###### Popular Categories
@@ -302,7 +286,7 @@ Businesses large and small partner with DoorDash to reach new customers, increas
 **[Winter Holidays](/p/winter-holidays/)**
 ]
 
-***
+<<<
 
 +++++
 
@@ -331,7 +315,7 @@ Businesses large and small partner with DoorDash to reach new customers, increas
 **[DoorDash Merchant](https://merchants.doordash.com/en-us)**
 **[Get Dashers for Deliveries](https://get.doordash.com/en-us/products/drive)**
 **[Get DoorDash for Business](https://business.doordash.com/en-us)**
-***
+<<<
 
 +++++
 

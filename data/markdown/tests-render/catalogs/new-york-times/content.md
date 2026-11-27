@@ -5,7 +5,7 @@ _Wednesday, May 20, 2026_ ... _Today’s Paper_
 
 U.S. | World | Business | Arts | Lifestyle | Opinion | Video | Audio | Games | Cooking | Wirecutter | The Athletic
 
-***
+<<<
 ---
 ;;;
 
@@ -70,7 +70,7 @@ _2 min read_
 ](https://www.nytimes.com/2026/05/20/world/americas/cuba-independence-castro-indictment.html)
 |||2.4
 ]
-***
+<<<
 ---
 ;;;
 
@@ -108,7 +108,7 @@ _Truth Social post on March 23_
 _Press gaggle on March 23_
 ](https://www.nytimes.com/interactive/2026/05/20/us/politics/trump-iran-war-deal.html)
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -140,7 +140,7 @@ _5 min read_
 ... _Doug Mills/The New York Times_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -164,7 +164,7 @@ _3 min read_
 ... _Shawn Paik_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -175,7 +175,7 @@ _3 min read_
 The Times offers several ways to send important information confidentially ›
 ](https://www.nytimes.com/tips)
 
-***
+<<<
 ---
 ;;;
 
@@ -192,7 +192,7 @@ _3 min read_
 ... _Jorge Mitssunaga_
 ]
 |||1
-***
+<<<
 ---
 ;;;
 
@@ -238,7 +238,7 @@ _3 min read_
 **Look of the Week\: The Maximalist Couple Who Are Each Other’s Style Enablers**
 _2 min read_
 ](https://www.nytimes.com/2026/05/19/style/street-style-look-fringe.html)
-***
+<<<
 ---
 ;;;
 
@@ -307,7 +307,7 @@ _Michelle Cottle_
 ##### Kentucky Had an Easy Choice Between Massie and Trump
 _4 min read_
 ](https://www.nytimes.com/2026/05/19/opinion/massie-primary-trump-republicans.html)
-***
+<<<
 ---
 ;;;
 
@@ -363,7 +363,6 @@ _5 min read_
 ![A cartoon illustration of a cluster of bigwig business types smoking cigars and drinking champagne, while a tiny man on a ladder looks up at them, feeling excluded.](https://static01.nyt.com/images/2026/05/17/opinion/17sosenko/00sosenko-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
 ]
-***
 ;;;
 
 
@@ -380,7 +379,7 @@ _6 min read_
 ... _Juliette Pavy for The New York Times_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -417,7 +416,7 @@ _4 min read_
 #### Most Fed Officials Embraced Possibility of Higher Rates at Recent Meeting
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/business/economy/fed-minutes-interest-rates.html)
-***
+<<<
 ---
 ;;;
 
@@ -448,7 +447,7 @@ _2 min read_
 #### Jeff Bezos Praises Trump’s Second Term as ‘More Mature’
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/business/media/jeff-bezos-trump-washington-post.html)
-***
+<<<
 ---
 ;;;
 
@@ -472,7 +471,7 @@ _4 min read_
 ... _Moses Sawasawa/Associated Press_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -497,7 +496,7 @@ _4 min read_
 ... _Ted Dully/The Boston Globe, via Getty Images_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -515,7 +514,7 @@ _3 min read_
 ... _Martin Meissner/Associated Press, via Ap Photo/Martin Meissner_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -533,7 +532,7 @@ _9 min read_
 ... _Jens Büttner/DPA, via Associated Press_
 ]
 |||1.8
-***
+<<<
 ---
 ;;;
 
@@ -550,7 +549,7 @@ _4 min read_
 ... _Samantha Mejia/Diocese of Fresno_
 ]
 |||1
-***
+<<<
 ---
 ;;;
 
@@ -567,7 +566,7 @@ _4 min read_
 ... _Tom Jamieson for The New York Times_
 ]
 |||1
-***
+<<<
 ;;;
 ---
 ;;;
@@ -643,5 +642,4 @@ _3 min read_
 **Israel Minister Taunts Pro-Palestinian Flotilla Activists in Video**
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/world/middleeast/israel-minister-taunts-pro-palestine-activists-video.html)
-***
 ;;;

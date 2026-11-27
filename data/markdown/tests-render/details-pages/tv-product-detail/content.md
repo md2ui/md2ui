@@ -5,7 +5,6 @@
 ... __TV COLLECTION__ ... [🛒 6 \| $800.72](agent:open-cart)
 ... _HOME / PRODUCT / TV COLLECTION_ ...
 ]
-***
 ;;;
 
 # {#product-1}
@@ -48,8 +47,6 @@ ___$600.72___ | ~~$800.00~~
 **[−](agent:quantity?step=-1)** | 1 | **[+](agent:quantity?step=1)** | [Buy Now](agent:buy-now?id=OLED42C2PSA) *[Add to Cart](agent:add-to-cart?id=OLED42C2PSA)*
 |||1.4
 ;;;
-***
-***
 ;;;
 
 # {#details-1}
@@ -66,7 +63,6 @@ The LG C2 42 (106cm) 4K Smart OLED evo TV is the best all-around OLED TV we've t
 \*\*\*The 'Reducing CO2' footprint label applies to 65C2 only. All other C2 models feature a 'CO2 Measured' label.
 \*\*\*\*UL ECV certification based on TV frame and back cover. Percentage of recycled content varies by model and size. "[More ...](agent:tab?name=description&more=1)"
 ]
-***
 ;;;
 
 # {#related-1}

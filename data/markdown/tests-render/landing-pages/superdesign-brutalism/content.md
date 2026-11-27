@@ -27,7 +27,6 @@ A full button system rendered in raw `brutalist` craft. Thick black borders, a h
 > _[Pressed](agent:preview?variant=pressed)_ | _← compresses_
 |||1
 ;;;
-***
 ;;;
 
 # 
@@ -54,8 +53,6 @@ _Shadow grows to 6px_
 _Drops +5px into shadow_
 _Shadow → 0 (compressed)_
 ]
-***
-***
 ;;;
 
 # {#beige-band-1}
@@ -91,8 +88,6 @@ _Ghost_
 ___[No-shadow](agent:variant?v=flat)___
 _Flat_
 ]
-***
-***
 ;;;
 
 # 
@@ -115,8 +110,6 @@ _MD · 15px · 3px border_
 __[Large](agent:size?s=lg)__
 _LG · 19px · 4px border_
 ]
-***
-***
 ;;;
 
 # {#beige-band-2}
@@ -146,8 +139,6 @@ _Icon only_
 [❤️](agent:icon?i=like)
 _Icon · acid_
 ]
-***
-***
 ;;;
 
 # 
@@ -201,8 +192,6 @@ _Focus-ring_
 [⚠️ Destructive](agent:state?s=destructive)
 _Danger_
 ]
-***
-***
 ;;;
 
 # {#ink-band-1}
@@ -215,8 +204,6 @@ _Danger_
 | Secondary | *[Action](agent:matrix?v=secondary&s=sm)* | *[Action](agent:matrix?v=secondary&s=md)* | *[Action](agent:matrix?v=secondary&s=lg)* |
 | Inverse | **[Action](agent:matrix?v=inverse&s=sm)** | **[Action](agent:matrix?v=inverse&s=md)** | **[Action](agent:matrix?v=inverse&s=lg)** |
 | Icon | _[➡️](agent:matrix?v=icon&s=sm)_ | [➡️](agent:matrix?v=icon&s=md) | __[➡️](agent:matrix?v=icon&s=lg)__ |
-***
-***
 ;;;
 
 # {#acid-band-1}
@@ -240,7 +227,6 @@ disabled, loading.
 [📋 Copy prompt](agent:copy-prompt)
 |||1
 ;;;
-***
 ;;;
 
 # 
@@ -303,15 +289,12 @@ __"Switched from three different tools to just this. The infinite canvas plus pr
 ---
 **`ES`** | **Elif Soto** : _Product designer_
 ]
-***
 
 ## Got a win to share? {#ink-2}
 _Drop a review. We read every single one._
 |||
 ... [Leave a testimonial](agent:leave-testimonial)
 ;;;
-***
-***
 ;;;
 
 # 
@@ -335,4 +318,3 @@ _☑️ No-JS keyboard nav_ +++ _☑️ Tailwind native_ +++ _☑️ Drop-in tok
 - ___5k+___ : _Remixes_
 |||1
 ;;;
-***

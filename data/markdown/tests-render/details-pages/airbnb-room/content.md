@@ -39,7 +39,7 @@ One of the most loved homes on Airbnb, according to guests
 ]
 |||0
 ;;;
-***
+<<<
 
 ;;;
 ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
@@ -204,7 +204,7 @@ _Jun 5, 2026 - Jun 7, 2026_
 ;;;
 
 _`🏊 Pool`_ _`🎁 Hospitality`_ _`📍 Location`_ _`🧽 Cleanliness`_ _`🛋️ Comfort`_ _`🪑 Indoor spaces`_ _`🖼️ View`_ _`🛏️ Sleep quality`_ _`🛁 Bathroom`_ _`🧺 Amenities`_
-***
+<<<
 
 ### 
 [
@@ -254,7 +254,7 @@ Excellent place, the host gave us a tour of the place, and there was no doubt ab
 "[Show more](/Show-more/1723675)"
 ]
 
-***
+<<<
 
 [Show all 354 reviews](/show/all/reviewers)
 
@@ -299,7 +299,7 @@ _Years hosting_
 ]
 |||0
 ;;;
-***
+<<<
 
 [
 💼 | My work: Hospitality, administration and design

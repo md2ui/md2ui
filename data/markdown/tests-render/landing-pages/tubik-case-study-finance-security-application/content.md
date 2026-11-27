@@ -55,8 +55,8 @@ _Next to process_
 - Wed: 74%
 - Thu: 51%
 - Fri: 45%
-***
-***
+<<<
+<<<
 
 ;;;
 
@@ -115,7 +115,7 @@ _acts as a vigilant guardian, providing you with peace of mind and financial sec
 ___99\%___
 _Q4 • '23_
 ]
-***
+<<<
 |||1
 [
 - PROGRESS 
@@ -123,7 +123,6 @@ ___From budgeting and investment tracking to credit score monitoring and fraud d
 ]
 |||2
 ;;;
-***
 
 ;;;
 

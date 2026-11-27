@@ -22,14 +22,13 @@ Check out our [development quickstart](/get-started/development-environment) gui
 ## Not a developer?
 
 Use Stripe’s [no-code options](/payments/no-code) or apps from [our partners](https://stripe.partners/) to get started with Stripe and to do more with your Stripe account—no code required.
-***
+<<<
 
 #### BASE URL ... [📋](agent:copy?block=base-url) [✨](agent:ask?block=base-url)
 
 ```text
 https://api.stripe.com
 ```
-***
 
 #### CLIENT LIBRARIES
 
@@ -80,8 +79,6 @@ $ gem install stripe
 ... [🐙 STRIPE-RUBY](https://github.com/stripe/stripe-ruby)
 |||0
 ;;;
-***
-***
 ;;;
 
 # Authentication
@@ -126,8 +123,6 @@ charge.capture() # Uses the same request specific API Key.
 #### YOUR API KEY {#panel-1}
 
 Your test secret key is included in all the examples here, so you can test any example right away. Only you can see this value.
-***
-***
 ;;;
 
 # Errors
@@ -212,7 +207,7 @@ The type of error returned. One of `api_error`, `card_error`, `idempotency_error
 - ***`setup_intent`*** | _nullable hash_
 - ---
 - ***`source`*** | _nullable hash_
-***
+<<<
 
 #### HTTP STATUS CODE SUMMARY {#panel-2}
 
@@ -237,8 +232,6 @@ The type of error returned. One of `api_error`, `card_error`, `idempotency_error
 | `card_error` | Card errors are the most common type of error you should expect to handle. They result when the user enters a card that can’t be charged for some reason. |
 | `idempotency_error` | Idempotency errors occur when an `Idempotency-Key` is re-used on a request that does not match the first request’s API endpoint and parameters. |
 | `invalid_request_error` | Invalid request errors arise when your request has invalid parameters. |
-***
-***
 ;;;
 
 # Handling errors
@@ -284,8 +277,6 @@ rescue => e
   # Something else happened, completely unrelated to Stripe
 end
 ```
-***
-***
 ;;;
 
 # Expanding Responses

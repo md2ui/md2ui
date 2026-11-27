@@ -10,7 +10,7 @@ _Cloudy_
 H\:21°  L\:13°
 ]
 
-***
+<<<
 
 ## 
 Lower temperatures expected tomorrow, with a high of 16°.
@@ -93,7 +93,7 @@ ___767___
 _mmHg_
 Low ... High
 
-***
+<<<
 
 Open in Maps ... [↗️](https://maps.apple.com/?q=Mexico+City)
 

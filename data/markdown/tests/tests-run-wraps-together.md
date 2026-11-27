@@ -16,8 +16,6 @@ decided alone, so one long title or label broke the run.
 - ![Bravo](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **The Song of Achilles\: A Novel** @ct
 - ![Charlie](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **Charlie** @ct
 
-***
-
 # B. A task with an amount
 
 <!-- Three tasks of two pieces after the box. At 480 two labels are too long to
@@ -28,8 +26,6 @@ decided alone, so one long title or label broke the run.
 - [ ] Review the quarterly numbers with finance before Friday | $1,200
 - [ ] Call the bank about the card limit | $40
 - [x] Send the invoice | $9
-
-***
 
 # C. A weighted row per tile
 
@@ -49,8 +45,6 @@ decided alone, so one long title or label broke the run.
 |||0
 **Charlie**
 ]
-
-***
 
 # D. A run of cards whose lines open with a spacer
 

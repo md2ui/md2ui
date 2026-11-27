@@ -2,7 +2,7 @@
 # 
 
 __Developers__ | [`Build ▾`](https://shelf.example.com/develop) [`More ▾`](https://shelf.example.com/more) ... **[🔍 Search](https://shelf.example.com/s/results)** | ☀️ | [`🌐 English ▾`](https://shelf.example.com/distribute/console) ***[Shelf Studio](https://shelf.example.com/studio)***
-***
+<<<
 ;;;
 
 ---
@@ -11,7 +11,6 @@ __Developers__ | [`Build ▾`](https://shelf.example.com/develop) [`More ▾`](h
 # 
 
 **[`SHELF`](https://shelf.example.com/distribute)**
-***
 ;;;
 
 # 
@@ -31,7 +30,6 @@ List your apps and games in Shelf Publisher Console and build a following across
 +++++
 |||1
 ;;;
-***
 ;;;
 
 # 
@@ -86,7 +84,6 @@ Events, offers and reminders bring people back between updates. Read the guides 
 ...
 *[Discover how](//shelf.example.com/console/about/guides/engage-and-retain-your-users/)*
 ]
-***
 ;;;
 
 # 
@@ -99,7 +96,7 @@ today___
 +++++
 ... [Sign in](//shelf.example.com/console/) ...
 ]
-***
+<<<
 ;;;
 
 ---
@@ -134,7 +131,6 @@ Meet other studios that publish on Shelf
 **Developer Help**
 Ask the Shelf publisher community
 ]
-***
 ;;;
 
 # 
@@ -188,7 +184,6 @@ Ask the Shelf publisher community
 [`Report documentation bug`](https://shelf.example.com/issues/new?component=192697)
 [`Shelf support`](https://shelf.example.com/publishers)
 [`Join research studies`](https://shelf.example.com/research)
-***
 ;;;
 
 # 
@@ -196,7 +191,6 @@ Ask the Shelf publisher community
 ---
 +++++
 ![Shelf for Developers](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=243&h=24&fit=crop&md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Shelf`](https://shelf.example.com/) [`Browser`](https://shelf.example.com/home) [`Backend`](https://shelf.example.com/) [`Cloud`](https://shelf.example.com/) [`All products`](https://shelf.example.com/products)
-***
 ;;;
 
 # 
@@ -204,4 +198,3 @@ Ask the Shelf publisher community
 ---
 +++
 [`Privacy`](https://shelf.example.com/privacy) | [`License`](https://shelf.example.com/license) | [`Brand guidelines`](https://shelf.example.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email | [Subscribe](https://shelf.example.com/newsletter) | [`🌐 English ▾`](https://shelf.example.com/distribute/console)
-***

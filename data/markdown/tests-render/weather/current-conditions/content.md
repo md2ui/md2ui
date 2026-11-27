@@ -7,7 +7,7 @@ _Overcast_
 H\:15°  L\:8°
 ]
 
-***
+<<<
 
 ## 
 Rain moves in overnight, and tomorrow stays near 12°.
@@ -90,7 +90,7 @@ ___752___
 _mmHg_
 Low ... High
 
-***
+<<<
 
 Open in Maps ... [↗️](https://maps.example.com/?q=Harbor+Point)
 

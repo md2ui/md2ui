@@ -8,7 +8,6 @@
 # {#top-1}
 
 ![Figma](https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg?md2ui.max_width=20&md2ui.aspect_ratio=2:3) ... [`Log in`](https://www.figma.com/login) *[Contact sales](https://www.figma.com/contact)* [Get started for free](https://www.figma.com/signup) [`≡`](agent:menu)
-***
 ;;;
 
 # {#hero-1}
@@ -20,18 +19,16 @@
 ___Make a clock with a shader background___
 ... **[Get started](https://www.figma.com/signup)**
 ]
-***
+<<<
 
 ... [`⬅️`](agent:previous) [`⏸️`](agent:pause) [`➡️`](agent:next)
 
 Figma lets you turn big ideas into real products. Brainstorm, design, and build with your team.
-***
 ;;;
 
 # {#banner-1}
 
 ___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](https://config.figma.com/) [`✖️`](agent:close-banner)
-***
 ;;;
 
 # {#plain-1}
@@ -43,7 +40,6 @@ ___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](ht
 ... Prompt to code anything you can imagine with AI. ...
 ... "[Explore Figma Make](https://www.figma.com/make/)" ...
 ]
-***
 ;;;
 
 # {#quote-teal-1}
@@ -58,7 +54,6 @@ ___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](ht
 ]
 |||1
 ;;;
-***
 ;;;
 
 # {#lime-1}
@@ -87,8 +82,6 @@ ___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](ht
 **Create one source of truth for devs and designers.** Get specs, annotations, and code snippets in one dedicated space with Dev Mode.
 "[Explore Dev Mode](https://www.figma.com/dev-mode/)"
 ]
-***
-***
 ;;;
 
 # {#grey-1}
@@ -113,13 +106,11 @@ __Publish custom websites—with or without code__
 __Ship products faster with AI__
 
 ---
-***
+<<<
 |||1
 ![A design-to-code interface with completed API calls and a user profile page for Julia Simmons.](https://cdn.sanity.io/images/599r6htc/regionalized/24e122cd8a5089bd145f3fd46a35554bae2780b4-1560x1248.png?rect=0,1,1560,1247&w=908&h=726&q=75&fit=max&auto=format&md2ui.aspect_ratio=5:4)
 |||1.2
 ;;;
-***
-***
 ;;;
 
 # {#quote-gold-1}
@@ -134,7 +125,6 @@ __Ship products faster with AI__
 ]
 |||1
 ;;;
-***
 ;;;
 
 # {#plain-2}
@@ -204,10 +194,9 @@ __Ship products faster with AI__
 ](https://care-dress-83235113.figma.site/)
 ![](https://cdn.sanity.io/images/599r6htc/regionalized/068ccb2b6e7b40aebe52f3e07283d1f122877031-800x800.png?w=24&h=24&q=75&fit=max&auto=format&md2ui.max_width=20&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | "[Holly Li](https://thisishollyli.com/)"
 ]
-***
+<<<
 
 ... "[Explore more](https://www.figma.com/gallery/)" ...
-***
 ;;;
 
 # {#cta-1}
@@ -217,7 +206,6 @@ __Ship products faster with AI__
 ***[Get started for free](https://www.figma.com/signup?locale=en-us)***
 
 +++++ +++++
-***
 ;;;
 
 # {#dark-1}
@@ -280,7 +268,6 @@ _1 of 10_ ... [`⬅️`](agent:previous-template) [`➡️`](agent:next-template
 ### ++++ Icons
 ![Grid of gray outlined UI icons including arrows, play buttons, search, settings, share, star, thumbs up, shopping bag, user profiles, cloud upload, lock, clock, and other common interface symbols.](https://cdn.sanity.io/images/599r6htc/regionalized/d2b279a69f68950d1b82320b2a68e6a0f3134656-960x720.png?rect=1,0,958,720&w=374&h=281&q=75&fit=max&auto=format&md2ui.aspect_ratio=4:3)
 ](https://www.figma.com/community/icons)
-***
 ;;;
 
 # {#footer-1}

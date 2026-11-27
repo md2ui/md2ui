@@ -99,8 +99,6 @@ Discount: ... -$10.80 : _(10% off on 5+ avocados)_
    - ---
    - **Total**: ... $97.20 MXN ✨
 
-***
-
 ## 5. **Fresh Avocados** | Local Farm  
    - ---
    - __Quantity__ ... **6 pieces**
@@ -113,7 +111,7 @@ Discount: ... -$10.80 : _(10% off on 5+ avocados)_
    - ---
    - **Total** ... ___$97.20 MXN___ ✨
 
-***
+<<<
 
 <!-- NEGATIVES — none of these is a spring, except the last two: since 2026-10-04 (`8355178d`) a
      spaced ` ... ` springs on any line, prose or not. -->
@@ -141,22 +139,22 @@ Loading your dashboard ...
 <!-- Headings -->
 
 # Transaction History ... [`…`](/more)
-***
+<<<
 
 ## Transaction History ... [`…`](/more)
-***
+<<<
 
 ### Transaction History ... [`…`](/more)
-***
+<<<
 
 #### Transaction History ... [`…`](/more)
-***
+<<<
 
 ##### Transaction History ... [`…`](/more)
-***
+<<<
 
 ###### Transaction History ... [`…`](/more)
-***
+<<<
 
 
 ... [[35%]](agent:set-effects?channel=music)

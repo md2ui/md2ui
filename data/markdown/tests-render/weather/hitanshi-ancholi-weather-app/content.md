@@ -32,8 +32,6 @@ __9km/h__
 _Wind Speed_
 ]
 
-***
-
 ## Today ... [`7-Day Forecasts`](#seven-days)
 
 ### 10 AM
@@ -71,8 +69,6 @@ __23°__
 ### 
 🌧️ | **Hyderabad** : _Rainy_ ... __9°__
 
-***
-
 # 7 Days {#seven-days}
 
 ## {#conditions-2}
@@ -99,7 +95,7 @@ __9km/h__
 _Wind Speed_
 ]
 
-***
+<<<
 
 - Monday ... 🌤️ | _Sunny_ ... +31° +51°
 - Tuesday ... 🌦️ | _Cloudy_ ... +31° +51°
@@ -107,8 +103,6 @@ _Wind Speed_
 - Thursday ... ⛈️ | _Thunder_ ... +31° +51°
 - Friday ... 🌧️ | _Rain_ ... +31° +51°
 - Saturday ... 🌧️ | _Rain_ ... +31° +51°
-
-***
 
 # Search for City
 
@@ -125,8 +119,6 @@ _Cold_ ... **🌧️**
 
 ### Manali
 _Snowy_ ... **🌨️**
-
-***
 
 # Feedback
 
@@ -164,6 +156,6 @@ Thunder
 
 [Submit](agent:feedback-submit)
 
-***
+<<<
 
 ... [🏠](agent:home) *[🔍](agent:search)* *[👤](agent:profile)* *[🔔](agent:alerts)* ...

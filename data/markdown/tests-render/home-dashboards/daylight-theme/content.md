@@ -136,7 +136,7 @@ Twelve screens. One simpler morning.
 <!-- Heading 3 changes this rule to amber and inherits Heading 2's width. -->
 ---
 
-***
+<<<
 
 *[View project](#project)*
 
@@ -206,9 +206,6 @@ _Good food. Nothing on the agenda._
 
 *[Open plans](#plans)*
 
-***
-***
-
 # Studio handoff
 
 _The next few things taking shape._
@@ -222,9 +219,6 @@ Tip: Tables controls header/cell surfaces and narrow-layout card settings. Keep 
 | App prototype | Maya | Sep 11 | **`Review`** |
 | Icon library | Leo | Sep 11 | *`Ready`* |
 | Release notes | Alex | Sep 14 | `Draft` |
-
-***
-***
 
 # A thoughtful release
 
@@ -247,7 +241,7 @@ Tip: Styling & Spacing / Numbered Lists / Marker declares the number format, pla
 2. Try the flow with larger text.
 3. Confirm that saved progress survives a restart.
 
-***
+<<<
 
 **Before sending**
 
@@ -303,9 +297,6 @@ Copy review ... $160
 
 Total ... $480
 
-***
-***
-
 # Studio connections
 
 _People and practices behind the work._
@@ -332,7 +323,7 @@ _A printed reminder of the next escape._
 <!-- Exercises: a fixed style without a visible heading label.
 Tip: Image bleed belongs to the frame style; the 2.35:1 aspect ratio belongs to this image. -->![Mountain lake postcard](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85&md2ui.aspect_ratio=2.35:1)
 
-***
+<<<
 
 _Pinned September 8._
 

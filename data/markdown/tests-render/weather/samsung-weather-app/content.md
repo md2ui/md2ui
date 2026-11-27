@@ -2,7 +2,6 @@
 # {#search-1}
 
 Search ... "🎙️"
-***
 ;;;
 
 # *🌤️* | Weather ... _2_ {#sheet-1}
@@ -19,7 +18,7 @@ ___34°___
 📍 Shirdi Sai Nagar
 ]
 
-***
+<<<
 _2x1_
 
 ### 
@@ -29,7 +28,7 @@ _2x1_
 **⛅** | ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
 
 
-***
+<<<
 _2x2_
 
 ;;;
@@ -40,7 +39,7 @@ _2x2_
 
 ⛅ | ___34°___ : 📍 Shirdi Sai Nagar ... Sunset at 6:30 pm @ct
 
-***
+<<<
 _4x1_
 
 ;;;
@@ -68,7 +67,7 @@ Thu ... "⛅" "☁️" ... **36° 24°**
 ]
 ;;;
 
-***
+<<<
 _4x2_
 
 ## Weather and Clock

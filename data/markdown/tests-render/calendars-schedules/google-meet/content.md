@@ -26,7 +26,7 @@ ___Mon, Nov 9___ | 📅
 
 ### {#notice-1}
 🛡️ | **Your meeting is safe** : No one can join a meeting unless invited or admitted by the host ... __[Learn more](agent:learn-more)__
-***
+<<<
 
 +++++
 
@@ -42,7 +42,6 @@ ___Mon, Nov 9___ | 📅
 
 ### {#toast-1}
 🔔 | **Receive desktop notifications from Meet** : Allowing notifications lets Meet alert you about incoming calls and updates that occur while you're in another tab ... [`Not now`](agent:not-now) **[Allow notifications](agent:allow-notifications)**
-***
-***
+<<<
 |||1
 ;;;

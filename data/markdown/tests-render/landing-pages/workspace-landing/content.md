@@ -60,7 +60,6 @@ _Replaces_
 ![A Weave writeups doc](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1096&h=720&fit=crop&md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -89,7 +88,6 @@ _Replaces_
 ![A Weave hubs doc](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -118,7 +116,6 @@ _Replaces_
 ![A Weave trackers doc](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -147,7 +144,6 @@ _Replaces_
 ![A Weave applications doc](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -266,7 +262,7 @@ Pick a starting point made for your kind of team.
   |||0
   **Meeting forum**
 
-***
+<<<
 |||
 
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1500&h=985&fit=crop)

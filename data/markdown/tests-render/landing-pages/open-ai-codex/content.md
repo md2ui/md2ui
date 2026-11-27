@@ -2,7 +2,6 @@
 # {#nav-1}
 
 __OpenAI__ +++ [`Research`](https://openai.com/research/) [`Products`](https://openai.com/products/) [`Business`](https://openai.com/business/) [`Developers`](https://developers.openai.com/) [`Company`](https://openai.com/about/) [`Foundation`](https://openai.com/foundation/) [`🔍`](https://openai.com/search/) ... **[Log in ▾](https://chatgpt.com/auth/login)** [Try ChatGPT ↗](https://chatgpt.com/)
-***
 ;;;
 
 # {#hero-1}
@@ -19,7 +18,6 @@ The same powerful coding agent—now in ChatGPT.
 Trusted by top teams
 ]
 +++++
-***
 ;;;
 
 # {#agents-1}
@@ -85,7 +83,6 @@ Codex raises baseline quality with more thorough designs, comprehensive testing,
 ![Codex interface showing review and quality-focused engineering work with supporting panels on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/7eEkHwSfjAAJMP20Dcjh50/df2a67569f3f931dff3492c9993fef8d/Raise_the_bar.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 |||2.1
 ;;;
-***
 ;;;
 
 # {#surfaces-1}
@@ -118,7 +115,6 @@ __Codex IDE extension__
 __Codex CLI__
 *[$ npm i -g @openai/codex](/codex)*
 ]
-***
 ;;;
 
 # {#voices-1}
@@ -184,7 +180,6 @@ _Aaron Wang, Senior Software Engineer, Duolingo_
 ...
 _Tres Wong-Godfrey, Tech Lead, Cisco Meraki_
 ]
-***
 ;;;
 
 # {#cta-1}
@@ -198,7 +193,6 @@ _Tres Wong-Godfrey, Tech Lead, Cisco Meraki_
 ... *[Download for macOS](https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg)* ...
 ]
 +++++ +++++
-***
 ;;;
 
 # {#footer-1}
@@ -269,7 +263,6 @@ _Tres Wong-Godfrey, Tech Lead, Cisco Meraki_
 [`Privacy Policy`](https://openai.com/policies/privacy-policy/)
 [`Other Policies`](https://openai.com/policies/)
 
-***
+<<<
 +++++ +++++
 ... OpenAI © 2015–2026 +++ [`Manage Cookies`](https://openai.com/cookies/) ... ***[🌐 English  United States](https://openai.com/)***
-***

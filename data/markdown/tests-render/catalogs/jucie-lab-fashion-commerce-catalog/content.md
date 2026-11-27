@@ -64,7 +64,7 @@ Season's Biggest Clearance Sale on Fashion, Electronics, Accessories, and Essent
 ![Woman holding shopping bags](https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&md2ui.aspect_ratio=1:1)
 |||1
 ;;;
-***
+<<<
 
 ### 
 [

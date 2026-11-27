@@ -60,7 +60,6 @@ _Replaces_
 ![A Coda writeups doc](https://sanity-images.imgix.net/production/e1f7d03809351daa1e198e05b4faf8afeaeaf60d-1096x720.png?auto=format%2Ccompress&md2ui.min_width=559&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -89,7 +88,6 @@ _Replaces_
 ![A Coda hubs doc](https://sanity-images.imgix.net/production/6b841f6760d03a82de7ebd9d1868050fe8996c87-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -118,7 +116,6 @@ _Replaces_
 ![A Coda trackers doc](https://sanity-images.imgix.net/production/3a73d607bcca00c98633b128ec3730725579ba94-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -147,7 +144,6 @@ _Replaces_
 ![A Coda applications doc](https://sanity-images.imgix.net/production/20b61c57b5c0b43da81274dfce9f927f55c20a0e-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 
 
-***
 |||
 
 
@@ -266,7 +262,7 @@ With customizable solutions and templates for every team.
   |||0
   **Meeting forum**
 
-***
+<<<
 |||
 
 ![](https://sanity-images.imgix.net/production/790addddeddb4b254864c57b547c780765f28232-1096x720.png?w=1500&auto=format%2Ccompress)

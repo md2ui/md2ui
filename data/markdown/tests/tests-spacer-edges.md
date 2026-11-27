@@ -21,7 +21,6 @@ Alpha beta gamma
 +++++ Delta epsilon zeta theta
 ;;;
 
-***
 ;;;
 
 # B. Trailing spacer in the first `|||` cell
@@ -72,7 +71,6 @@ Alpha beta gamma | +++++ Delta epsilon zeta theta
 +++++ The order was picked up from the warehouse this morning and is on its way to you now, arriving before six.
 ;;;
 
-***
 ;;;
 
 # G. Leading spacer in a weighted `|||` row
@@ -84,7 +82,6 @@ Alpha beta gamma
 |||1
 ;;;
 
-***
 ;;;
 
 # H. A held paragraph beside a `|||0` label
@@ -95,7 +92,6 @@ Alpha beta gamma
 +++++ +++++ The order was picked up from the warehouse this morning and is on its way to you now. +++++ +++++
 ;;;
 
-***
 ;;;
 
 # I. A run of cards, each line opening with a spacer

@@ -13,7 +13,7 @@
 +++++
 3482 8384 8283 4833 ... ![Mastercard](https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg?md2ui.max_width=44&md2ui.aspect_ratio=3:2)
 ]
-***
+<<<
 
 ... **[●](agent:card?n=1)** **[○](agent:card?n=2)** **[○](agent:card?n=3)** ...
 

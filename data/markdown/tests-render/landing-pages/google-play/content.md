@@ -3,7 +3,7 @@
 # {#nav-1}
 
 __Developers__ | [`Essentials ▾`](https://developer.android.com/develop) [`More ▾`](https://developer.android.com/more) ... **[🔍 Search](https://developer.android.com/s/results)** | ☀️ | [`🌐 English ▾`](https://developer.android.com/distribute/console) ***[Android Studio](https://developer.android.com/studio)***
-***
+<<<
 ;;;
 
 ---
@@ -12,7 +12,6 @@ __Developers__ | [`Essentials ▾`](https://developer.android.com/develop) [`Mor
 # {#crumb-1}
 
 **[`GOOGLE PLAY`](https://developer.android.com/distribute)**
-***
 ;;;
 
 # {#hero-1}
@@ -32,7 +31,6 @@ Publish your apps and games with Google Play Console and grow your business on G
 +++++
 |||1
 ;;;
-***
 ;;;
 
 # {#features-1}
@@ -87,7 +85,6 @@ Our engagement tools and insights keep users coming back for more. Explore these
 ...
 *[Discover how](//play.google.com/console/about/guides/engage-and-retain-your-users/)*
 ]
-***
 ;;;
 
 # {#cta-1}
@@ -100,7 +97,7 @@ today___
 +++++
 ... [Sign in](//play.google.com/console/) ...
 ]
-***
+<<<
 ;;;
 
 ---
@@ -135,7 +132,6 @@ Connect with Google Play business community
 **Developer Help**
 Get help from the Google Play Developer Help Community
 ]
-***
 ;;;
 
 # {#sitemap-1}
@@ -189,7 +185,6 @@ Get help from the Google Play Developer Help Community
 [`Report documentation bug`](https://issuetracker.google.com/issues/new?component=192697)
 [`Google Play support`](https://support.google.com/googleplay/android-developer)
 [`Join research studies`](https://g.co/userresearch/androiddeveloperfooter)
-***
 ;;;
 
 # {#brand-1}
@@ -197,7 +192,6 @@ Get help from the Google Play Developer Help Community
 ---
 +++++
 ![Google for Developers](https://www.gstatic.com/devrel-devsite/prod/vc572093a046b25fad0d22bd3210637939b9c971bea06a064d6f48a166bf893c5/android/images/lockup-google-for-developers.svg?md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Android`](https://developer.android.com) [`Chrome`](https://developer.chrome.com/home) [`Firebase`](https://firebase.google.com) [`Google Cloud Platform`](https://cloud.google.com) [`All products`](https://developers.google.com/products)
-***
 ;;;
 
 # {#legal-1}
@@ -205,4 +199,3 @@ Get help from the Google Play Developer Help Community
 ---
 +++
 [`Privacy`](https://policies.google.com/privacy) | [`License`](https://developer.android.com/license) | [`Brand guidelines`](https://developer.android.com/distribute/marketing-tools/brand-guidelines) ... Get news and tips by email | [Subscribe](https://developer.android.com/newsletter) | [`🌐 English ▾`](https://developer.android.com/distribute/console)
-***

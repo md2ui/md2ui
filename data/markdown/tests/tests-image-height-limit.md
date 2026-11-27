@@ -39,8 +39,6 @@ placeholders, so only their boxes matter.
 
 ![Map](https://example.com/map.jpg?md2ui.aspect_ratio=3:4)
 
-***
-
 # Never limited
 
 **Wide 16 by 9** — exactly at the limit, full width at both widths.

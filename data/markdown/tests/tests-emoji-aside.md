@@ -48,8 +48,6 @@ Plain text
 # ^⭐ | Heading 1 with emoji
 Plain text
 
-***
-
 
 # Heading 1
 
@@ -58,7 +56,7 @@ Plain text
 Glued text
 ]
 
-***
+<<<
 
 
 [
@@ -71,16 +69,12 @@ Plain text
 ## ^⭐ | Heading 2 with emoji
 Plain text
 
-***
-
 ## Heading 2
 
 [
 ⭐ | **Group with emoji**
 Glued text
 ]
-
-***
 
 ## Heading 2
 
@@ -90,8 +84,6 @@ Glued text
 Glued text
 ]
 
-***
-
 ## Heading 2
 
 [
@@ -99,13 +91,9 @@ Glued text
 **Group with emoji** : Glued text
 ]
 
-***
-
 ## Heading 2
 
 ⭐ | **Group with emoji** : Glued text
-
-***
 
 
 ## Heading 2
@@ -114,5 +102,3 @@ Glued text
 ^⭐ | **Plain text**
 Glued text
 ]
-
-***

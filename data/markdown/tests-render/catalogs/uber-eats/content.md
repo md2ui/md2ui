@@ -176,7 +176,7 @@
 ... Street Food ...
 ](/mx-en/feed)
 
-***
+<<<
 
 *[Delivery fee 🔽](agent:filter?by=delivery-fee)* *[Under 30 min](agent:filter?by=under-30-min)* *[🏷️ Offers](agent:filter?by=offers)* *[🏅 Highest rated](agent:filter?by=highest-rated)* *[Sort 🔽](agent:sort)*
 
@@ -369,12 +369,8 @@ _[¡Pide aquí!](/mx-en/marketing)_
 ![](https://cn-geo1.uber.com/image-proc/crop/smartcrop/udam/format=png/width=479/height=427/quality=100/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8wYzczNDg0NS05ZmMxLTRkNjEtYmVkMS02NTgwOTY2NDNjZjgucG5n?md2ui.aspect_ratio=1:1&md2ui.min_width=120&md2ui.max_width=120)
 |||0
 
-***
-
 ## {#upsell-1}
 ... [`$0 Delivery Fee with Uber One`](/mx-en/uber-one?access-point=web_upsell_banner) ...
-
-***
 
 ## Popular in your area ... [`See all`](/mx-en/feeds/TopStoresByCityV2IGSeeAllPlugin) ~~*[⬅️](agent:scroll?section=popular-in-your-area&to=previous)*~~ *[➡️](agent:scroll?section=popular-in-your-area&to=next)* @ct
 
@@ -523,8 +519,6 @@ _[¡Pide aquí!](/mx-en/marketing)_
 [`Las Brasas`](/mx-en/store/las-brasas-av-centenario/9CfaJAMkRfOFGEMWjLN7pg) ... __[🤍](agent:save?store=las-brasas-av-centenario)__
 4.7⭐(5,000+) • 36 min
 ]
-
-***
 
 ## National favorites ... [`See all`](/mx-en/feeds/NationalFavoritesIGSeeAllPlugin) ~~*[⬅️](agent:scroll?section=national-favorites&to=previous)*~~ *[➡️](agent:scroll?section=national-favorites&to=next)* @ct
 
@@ -685,5 +679,3 @@ _[¡Pide aquí!](/mx-en/marketing)_
 [`Pastelerías Esperanza`](/mx-en/store/pastelerias-esperanza-hueyatlaco/9_VxjalTUricaPqbLUHXaQ) ... __[🤍](agent:save?store=pastelerias-esperanza-hueyatlaco)__
 4.7⭐(1,500+) • 32 min
 ]
-
-***

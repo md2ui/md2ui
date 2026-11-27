@@ -2,8 +2,6 @@
 # {#topbar-1}
 🏢 | __Enova__ ... *[Dashboard](agent:nav?to=dashboard)* *[Listings](agent:nav?to=listings-overview)* [Listings](agent:nav?to=listings) *[Deals](agent:nav?to=deals)* *[Calendar](agent:nav?to=calendar)* *[Reports](agent:nav?to=reports)* ... __[🔍 Search leads, listings, docs…   ⌘K](agent:search)__ __[🔔](agent:notifications)__ `5` ... ![Suhayel Nasim](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.corner_radius=20) **Suhayel Nasim** : _Westside · Agent_ 🔽
 
-***
-
 # Listings ... **[Grid](agent:view?mode=grid)** ***[Table](agent:view?mode=table)*** ***[Map](agent:view?mode=map)*** [➕ Add listing](agent:add-listing)
 **34** active · $24.8M || **6** new this month || **23** avg DOM || *`3 need attention`*
 

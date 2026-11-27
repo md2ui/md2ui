@@ -22,14 +22,13 @@ Follow the [first shipment](/get-started/first-shipment) guide.
 ## Not a developer?
 
 Use Parcel’s [no-code tools](/no-code) or apps from [our partners](https://partners.parcel.example/) to start shipping with Parcel and do more with your account—no code needed.
-***
+<<<
 
 #### BASE URL ... [📋](agent:copy?block=base-url) [✨](agent:ask?block=base-url)
 
 ```text
 https://api.parcel.example
 ```
-***
 
 #### CLIENT LIBRARIES
 
@@ -80,8 +79,6 @@ $ gem install parcel-api
 ... [🐙 PARCEL-RUBY](https://code.example.com/parcel/parcel-ruby)
 |||0
 ;;;
-***
-***
 ;;;
 
 # Authentication
@@ -126,8 +123,6 @@ shipment.buy_label() # Uses the same per-request API key.
 #### YOUR API KEY
 
 Every example on this page already holds your test secret key, so you can run any of them now. Nobody else sees this value.
-***
-***
 ;;;
 
 # Errors
@@ -212,7 +207,7 @@ The kind of error returned. One of `api_error`, `address_error`, `idempotency_er
 - ***`pickup`*** | _nullable hash_
 - ---
 - ***`return_label`*** | _nullable hash_
-***
+<<<
 
 #### HTTP STATUS CODE SUMMARY
 
@@ -237,8 +232,6 @@ The kind of error returned. One of `api_error`, `address_error`, `idempotency_er
 | `address_error` | Address errors are the ones you will handle most often. They happen when a customer enters an address that couldn’t be verified for some reason. |
 | `idempotency_error` | Idempotency errors happen when an `Idempotency-Key` is reused on a request whose endpoint and parameters differ from the first one. |
 | `invalid_request_error` | Invalid request errors happen when a request carries invalid parameters. |
-***
-***
 ;;;
 
 # Handling errors
@@ -284,8 +277,6 @@ rescue => e
   # Something else went wrong, unrelated to Parcel
 end
 ```
-***
-***
 ;;;
 
 # Expanding Responses

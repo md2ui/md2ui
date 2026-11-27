@@ -95,7 +95,6 @@ _Write your review_
 ]
 
 [Submit](agent:submit-review)
-***
 [
 ||| 2 >
 ### 

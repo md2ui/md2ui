@@ -7,7 +7,6 @@
 📖 | ___543___ | Out of 1,225 pages : **#5 among friends**
 Progress: 50%
 ... ![Lena](?md2ui.placeholder=avatar:L&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ![Omar](?md2ui.placeholder=avatar:O&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ![Amy](?md2ui.placeholder=avatar:A&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ![Kim](?md2ui.placeholder=avatar:K&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ![Ivy](?md2ui.placeholder=avatar:I&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ![Ben](?md2ui.placeholder=avatar:B&md2ui.max_width=34&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ...
-***
 
 ;;;
 [
@@ -20,7 +19,6 @@ Global avg. read time for your progress 7:28
 ⚡ | ___7___
 Day streak, come back tomorrow to keep it up!
 **19% more consistent**
-***
 ][
 ## LEVEL ... [⬆️](/share/level)
 🔰 | ___2___
@@ -33,7 +31,6 @@ Day streak, come back tomorrow to keep it up!
 
 ... 💡 | 🔰 | ⛶ | ⌛ | 📖 | 👍 ...
 
-***
 ]
 
 # 

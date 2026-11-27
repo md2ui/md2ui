@@ -19,7 +19,7 @@ ___18°C___
 - 🌧️ : **100%** : _Rain_
 ]
 
-***
+<<<
 
 [Today](agent:forecast?day=today) *[Tomorrow](agent:forecast?day=tomorrow)* *[Next 3 Days](agent:forecast?day=next-3)*
 
@@ -53,6 +53,6 @@ _01 pm_
 **19°**
 ]
 
-***
+<<<
 
 Temperature (°C): 14 (9 pm) → 15 → 16 (10 pm) → 15 → 17 (11 pm) → 18 (12 pm) → 19 (01 pm) → 17

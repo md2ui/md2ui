@@ -11,8 +11,6 @@ ___$24,582.50___ | [👁](#visibility) ... `↗ +12.5%`
 
 _Income_ : `+$8,450.00` | _Expenses_ : `-$2,340.50`
 
-***
-
 
 ### {#premium-1}
 [
@@ -23,8 +21,6 @@ ___$12,458.75___
 `**** **** **** 9012`
 
 _Card Holder_ : SARAH ANDERSON ... _Expires 12/26_ | "💳"
-
-***
 
 ## 
 
@@ -84,8 +80,6 @@ _Monthly expenses_
 ;;;
 - 🎮 | **Steam Purchase** : _Nov 16\, 9:30 PM_ ... -$29.99 : _Entertainment_
 
-***
-
 ## 
 
 ### {#loans-1}
@@ -115,6 +109,6 @@ Rewards Points
 ___8,450___
 _Redeem for $84.50_
 ]
-***
+<<<
 
 ... [`❔`](#help)
