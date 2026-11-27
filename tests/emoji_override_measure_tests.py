@@ -9,8 +9,10 @@ glyphs, so they fall back to a system face where ``✈`` is about half as wide:
 measuring in the wrong face is a visible error, not a rounding one.
 
 Each leaf is checked as ``measured width - painted width``: its padding, the
-same with and without the override. The painted width is read off the draw
-calls themselves, in the font each one was handed.
+same with and without the override. The painted width is read off the canvas's
+``drawString`` calls themselves, in the font each one was handed: every text and
+emoji run of these glyphs is drawn there, whichever drawer -- the prose word
+loop or ``_draw_text_with_emoji`` -- issued it.
 
 Run with: uv run python tests/emoji_override_measure_tests.py
 """
@@ -19,9 +21,8 @@ import tempfile
 from pathlib import Path
 
 from md2ui import session
-from md2ui.pipeline import layout_render
+from md2ui.pipeline import render_picture
 from md2ui.pipeline.layout_generator import LayoutGenerator
-from md2ui.pipeline.render_glyph_faces import runs_advance
 from md2ui.pipeline.render_measure import _leaf_natural_width
 from md2ui.utils.image_cache import ImageCache
 
@@ -65,23 +66,31 @@ def _widths(override: bool) -> dict[str, tuple[float, float]]:
     scene = session.build_scene(LayoutGenerator(), root, index, theme, fonts, 600.0)
 
     drawn: list[tuple[str, float, float]] = []
-    real = layout_render._draw_text_with_emoji
 
-    def record(canvas, text, x, y, font, emoji_tf, size, *args, **kwargs):
-        drawn.append((text, x, x + runs_advance(text, font, emoji_tf, size)))
-        return real(canvas, text, x, y, font, emoji_tf, size, *args, **kwargs)
+    class _Recorded:
+        """The recording canvas, noting each run drawn and its advance."""
 
-    layout_render._draw_text_with_emoji = record
+        def __init__(self, canvas):
+            self._canvas = canvas
+
+        def __getattr__(self, name):
+            return getattr(self._canvas, name)
+
+        def drawString(self, text, x, y, font, paint):
+            drawn.append((text, x, x + font.measureText(text)))
+            self._canvas.drawString(text, x, y, font, paint)
+
+    real = render_picture.draw_document
+    render_picture.draw_document = lambda canvas, *a: real(_Recorded(canvas), *a)
     try:
         session.render_image(scene, index, theme, fonts, ImageCache(), {}, 1.0)
     finally:
-        layout_render._draw_text_with_emoji = real
+        render_picture.draw_document = real
 
     def painted(label: str) -> float:
-        # A pill draws its label whole; prose draws it word by word.
-        hits = [d for d in drawn if d[0] == label] or [
-            d for d in drawn if d[0] in label.split(" ")
-        ]
+        # A pill draws its label as a text run and an emoji run; prose draws it
+        # word by word. Either way each run is a piece of the label.
+        hits = [d for d in drawn if d[0].strip() and d[0] in label]
         return max(h[2] for h in hits) - min(h[1] for h in hits)
 
     out = {}

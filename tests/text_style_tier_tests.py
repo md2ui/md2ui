@@ -39,7 +39,7 @@ from md2ui.pipeline.grouper_text_tiers import (
 )
 from md2ui.pipeline.theme import Theme, parse_theme, tier_style
 from md2ui import session
-from md2ui.pipeline import layout_render
+from md2ui.pipeline import layout_render, render_picture
 from md2ui.pipeline.layout_generator import LayoutGenerator
 from md2ui.utils.image_cache import ImageCache
 from md2ui.utils.font_loader import family_name
@@ -488,9 +488,10 @@ def test_marker_style_mirrors_the_font_branch_order():
 _PURPLE = skia.ColorSetARGB(255, 0x88, 0x70, 0xC1)
 
 
-def _glyph_tints(md: str, theme_md: str) -> dict[str, int | None]:
-    """``{the word after the glyph: the tint the glyph was painted with}``, read
-    off the prose drawer's calls through the real pipeline."""
+def _glyph_tints(md: str, theme_md: str) -> dict[str, int]:
+    """``{the word after the glyph: the ink the glyph was painted with}``, read
+    off the canvas's ``drawString`` calls through the real pipeline -- the glyph
+    and the words around it are each a run drawn there, in their own paint."""
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "THEME.md"
         path.write_text(theme_md)
@@ -500,20 +501,34 @@ def _glyph_tints(md: str, theme_md: str) -> dict[str, int | None]:
     assert root is not None
     root, index = session.prepare(root, theme)
     scene = session.build_scene(LayoutGenerator(), root, index, theme, fonts, 500.0)
-    drawn: list[tuple[str, int | None]] = []
-    real = layout_render._draw_text_with_emoji
+    drawn: list[tuple[str, int]] = []
 
-    def record(canvas, text, *args, **kwargs):
-        drawn.append((text, kwargs.get("emoji_color")))
-        return real(canvas, text, *args, **kwargs)
+    class _Recorded:
+        """The recording canvas, noting each run drawn and its ink."""
 
-    layout_render._draw_text_with_emoji = record
+        def __init__(self, canvas):
+            self._canvas = canvas
+
+        def __getattr__(self, name):
+            return getattr(self._canvas, name)
+
+        def drawString(self, text, x, y, font, paint):
+            drawn.append((text, paint.getColor()))
+            self._canvas.drawString(text, x, y, font, paint)
+
+    real = render_picture.draw_document
+    render_picture.draw_document = lambda canvas, *a: real(_Recorded(canvas), *a)
     try:
         session.render_image(scene, index, theme, fonts, ImageCache(), {}, 1.0)
     finally:
-        layout_render._draw_text_with_emoji = real
-    words = [w for w, _ in drawn]
-    return {words[i + 1]: tint for i, (w, tint) in enumerate(drawn[:-1]) if "❤️" in w}
+        render_picture.draw_document = real
+    # The glyph's quotes are runs of their own; the word after it is the next
+    # run made of letters.
+    return {
+        next(t for t, _ in drawn[i + 1 :] if t.isalpha()): ink
+        for i, (run, ink) in enumerate(drawn)
+        if "❤" in run
+    }
 
 
 def test_a_glyph_follows_any_tier_even_one_inked_like_body_text():
@@ -530,9 +545,9 @@ def test_a_glyph_follows_any_tier_even_one_inked_like_body_text():
     )
     assert tints == {
         "Plain": _PURPLE,
-        "Muted": None,
-        "Lead": None,
-        "Display": None,
+        "Muted": skia.ColorSetARGB(255, 0x7C, 0x7C, 0x84),
+        "Lead": skia.ColorSetARGB(255, 0x26, 0x26, 0x2B),
+        "Display": skia.ColorSetARGB(255, 0x20, 0x20, 0x25),
     }, tints
     print("  ✓  a glyph follows every tier's ink; plain text keeps the emoji tint")
 

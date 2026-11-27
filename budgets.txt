@@ -82,6 +82,10 @@ src/md2ui/pipeline/generator_units.py = 801
 # choices and counts (ADR-405): the count's paint dispatch, a choice option's colours
 # in draw_link_box, and the segmented runs painted before the content boxes. The
 # drawing itself is in render_counts.py and render_segmented.py.
+# 2026-11-27, owner-approved: +31 (2890 -> 2921) inside this ceiling -- the paint
+# word loop in draw_styled_text_box: one font and space advance per bold/italic
+# pair per box, a plain ASCII word drawn straight, and _flag_runs returning early
+# on a line with no region (about 7,400 -> 420 skia.Font per modern-art record).
 src/md2ui/pipeline/layout_render.py = 2965
 # markdown_grouper.py: the grouper's phase sequence (_process_once, where every
 # phase is named and ordered, and which the md2ui-ts fixtures read by its phase

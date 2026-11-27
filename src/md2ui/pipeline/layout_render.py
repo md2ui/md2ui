@@ -134,7 +134,11 @@ from md2ui.pipeline.render_text_scopes import (
     scoped_horizontal_rule_style,
 )
 from md2ui.pipeline.render_glyph_faces import glyph_advance
-from md2ui.pipeline.render_text_paint import _draw_text_with_emoji, draw_glyph_runs
+from md2ui.pipeline.render_text_paint import (
+    _draw_text_with_emoji,
+    _pin_table,
+    draw_glyph_runs,
+)
 from md2ui.pipeline.grouper_types import normalize_emoji_kind
 from md2ui.pipeline.markdown_grouper import MarkdownGroupNode
 from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
@@ -627,7 +631,12 @@ def _flag_runs(
     ``~~a~~ ~~b~~``) have nothing but a space between them, so a run keyed on the
     flag alone would swallow that space and paint them as one — which is why the
     break is on the region id changing, not on the flag going off.
+
+    A line with no flagged word has no region, so it returns at once rather
+    than walking the pen: most lines hold no strikethrough, link or marker.
     """
+    if not any(w[flag_i] for w in line):
+        return []
     runs: list[tuple[float, float, int]] = []
     x = start_x
     run_start: float | None = None
@@ -1598,8 +1607,18 @@ def draw_styled_text_box(
     baseline_y = box.y + size
     line_h = size * LINE_SCALE
 
+    # One font, and one space advance, per bold/italic pair in this box rather
+    # than one per word: building a skia.Font is the dearest call in the word
+    # loop. The space is the same ``measureText(" ")`` _line_width adds.
+    span_fonts: dict[tuple[bool, bool], skia.Font] = {}
+    spaces: dict[tuple[bool, bool], float] = {}
+
     def _span_f(bold: bool, italic: bool) -> skia.Font:
-        return _span_font(fonts, size, bold, italic)
+        font = span_fonts.get((bold, italic))
+        if font is None:
+            font = span_fonts[bold, italic] = _span_font(fonts, size, bold, italic)
+            spaces[bold, italic] = font.measureText(" ")
+        return font
 
     lines = _wrap_lines(words, inner_w, fonts, size)
 
@@ -1626,6 +1645,11 @@ def draw_styled_text_box(
     _e_font, _e_color, _e_fixed = _prose_emoji_paint(
         emoji_style, styled or fixed is not None, fonts, _bg, _theme
     )
+    # An ASCII word is one text run in its span's font (font_runs), so with no
+    # pin that could match inside it, _draw_text_with_emoji would draw it with
+    # one drawString. A pin key is matched as a substring, so only an ASCII key
+    # can: one in the table sends every word through the full drawer.
+    plain_ascii = not _e_fixed or not any(k.isascii() for k in _pin_table(_e_fixed)[1])
     # Inline links (### Inline under ## Links) are a paint-only span style: same
     # font and size as this box's text, only recolored — an unset Text color
     # keeps the surrounding color — and optionally underlined.
@@ -1700,7 +1724,7 @@ def draw_styled_text_box(
             # (_exploded). Must stay in step with _line_width and _flag_runs —
             # measurement and painting share one normalization point (ADR-400).
             if word_i > 0 and w[6]:
-                x += font.measureText(" ")
+                x += spaces[bold, italic]
             word_w = _measure_word(word, bold, italic, fonts, size)
             if link:
                 word_paint = link_paint
@@ -1708,6 +1732,13 @@ def draw_styled_text_box(
                 word_paint = marker_paint
             else:
                 word_paint = text_paint
+            range_pins = w[7] if len(w) > 7 else ()
+            if plain_ascii and not range_pins and word.isascii():
+                # What _draw_text_with_emoji draws for this word, without its
+                # run split, pin walk and range-pin overlay, which are all empty.
+                canvas.drawString(word, x, y, font, word_paint)
+                x += word_w
+                continue
             _draw_text_with_emoji(
                 canvas,
                 word,
@@ -1719,7 +1750,7 @@ def draw_styled_text_box(
                 word_paint,
                 emoji_color=_e_color,
                 fixed_colors=_e_fixed,
-                fixed_spans=w[7] if len(w) > 7 else (),
+                fixed_spans=range_pins,
                 bg_stack=_bg,
                 theme=_theme,
             )
