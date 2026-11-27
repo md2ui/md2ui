@@ -22,7 +22,7 @@
 
 ## Artist pick
 
-___
+;;;
 ![merch](https://image-cdn-ak.spotifycdn.com/image/ab6761700000591004d21c8fc8f19c3f5d3687f8?md2ui.aspect_ratio=1:1&md2ui.max_width=320)
 ||| 1 >
 ...
@@ -31,7 +31,7 @@ ___
 ![PINK FLOYD GREATEST HITS PLAYLIST](https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421c02ca12ad841713aea0eb2?md2ui.max_width=80&md2ui.aspect_ratio=1:1) | **[`PINK FLOYD GREATEST HITS PLAYLIST`](/playlist/4u1ILGXxbdgbqysxCj8IB8)** : _Playlist_ @ct
 ]
 ...
-___
+;;;
 
 ## Discography ... [`Show all`](/artist/0k17h0D3J5VfsdmQ1iZtE9/discography/all)
 

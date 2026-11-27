@@ -19,23 +19,23 @@ After you [add shortcuts from the Gallery](https://support.apple.com/guide/short
 
 *   [The Shortcuts app](https://support.apple.com/guide/shortcuts/run-a-shortcut-from-the-app-apd5ba077760/9.0/ios/26)
 
-___
+;;;
 
 *   [The Home Screen on your iPhone or iPad](https://support.apple.com/guide/shortcuts/add-a-shortcut-to-the-home-screen-apd735880972/9.0/ios/26)
 
-___
+;;;
 
 *   [The Shortcuts widget on your iPhone or iPad](https://support.apple.com/guide/shortcuts/run-shortcuts-from-the-home-screen-widget-apd029b36d05/9.0/ios/26)
 
-___
+;;;
 
 *   [Apple Watch](https://support.apple.com/guide/shortcuts/run-shortcuts-from-apple-watch-apd5888b0858/9.0/ios/26)
 
-___
+;;;
 
 *   [The share sheet of another app](https://support.apple.com/guide/shortcuts/launch-a-shortcut-from-another-app-apd163eb9f95/9.0/ios/26)
 
-___
+;;;
 
 *   [Siri](https://support.apple.com/guide/shortcuts/run-shortcuts-with-siri-apd07c25bb38/9.0/ios/26)
     

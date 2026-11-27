@@ -19,19 +19,19 @@ placeholders, so only their boxes matter.
 
 ![Map](https://example.com/map.jpg?md2ui.aspect_ratio=3:4)
 
-___
+;;;
 
 **Portrait 9 by 16** — narrower still at 1280px.
 
 ![Phone](https://example.com/phone.jpg?md2ui.aspect_ratio=9:16)
 
-___
+;;;
 
 **Square** — held to the height of a full-width 16 by 9 at 1280px.
 
 ![Square](https://example.com/square.jpg?md2ui.aspect_ratio=1:1)
 
-___
+;;;
 
 **Inside a card** — the limit is the card's space, a little narrower than the page.
 
@@ -47,37 +47,37 @@ ___
 
 ![Banner](https://example.com/banner.jpg?md2ui.aspect_ratio=16:9)
 
-___
+;;;
 
 **Wider 2.35 by 1** — under the limit.
 
 ![Panorama](https://example.com/pano.jpg?md2ui.aspect_ratio=2.35:1)
 
-___
+;;;
 
 **No ratio written** — the default ratio for its width.
 
 ![Photo](https://example.com/photo.jpg)
 
-___
+;;;
 
 **The author's maximum** — 900px wide at 1280px, taller than the limit.
 
 ![Map](https://example.com/map.jpg?md2ui.aspect_ratio=3:4&md2ui.max_width=900)
 
-___
+;;;
 
 **The author's minimum** — at least 800px wide at 1280px, above the limit.
 
 ![Square](https://example.com/square.jpg?md2ui.aspect_ratio=1:1&md2ui.min_width=800)
 
-___
+;;;
 
 **A circle** — its shape is the author's, so it is left alone.
 
 ![Avatar](https://example.com/avatar.jpg?md2ui.shape=circle&md2ui.max_width=160)
 
-___
+;;;
 
 ![Square](https://example.com/square.jpg?md2ui.aspect_ratio=1:1)
 |||1

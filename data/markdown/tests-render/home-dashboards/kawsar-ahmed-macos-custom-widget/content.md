@@ -75,7 +75,7 @@ __Love On The Brain__ ... 🎧
 _Rihanna_
 ]
 |||4
-___
+;;;
 
 [
 0:18 ... -2:24
@@ -123,7 +123,7 @@ ___10:25___ ... `-4H`
 ## 
 ___Uber___ ... `2 min`
 
-___
+;;;
 ![Mercedes-Benz](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 |||0
 [
@@ -147,7 +147,7 @@ __Electric Scooter__ ... 🍃
 _12 Aug 2024_
 ]
 |||4
-___
+;;;
 
 Distance: 3.2km | Vitesse moyenne: 18.4km/h | Duree: 134kcal
 

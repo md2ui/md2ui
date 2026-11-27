@@ -28,7 +28,7 @@ Body.
 ## Delta
 Body.
 
-___
+;;;
 
 <!-- The same four, with the space BETWEEN them: `***` ends Bravo's section, so the
      spacer sits between two runs, which form two grids. -->
@@ -122,14 +122,14 @@ Body over the photo.
 
 <!-- In a `|||` cell: vertical space inside that cell only. A row is opened and
      closed with `___`, or the heading above joins its first cell. -->
-___
+;;;
 Left cell
 |||
 +++++
 Right cell, pushed down
 |||
 Third cell
-___
+;;;
 
 <!-- With the vertical spring: the spacer stays fixed, the spring takes the rest. -->
 [

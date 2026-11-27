@@ -6,7 +6,7 @@ p.superdesign.dev_draft_15960e0e-35db-4ad0-89da-1e04a3da10c4.png, and the CAROUS
 
 # 
 
-___
+;;;
 `▣ Component / Button`
 
 ___Buttons\
@@ -26,9 +26,9 @@ A full button system rendered in raw `brutalist` craft. Thick black borders, a h
 >
 > _[Pressed](agent:preview?variant=pressed)_ | _← compresses_
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # 
 
@@ -56,7 +56,7 @@ _Shadow → 0 (compressed)_
 ]
 ***
 ***
-___
+;;;
 
 # {#beige-band-1}
 
@@ -93,7 +93,7 @@ _Flat_
 ]
 ***
 ***
-___
+;;;
 
 # 
 
@@ -117,7 +117,7 @@ _LG · 19px · 4px border_
 ]
 ***
 ***
-___
+;;;
 
 # {#beige-band-2}
 
@@ -148,7 +148,7 @@ _Icon · acid_
 ]
 ***
 ***
-___
+;;;
 
 # 
 
@@ -203,7 +203,7 @@ _Danger_
 ]
 ***
 ***
-___
+;;;
 
 # {#ink-band-1}
 
@@ -217,11 +217,11 @@ ___
 | Icon | _[➡️](agent:matrix?v=icon&s=sm)_ | [➡️](agent:matrix?v=icon&s=md) | __[➡️](agent:matrix?v=icon&s=lg)__ |
 ***
 ***
-___
+;;;
 
 # {#acid-band-1}
 
-___
+;;;
 ___Ship this\
 button system.___
 
@@ -239,13 +239,13 @@ disabled, loading.
 
 [📋 Copy prompt](agent:copy-prompt)
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # 
 
-___
+;;;
 `The wall of proof`
 
 ___People\
@@ -256,7 +256,7 @@ staring at\
 - ___4.9___ : _Avg rating_
 - ___2.1k___ : _Reviews & counting_
 |||1
-___
+;;;
 
 [All proof](agent:filter?f=all) *[From devs](agent:filter?f=devs)* *[From founders](agent:filter?f=founders)* *[From designers](agent:filter?f=designers)* *[People who switched](agent:filter?f=switched)*
 
@@ -309,14 +309,14 @@ __"Switched from three different tools to just this. The infinite canvas plus pr
 _Drop a review. We read every single one._
 |||
 ... [Leave a testimonial](agent:leave-testimonial)
-___
+;;;
 ***
 ***
-___
+;;;
 
 # 
 
-___
+;;;
 `■ Prompt library / Carousel pack` | _V2.0 / 38 layouts_
 
 ___Carousels\
@@ -334,5 +334,5 @@ _☑️ No-JS keyboard nav_ +++ _☑️ Tailwind native_ +++ _☑️ Drop-in tok
 - ___A11y___ : _Focus-safe_
 - ___5k+___ : _Remixes_
 |||1
-___
+;;;
 ***

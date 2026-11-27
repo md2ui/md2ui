@@ -23,7 +23,7 @@ Word | ✅ | `Chip` | [Button](/x) | ![Image](https://images.unsplash.com/photo-
 
 ## Row syntax leaves
 
-___
+;;;
 
 Word 
 
@@ -51,7 +51,7 @@ Word
 
 [65%]
 
-___
+;;;
 
 
 ## Separated mixed leaves & groups
@@ -68,7 +68,7 @@ Group line 1 : Group line 2 | ✅ | Group line 1 : Group line 2 | `Chip` | Group
 
 ## Row syntax leaves, mixed with groups
 
-___
+;;;
 
 [
 Group line 1
@@ -120,7 +120,7 @@ Group line 2
 
 [65%]
 
-___
+;;;
 
 ## Springs
 
@@ -153,19 +153,19 @@ Word ... ✅ ... `Chip`
 ## List with springs centered
 
 - ... Word ...
-___
+;;;
 - ... ✅ ...
-___
+;;;
 - ... `Chip` ...
-___
+;;;
 - ... [Button](/x) ...
-___
+;;;
 - ... ![Image](https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80?w=1480&md2ui.shape=circle&md2ui.max_width=50) ...
-___
+;;;
 - ... [ ] ...
-___
+;;;
 - ... [65%] ...
-___
+;;;
 
 ## List with springs mixed
 
@@ -179,7 +179,7 @@ ___
 
 ## Row syntax in list item
 <!--It's supposed that is group level aware, this split should not be required and don't swallow the heading group-->
-___
+;;;
 - Word 
   |||
   ✅ 
@@ -195,7 +195,7 @@ ___
   [65%]
 
 <!--It's supposed that is group level aware, this split should not be required-->
-___
+;;;
 - Word 
   |||
   ✅ 

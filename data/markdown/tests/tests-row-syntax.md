@@ -20,7 +20,7 @@ Text
                                                                                    
 <!-- A ||| here is optional for setting the row-3 ratio, but if is not divided by ___ can eat the following content.-->
 
-___
+;;;
                                                                                    
 Extra content.
 
@@ -61,7 +61,7 @@ Text
 Text
 ]
 
-___
+;;;
 <!-- Group end -->
 ***
 
@@ -71,21 +71,23 @@ ___
 
 ## Cards
 
-___
+;;;
 
+[
 ⭐
 |||0
 [
 **Fast delivery**
 In under 30 minutes.
 ]
-;;;
+][
 
 ⭐
 |||0
 [
 **Free returns**
 Within 30 days.
+]
 ]
 
 ## Indented list
@@ -102,7 +104,7 @@ Within 30 days.
 Text
 |||2
 
-___
+;;;
 
 <!-- The image and the Heading text leaf should be moved aside of the Text-->
 [
@@ -112,7 +114,7 @@ ___
 Text
 ]
 
-___
+;;;
 
 <!-- Image aside to the left, heading leaf and text to the right -->
 [
@@ -123,7 +125,7 @@ ___
 Text
 ]
 
-___
+;;;
 
 <!-- 3 rows, image aside the left, heading leaf node and the text n the middle, links at the right -->
 
@@ -145,7 +147,7 @@ Text
 ]
 ]
 
-___
+;;;
 
 <!-- Image in the middle, 3 rows -->
 
@@ -163,7 +165,7 @@ Text
 
 [Link](/link) [Link](/link)
 
-___
+;;;
 
 <!-- Image aside to the right -->
 
@@ -202,7 +204,7 @@ Glued text
 
 ## Glued groups
 
-___ 
+;;;
 ⭐
 |||0
 [
@@ -210,7 +212,7 @@ ___
 Glued text
 ]
 
-___ 
+;;;
 ⭐
 |||0
 [
@@ -218,7 +220,7 @@ ___
 Glued text
 ]
 
-___ 
+;;;
 ⭐
 |||0
 [
@@ -227,17 +229,17 @@ Glued text
 ]
 
 ## List groups
-___ 
+;;;
 - ⭐
   |||0
   **Root level group with emoji**
   Glued text
-___ 
+;;;
 - ⭐
   |||0
   **Root level group with emoji**
   Glued text
-___ 
+;;;
 - ⭐
   |||0
   **Root level group with emoji**
@@ -256,7 +258,7 @@ ___
 
 Text
 <!-- This separates the heading from the row cols scope.-->
-___ 
+;;;
 
 - ⭐ | **Root level group with emoji** : Glued text
 
@@ -297,7 +299,7 @@ _Replaces_
 
 ## Recently played
 
-;;;
+[
 
 ![Soul Mining](https://i.scdn.co/image/ab67616d00001e02bec17ea0ff2a58828785a029?md2ui.max_width=160&md2ui.aspect_ratio=1:1)
 
@@ -308,5 +310,5 @@ _Replaces_
 _The The · Soul Mining_
 
 `Song` `4:56`
+]
 
-;;;

@@ -34,7 +34,7 @@ __Low__
 Stays low until tomorrow.
 
 ## 💨 WIND
-___
+;;;
 [
 Wind ... 19 km/h
 ---
@@ -48,7 +48,7 @@ Direction ... 240° SW
 ___19___
 _km/h_
 ]
-___
+;;;
 
 ## 🌅 SUNRISE
 ___7:02 A.M.___
@@ -66,7 +66,7 @@ Low cloud is cutting visibility.
 The dew point is 7° right now.
 
 ## 🌓 WAXING CRESCENT
-___
+;;;
 [
 Illumination ... 58%
 ---
@@ -76,7 +76,7 @@ Next Full Moon ... 6 DAYS
 ]
 |||
 🌒
-___
+;;;
 
 ## 📈 AVERAGES
 ___-2°___

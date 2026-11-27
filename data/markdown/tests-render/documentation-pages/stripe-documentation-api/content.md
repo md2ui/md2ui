@@ -17,7 +17,7 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer
 
 Check out our [development quickstart](/get-started/development-environment) guide.
 
-___
+;;;
 
 ## Not a developer?
 
@@ -33,7 +33,7 @@ https://api.stripe.com
 
 #### CLIENT LIBRARIES
 
-___
+;;;
 [
 ... ![Ruby](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
@@ -68,21 +68,21 @@ ___
 ... ![.NET](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
 ]
-___
+;;;
 
 ---
 
-___
+;;;
 ```console
 $ gem install stripe
 ```
 |||
 ... [🐙 STRIPE-RUBY](https://github.com/stripe/stripe-ruby)
 |||0
-___
+;;;
 ***
 ***
-___
+;;;
 
 # Authentication
 
@@ -128,7 +128,7 @@ charge.capture() # Uses the same request specific API Key.
 Your test secret key is included in all the examples here, so you can test any example right away. Only you can see this value.
 ***
 ***
-___
+;;;
 
 # Errors
 
@@ -239,7 +239,7 @@ The type of error returned. One of `api_error`, `card_error`, `idempotency_error
 | `invalid_request_error` | Invalid request errors arise when your request has invalid parameters. |
 ***
 ***
-___
+;;;
 
 # Handling errors
 
@@ -286,7 +286,7 @@ end
 ```
 ***
 ***
-___
+;;;
 
 # Expanding Responses
 

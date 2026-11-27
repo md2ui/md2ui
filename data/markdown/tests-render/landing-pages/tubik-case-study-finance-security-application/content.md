@@ -58,7 +58,7 @@ _Next to process_
 ***
 ***
 
-___
+;;;
 
 - PROGRESS
 
@@ -69,7 +69,7 @@ ___
 +++++ +++++ The advanced security features integrated into our app play a crucial role in thwarting fraudulent transactions and safeguarding your hard-earned money. Utilizing sophisticated algorithms and real-time monitoring mechanisms, we ensure a highly secure environment for your financial transactions. +++++ +++++
 
 |||2
-___
+;;;
 
 ## {#feature-1}
 [
@@ -101,7 +101,7 @@ __Analyzing patterns and anomalies__
 _acts as a vigilant guardian, providing you with peace of mind and financial security_
 ]
 
-___
+;;;
 
 # {#split-1}
 ## {#panel-1}
@@ -122,10 +122,10 @@ _Q4 • '23_
 ___From budgeting and investment tracking to credit score monitoring and fraud detection___
 ]
 |||2
-___
+;;;
 ***
 
-___
+;;;
 
 # Quarterly update
 _Q4•2023_

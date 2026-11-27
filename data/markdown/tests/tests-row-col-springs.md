@@ -9,7 +9,7 @@
 
 +++++
 
-___
+;;;
 
 
 #### 
@@ -24,7 +24,7 @@ ___
 
 +++++
 
-___
+;;;
 
 #### 
 
@@ -38,15 +38,15 @@ TOP
 
 BOTTOM
 
-___
+;;;
 
 
 #### 
 
 +++++
 
-;;; 
 
+[
 ___"👋"___
 
 |||
@@ -55,17 +55,17 @@ ___Thank you___
 
 Have a nice day. 
 
-;;; 
+]
 
 +++++
 
-___
+;;;
 
 #### 
 
 TOP
 
-;;; 
+[
 
 ___"👋"___
 
@@ -75,16 +75,16 @@ ___Thank you___
 
 Have a nice day. 
 
-;;; 
+]
 
 BOTTOM
 
 
-___
+;;;
 
 #### Test placing spacers aside groups
 
-;;;
+[
 
 +++++ +++++ +++++
 
@@ -92,22 +92,22 @@ ___
 
 - List item | [Link](/x) ... ***➡️***
 
-;;;
+][
 
 - ***⬅️*** ... List item | [Link](/x)
 
 |||
 
 +++++ +++++ +++++
+]
+
 
 ;;;
-
-___
 
 
 #### Test placing spacers aside groups
 
-;;;
+[
 
 LEFT
 
@@ -115,12 +115,12 @@ LEFT
 
 - List item +++++
 
-;;;
+][
 
 - List item +++++
 
 |||
 
 RIGHT
+]
 
-;;;

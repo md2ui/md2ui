@@ -28,7 +28,7 @@ ___$78.44___ : Available in Crédito ... **`✓ Min paid`** : ![Mastercard](http
 ](agent:open?account=credito)
 
 ## {#promo-1}
-___
+;;;
 __Reduce your card payment with MSI__
 |||
 [
@@ -36,7 +36,7 @@ __Reduce your card payment with MSI__
 ![Silver coil](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=300&md2ui.max_width=80&md2ui.aspect_ratio=1:1)
 ]
 |||0
-___
+;;;
 
 ## {#white-2}
 [
@@ -44,7 +44,7 @@ ___$0___ : Cuenta ... $0 earned : ![Mastercard](https://upload.wikimedia.org/wik
 ](agent:open?account=cuenta)
 
 ## {#nav-1}
-___
+;;;
 [
 ... 🏠 | *`1`* ...
 ... Home ...
@@ -66,4 +66,4 @@ ___
 ](agent:open?tab=invite)
 |||
 ... *[💬](agent:open-chat)* ...
-___
+;;;

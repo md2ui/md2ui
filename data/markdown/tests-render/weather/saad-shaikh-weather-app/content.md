@@ -23,7 +23,7 @@ ___18°C___
 
 [Today](agent:forecast?day=today) *[Tomorrow](agent:forecast?day=tomorrow)* *[Next 3 Days](agent:forecast?day=next-3)*
 
-___
+;;;
 
 ## {#hour-1}
 [

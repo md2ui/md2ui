@@ -52,7 +52,7 @@ Experience the best your neighborhood has to offer, all in one app.
 
 # {#split-1}
 
-___
+;;;
 ## Everything you crave, delivered.
 __Your favorite local restaurants__
 Get a slice of pizza or the whole pie delivered, or pick up house lo mein from the Chinese takeout spot you've been meaning to try.
@@ -60,20 +60,20 @@ Get a slice of pizza or the whole pie delivered, or pick up house lo mein from t
 ||| 1 >
 ![Everything you crave, delivered.](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/download_the_app_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 |||1.6
-___
+;;;
 
 ***
 
 # {#split-pink-1}
 
-___
+;;;
 ![DashPass is delivery for less](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/dashpass_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 ||| 1.6 >
 ## DashPass is delivery for less
 Members get a $0 delivery fee on DashPass orders, 5% back on pickup orders, and so much more. Plus, it's free for 30 days.
 [Get DashPass](https://www.doordash.com/dashpass/)
 |||1
-___
+;;;
 
 ***
 ***
@@ -91,14 +91,14 @@ Shop from home and fill your cart with fresh produce, frozen entrees, deli delig
 
 # {#split-2}
 
-___
+;;;
 ## Convenience stores at your doorstep
 Stock up on snacks, household essentials, candy, or vitamins — all delivered in under an hour.
 [Shop Now](https://www.doordash.com/p/convenience-stores)
 ||| 1 >
 ![Convenience stores at your doorstep](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/convenience_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 |||1.6
-___
+;;;
 
 ***
 
@@ -144,27 +144,27 @@ Finally, something cat people and dog people agree on — pet supplies delivery.
 
 # {#split-3}
 
-___
+;;;
 ## Sign up to dash and get paid
 Deliver with the #1 Food and Drink App in the U.S. As a delivery driver, you'll make money and work on your schedule. Sign up in minutes.
 [Become a Dasher](https://dasher.doordash.com/en-us/)
 ||| 1 >
 ![Sign up to dash and get paid](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/become_a_dasher_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 |||1.6
-___
+;;;
 
 ***
 
 # {#split-pink-2}
 
-___
+;;;
 ![Grow your business with DoorDash](https://img.cdn4dd.com/cdn-cgi/image/fit=cover,format=auto,quality=60/https://cdn.doordash.com/managed/consumer/seo/home/landing_cta/work_with_doordash_desktop.png?md2ui.min_width=320&md2ui.aspect_ratio=4:3)
 ||| 1.6 >
 ## Grow your business with DoorDash
 Businesses large and small partner with DoorDash to reach new customers, increase order volume, and drive more sales.
 [Become a Partner](https://get.doordash.com/en-us/)
 |||1
-___
+;;;
 
 ***
 ***
@@ -173,16 +173,16 @@ ___
 
 ... ## Get more from your neighborhood ...
 
-___
+;;;
 ... __Top Cities__ ...
 |||1
 ... Top Cuisines ...
 |||1
 ... Top Chains ...
 |||1
-___
+;;;
 ---
-___
+;;;
 
 [
 **[New York](https://www.doordash.com/food-delivery/new-york-city-ny-restaurants/)**
@@ -237,7 +237,7 @@ ___
 ]
 |||1
 
-___
+;;;
 
 ... **[See more](/see-more)** ...
 

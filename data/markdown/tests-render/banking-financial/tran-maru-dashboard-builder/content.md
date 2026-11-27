@@ -71,7 +71,7 @@ _Send a welcome message to all new customers._
 
 ## Product view ... **[Last 7 days 🔽](/range?product)** @ct {#product-card-1}
 
-___
+;;;
 ___$10.2m___
 |||1
 - Mon: $1.4M

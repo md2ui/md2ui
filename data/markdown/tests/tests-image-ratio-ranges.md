@@ -23,13 +23,13 @@ different range at each width.
 Begin at any neighborhood taquería, where the pastor has been perfected since 1959.
 ]
 
-___
+;;;
 
 <!-- A tall photo that turns square, then wide, as it widens: 3:4 under 600px,
      1:1 at 767, 16:9 at 1280. -->
 ![Lake](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.aspect_ratio=3:4,1:1@600,16:9@960)
 
-___
+;;;
 
 <!-- The same ranges in a narrow cell of the row: the image's own width picks the
      ratio, so it stays 3:4 here on a wide page. -->
@@ -38,7 +38,7 @@ ___
 **In a narrow cell** — the picture keeps its tall ratio.
 |||2
 
-___
+;;;
 
 <!-- No ratio written: the default — 3:2 at 767 (the image is under 768px wide)
      and 2.35:1 at 1280. -->

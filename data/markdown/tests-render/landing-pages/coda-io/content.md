@@ -18,13 +18,13 @@ Coda brings teams and tools together for a more organized work day.
 
 ... A few of the 50\,000+ teams collaborating on Coda. ...
 
-___
+;;;
 
 ... ![Figma](https://sanity-images.imgix.net/production/2bb371ffdd66f87f616e16973c9ed5275c64ed05-73x28.svg?auto=format%2Ccompress&md2ui.max_width=96&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![The New York Times](https://sanity-images.imgix.net/production/6b70a6d69a3d2dec96c5230fba13aa9e6a7c9364-212x28.svg?auto=format%2Ccompress&md2ui.max_width=170&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Square](https://sanity-images.imgix.net/production/3547d7cf40fddb4a2f7657cbedea00bb25b290d3-103x28.svg?auto=format%2Ccompress&md2ui.max_width=120&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Robinhood](https://sanity-images.imgix.net/production/f218d71811da8fb24c9c0e988e2c5e00fe9f163f-173x28.svg?auto=format%2Ccompress&md2ui.max_width=150&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![BuzzFeed](https://sanity-images.imgix.net/production/2746fcb73e4576c7475206e11e75be68a4a246ec-103x28.svg?auto=format%2Ccompress&md2ui.max_width=120&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![TED](https://sanity-images.imgix.net/production/6ecf4297aa5da3378679ddd09a0c2244bbba022d-53x28.svg?auto=format%2Ccompress&md2ui.max_width=70&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Uber](https://sanity-images.imgix.net/production/bb90d7b477ad1098d9a062917515c2734fdc4aa1-58x28.svg?auto=format%2Ccompress&md2ui.max_width=80&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ... @ct
 
 # 
 
-___
+;;;
 ![Coda replaces your stack](https://sanity-images.imgix.net/production/ba1fef0e9b9c755400ed40cb40139d30931debbd-1525x612.png?auto=format%2Ccompress&md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 |||1
 [
@@ -37,7 +37,7 @@ _\- Fast Company_
 
 # 4 ways `50,000+ teams` use Coda to supercharge their work days.
 
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -67,7 +67,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/afc046fbcc9383ee58037d183acbba39a7db1590-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -96,7 +96,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/21def69429625ab15c36e596d21865359fa876ab-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -125,7 +125,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/2a8e46b1bd02b102d2d8a08c8d551446fe410c80-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -154,13 +154,13 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 # 
 
 ## Want to see more?
 
-___
+;;;
 ![Coda Gallery](https://sanity-images.imgix.net/production/7b7ee2ff6b75cc45c5c3d69ccfffcce87382599a-320x280.svg?auto=format%2Ccompress&md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
 |||1
 [
@@ -197,7 +197,7 @@ Turn data into insights, or tedious tasks into auto-generated content with the a
 
 ## Create workflows across your must-have tools.
 
-___
+;;;
 ![Packs and integrations](https://sanity-images.imgix.net/production/981eb8b0b4337b78aacb25fc8bb72a9c512ac6c0-1096x720.png?auto=format%2Ccompress&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 |||1
 [
@@ -243,24 +243,24 @@ With customizable solutions and templates for every team.
 
 ## For product teams
 
-___
+;;;
 
 #### 
 
 - ![Product team hub](https://sanity-images.imgix.net/production/28ef7164271ac6b83023f3a604e17f39968ff527-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **Product team hub**
-___
+;;;
 
 - ![Decision doc](https://sanity-images.imgix.net/production/94b940aa7e28314ab9f8a0eb2b3387ff275ac06b-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **Decision doc**
-___
+;;;
 
 - ![$100 voting exercise](https://sanity-images.imgix.net/production/9809fea622ebe88c3d400d958c8d39cd35897fc8-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **$100 voting exercise**
-___
+;;;
 
 - ![Meeting forum](https://sanity-images.imgix.net/production/9089cf6533f1a9e52319d25d8d0a603c4aaafaac-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
@@ -285,7 +285,7 @@ ___
 ##### Huge
 ___"Having a single source of truth immediately eliminated three to four hours of meetings every week."___
 
-___
+;;;
 ![Spencer Swan](https://sanity-images.imgix.net/production/3b875c8c96ea1cb3dafbcac1b29182f2a3417ffc-200x200.png?auto=format%2Ccompress&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 |||0
 [
@@ -295,7 +295,7 @@ _Assoc Dir of Product Management\, Huge_
 
 
 # 
-___
+;;;
 ## Collaboration costs (much) less in Coda.
 Charging per seat doesn't sit well with us. We price Coda differently to erase the limits that hinder expanding teams.
 [Get started for free](/signup) *[Explore pricing](/pricing)*

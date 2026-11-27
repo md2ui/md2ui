@@ -86,7 +86,7 @@ A - Key: ... Value
 Discount: ... -$10.80 : _(10% off on 5+ avocados)_
 
 <!-- List -->
-___
+;;;
 
 ## 5. **Fresh Avocados** | Local Farm  
    - Quantity: ... 6 pieces 

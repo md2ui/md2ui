@@ -5,7 +5,7 @@
      cell. Once ignored, rendering exactly as the same columns with no row. -->
 
 <!-- Four headed link columns of different lengths, side by side. -->
-___
+;;;
 ###### PRODUCT
 [`Design`](/design)
 [`Dev Mode`](/dev-mode)
@@ -25,7 +25,7 @@ ___
 ###### COMPANY
 [`Careers`](/careers)
 |||1
-___
+;;;
 
 <!-- Unweighted dividers: the headed cells flow like a line's pieces. -->
 ### Plan
@@ -34,7 +34,7 @@ Two seats
 ### Support
 Email only
 |||
-___
+;;;
 
 <!-- The same columns with NO row keep their own arrangement. -->
 ###### PRODUCT
@@ -42,7 +42,7 @@ ___
 [`Dev Mode`](/dev-mode)
 ###### COMPANY
 [`Careers`](/careers)
-___
+;;;
 
 <!-- A section whose only `|||` is its last line, with nothing beside it,
      partitions nothing: no row, the section unchanged. -->

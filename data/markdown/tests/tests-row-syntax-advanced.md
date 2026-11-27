@@ -39,7 +39,7 @@
 -->
 # 4 ways `50,000+ teams` use Coda to supercharge their work days.
 <!-- `___` DIVIDES: it cuts this run so the `#` title is not part of the run below and cannot be arranged beside it. `---` here would be swallowed by the `#` section instead of cutting it. -->
-___
+;;;
 <!-- This image is attached to `## Writeups` by GLUE (consecutive non-blank lines are one segment). `|||` neither makes nor breaks glue - it only says the runs either side of it share a row. -->
 [
 ![](https://sanity-images.imgix.net/production/3802869a8c1696c09986c721490f8ded81c26aea-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -69,7 +69,7 @@ _Replaces_
 ---
 ]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/afc046fbcc9383ee58037d183acbba39a7db1590-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -98,7 +98,7 @@ _Replaces_
 ---
 ]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/21def69429625ab15c36e596d21865359fa876ab-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -127,7 +127,7 @@ _Replaces_
 ---
 ]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
-___
+;;;
 
 [
 ![](https://sanity-images.imgix.net/production/2a8e46b1bd02b102d2d8a08c8d551446fe410c80-52x52.svg?w=250&auto=format%2Ccompress&md2ui.max_width=60)
@@ -156,13 +156,13 @@ _Replaces_
 ---
 ]
 <!-- `___` is what actually stops the gridding: a section-trailing `___` is LIFTED OUT as a real sibling, so it sits BETWEEN two cards of identical shape and they are never contiguous. Gridding needs contiguous same-shape siblings - delete this and the four cards pack into a 2x2. -->
-___
+;;;
 
 
 ## For product teams
 
 <!-- Same `___` cut as at the top: keeps the heading out of the run below so it is not arranged with it. -->
-___
+;;;
 
 #### 
 
@@ -170,19 +170,19 @@ ___
   <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
   |||0
   **Product team hub**
-___
+;;;
 
 - ![Decision doc](https://sanity-images.imgix.net/production/94b940aa7e28314ab9f8a0eb2b3387ff275ac06b-160x160.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
   |||0
   **Decision doc**
-___
+;;;
 
 - ![$100 voting exercise](https://sanity-images.imgix.net/production/9809fea622ebe88c3d400d958c8d39cd35897fc8-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   <!-- The indentation puts `|||0` at the LIST GROUP level, so the icon sits beside its label. The `___` under each item is what BOUNDS that row to one item: remove them and the four items become ONE run, the `|||0` markers stop pairing icon with label, and the items grid instead. -->
   |||0
   **$100 voting exercise**
-___
+;;;
 
 - ![Meeting forum](https://sanity-images.imgix.net/production/9089cf6533f1a9e52319d25d8d0a603c4aaafaac-480x480.png?auto=format%2Ccompress&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0

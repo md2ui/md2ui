@@ -13,7 +13,7 @@
 
 #### Space beside the item
 
-;;;
+[
 
 +++++ +++++
 
@@ -21,5 +21,5 @@
 
 - First line of the item
   second line of the item
+]
 
-;;;

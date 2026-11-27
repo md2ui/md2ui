@@ -13,7 +13,7 @@ I design web and mobile apps that not only work seamlessly but also drive revenu
 ![Dashboard on a laptop](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&sat=-100&md2ui.aspect_ratio=6:5) ![Banking app on a phone](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&sat=-100&md2ui.aspect_ratio=6:5) ![Account settings screens](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&sat=-100&md2ui.aspect_ratio=6:5)
 
 ***
-___
+;;;
 
 ## 
 ![Daniel Ayomide](https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=400&sat=-100&md2ui.max_width=96&md2ui.aspect_ratio=1:1&md2ui.shape=circle)

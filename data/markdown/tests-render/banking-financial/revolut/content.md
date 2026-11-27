@@ -41,7 +41,7 @@
 
 ... [`See all`](agent:open?tab=transactions) ...
 
-___
+;;;
 
 ## {#tile-1}
 [
@@ -59,7 +59,7 @@ __M$50,389__
 Daily (M$): 2,100 → 9,800 → 10,400 → 12,600 → 13,000 → 30,500 → 30,500 → 50,389 (Today)
 ]
 
-___
+;;;
 
 ## {#panel-1}
 _Upcoming payments ›_
@@ -67,7 +67,7 @@ _Upcoming payments ›_
 - *[➕](agent:schedule-transfer)* | **Schedule transfers** : To a Revolut contact or Bank account
 - *[🔄](agent:find-subscriptions)* | **Find subscriptions** : From your transaction list
 
-___
+;;;
 
 ## {#panel-2}
 [
@@ -82,10 +82,10 @@ ___M$0.39___
 ## Widgets ... [`➕`](agent:add-widget)
 
 ***
-___
+;;;
 
 ## {#tabs-1}
-___
+;;;
 [
 ... 🏠 ...
 ... **Home** ...
@@ -106,4 +106,4 @@ ___
 ... RevPoints ...
 ](agent:open?tab=revpoints)
 |||1
-___
+;;;

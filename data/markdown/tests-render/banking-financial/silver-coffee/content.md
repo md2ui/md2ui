@@ -74,7 +74,7 @@ _GAS_
 
 `TODAY`
 
-;;;
+[
 
 ...
 
@@ -88,7 +88,7 @@ _BATCHES_
 
 ... Capacity: 24/30 batches ...
 
-;;;
+]
 
 [
 __547__
@@ -126,7 +126,7 @@ __18__ ... 📦
 **ORDERS** _/ 6 DUE_
 ]
 
-___
+;;;
 
 ### ROAST CURVE ... 🌡️ {#card-3}
 _Live_
@@ -183,7 +183,7 @@ Production (lb):
 - S: 58
 ]
 
-___
+;;;
 
 ### CONSISTENCY ... ⛚ {#card-4}
 __96.8%__

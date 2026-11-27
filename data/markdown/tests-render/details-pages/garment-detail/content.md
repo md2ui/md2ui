@@ -3,7 +3,7 @@
 
 [`Womenswear`](/women) | › | [`Autumn Edit`](/women/autumn) | › | [`Jackets`](/jackets) | › | Coats
 
-___
+;;;
 ![Relaxed wool blazer, front](https://images.unsplash.com/photo-1555069519-127aadedf1ee?md2ui.aspect_ratio=4:5)
 ||| 2 >
 
@@ -28,7 +28,7 @@ ___$248.00___ | ~~$290.00~~
 _[➖](agent:quantity?change=-1)_ | __1__ | _[➕](agent:quantity?change=1)_
 ]
 
-___
+;;;
 [
 **Available Size**
 _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick-size?size=m)__ __[L](agent:pick-size?size=l)__ __[XL](agent:pick-size?size=xl)__ __[XLL](agent:pick-size?size=xll)__
@@ -44,11 +44,11 @@ _[XS](agent:pick-size?size=xs)_ __[S](agent:pick-size?size=s)__ __[M](agent:pick
 **Share\:** | _[📘](https://share.example.com/a)_ _[🐦](https://share.example.com/b)_ _[📷](https://share.example.com/c)_ _[💼](https://share.example.com/d)_
 ]
 |||2.4
-___
+;;;
 
 *[Details](agent:show-tab?tab=details)* [Reviews](agent:show-tab?tab=reviews) *[Discussion](agent:show-tab?tab=discussion)*
 
-___
+;;;
 ## Review List
 _Showing 1-3 of 18 results_ ... _Short by_ | __[Newest 🔽](agent:sort-reviews)__
 
@@ -59,14 +59,14 @@ _Showing 1-3 of 18 results_ ... _Short by_ | __[Newest 🔽](agent:sort-reviews)
   Lovely cut, and it sits well on the shoulders.
   [`Reply`](agent:reply?review=1) [`👍 31`](agent:like?review=1) [`👎 0`](agent:dislike?review=1)
 
-___
+;;;
 - ![Tomás R](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
   |||0
   **Tomás R** _2 day ago_
   ⭐⭐⭐⭐⭐
   Warm without being heavy.
   [`Reply`](agent:reply?review=2) [`👍 19`](agent:like?review=2) [`👎 0`](agent:dislike?review=2)
-  ___
+  ;;;
   - ![Jo Lin](https://images.unsplash.com/photo-1438761681033-6461ffad8d80?md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
     |||0
     **Jo Lin** _4 day ago_
@@ -114,7 +114,7 @@ __Our partner labels\
 __[View details ➡️](agent:open-brands)__
 ]
 |||1
-___
+;;;
 
 ## You may also like ... ~~_[⬅️](agent:products-page?page=prev)_~~ _[➡️](agent:products-page?page=next)_
 

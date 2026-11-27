@@ -15,25 +15,25 @@
 **One third, two thirds.** The picture's cell takes one share and this one two.
 |||2
 ]
-___
+;;;
 [
 ![](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.aspect_ratio=1:1)
 ||| 1 1.5
 **Weight 1 narrow, 1.5 wide.** The picture's share grows past the breakpoint.
 ]
-___
+;;;
 [
 ![](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.aspect_ratio=1:1)
 ||| 1 >
 **Beside it in wide space only.** Under 768 px the picture stacks above this text.
 ]
-___
+;;;
 [
 **Mistyped options**
 ||| 1 1.5 >
 Read as a bare divider.
 ]
-___
+;;;
 [
 ![](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=96&md2ui.aspect_ratio=1:1)
 |||0

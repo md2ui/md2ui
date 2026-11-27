@@ -75,7 +75,7 @@ __Low Tide Glow__ ... 🎧
 _The Paper Boats_
 ]
 |||4
-___
+;;;
 
 [
 0:42 ... -3:05
@@ -123,7 +123,7 @@ ___09:40___ ... `-2H`
 ## 
 ___Ride___ ... `3 min`
 
-___
+;;;
 ![Silver sedan](https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&md2ui.max_width=220&md2ui.aspect_ratio=16:9)
 |||0
 [
@@ -147,7 +147,7 @@ __Electric Scooter__ ... 🍃
 _3 Apr 2025_
 ]
 |||4
-___
+;;;
 
 _Distance_ : 4.6km | _Average speed_ : 15.1km/h | _Energy_ : 160kcal
 

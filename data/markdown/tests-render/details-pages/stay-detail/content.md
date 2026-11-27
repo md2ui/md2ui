@@ -1,7 +1,7 @@
 <!--Source: LLM generated-->
 # Cabin 4. Treehouse above the river ... [Share](/share) [❤️ Save](/save)
 
-___
+;;;
 ![The cabin's lounge](https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ||| 1 >
 [
@@ -9,7 +9,7 @@ ___
 ![Deck over the river](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Stone shower](https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=720&h=540&fit=crop&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
 |||1
-___
+;;;
 
 [🏞️ Show all photos](/show-all-photos)
 
@@ -23,7 +23,7 @@ One of the most loved stays on this site, guests say.
 4.91 ⭐⭐⭐⭐⭐ | 218 Reviews
 ]
 
-___
+;;;
 ![Willow Hollow](https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=720&h=673&fit=crop&md2ui.max_width=56&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 |||0
 ...
@@ -32,7 +32,7 @@ ___
 _Superhost · 5 years hosting_
 ]
 ...
-___
+;;;
 
 ## Listing highlights
 
@@ -45,7 +45,7 @@ Wake up level with the treetops.
 ### 🛏️ Cabin to yourself
 The whole cabin is yours, with a shared fire pit nearby.
 
-___
+;;;
 
 Part of this listing was translated automatically. [Show original](/show-original)
 
@@ -79,14 +79,14 @@ Quiet hours begin at ten.
 
 [Show more](/show-more)
 
-___
+;;;
 
 ## Where you’ll sleep
 
 *   ![Loft](https://images.unsplash.com/photo-1590490360182-c33d57733427?w=720&h=540&fit=crop&md2ui.max_width=312&md2ui.aspect_ratio=3:2&md2ui.corner_radius=12)
     **Loft**
     1 double bed
-___
+;;;
 
 ## What this place offers
 
@@ -119,7 +119,7 @@ Jun 5, 2026 - Jun 7, 2026
 
 [Clear dates](/clear-dates)
 
-___
+;;;
 
 ## Rated 4.91 out of 5 from 218 reviews.
 
@@ -294,7 +294,7 @@ Carbon monoxide alarm
 [Learn more](/learn-more)
 ]
 
-___
+;;;
 
 1.  [Home](/)
 2.  [Valleys](/valleys/stays)

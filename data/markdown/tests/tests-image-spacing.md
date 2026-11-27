@@ -94,7 +94,7 @@ Text below the image.
 
 ![Before the break](https://example.com/one.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 
-___
+;;;
 
 ![After the break](https://example.com/two.jpg?md2ui.max_width=140&md2ui.aspect_ratio=3:2)
 
@@ -243,7 +243,7 @@ Body copy under a circular avatar.
      cell 1. -->
 ## D3 aside picture left
 
-___
+;;;
 ![Side](https://example.com/one.jpg?md2ui.max_width=200&md2ui.aspect_ratio=3:2)
 |||0
 Copy that sits beside the picture rather than under it, long enough to hold the column open.
@@ -251,7 +251,7 @@ Copy that sits beside the picture rather than under it, long enough to hold the 
 <!-- D4 -> the mirror of D3, picture last. -->
 ## D4 aside picture right
 
-___
+;;;
 Copy that sits beside the picture rather than under it, long enough to hold the column open.
 |||
 ![Side](https://example.com/one.jpg?md2ui.max_width=200&md2ui.aspect_ratio=3:2)

@@ -17,7 +17,7 @@
 
 ... **[●](agent:card?n=1)** **[○](agent:card?n=2)** **[○](agent:card?n=3)** ...
 
-___
+;;;
 
 ### Last transactions {#sheet-1}
 

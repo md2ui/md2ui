@@ -7,7 +7,7 @@ U.S. | World | Business | Arts | Lifestyle | Opinion | Video | Audio | Games | C
 
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -41,11 +41,11 @@ Cuba’s ambassador to the United Nations said Havana wanted to talk but the Tru
 _4 min read_
 ](https://www.nytimes.com/2026/05/20/world/americas/guzman-cuba-us-negotiations-trump.html)
 |||1
-___
+;;;
 
 ---
 
-;;;
+[
 ![In a black-and-white photo, Raúl Castro holds Fidel Castro’s fist in the air. Both are wearing military uniforms.](https://static01.nyt.com/images/2026/05/20/multimedia/20cuba-castro-raul-castro-topart-gtcb/20cuba-castro-raul-castro-topart-gtcb-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=86&md2ui.aspect_ratio=1:1)
 |||1
 [
@@ -53,7 +53,7 @@ ___
 _2 min read_
 ](https://www.nytimes.com/2026/05/20/us/politics/raul-castro-cuba.html)
 |||2.4
-;;;
+][
 ![A largely white small plane over a dark sea.](https://static01.nyt.com/images/2026/05/20/multimedia/20cuba-castro-brothers-to-the-rescue-topart-fqkw/20cuba-castro-brothers-to-the-rescue-topart-fqkw-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=86&md2ui.aspect_ratio=1:1)
 |||1
 [
@@ -61,7 +61,7 @@ _2 min read_
 _2 min read_
 ](https://www.nytimes.com/2026/05/20/us/politics/cuba-planes-1996.html)
 |||2.4
-;;;
+][
 ![A wall plastered with old posters and newspapers, some featuring faces. Someone in a camouflage top and red, white, blue leggings walks past.](https://static01.nyt.com/images/2026/05/20/multimedia/20trump-news-cuba-history-lqhb/20trump-news-cuba-history-lqhb-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=86&md2ui.aspect_ratio=1:1)
 |||1
 [
@@ -69,13 +69,13 @@ _2 min read_
 _2 min read_
 ](https://www.nytimes.com/2026/05/20/world/americas/cuba-independence-castro-indictment.html)
 |||2.4
-;;;
+]
 ***
 ---
-___
+;;;
 
 ## War in the Middle East | [`U.S.-Iran Talks`](https://www.nytimes.com/2026/05/19/world/middleeast/iran-trump-tension.html) [`Iran’s Options`](https://www.nytimes.com/2026/05/18/world/middleeast/iran-war-retaliation-options.html) [`Strikes in Lebanon`](https://www.nytimes.com/2026/05/09/world/middleeast/israel-strikes-lebanon-ceasefire.html) [`Strait of Hormuz`](https://www.nytimes.com/2026/05/12/world/middleeast/strait-of-hormuz-conrol.html) [`Timeline of War`](https://www.nytimes.com/article/iran-war-trump-us-oil-hormuz-key-dates-events.html)
-___
+;;;
 
 [
 _Times Exclusive_
@@ -110,7 +110,7 @@ _Press gaggle on March 23_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -142,7 +142,7 @@ _5 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -166,7 +166,7 @@ _3 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -177,7 +177,7 @@ The Times offers several ways to send important information confidentially ›
 
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -194,11 +194,11 @@ _3 min read_
 |||1
 ***
 ---
-___
+;;;
 
 ## 
 
-___
+;;;
 [
 ### Red Carpet Looks From the Cannes Film Festival
 Photos from the South of France, where Ruth Negga, Sharon Stone, John Travolta and more went all out for the first week of the annual film festival.
@@ -210,7 +210,7 @@ _2 min read_
 ... _Sameer Al-Doumy/Agence France-Presse — Getty Images_
 ]
 |||1.8
-___
+;;;
 
 ---
 
@@ -240,11 +240,11 @@ _2 min read_
 ](https://www.nytimes.com/2026/05/19/style/street-style-look-fringe.html)
 ***
 ---
-___
+;;;
 
 ## Opinion
 
-___
+;;;
 [
 _The Editorial Board_
 ##### There Has Never Been an Example of Presidential Corruption Like This
@@ -280,7 +280,7 @@ _10 min read_
 ... _Justine Kurland for The New York Times_
 ]
 |||1.2
-___
+;;;
 
 ---
 
@@ -309,11 +309,11 @@ _4 min read_
 ](https://www.nytimes.com/2026/05/19/opinion/massie-primary-trump-republicans.html)
 ***
 ---
-___
+;;;
 
 ## Most Shared
 
-;;;
+[
 [
 **Republican Senators Are Livid at Trump’s Endorsement of Paxton**
 _3 min read_
@@ -321,8 +321,9 @@ _3 min read_
 |||
 ![Paxton in a blue sports jacket and light blue shirt talks to members of the media with his hands raised.](https://static01.nyt.com/images/2026/05/19/multimedia/19midterms-cong-paxton-cornyn-mlch/19midterms-cong-paxton-cornyn-mlch-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
+]
 ---
-;;;
+[
 [
 **Google Changes Its Search Box for the First Time in 25 Years**
 _5 min read_
@@ -330,8 +331,9 @@ _5 min read_
 |||
 ![A person walks across a stage where a screen shows a giant version of the Google search bar.](https://static01.nyt.com/images/2026/05/19/multimedia/BIZ-GOOGLE-pzjl/BIZ-GOOGLE-pzjl-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
+]
 ---
-;;;
+[
 [
 **Mark Fuhrman, Flawed Witness in O.J. Simpson Trial, Dies at 74**
 _5 min read_
@@ -339,8 +341,9 @@ _5 min read_
 |||
 ![A man in a gray suit and red tie sits in the witness stand in a wood-lined courtroom and grimaces, a microphone in front of him.](https://static01.nyt.com/images/2026/05/20/multimedia/18Fuhrman--vpfb-print1/18Fuhrman--vpfb-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
+]
 ---
-;;;
+[
 [
 **N.Y.C. Hotel Housekeepers Will Earn Over $100,000 Under New Contract**
 _4 min read_
@@ -348,8 +351,9 @@ _4 min read_
 |||
 ![Hundreds of demonstrators representing the Hotel and Gaming Trades Council hold round blue and white signs with the initials HTC.](https://static01.nyt.com/images/2026/05/18/multimedia/18met-hotel-labor-wjhm/18met-hotel-labor-wjhm-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
+]
 ---
-;;;
+[
 [
 _Opinion_
 **How the Jerks I Grew Up With in Long Island Took Over the Country**
@@ -358,9 +362,9 @@ _5 min read_
 |||
 ![A cartoon illustration of a cluster of bigwig business types smoking cigars and drinking champagne, while a tiny man on a ladder looks up at them, feeling excluded.](https://static01.nyt.com/images/2026/05/17/opinion/17sosenko/00sosenko-smallSquare252.jpg?format=pjpg&quality=75&auto=webp&disable=upscale&md2ui.max_width=74&md2ui.aspect_ratio=1:1)
 |||0
-;;;
+]
 ***
-___
+;;;
 
 
 ## 
@@ -378,7 +382,7 @@ _6 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -400,7 +404,7 @@ _6 min read_
 ... _Jason Henry for The New York Times_
 ]
 |||1.8
-___
+;;;
 
 ---
 
@@ -415,10 +419,10 @@ _3 min read_
 ](https://www.nytimes.com/2026/05/20/business/economy/fed-minutes-interest-rates.html)
 ***
 ---
-___
+;;;
 
 ## Trump Administration | [`Fund for Trump’s Allies`](https://www.nytimes.com/2026/05/20/us/politics/jan-6-rioters-trump-fund-payouts.html) [`Abortion Pill Lawsuit`](https://www.nytimes.com/2026/05/18/us/politics/abortion-pill-trump-politics.html) [`Gas Prices`](https://www.nytimes.com/interactive/2026/business/energy-environment/gas-prices-map-iran-war-oil.html) [`Approval Rating`](https://www.nytimes.com/interactive/polls/donald-trump-approval-rating-polls.html)
-___
+;;;
 
 [
 #### Kennedy Fires Leaders of Key Health Task Force
@@ -431,7 +435,7 @@ _2 min read_
 ... _Demetrius Freeman for The New York Times_
 ]
 |||1.8
-___
+;;;
 
 ---
 
@@ -446,7 +450,7 @@ _3 min read_
 ](https://www.nytimes.com/2026/05/20/business/media/jeff-bezos-trump-washington-post.html)
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -470,10 +474,10 @@ _4 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## Barney Frank (1940-2026) | [`Advice to Democrats`](https://www.nytimes.com/2026/05/12/us/barney-frank-congress-democrats-advice.html) [`2010: Financial Regulation`](https://www.nytimes.com/2010/07/22/business/22regulate.html) [`1987: Openly Gay Congressman`](https://www.nytimes.com/1987/06/03/us/washington-talk-public-man-private-life-why-congressman-told-his-homosexuality.html)
-___
+;;;
 
 [
 #### Barney Frank, Gay Pioneer and Liberal Stalwart in Congress, Dies at 86
@@ -495,10 +499,10 @@ _4 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## Eurovision 2026 | [`The Contest`](https://www.nytimes.com/live/2026/05/16/arts/eurovision-2026-final-winner) [`Glitz and Boycotts`](https://www.nytimes.com/2026/05/14/world/eurovision-israel-boycotts-china.html) [`Israel’s Influence`](https://www.nytimes.com/2026/05/11/world/europe/eurovision-israel-gaza-netanyahu.html)
-___
+;;;
 
 [
 #### After Eurovision Final, Dismay That Politics Didn’t Play a Bigger Role
@@ -513,7 +517,7 @@ _3 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -531,7 +535,7 @@ _9 min read_
 |||1.8
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -548,7 +552,7 @@ _4 min read_
 |||1
 ***
 ---
-___
+;;;
 
 ## 
 
@@ -564,13 +568,13 @@ _4 min read_
 ]
 |||1
 ***
-___
+;;;
 ---
-___
+;;;
 
 ## More News
 
-___
+;;;
 [
 #### San Diego Killings Follow Rising Anti-Muslim Rhetoric
 Muslims pointed to a rise in overt hatred online, political attacks and harassment in the months before the killing of three people outside an Islamic center.
@@ -590,7 +594,7 @@ _From The Athletic_
 ... _John Francis Peters for The New York Times_
 ]
 |||1.8
-___
+;;;
 
 ---
 
@@ -606,7 +610,7 @@ Four teenage boys were arrested in the killing of a woman at her home. The polic
 _4 min read_
 ](https://www.nytimes.com/2026/05/20/world/asia/japan-tokuryu-crime-killing.html)
 
-___
+;;;
 
 ---
 
@@ -640,4 +644,4 @@ _3 min read_
 _3 min read_
 ](https://www.nytimes.com/2026/05/20/world/middleeast/israel-minister-taunts-pro-palestine-activists-video.html)
 ***
-___
+;;;

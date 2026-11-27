@@ -28,19 +28,19 @@
 - [❓ | Help and feedback ... **❯**](/settings/help-and-feedback)
 
 ## {#card-1}
-___
+;;;
 [__♾️ Meta__
 Accounts Center
 _Control your experience across WhatsApp, Facebook, Instagram and more._](/accounts-center)
 |||1
 **[❯](/accounts-center)**
 |||0
-___
+;;;
 
 ## {#apps-1}
 Also from Meta
 
-___
+;;;
 [... *📷* ...
 ... Instagram ...](/apps/instagram)
 |||
@@ -52,4 +52,4 @@ ___
 |||
 [... *✨* ...
 ... Meta AI App ...](/apps/meta-ai-app)
-___
+;;;

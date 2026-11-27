@@ -6,7 +6,7 @@ Alpha beta gamma | +++  |  Delta epsilon zeta theta
 
 Alpha beta gamma | +++ | Delta epsilon zeta theta
 
-;;;
+[
 
 Alpha beta gamma 
 
@@ -17,8 +17,8 @@ Alpha beta gamma
 |||
 
 Delta epsilon zeta theta
+]
 
-;;;
 
 ## Group B
 
@@ -26,15 +26,15 @@ Alpha beta gamma | +++ Delta epsilon zeta theta
 
 Alpha beta gamma | +++ Delta epsilon zeta theta
 
-;;;
+[
 
 Alpha beta gamma 
 
 |||
 
 +++ Delta epsilon zeta theta
+]
 
-;;;
 
 
 ## Group C
@@ -43,15 +43,15 @@ Alpha beta gamma +++  |  Delta epsilon zeta theta
 
 Alpha beta gamma +++ | Delta epsilon zeta theta
 
-;;;
+[
 
 Alpha beta gamma +++
 
 |||
 
 Delta epsilon zeta theta
+]
 
-;;;
 
 
 ## Group D
@@ -60,15 +60,15 @@ Delta epsilon zeta theta
 
 +++ Alpha beta gamma | Delta epsilon zeta theta
 
-;;;
+[
 
 +++  Alpha beta gamma 
 
 |||
 
 Delta epsilon zeta theta
+]
 
-;;;
 
 
 ## Group E
@@ -77,10 +77,11 @@ Alpha beta gamma |  Delta epsilon zeta theta +++
 
 Alpha beta gamma | Delta epsilon zeta theta +++
 
-;;;
+[
 
 Alpha beta gamma
 
 |||
 
 Delta epsilon zeta theta +++
+]

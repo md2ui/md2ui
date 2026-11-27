@@ -36,19 +36,19 @@ decided alone, so one long title or label broke the run.
 <!-- The `;;;` tiles: a cover `|||0` a title. One title wraps under its cover,
      so every title does. -->
 
-;;;
+[
 ![Alpha](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1)
 |||0
 **Alpha**
-;;;
+][
 ![Bravo](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1)
 |||0
 **The Song of Achilles\: A Novel**
-;;;
+][
 ![Charlie](https://upload.wikimedia.org/wikipedia/commons/e/e3/Che_ne_saj.jpg?md2ui.max_width=80&md2ui.aspect_ratio=1:1)
 |||0
 **Charlie**
-;;;
+]
 
 ***
 

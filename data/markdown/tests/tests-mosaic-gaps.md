@@ -21,9 +21,9 @@ A paragraph long enough to ask the section for the full reading width of a wide 
 ![Pozole](https://example.com/pozole.jpg?md2ui.aspect_ratio=16:9)
 ]
 
-___
+;;;
 
-___
+;;;
 ![Mole](https://example.com/mole.jpg?md2ui.aspect_ratio=4:3)
 ||| 1.5
 [
@@ -31,4 +31,4 @@ ___
 ![Street](https://example.com/street.jpg?md2ui.aspect_ratio=3:2)
 ]
 |||1
-___
+;;;

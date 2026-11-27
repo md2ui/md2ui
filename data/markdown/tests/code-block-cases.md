@@ -48,7 +48,7 @@ A fence can be the content of a list item.
   <p>Inside a list item</p>
   ```
 
-___
+;;;
 
 ## Source stays literal
 
@@ -92,7 +92,7 @@ An empty fence.
 ```
 ```
 
-___
+;;;
 
 ## Lexers that once broke
 
@@ -117,7 +117,7 @@ features:
   - code blocks
 ```
 
-___
+;;;
 
 ## Too wide and too tall
 
@@ -190,13 +190,13 @@ row_21 = "a line that is long enough to run past the right edge of a narrow bloc
 row_22 = "a line that is long enough to run past the right edge of a narrow block, and further"
 ```
 
-___
+;;;
 
 ## In rows
 
 A short block beside a taller paragraph takes the row's height. Each row below is cut from its caption, or the caption would ride in its first cell.
 
-___
+;;;
 
 ```python
 ready = True
@@ -204,11 +204,11 @@ ready = True
 |||1
 A paragraph long enough to wrap onto several lines beside the code, so the row is taller than the block and the block has to stretch to meet it, ending where this paragraph ends.
 |||1
-___
+;;;
 
 A block cut at twenty lines beside a short neighbour sets the row's height.
 
-___
+;;;
 
 ```python
 item_01 = 1
@@ -237,11 +237,11 @@ item_22 = 22
 |||1
 A short neighbour.
 |||1
-___
+;;;
 
 Two blocks side by side.
 
-___
+;;;
 
 ```json
 { "left": true }
@@ -251,7 +251,7 @@ ___
 { "right": true }
 ```
 |||1
-___
+;;;
 
 ## In a card
 

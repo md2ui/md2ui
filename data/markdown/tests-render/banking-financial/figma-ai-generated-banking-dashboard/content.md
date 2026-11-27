@@ -75,13 +75,13 @@ _Monthly expenses_
 ## Recent Transactions ... [`View All`](#transactions) {#transactions-1}
 
 - ↙️ | **Salary Deposit** : _Today\, 10:30 AM_ ... `+$5200.00` : _Income_
-___
+;;;
 - 🛍️ | **Amazon Shopping** : _Yesterday\, 3:45 PM_ ... -$189.99 : _Shopping_
-___
+;;;
 - 🍴 | **Restaurant Bill** : _Yesterday\, 7:20 PM_ ... -$42.50 : _Food & Dining_
-___
+;;;
 - ⚡ | **Electricity Bill** : _Nov 17\, 2:15 PM_ ... -$85.00 : _Utilities_
-___
+;;;
 - 🎮 | **Steam Purchase** : _Nov 16\, 9:30 PM_ ... -$29.99 : _Entertainment_
 
 ***

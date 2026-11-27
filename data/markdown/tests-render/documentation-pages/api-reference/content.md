@@ -17,7 +17,7 @@ _Was this section helpful?_ | **[Yes](agent:helpful?section=api-reference&answer
 
 Follow the [first shipment](/get-started/first-shipment) guide.
 
-___
+;;;
 
 ## Not a developer?
 
@@ -33,7 +33,7 @@ https://api.parcel.example
 
 #### CLIENT LIBRARIES
 
-___
+;;;
 [
 ... ![Ruby](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... Ruby ...
@@ -68,21 +68,21 @@ ___
 ... ![.NET](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg?md2ui.max_width=24&md2ui.aspect_ratio=1:1) ...
 ... .NET ...
 ]
-___
+;;;
 
 ---
 
-___
+;;;
 ```console
 $ gem install parcel-api
 ```
 |||
 ... [🐙 PARCEL-RUBY](https://code.example.com/parcel/parcel-ruby)
 |||0
-___
+;;;
 ***
 ***
-___
+;;;
 
 # Authentication
 
@@ -128,7 +128,7 @@ shipment.buy_label() # Uses the same per-request API key.
 Every example on this page already holds your test secret key, so you can run any of them now. Nobody else sees this value.
 ***
 ***
-___
+;;;
 
 # Errors
 
@@ -239,7 +239,7 @@ The kind of error returned. One of `api_error`, `address_error`, `idempotency_er
 | `invalid_request_error` | Invalid request errors happen when a request carries invalid parameters. |
 ***
 ***
-___
+;;;
 
 # Handling errors
 
@@ -286,7 +286,7 @@ end
 ```
 ***
 ***
-___
+;;;
 
 # Expanding Responses
 

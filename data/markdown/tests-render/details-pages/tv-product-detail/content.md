@@ -6,18 +6,18 @@
 ... _HOME / PRODUCT / TV COLLECTION_ ...
 ]
 ***
-___
+;;;
 
 # {#product-1}
 
-;;;
+[
 ![LG C2 front view](https://images.unsplash.com/photo-1461151304267-38535e780c79?w=400&md2ui.aspect_ratio=4:3&md2ui.max_width=112) ![LG C2 angled view](https://images.unsplash.com/photo-1558888401-3cc1de77652d?w=400&md2ui.aspect_ratio=4:3&md2ui.max_width=112) ![LG C2 side angle](https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?w=400&md2ui.aspect_ratio=4:3&md2ui.max_width=112) ![LG C2 on its stand](https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&md2ui.aspect_ratio=4:3&md2ui.max_width=112)
 ||| 0 >
 [
 ![LG C2 42 (106cm) 4K Smart OLED evo TV](https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&md2ui.aspect_ratio=1:1,4:3@768&md2ui.min_width=320)
 _\*LG C2 42 (106cm) 4K Smart OLED evo TV_
 ]
-;;;
+]
 
 [
 Brand\: LG
@@ -47,10 +47,10 @@ ___$600.72___ | ~~$800.00~~
 
 **[−](agent:quantity?step=-1)** | 1 | **[+](agent:quantity?step=1)** | [Buy Now](agent:buy-now?id=OLED42C2PSA) *[Add to Cart](agent:add-to-cart?id=OLED42C2PSA)*
 |||1.4
-___
+;;;
 ***
 ***
-___
+;;;
 
 # {#details-1}
 
@@ -67,7 +67,7 @@ The LG C2 42 (106cm) 4K Smart OLED evo TV is the best all-around OLED TV we've t
 \*\*\*\*UL ECV certification based on TV frame and back cover. Percentage of recycled content varies by model and size. "[More ...](agent:tab?name=description&more=1)"
 ]
 ***
-___
+;;;
 
 # {#related-1}
 

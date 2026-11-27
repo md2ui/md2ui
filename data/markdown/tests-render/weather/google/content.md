@@ -1,7 +1,7 @@
 <!-- Source: https://www.google.com/search?q=google+weather -->
 "📍" **Bosques de las Lomas, Mexico City** ... *[🎯 Use precise location](agent:use-precise-location)* | [`⋮`](agent:more-options)
 
-___
+;;;
 
 ___🌧️ 12___ +++ | _[°C](agent:set-unit?unit=c)_ || __[°F](agent:set-unit?unit=f)__
 |||
@@ -16,7 +16,7 @@ _Wind\: 11 km/h_
 ... _Friday 11\:00 PM_
 ... _Light rain showers_
 ]
-___
+;;;
 
 
 **[Temperature](agent:show-graph?tab=temperature)** || [Precipitation](agent:show-graph?tab=precipitation) || [Wind](agent:show-graph?tab=wind)

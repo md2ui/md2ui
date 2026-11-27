@@ -93,26 +93,26 @@ Alpha ... Beta\, Gamma ... Delta
 
 
 <!-- content separator -->
-___
+;;;
 
 <!--K-V Datapoint  -->
 key:$10,000 | key:$10,000 | key:$10,000
 
 <!-- content separator -->
-___
+;;;
 
 <!---->
 450 : ___Project done___ |  35 : ___Happy users___ | 9 : ___Get Awards___ | 6k : ___Cup of coffee___
 
 <!-- content separator -->
-___
+;;;
 
 <!-- A glued colon is text: three segments, none of them a key-value -->
 key:value 1 | key:value 2 | key:value 3
 
 3. **Meeting Notes - February 2026.pdf** | February 4, 2026 at 8:15 AM
 
-___
+;;;
 
 <!-- Display value, then a pill and a muted tail. The tier must not leak into
      what follows: no literal backtick or underscore anywhere -->
@@ -316,7 +316,7 @@ Fri, Aug 14 \- Sun, Aug 16
 A : B
 
 <!-- | splits into 3 columns; the middle one stacks, `___` drawing a rule -->
-A | B : ___ : C | D
+A | B : ;;; : C | D
 
 <!-- - splits into 2 columns, each stacking -->
 A : B | C : D

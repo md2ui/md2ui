@@ -41,7 +41,7 @@ Polar Puffer Jacket : _⭐ 4.9 (187 Reviews)_ ... **$99** @ct
 Urban Zip Hoodie : _⭐ 4.8 (143 Reviews)_ ... **$79** @ct
 ]
 
-___
+;;;
 
 ## 
 
@@ -63,7 +63,7 @@ Season's Biggest Clearance Sale on Fashion, Electronics, Accessories, and Essent
 ||| 2 >
 ![Woman holding shopping bags](https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&md2ui.aspect_ratio=1:1)
 |||1
-___
+;;;
 ***
 
 ### 

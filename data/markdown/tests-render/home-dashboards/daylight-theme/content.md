@@ -92,11 +92,11 @@ _Daily progress toward a six-hour focus goal._
 <!-- Exercises: checked/unchecked task rows, status chips, and a heading action pushed right by a spring.
 Tip: Task Lists styles row surfaces; Drawing elements / Task controls styles the checkboxes. Keep these two responsibilities separate. -->
 - [x] Send the first concepts ... *`Done`*
-___
+;;;
 - [ ] Refine the welcome screen ... `Design`
-___
+;;;
 - [ ] Share the prototype ... **`Review`**
-___
+;;;
 - [ ] Book a weekend escape ... `Personal`
 
 ## Daily movement
@@ -262,7 +262,7 @@ changing the prose above it or its marker. -->
 
 **Review packet** : _Version 0.9_ ... **Owner** : _Alex_
 
-___
+;;;
 
 ## Release desk
 <!-- Exercises: all four chip variants, unitless ratio bar, five link variants, disabled links, and standalone check controls.
@@ -277,7 +277,7 @@ _Publishing opens after the final accessibility and copy reviews._
 
 [Send for review](#review) *[Preview](#preview)* **[Save draft](#draft)** ***[Invite reviewer](#invite)*** [`Version history`](#history)
 
-___
+;;;
 
 ~~[Publish release](#publish)~~ ~~*[Schedule release](#schedule)*~~
 
@@ -288,7 +288,7 @@ Send review reminders ... [x]
 Share publicly ... [ ]
 ]
 
-___
+;;;
 
 ## Review budget: $480
 <!-- Exercises: key/value content authored in a heading and spring-separated amount rows.
@@ -296,7 +296,7 @@ Tip: this intentionally contrasts inferred Key/Value styling with the explicit D
 _Set aside for independent accessibility feedback._
 
 Research ... $320
-___
+;;;
 Copy review ... $160
 
 ---
@@ -321,7 +321,7 @@ Maya is reviewing the first-run experience today.
 [💬 Message Maya](#message-maya)
 ]
 
-___
+;;;
 
 ## On the pinboard
 <!-- Exercises: an ID-only nested section framing a wide photo, followed by a caption outside that section.
@@ -336,13 +336,13 @@ Tip: Image bleed belongs to the frame style; the 2.35:1 aspect ratio belongs to 
 
 _Pinned September 8._
 
-___
+;;;
 
 ## Little rituals
 <!-- Exercises: emoji variants, Lead text, inline emoji, an emoji chip, and dot/pipe separators.
 Tip: Primary emoji badges demonstrate the shared inner-shadow layer while preserving their circle shape; Text, Link, and Inline emojis remain unbadged. -->
 **☕** | __Coffee before notifications.__
-___
+;;;
 ***🌱*** | __A few minutes with the plants.__
 
 🌤️ A quiet morning is a good beginning.
@@ -353,7 +353,7 @@ ___
 
 _Coffee_ | _Notebook_ | _Walking shoes_
 
-___
+;;;
 
 ## {#reflection-2}
 <!-- Exercises: reuse of Reflection on an ID-only card and centered text rows.

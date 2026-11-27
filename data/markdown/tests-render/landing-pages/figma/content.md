@@ -9,7 +9,7 @@
 
 ![Figma](https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg?md2ui.max_width=20&md2ui.aspect_ratio=2:3) ... [`Log in`](https://www.figma.com/login) *[Contact sales](https://www.figma.com/contact)* [Get started for free](https://www.figma.com/signup) [`≡`](agent:menu)
 ***
-___
+;;;
 
 # {#hero-1}
 
@@ -26,13 +26,13 @@ ___Make a clock with a shader background___
 
 Figma lets you turn big ideas into real products. Brainstorm, design, and build with your team.
 ***
-___
+;;;
 
 # {#banner-1}
 
 ___CONFIG___ | Join Config June 24-25. Virtual is always free. ... [Register](https://config.figma.com/) [`✖️`](agent:close-banner)
 ***
-___
+;;;
 
 # {#plain-1}
 
@@ -44,11 +44,11 @@ ___
 ... "[Explore Figma Make](https://www.figma.com/make/)" ...
 ]
 ***
-___
+;;;
 
 # {#quote-teal-1}
 
-___
+;;;
 > Figma helps us paint the north star for the whole company. It keeps everyone aligned and excited.
 |||2
 +++++
@@ -57,15 +57,15 @@ ___
 ![Henry Modisett](https://cdn.sanity.io/images/599r6htc/regionalized/4b1d8b9d27cbb85f931c4a67cbdd7abad42e06bc-600x600.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Henry Modisett : Head of Design
 ]
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # {#lime-1}
 
 ## Bring everyone together with systems that scale
 
-___
+;;;
 [
 ![A UI design interface showing card components for a travel app and a color library.](https://cdn.sanity.io/images/599r6htc/regionalized/2f1c0ba703010a1b4126b14a9b0a65695e2655c2-1260x944.png?w=1260&h=944&q=75&fit=max&auto=format&md2ui.aspect_ratio=4:3)
 **Share libraries and design systems across teams.** Create reusable components, variables, and brand assets to keep your entire organization building with the same visual language.
@@ -78,7 +78,7 @@ ___
 "[Explore Figma Buzz](https://www.figma.com/buzz/)"
 ]
 |||1
-___
+;;;
 
 ## {#narrow-1}
 
@@ -89,13 +89,13 @@ ___
 ]
 ***
 ***
-___
+;;;
 
 # {#grey-1}
 
 ## Ship products, any way you want
 
-___
+;;;
 ### {#list-1}
 
 [
@@ -117,14 +117,14 @@ __Ship products faster with AI__
 |||1
 ![A design-to-code interface with completed API calls and a user profile page for Julia Simmons.](https://cdn.sanity.io/images/599r6htc/regionalized/24e122cd8a5089bd145f3fd46a35554bae2780b4-1560x1248.png?rect=0,1,1560,1247&w=908&h=726&q=75&fit=max&auto=format&md2ui.aspect_ratio=5:4)
 |||1.2
-___
+;;;
 ***
 ***
-___
+;;;
 
 # {#quote-gold-1}
 
-___
+;;;
 > Nearly everything that designers and developers need is available in Figma.
 |||2
 +++++
@@ -133,9 +133,9 @@ ___
 ![Diana Mounter](https://cdn.sanity.io/images/599r6htc/regionalized/e544a94ec97a332ceed274228d79ef658b36c49f-640x640.png?w=48&h=48&q=75&fit=max&auto=format&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle) | Diana Mounter : Head of Design
 ]
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # {#plain-2}
 
@@ -208,7 +208,7 @@ ___
 
 ... "[Explore more](https://www.figma.com/gallery/)" ...
 ***
-___
+;;;
 
 # {#cta-1}
 
@@ -218,7 +218,7 @@ ___
 
 +++++ +++++
 ***
-___
+;;;
 
 # {#dark-1}
 
@@ -269,7 +269,7 @@ _1 of 10_ ... [`⬅️`](agent:previous-template) [`➡️`](agent:next-template
 ![Grid of colorful app icons including productivity tools, design software, and utilities with various geometric shapes, symbols, and branding elements in bright colors like yellow, green, blue, and gradients.](https://cdn.sanity.io/images/599r6htc/regionalized/9f436de4639f01c06c305b23193ba7225ba9d276-960x720.png?rect=1,0,958,720&w=374&h=281&q=75&fit=max&auto=format&md2ui.aspect_ratio=4:3)
 ](https://www.figma.com/community/plugins)
 
-___
+;;;
 
 [
 ### ++++ Web ads
@@ -281,7 +281,7 @@ ___
 ![Grid of gray outlined UI icons including arrows, play buttons, search, settings, share, star, thumbs up, shopping bag, user profiles, cloud upload, lock, clock, and other common interface symbols.](https://cdn.sanity.io/images/599r6htc/regionalized/d2b279a69f68950d1b82320b2a68e6a0f3134656-960x720.png?rect=1,0,958,720&w=374&h=281&q=75&fit=max&auto=format&md2ui.aspect_ratio=4:3)
 ](https://www.figma.com/community/icons)
 ***
-___
+;;;
 
 # {#footer-1}
 
@@ -292,7 +292,7 @@ ___Figma___
 
 +++++
 
-___
+;;;
 [
 _PRODUCT_
 [`Figma Design`](/figma-design)
@@ -355,4 +355,4 @@ _COMPANY_
 [`Figma Ventures`](/ventures)
 ]
 |||1
-___
+;;;

@@ -18,13 +18,13 @@ Weave puts plans, notes and numbers side by side, so nobody hunts for the latest
 
 ... Some of the 50\,000+ teams who plan their work in Weave. ...
 
-___
+;;;
 
 ... ![Northwind](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=73&h=28&fit=crop&md2ui.max_width=96&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Daily Ledger](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=212&h=28&fit=crop&md2ui.max_width=170&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Tessellate](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=103&h=28&fit=crop&md2ui.max_width=120&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Oakline](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=173&h=28&fit=crop&md2ui.max_width=150&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Fizzpop](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=103&h=28&fit=crop&md2ui.max_width=120&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Talks](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=53&h=28&fit=crop&md2ui.max_width=70&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ![Roam](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=58&h=28&fit=crop&md2ui.max_width=80&md2ui.aspect_ratio=5:2&md2ui.fit=contain) ... @ct
 
 # 
 
-___
+;;;
 ![Weave replaces your stack](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1525&h=612&fit=crop&md2ui.max_width=430&md2ui.aspect_ratio=16:9&md2ui.fit=contain)
 |||1
 [
@@ -37,7 +37,7 @@ _\- Workplace Weekly_
 
 # 4 ways `50,000+ teams` use Weave to get more done each week.
 
-___
+;;;
 
 [
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
@@ -67,7 +67,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
@@ -96,7 +96,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=52&h=52&fit=crop&md2ui.max_width=60)
@@ -125,7 +125,7 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 [
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=52&h=52&fit=crop&md2ui.max_width=60)
@@ -154,13 +154,13 @@ _Replaces_
 ---
 ]
 
-___
+;;;
 
 # 
 
 ## Want to see more?
 
-___
+;;;
 ![Weave Gallery](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=320&h=280&fit=crop&md2ui.max_width=300&md2ui.aspect_ratio=4:3&md2ui.fit=contain)
 |||1
 [
@@ -197,7 +197,7 @@ Classify feedback, tag rows or write summaries across hundreds of entries in one
 
 ## Connect the tools you already use.
 
-___
+;;;
 ![Packs and integrations](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1096&h=720&fit=crop&md2ui.max_width=560&md2ui.aspect_ratio=16:10)
 |||1
 [
@@ -243,24 +243,24 @@ Pick a starting point made for your kind of team.
 
 ## For product teams
 
-___
+;;;
 
 #### 
 
 - ![Product team hub](https://images.unsplash.com/photo-1551650975-87deedd944c3?w=160&h=160&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **Product team hub**
-___
+;;;
 
 - ![Decision doc](https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=160&h=160&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **Decision doc**
-___
+;;;
 
 - ![$100 voting exercise](https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=480&h=480&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
   **$100 voting exercise**
-___
+;;;
 
 - ![Meeting forum](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=480&h=480&fit=crop&md2ui.max_width=36&md2ui.aspect_ratio=1:1)
   |||0
@@ -285,7 +285,7 @@ ___
 ##### Brightline
 ___"Once everything lived on one page, we dropped about three hours of status meetings a week."___
 
-___
+;;;
 ![Noor Haddad](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=200&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 |||0
 [
@@ -295,7 +295,7 @@ _Head of Product Operations\, Brightline_
 
 
 # 
-___
+;;;
 ## Working together costs (far) less in Weave.
 Paying for every seat slows teams down. We price Weave so a growing team never has to ration who gets in.
 [Get started for free](/signup) *[Explore pricing](/pricing)*

@@ -37,7 +37,7 @@ __Low__
 Low for the rest of the day.
 
 ## 💨 WIND
-___
+;;;
 [
 Wind ... 13 km/h
 ---
@@ -51,7 +51,7 @@ Direction ... 6° N
 ___13___
 _km/h_
 ]
-___
+;;;
 
 ## 🌅 SUNRISE
 ___6:31 A.M.___
@@ -69,7 +69,7 @@ Light haze is affecting visibility.
 The dew point is 10° right now.
 
 ## 🌓 WAXING CRESCENT
-___
+;;;
 [
 Illumination ... 36%
 ---
@@ -79,7 +79,7 @@ Next Full Moon ... 10 DAYS
 ]
 |||
 🌒
-___
+;;;
 
 ## 📈 AVERAGES
 ___+1°___

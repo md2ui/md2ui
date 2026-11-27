@@ -3,7 +3,7 @@
 
 __OpenAI__ +++ [`Research`](https://openai.com/research/) [`Products`](https://openai.com/products/) [`Business`](https://openai.com/business/) [`Developers`](https://developers.openai.com/) [`Company`](https://openai.com/about/) [`Foundation`](https://openai.com/foundation/) [`🔍`](https://openai.com/search/) ... **[Log in ▾](https://chatgpt.com/auth/login)** [Try ChatGPT ↗](https://chatgpt.com/)
 ***
-___
+;;;
 
 # {#hero-1}
 
@@ -20,14 +20,14 @@ Trusted by top teams
 ]
 +++++
 ***
-___
+;;;
 
 # {#agents-1}
 
 ... ___The best way to build with agents___ ...
 ++++
 
-___
+;;;
 ...
 [
 __Built to drive real engineering work__
@@ -36,10 +36,10 @@ From routine pull requests to your hardest problems, Codex reliably completes ta
 ||| 1 >
 ![Codex interface showing an engineering task with progress details and a changed-files review panel on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/3VNkIvFSqReRhjyqqBUOjd/cea1689f7e9ce0215dd3699e7befd6b0/Built.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 |||2.1
-___
+;;;
 +++++ +++++
 
-___
+;;;
 ![Codex workspace showing multiple coding agents working in parallel across app and code contexts on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/UtVI8zlaSGX2kpwGW6pYH/d55ba8e59b2acf5758001feaf46a0449/Designed.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 ||| 2.1 >
 ...
@@ -48,10 +48,10 @@ __Designed for multi-agent workflows__
 Codex in ChatGPT is a command center for agentic coding. With built-in worktrees and cloud environments, agents work in parallel across projects, completing weeks of work in days.
 ]
 |||1
-___
+;;;
 +++++ +++++
 
-___
+;;;
 ...
 [
 __Adapts to how your team builds__
@@ -60,10 +60,10 @@ With Skills, you can teach Codex your team’s standards, workflows, and ways of
 ||| 1 >
 ![Codex interface showing connected development context and output panels for team workflows on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/6ZHpURIvfkGDl4gt6WMCPc/a87365519609598bdf5d89cf6126eab7/Adapts_v2.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 |||2.1
-___
+;;;
 +++++ +++++
 
-___
+;;;
 ![Codex automation workflow showing an inbox panel and generated work for always-on background tasks on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/6F8UWSzmwmGiAla39KwMI8/7e13f917ea442cbb07cf42d520fea8ca/Made_for.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 ||| 2.1 >
 ...
@@ -72,10 +72,10 @@ __Made for always-on background work__
 Schedule Codex to pick up routine but important work like issue triage, alert monitoring, CI/CD, and more, so your team can stay focused on building.
 ]
 |||1
-___
+;;;
 +++++ +++++
 
-___
+;;;
 ...
 [
 __Raises the bar across your team__
@@ -84,9 +84,9 @@ Codex raises baseline quality with more thorough designs, comprehensive testing,
 ||| 1 >
 ![Codex interface showing review and quality-focused engineering work with supporting panels on a soft gradient background.](https://images.ctfassets.net/kftzwdyauwt9/7eEkHwSfjAAJMP20Dcjh50/df2a67569f3f931dff3492c9993fef8d/Raise_the_bar.png?w=3840&q=90&fm=webp&md2ui.aspect_ratio=16:9)
 |||2.1
-___
+;;;
 ***
-___
+;;;
 
 # {#surfaces-1}
 
@@ -119,7 +119,7 @@ __Codex CLI__
 *[$ npm i -g @openai/codex](/codex)*
 ]
 ***
-___
+;;;
 
 # {#voices-1}
 
@@ -185,7 +185,7 @@ _Aaron Wang, Senior Software Engineer, Duolingo_
 _Tres Wong-Godfrey, Tech Lead, Cisco Meraki_
 ]
 ***
-___
+;;;
 
 # {#cta-1}
 
@@ -199,7 +199,7 @@ ___
 ]
 +++++ +++++
 ***
-___
+;;;
 
 # {#footer-1}
 

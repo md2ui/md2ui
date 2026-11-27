@@ -13,7 +13,7 @@
 [`Colour wheel`](/colours)
 
 ---
-___
+;;;
 
 <!-- Weights that follow the content: the wide cell is weighted to hold its
      pill, so the same three cells stay on one line wherever their widths fit. -->

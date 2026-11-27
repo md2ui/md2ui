@@ -8,7 +8,7 @@
      row. -->
 
 <!-- Three cells: Links | Plan | Support. -->
-___
+;;;
 Links
 |||1
 ### Plan
@@ -18,7 +18,7 @@ Two seats
 Email only
 |||
 ***
-___
+;;;
 
 <!-- The same card with nothing after it: its closing `|||2` makes it a cell,
      so Links sits beside the card rather than inside it. -->
@@ -28,7 +28,7 @@ Links
 Two seats
 |||2
 ***
-___
+;;;
 
 <!-- A row already open when the heading arrives: Lead | Links | Plan. Once
      broken: the section kept only Links, and the Plan heading landed bare in
@@ -41,7 +41,7 @@ Links
 ### Plan
 Two seats
 ***
-___
+;;;
 
 <!-- No closing `|||`: still Links beside the Plan section. Until 2026-11-26
      the row was inside the section; a row inside a section is written in its

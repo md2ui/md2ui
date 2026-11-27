@@ -4,20 +4,20 @@
 
 __Developers__ | [`Essentials ▾`](https://developer.android.com/develop) [`More ▾`](https://developer.android.com/more) ... **[🔍 Search](https://developer.android.com/s/results)** | ☀️ | [`🌐 English ▾`](https://developer.android.com/distribute/console) ***[Android Studio](https://developer.android.com/studio)***
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # {#crumb-1}
 
 **[`GOOGLE PLAY`](https://developer.android.com/distribute)**
 ***
-___
+;;;
 
 # {#hero-1}
 
-___
+;;;
 [
 ___Google Play Console___
 Publish your apps and games with Google Play Console and grow your business on Google Play. Benefit from features that help you improve your app’s quality, engage your audience, earn revenue, and more.
@@ -31,9 +31,9 @@ Publish your apps and games with Google Play Console and grow your business on G
 ...
 +++++
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # {#features-1}
 
@@ -56,7 +56,7 @@ Make your app launch a success with tools and strategies to help you publish, ma
 ...
 *[Discover how](//play.google.com/console/about/guides/releasewithconfidence/)*
 ]
-___
+;;;
 
 [
 ![](https://developer.android.com/static/images/picto-icons/grow.svg?md2ui.max_width=48&md2ui.aspect_ratio=1:1)
@@ -88,7 +88,7 @@ Our engagement tools and insights keep users coming back for more. Explore these
 *[Discover how](//play.google.com/console/about/guides/engage-and-retain-your-users/)*
 ]
 ***
-___
+;;;
 
 # {#cta-1}
 
@@ -101,10 +101,10 @@ today___
 ... [Sign in](//play.google.com/console/) ...
 ]
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # {#social-1}
 
@@ -136,7 +136,7 @@ Connect with Google Play business community
 Get help from the Google Play Developer Help Community
 ]
 ***
-___
+;;;
 
 # {#sitemap-1}
 
@@ -190,7 +190,7 @@ ___
 [`Google Play support`](https://support.google.com/googleplay/android-developer)
 [`Join research studies`](https://g.co/userresearch/androiddeveloperfooter)
 ***
-___
+;;;
 
 # {#brand-1}
 
@@ -198,7 +198,7 @@ ___
 +++++
 ![Google for Developers](https://www.gstatic.com/devrel-devsite/prod/vc572093a046b25fad0d22bd3210637939b9c971bea06a064d6f48a166bf893c5/android/images/lockup-google-for-developers.svg?md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Android`](https://developer.android.com) [`Chrome`](https://developer.chrome.com/home) [`Firebase`](https://firebase.google.com) [`Google Cloud Platform`](https://cloud.google.com) [`All products`](https://developers.google.com/products)
 ***
-___
+;;;
 
 # {#legal-1}
 

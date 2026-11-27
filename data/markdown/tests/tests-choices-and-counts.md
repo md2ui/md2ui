@@ -25,7 +25,7 @@ _Cabin_
 
 Quantity: ➖ [2/9] ➕
 
-___
+;;;
 [
 _Adults_
 ➖ [2/9] ➕
@@ -35,7 +35,7 @@ _Adults_
 _Children_
 ➖ [0/6] ➕
 ]
-___
+;;;
 
 | Item | Qty |
 |---|---|

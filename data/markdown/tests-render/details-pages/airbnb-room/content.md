@@ -2,7 +2,7 @@
 
 # M1. Dome in the heart of Tepoztlán ... "[⬆️ Share](/share)" "[🤍 Save](/save)"
 
-___
+;;;
 ![The dome's lounge](https://a0.muscache.com/im/pictures/09dba4c5-d694-481e-90bc-a2ff5d963858.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ||| 1 >
 [
@@ -10,7 +10,7 @@ ___
 ![Pool with mountain view](https://a0.muscache.com/im/pictures/4d09fb4b-3c24-41cf-af7e-8bb9acff94bd.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12) ![Outdoor bathroom](https://a0.muscache.com/im/pictures/f4da0c15-ef3e-48ff-922d-33c24996932f.jpg?im_w=720&md2ui.aspect_ratio=4:3&md2ui.corner_radius=12)
 ]
 |||1
-___
+;;;
 
 [▙ Show all photos](/show-all-photos)
 
@@ -18,7 +18,7 @@ ___
 1 queen bed · Shared bathroom
 
 ## {#outlined-1}
-___
+;;;
 ![](https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/b4005b30-79ff-4287-860c-67829ecd7412.png?im_w=720&md2ui.max_width=20&md2ui.aspect_ratio=1:2&md2ui.fit=contain)
 |||0
 [
@@ -38,17 +38,17 @@ One of the most loved homes on Airbnb, according to guests
 ... Reviews ...
 ]
 |||0
-___
+;;;
 ***
 
-___
+;;;
 ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=40&md2ui.aspect_ratio=1:1&md2ui.shape=circle)
 |||0
 [
 **Hosted by Aldea Makaua**
 _Superhost · 3 years hosting_
 ]
-___
+;;;
 
 ---
 
@@ -58,7 +58,7 @@ ___
 _The outdoor kitchen, pool, alfresco dining, and outdoor seating are great for summer trips._
 ]
 
-___
+;;;
 
 [
 🖼️
@@ -66,7 +66,7 @@ ___
 _Soak up the views during your stay._
 ]
 
-___
+;;;
 
 [
 🛏️
@@ -120,7 +120,7 @@ _1 queen bed_
 ## 2 nights in Tepoztlán
 _Jun 5, 2026 - Jun 7, 2026_
 
-___
+;;;
 ... ❮ ... **June 2026** ... ...
 
 | S | M | T | W | T | F | S |
@@ -140,7 +140,7 @@ ___
 | `12` | `13` | `14` | `15` | `16` | `17` | `18` |
 | `19` | `20` | `21` | `22` | `23` | `24` | `25` |
 | `26` | `27` | `28` | `29` | `30` | `31` |   |
-___
+;;;
 
 ⌨️ ... [Clear dates](/clear-dates)
 
@@ -155,7 +155,7 @@ ___
 ... "[How reviews work](/how-reviews-work)" ...
 ]
 
-___
+;;;
 [
 **Overall rating**
 5: 89%
@@ -201,7 +201,7 @@ ___
 🏷️
 ]
 |||1
-___
+;;;
 
 _`🏊 Pool`_ _`🎁 Hospitality`_ _`📍 Location`_ _`🧽 Cleanliness`_ _`🛋️ Comfort`_ _`🪑 Indoor spaces`_ _`🖼️ View`_ _`🛏️ Sleep quality`_ _`🛁 Bathroom`_ _`🧺 Amenities`_
 ***
@@ -278,9 +278,9 @@ Tepoztlán is a magical Mexican town south of Mexico City. It is known for being
 
 ## Meet your host
 
-___
+;;;
 ## {#host-card-1}
-___
+;;;
 [
 ... ![Aldea Makaua](https://a0.muscache.com/im/pictures/user/a805f36f-8555-47cc-b61e-1416e24b705c.jpg?im_w=720&md2ui.max_width=104&md2ui.aspect_ratio=1:1&md2ui.shape=circle) ...
 ... ___Aldea Makaua___ ...
@@ -298,7 +298,7 @@ _Rating_
 _Years hosting_
 ]
 |||0
-___
+;;;
 ***
 
 [
@@ -326,7 +326,7 @@ Responds within an hour
 
 🛡️ | _To help protect your payment, always use Airbnb to send money and communicate with hosts._
 |||1.4
-___
+;;;
 
 ---
 

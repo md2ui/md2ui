@@ -20,7 +20,7 @@ _From Yahoo Finance_
 
 ![Yahoo Finance](https://s.yimg.com/rz/p/yahoo_finance_en-US_h_p_finance_2.png?md2ui.max_width=120&md2ui.aspect_ratio=7:1)
 
-___
+;;;
 
 ## 
 

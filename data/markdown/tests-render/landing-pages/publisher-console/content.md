@@ -3,20 +3,20 @@
 
 __Developers__ | [`Build ▾`](https://shelf.example.com/develop) [`More ▾`](https://shelf.example.com/more) ... **[🔍 Search](https://shelf.example.com/s/results)** | ☀️ | [`🌐 English ▾`](https://shelf.example.com/distribute/console) ***[Shelf Studio](https://shelf.example.com/studio)***
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # 
 
 **[`SHELF`](https://shelf.example.com/distribute)**
 ***
-___
+;;;
 
 # 
 
-___
+;;;
 [
 ___Shelf Publisher Console___
 List your apps and games in Shelf Publisher Console and build a following across the Shelf store. Use tools that help you test each release, reach new players, sell what you make, and more.
@@ -30,9 +30,9 @@ List your apps and games in Shelf Publisher Console and build a following across
 ...
 +++++
 |||1
-___
+;;;
 ***
-___
+;;;
 
 # 
 
@@ -55,7 +55,7 @@ Plan each release with staged rollouts, review checklists and country-by-country
 ...
 *[Discover how](//shelf.example.com/console/about/guides/releasewithconfidence/)*
 ]
-___
+;;;
 
 [
 ![](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=96&h=96&fit=crop&md2ui.max_width=48&md2ui.aspect_ratio=1:1)
@@ -87,7 +87,7 @@ Events, offers and reminders bring people back between updates. Read the guides 
 *[Discover how](//shelf.example.com/console/about/guides/engage-and-retain-your-users/)*
 ]
 ***
-___
+;;;
 
 # 
 
@@ -100,10 +100,10 @@ today___
 ... [Sign in](//shelf.example.com/console/) ...
 ]
 ***
-___
+;;;
 
 ---
-___
+;;;
 
 # 
 
@@ -135,7 +135,7 @@ Meet other studios that publish on Shelf
 Ask the Shelf publisher community
 ]
 ***
-___
+;;;
 
 # 
 
@@ -189,7 +189,7 @@ ___
 [`Shelf support`](https://shelf.example.com/publishers)
 [`Join research studies`](https://shelf.example.com/research)
 ***
-___
+;;;
 
 # 
 
@@ -197,7 +197,7 @@ ___
 +++++
 ![Shelf for Developers](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=243&h=24&fit=crop&md2ui.max_width=188&md2ui.aspect_ratio=7:1) +++ [`Shelf`](https://shelf.example.com/) [`Browser`](https://shelf.example.com/home) [`Backend`](https://shelf.example.com/) [`Cloud`](https://shelf.example.com/) [`All products`](https://shelf.example.com/products)
 ***
-___
+;;;
 
 # 
 
