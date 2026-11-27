@@ -45,6 +45,8 @@ _FENCE_PREFIXES = ("```", "~~~")
 _INLINE_TOKEN_RE = re.compile(r"(?<![^ \t])\+{3,5}(?![^ \t])")
 _BY_SPELLING = {spelling: ch for ch, spelling in INLINE_SPACERS.items()}
 _EDGE = "".join(INLINE_SPACERS)
+# The cuts a line can hold beside an edge spacer: ` | ` and the ` || ` rule.
+_EDGE_CUTS = "|" + INLINE_RULE
 _MARK_RE = re.compile(f"[{''.join(INLINE_MARKS)}]")
 # A ` || ` rule cut (``INLINE_RULE``): spaced on both sides, so one at an edge of
 # its line stays text, and an escaped `\||` or `|\|` never qualifies.
@@ -172,6 +174,12 @@ def take_edge_spacers(content: str) -> tuple[str | None, str | None, str]:
         s = s[1:].lstrip()
     while len(s) > 1 and s[-1] in _EDGE and s[-2] in " \t":
         trails.insert(0, INLINE_SPACERS[s[-1]])
+        s = s[:-1].rstrip()
+    # A cut left at the edge a spacer came off (`+++ | Alpha`) has a piece on one
+    # side only, so it separates nothing: it goes with the spacer.
+    if leads and len(s) > 1 and s[0] in _EDGE_CUTS and s[1] in " \t":
+        s = s[1:].lstrip()
+    if trails and len(s) > 1 and s[-1] in _EDGE_CUTS and s[-2] in " \t":
         s = s[:-1].rstrip()
     lead = " ".join(leads) or None
     trail = " ".join(trails) or None

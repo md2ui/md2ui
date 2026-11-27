@@ -454,6 +454,29 @@ def test_a_spacer_at_a_line_edge_is_space_not_a_cut():
         assert line.fingerprint_hash == group("Bravo\n").children[0].fingerprint_hash
 
 
+def test_a_cut_beside_an_edge_spacer_goes_with_it():
+    # The ` | ` (or ` || `) left at the edge a spacer came off separates
+    # nothing: the line reads as the same line written without it.
+    for text, lead, trail in (
+        ("+++++ +++++ | Bravo\n", "+++++ +++++", None),
+        ("+++ || Bravo\n", "+++", None),
+        ("Bravo | ++++\n", None, "++++"),
+        ("+++ | Bravo | +++\n", "+++", "+++"),
+    ):
+        root = group(text)
+        lines = [n for n in walk(root) if "Bravo" in (n.content or "")]
+        assert [n.content for n in lines] == ["Bravo"], (text, lines)
+        assert (lines[0].spacer_lead, lines[0].spacer_trail) == (lead, trail), text
+    # A cut in the middle is still a cut, and an escaped one is text.
+    middle = group("Alpha | +++ | Bravo\n")
+    assert [n.content for n in walk(middle) if n.content in ("Alpha", "Bravo")] == [
+        "Alpha",
+        "Bravo",
+    ]
+    escaped = group("+++ \\| Bravo\n")
+    assert any("|" in (n.content or "") for n in walk(escaped)), "an escaped | is text"
+
+
 def test_inline_spacers_that_are_not_are_text():
     for text, drawn in (
         ("Use `a +++ b` here\n", "Use `a +++ b` here"),
@@ -1262,6 +1285,7 @@ TESTS = [
     test_a_row_spacer_adds_no_height,
     test_an_inline_spacer_groups_like_a_separator,
     test_a_spacer_at_a_line_edge_is_space_not_a_cut,
+    test_a_cut_beside_an_edge_spacer_goes_with_it,
     test_inline_spacers_that_are_not_are_text,
     test_an_inline_spacer_is_spaced_like_an_element_on_each_side,
     test_a_trailing_spacer_holds_a_pushed_piece_off_the_edge,
