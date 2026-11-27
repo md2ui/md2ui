@@ -13,7 +13,10 @@ applies when a row's spacers give way (``_beside_spacer_floor``): prose wraps, s
 is counted at the width its length needs to read.
 
 Only text gives way. A pill, a chip, an emoji, an image, a drawn value, a control and
-a separator keep their whole width: none of them can wrap.
+a separator keep their whole width: none of them can wrap. Neither does a table: its
+cells keep the width they need on one line, so a table that does not fit beside its
+neighbours takes a line of its own (and where even that is too narrow, the theme's
+`Stacking cards` turns it into cards).
 
 A line that still does not fit at its floors wraps as it always has: the run's wrap
 vote (ADR-301) and the spring settling (ADR-304) see it unchanged.
@@ -23,7 +26,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from md2ui.pipeline.generator_units import _batch_width, _unit_padding_x
+from md2ui.pipeline.generator_units import (
+    _batch_width,
+    _table_cell_padding_x,
+    _table_col_gap,
+    _unit_padding_x,
+)
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 # The pieces that keep their whole width: none of them wraps.
@@ -41,6 +49,24 @@ _WHOLE = frozenset(
 )
 
 Floor = Callable[[MarkdownGroupNode], float]
+
+_TABLE_ROWS = (NodeType.TABLE_HEADER, NodeType.TABLE_ROW)
+
+
+def table_line_width(table: MarkdownGroupNode, line_width: Floor, theme) -> float:
+    """A table as one piece on a line: each column as wide as its widest cell on ONE
+    line (*line_width*), plus the cells' padding and the gaps between columns. Its
+    cells never wrap to make room, so this is both its width and its floor."""
+    rows = [r for r in table.children if r.type in _TABLE_ROWS]
+    if not rows:
+        return 0.0
+    cols = [0.0] * max(len(r.children) for r in rows)
+    for r in rows:
+        for j, cell in enumerate(r.children):
+            cols[j] = max(
+                cols[j], line_width(cell) + _table_cell_padding_x(cell, theme)
+            )
+    return sum(cols) + (len(cols) - 1) * _table_col_gap(theme)
 
 
 def floors(
@@ -68,6 +94,7 @@ def floors(
             item.type in _WHOLE
             or item.separator_kind is not None
             or item.datapoint_display
+            or item.table_group
         ):
             w = full
         elif item.children:

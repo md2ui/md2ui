@@ -16,7 +16,10 @@ the row is built at each piece's floor plus a share of what is left, in proporti
 width its text gave up.
 
 Only text gives way. A link, a chip, an emoji, an image, a drawn value, a control, a spacer
-and a separator keep their whole width.
+and a separator keep their whole width. So does a table (owner, 2026-11-27): each column is
+as wide as its widest cell on one line, with its padding and gaps, and no cell wraps to make
+room. A table that does not fit beside its neighbours takes a line of its own; where even
+that is too narrow, the theme's `Stacking cards` draws it as cards.
 
 `[avatar] - __Name__ : Full name : _Bank • 1234_ ... ❯` with a long full name keeps the ❯
 on its line and wraps the full name in its column; `A long dish name ... $14.50` wraps the

@@ -3303,6 +3303,12 @@ class LayoutGenerator:
         """
         if item.type == NodeType.SPACER:
             return self._row_spacer_px(item.content)
+        if (
+            item.table_group and item.children
+        ):  # one piece, its cells never wrap (ADR-305)
+            return generator_wrap_first.table_line_width(
+                item, lambda c: self._line_item_width(c, width), self._theme
+            )
         if item.separator_kind is not None:
             # A drawn separator is a rule: as wide as its stroke.
             theme = self._theme
