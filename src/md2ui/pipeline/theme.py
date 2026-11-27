@@ -2645,9 +2645,8 @@ def parse_theme(path: Path) -> Theme:
         for _pin_glyph, (_pin_color, _pin_scope) in theme.fixed.emoji.items():
             _tc_style.fixed_colors.setdefault(_pin_glyph, _pin_color)
 
-    # Button-variant fields (secondary…septenary, text) stay as raw
-    # THEME.md overrides here — call theme.links.resolved(variant) to get
-    # the fully concrete, Primary-merged LinkStyle for rendering (resolved
-    # lazily so it can't go stale if Primary itself was edited later in the
-    # file than a variant's block).
+    # The button variants (secondary…septenary, text) were parsed as raw
+    # overrides; merge them onto Primary now that the whole file has been read,
+    # so a Primary key written after a variant's block still reaches it.
+    theme.links.resolve()
     return theme

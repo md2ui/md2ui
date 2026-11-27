@@ -34,7 +34,7 @@ from markdown_datapoint_split_tests import _processed
 
 from md2ui.pipeline.markdown_grouper import MarkdownGroupNode, NodeType
 from md2ui.pipeline.render_style import _disabled_link_style
-from md2ui.pipeline.theme_model import muted_color
+from md2ui.pipeline.theme_model import LinksTheme, muted_color
 from md2ui.pipeline.grouper_types import _classify_link_content
 from md2ui.pipeline.theme import LinkStyle, TextStyle, Theme, parse_theme
 from md2ui.utils.font_loader import make_font
@@ -85,9 +85,13 @@ def test_pure_emoji_keeps_its_variant():
 
 
 def test_resolved_merges_each_variant_onto_primary():
-    t = Theme()
-    t.links.quaternary = LinkStyle(corner_radius=3.0)
-    t.links.text = LinkStyle(corner_radius=99.0)
+    # Built with its variants, as a theme is: resolution happens when a theme
+    # is built (``LinksTheme.resolve``), never on a later edit.
+    t = Theme(
+        links=LinksTheme(
+            quaternary=LinkStyle(corner_radius=3.0), text=LinkStyle(corner_radius=99.0)
+        )
+    )
     assert t.links.resolved("quaternary").corner_radius == 3.0
     assert t.links.resolved("text").corner_radius == 99.0
     # Unset fields still fall back to Primary's concrete values.
@@ -134,8 +138,7 @@ def test_declared_fill_still_wins():
 
 def test_quinary_is_a_button_not_the_text_link():
     # "quinary" is the small button, and "pill" names nothing, so it resolves to Primary like any unknown name.
-    t = Theme()
-    t.links.text = LinkStyle(corner_radius=99.0)
+    t = Theme(links=LinksTheme(text=LinkStyle(corner_radius=99.0)))
     for variant in ("quinary", "senary", "septenary"):
         assert t.links.resolved(variant).corner_radius != 99.0, variant
     assert t.links.resolved("pill") is t.links.primary
@@ -147,6 +150,47 @@ def _theme_from(md: str) -> Theme:
         p = Path(d) / "THEME.md"
         p.write_text(md)
         return parse_theme(p)
+
+
+def test_each_variant_resolves_once_per_theme():
+    # A theme's variants are merged onto Primary when the theme is built, never
+    # per call: each call hands back the same object, and it equals the merge
+    # the renderer used to make at every call. A Primary key written after a
+    # variant's block still reaches it, and the narrow band is resolved too.
+    from unittest.mock import patch
+
+    from md2ui.pipeline import theme_model
+    from md2ui.pipeline.theme_narrow import narrow_theme
+
+    t = _theme_from(
+        "## Links\n### Secondary\nCorner radius: 2\nEmoji grade: 50\n"
+        "### Text\nStroke width: 1\n"
+        "### Primary\nFill color: #8778F5\nPadding: 12\nPadding narrow: 4\n"
+        "Emoji fill: 1\n"
+    )
+    narrow = narrow_theme(t)
+    assert narrow is not t
+    merge = theme_model._resolve_link_style
+    for theme in (t, narrow):
+        links = theme.links
+        variants = (*theme_model.LINK_BUTTON_VARIANTS, "text")
+        with patch.object(
+            theme_model, "_resolve_link_style", side_effect=AssertionError
+        ):
+            first = {v: links.resolved(v) for v in variants}
+            again = {v: links.resolved(v) for v in variants}
+        for v, style in first.items():
+            assert again[v] is style, v
+            base = theme_model._unpainted_link_style() if v == "text" else links.primary
+            assert style == merge(getattr(links, v), base), v
+    purple = skia.ColorSetARGB(255, 0x87, 0x78, 0xF5)
+    secondary = t.links.resolved("secondary")
+    assert (secondary.fill_color, secondary.corner_radius) == (purple, 2)
+    assert (secondary.emoji_axes.fill, secondary.emoji_axes.grade) == (1, 50)
+    narrow_pad = narrow.links.resolved("secondary").padding
+    assert secondary.padding is not None and narrow_pad is not None
+    assert (secondary.padding.top, narrow_pad.top) == (12, 4)
+    print("  ✓  each variant is resolved once per theme, as the per-call merge was")
 
 
 def test_theme_md_blocks_parse():
@@ -514,6 +558,7 @@ TESTS = [
     test_unthemed_buttons_are_grey_pills,
     test_declared_fill_still_wins,
     test_quinary_is_a_button_not_the_text_link,
+    test_each_variant_resolves_once_per_theme,
     test_theme_md_blocks_parse,
     test_backtick_label_emphasis_mapping,
     test_emphasis_only_on_the_text_variant,

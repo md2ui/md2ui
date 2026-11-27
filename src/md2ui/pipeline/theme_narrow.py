@@ -42,6 +42,7 @@ def narrow_theme(theme: Theme) -> Theme:
         narrow = copy.deepcopy(theme)
         for twin in _twins(narrow):
             _apply(twin)
+        narrow.links.resolve()  # edited in place, so re-resolved: ``LinksTheme``
     _NARROW[:] = [theme, narrow]
     return narrow
 

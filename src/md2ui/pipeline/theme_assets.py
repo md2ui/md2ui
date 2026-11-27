@@ -51,6 +51,7 @@ def resolve_theme_assets(theme: Theme, theme_path: Path) -> Theme:
     """Rewrite, in place, every asset path *theme* names against the folder of
     *theme_path*. Returns *theme*."""
     _walk(theme, _PATH_FIELDS, lambda v: resolve_asset(v, theme_path.parent), set())
+    theme.links.resolve()  # a variant inherits Primary's rewritten `bg_image`
     return theme
 
 
@@ -68,6 +69,7 @@ def replace_missing_fonts(theme: Theme, find: Callable[[str], str | None]) -> No
         return find(value) or value
 
     _walk(theme, _FONT_FIELDS, fix, set())
+    theme.links.resolve()  # edited in place, so re-resolved: ``LinksTheme``
 
 
 def _walk(

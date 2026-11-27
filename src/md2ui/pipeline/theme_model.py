@@ -820,7 +820,7 @@ class LinkStyle:
     Every field is optional so THEME.md can leave a variant (Secondary/
     Tertiary/Pill) partially or entirely unset. ``None`` means "not
     configured" and is resolved against Primary's (always-concrete) values
-    — see ``_resolve_link_style`` / ``LinksTheme.resolved``. There is no
+    — see ``_resolve_link_style`` / ``LinksTheme.resolve``. There is no
     separate "emoji" style: a pure-emoji label instead forces *this same*
     variant's ``emoji_shape`` (circle/square) at render time.
     """
@@ -962,6 +962,11 @@ class LinksTheme:
     overrides — call ``resolved(variant)`` for a concrete ``LinkStyle``. A button
     variant's missing block or field renders identically to Primary.
 
+    Each variant is resolved ONCE, when the theme is built, never at render time:
+    ``__post_init__`` resolves a fresh one, and whatever edits one in place
+    afterwards (``parse_theme``, ``resolve_theme_assets``, ``narrow_theme``)
+    calls ``resolve`` when it is done. Past that a theme is only read.
+
     ``inline`` is NOT one of those button variants and never merges onto
     Primary — it styles links drawn inside a text run (see ``InlineLinkStyle``).
 
@@ -985,6 +990,15 @@ class LinksTheme:
     segmented: bool = False
     # Whether THEME.md has taken the Links family over (``take_over``).
     themed: bool = False
+    # Every variant but Primary, resolved by ``resolve``. A field, so a deepcopy
+    # carries it and the theme walks see it; ``init=False``, so a rebuilt
+    # LinksTheme (``dataclasses.replace``) resolves its own.
+    _styles: dict[str, LinkStyle] = dataclasses.field(
+        init=False, repr=False, compare=False
+    )
+
+    def __post_init__(self) -> None:
+        self.resolve()
 
     def take_over(self) -> None:
         """A theme styles links: drop the built-in grey buttons for the
@@ -996,24 +1010,25 @@ class LinksTheme:
             self.secondary = LinkStyle()
             self.tertiary = LinkStyle()
 
-    def resolved(self, variant: str) -> LinkStyle:
-        """Concrete LinkStyle for *variant*: a button onto Primary, Text onto defaults.
+    def resolve(self) -> None:
+        """Resolve every variant from the styles as they stand now: a button
+        onto Primary, Text onto the unpainted defaults. Run again by whatever
+        has just edited this theme in place (see the class docstring)."""
+        self._styles = {
+            variant: _resolve_link_style(
+                getattr(self, variant),
+                _unpainted_link_style() if variant == "text" else self.primary,
+            )
+            for variant in (*LINK_BUTTON_VARIANTS, "text")
+        }
 
-        Resolved lazily on every call (cheap — a handful of ``is not None``
-        checks) rather than cached, so it's always correct regardless of
-        when it's called relative to THEME.md parsing finishing, and works
-        equally well for a bare ``Theme()`` default (bypassing
-        ``parse_theme``) as for a fully parsed one.
+    def resolved(self, variant: str) -> LinkStyle:
+        """Concrete LinkStyle for *variant*, as ``resolve`` last built it.
+
+        "primary", "inline" (a text-run style, not a button) and anything
+        unrecognized are Primary's concrete style itself.
         """
-        if variant != "text" and variant not in LINK_BUTTON_VARIANTS:
-            # "primary", "inline" (a text-run style, not a button) or anything
-            # unrecognized → Primary's concrete style.
-            return self.primary
-        override = getattr(self, variant, None)
-        if override is None:
-            return self.primary
-        base = _unpainted_link_style() if variant == "text" else self.primary
-        return _resolve_link_style(override, base)
+        return self._styles.get(variant, self.primary)
 
 
 def _resolve_text_style(
@@ -1032,7 +1047,7 @@ def _resolve_text_style(
 def _resolve_link_style(override: "LinkStyle", base: "LinkStyle") -> "LinkStyle":
     """Merge a variant's THEME.md overrides onto Primary's concrete values.
 
-    Called once per variant at the end of ``parse_theme`` — never at render
+    Called once per variant by ``LinksTheme.resolve`` — never at render
     time. Any field left ``None`` in ``override`` (i.e. never set under that
     variant's ``### `` block in THEME.md) falls back to Primary's value.
     """
