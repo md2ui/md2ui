@@ -274,9 +274,7 @@ def _is_rating_line(n: "MarkdownGroupNode") -> bool:
     elif n.type != NodeType.GROUP or n.source_line_id is None:
         return False
     else:
-        # Last leaf first: the order this read them in before iter_leaves, kept
-        # because the join below is order-sensitive (``★★☆`` vs ``☆★★``).
-        pieces = list(iter_leaves(n))[::-1]
+        pieces = list(iter_leaves(n))
         if len(pieces) < 2 or any(p.type != NodeType.EMOJI for p in pieces):
             return False
     text = "".join(p.content for p in pieces).replace("\ufe0f", "")

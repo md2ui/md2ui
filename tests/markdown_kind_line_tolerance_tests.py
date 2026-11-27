@@ -267,7 +267,17 @@ def test_what_reads_as_a_rating_line():
         ast = _processed_with_criteria(f"## R\n\n[\n{text}\nA quote that runs on.\n]\n")
         return ast.children[0].children[1].children[0]
 
-    for text in ("⭐⭐⭐⭐⭐", "★★★★½", "★★★☆☆", "**★★★**", "⭐️⭐️⭐️"):
+    # Split into emoji pieces, the stars are read in the order written: full
+    # stars first, so `⭐️⭐️⭐️☆☆` is a rating as `★★★☆☆` is.
+    for text in (
+        "⭐⭐⭐⭐⭐",
+        "★★★★½",
+        "★★★☆☆",
+        "**★★★**",
+        "⭐️⭐️⭐️",
+        "⭐️⭐️⭐️☆☆",
+        "★ ★ ★ ☆ ☆",
+    ):
         assert kinds_module._is_rating_line(line(text)), text
     for text in ("⭐", "⭐ 4.8", "⭐⭐⭐⭐⭐ (120)", "Great ⭐⭐⭐", "🌟🌟🌟", "★½★"):
         assert not kinds_module._is_rating_line(line(text)), text
