@@ -257,7 +257,7 @@ def main() -> int:
         acting = [i for i in closers[d] if i not in dropped[d]]
         rows.append(
             {
-                "file": str(d.relative_to(ROOT)),
+                "file": str(d.relative_to(ROOT) if d.is_relative_to(ROOT) else d),
                 "acting": [i + 1 for i in acting],
                 "inert": {str(i + 1): where(visible, i, marks[d]) for i in inert},
                 "unusual": [
@@ -287,7 +287,9 @@ def main() -> int:
         if args.write and touched:
             d.write_text(row["text"])
         if args.out:
-            to = args.out / d.relative_to(MARKDOWN)
+            to = args.out / (
+                d.relative_to(MARKDOWN) if d.is_relative_to(MARKDOWN) else d.name
+            )
             to.parent.mkdir(parents=True, exist_ok=True)
             to.write_text(row["text"])
     if args.report:
