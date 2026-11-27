@@ -12,6 +12,8 @@ import re
 from collections.abc import Callable
 
 from md2ui.pipeline.grouper_block_splits import (
+    HORIZONTAL_RULE_RE,
+    _ITEM_MARKER_RE,
     _break_node_type,
     scope_item_dividers,
     stamp_column_divider,
@@ -20,6 +22,86 @@ from md2ui.pipeline.grouper_column_rows import build_column_rows, build_vertical
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s")
+
+# A list item's opening: its marker, and a task box if it has one.
+_ITEM_OPENING_RE = re.compile(r"^([ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?)")
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" \t"))
+
+
+def _is_item(line: str) -> bool:
+    return (
+        HORIZONTAL_RULE_RE.match(line) is None
+        and _ITEM_MARKER_RE.match(line) is not None
+    )
+
+
+def place_item_rules(lines: list[str]) -> tuple[list[str], set[int]]:
+    """*lines* with the rules written among a list's items placed, and the rules
+    that stay inside an item (left out of the document's breaks).
+
+    - An indented rule whose next line goes on with the same item divides that
+      item: the item's body draws it (``_split_newlines``).
+    - A rule at column 0 sits between two items, and the indented lines after it
+      open the next item's card, in the order written.
+
+    Anything else is a break, as before: a rule after the list, or an indented
+    rule followed by a blank line or a new item."""
+    lines = list(lines)
+    item_indent: int | None = None
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if _is_item(line):
+            item_indent = _indent(line)
+        elif line.strip() and item_indent is not None and _indent(line) <= item_indent:
+            if HORIZONTAL_RULE_RE.match(line) and _indent(line) == 0:
+                _open_next_item(lines, i, item_indent)
+            item_indent = None
+        i += 1
+    kept: set[int] = set()
+    item_indent = None
+    for i, line in enumerate(lines):
+        if _is_item(line):
+            item_indent = _indent(line)
+        elif line.strip() and item_indent is not None:
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if (
+                HORIZONTAL_RULE_RE.match(line)
+                and _indent(line) > item_indent
+                and nxt.strip()
+                and not _is_item(nxt)
+                and _break_node_type(nxt) is None
+                and _indent(nxt) > item_indent
+            ):
+                kept.add(i)
+            elif _indent(line) <= item_indent:
+                item_indent = None
+    return lines, kept
+
+
+def _open_next_item(lines: list[str], rule: int, item_indent: int) -> None:
+    """Move the indented lines right after the column-0 rule at *rule* into the
+    item that follows them, ahead of its own text."""
+    j = rule + 1
+    while j < len(lines) and lines[j].strip() and _indent(lines[j]) > item_indent:
+        if _is_item(lines[j]) or _break_node_type(lines[j]) is not None:
+            return
+        j += 1
+    moved = lines[rule + 1 : j]
+    if not moved or j >= len(lines) or not _is_item(lines[j]):
+        return
+    if _indent(lines[j]) != item_indent:
+        return
+    m = _ITEM_OPENING_RE.match(lines[j])
+    assert m is not None  # _is_item matched it
+    opening, pad = m.group(1), " " * len(m.group(1))
+    body = [opening + moved[0].strip()]
+    body += [pad + line.strip() for line in moved[1:]]
+    body.append(pad + lines[j][len(opening) :].strip())
+    lines[rule + 1 : j + 1] = body
 
 
 HEADING_ID_PATTERN = re.compile(r"(?:^|\s)\{#([^{}\s]+)\}\s*$")
@@ -61,7 +143,7 @@ def _build_block_ast(
     if not text.strip():
         return root
 
-    lines = scope_item_dividers(text.split("\n"))
+    lines, item_rules = place_item_rules(scope_item_dividers(text.split("\n")))
 
     # Detect headings and BREAK lines. `hr_lines` holds every break kind — a
     # painted `---` rule, the invisible `;;;` stop, a `<<<` section stop and
@@ -76,7 +158,7 @@ def _build_block_ast(
     headings = []
     hr_lines: set[int] = set()
     for i, line in enumerate(lines):
-        if _break_node_type(line) is not None:
+        if _break_node_type(line) is not None and i not in item_rules:
             hr_lines.add(i)
             continue
         m = HEADING_PATTERN.match(line)
