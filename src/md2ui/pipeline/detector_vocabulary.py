@@ -151,7 +151,9 @@ _DATE_CHIP_JOIN = r"[ \-]"
 _CURRENCY_SYMBOLS = r"[$€£¥]"
 
 
-_RANGE_OP = r"[-–to]+"
+# Between a range's two values: a hyphen, an en dash or `to`. One of them, not a
+# character class: `[-–to]+` read any run of those letters, so `10ot20%` was a range.
+_RANGE_OP = r"(?:-|–|to)"
 
 
 # Speed units, shared by the plain rate pattern and the rate RANGE below.
