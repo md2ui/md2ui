@@ -582,16 +582,11 @@ def scope_item_dividers(lines: list[str]) -> list[str]:
     return out
 
 
-# A thematic break carried by a LIST MARKER. CommonMark's rule is "three or
-# more MATCHING characters", and it outranks a list item — so a uniform run
-# is a break however much it looks like a bullet (`* ***` and `- ---` are
-# rules of their own, not marked ones), while a marker followed by a DIFFERENT break
-# character is a list item holding a break (`* ---`, `- ___`, `1. ***`).
-# This matches only the second shape, because it is tested LAST, after the
-# three uniform patterns above have had their turn.
+# A thematic break carried by a LIST MARKER: a marker followed by a DIFFERENT
+# break character is a list item holding a break (`* ---`, `- ___`, `1. ***`),
+# drawn as the rule itself. A uniform run (`* ***`, `- ---`) is a rule already.
 LIST_MARKER_BREAK_RE = re.compile(
-    r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+"
-    r"(?:-(?:[ \t]*-){2,}|_(?:[ \t]*_){2,}|\*(?:[ \t]*\*){2,})[ \t]*$"
+    r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+([-_*])(?:[ \t]*\1){2,}[ \t]*$"
 )
 
 
@@ -610,12 +605,8 @@ def _break_node_type(line: str) -> str | None:
     leaf — is what a column divider wants too. Phase 1 of the grouper is where
     it earns all of that for free.
 
-    Behind a LIST MARKER a rule spelling is still a painted rule. That test
-    comes LAST so CommonMark's precedence holds — a uniform run of one
-    character is a break however much it looks like a bullet, so ``* ***``
-    and ``- ---`` are rules of their own (``* ***`` closed a section until
-    2026-11-26), while ``* ---`` and ``- ___`` (marker, then a DIFFERENT
-    character) are the marked shape and become rules.
+    Behind a LIST MARKER a rule spelling is still a painted rule (``* ---``,
+    ``- ___``).
 
     Indentation carries no meaning here, matching CommonMark, which treats up
     to three spaces as insignificant; only ``|||`` and ``<<<`` are column 0, as

@@ -220,7 +220,8 @@ src/md2ui/pipeline/grouper_types.py = 1055
 # One concept, asked of lines before anything is cut; holding it here keeps
 # markdown_grouper.py at its ceiling.
 # 2026-11-25: 763 -> 691, glued runs and tight rules removed (brackets hold a group).
-src/md2ui/pipeline/grouper_block_splits.py = 674
+# 2026-11-27: 674 -> 665, the `***` closer's list-marker precedence gone (`***` is a rule).
+src/md2ui/pipeline/grouper_block_splits.py = 665
 # grouper_inline_marks.py is the marker VOCABULARY: which character runs are markers,
 # how a cut-in-half span is repaired (CommonMark flanking), which wrapper a span
 # carries, and the separator character sets. One concept; its docstrings carry rules
