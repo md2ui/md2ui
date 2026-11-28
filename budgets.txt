@@ -89,6 +89,9 @@ src/md2ui/pipeline/generator_units.py = 801
 # word loop in draw_styled_text_box: one font and space advance per bold/italic
 # pair per box, a plain ASCII word drawn straight, and _flag_runs returning early
 # on a line with no region (about 7,400 -> 420 skia.Font per modern-art record).
+# 2026-11-28, owner-approved: +27 (2921 -> 2948) inside this ceiling -- draw_document's
+# paint_box hook and content_rows, the wiring of the live-resize partial recording
+# (ADR-403); the policy itself is in render_picture.py.
 src/md2ui/pipeline/layout_render.py = 2965
 # markdown_grouper.py: the grouper's phase sequence (_process_once, where every
 # phase is named and ordered, and which the md2ui-ts fixtures read by its phase
@@ -284,7 +287,9 @@ src/md2ui/pipeline/grouper_separate.py = 462
 # 2026-11-10: +4, `encoding="utf-8"` on its text reads/writes, wrapped by the formatter.
 # 2026-11-24, owner-approved (ADR-503, narrow twins): +5 to 1058 -- the window keeps the theme its
 # scene is laid out and drawn with, picked per page width.
-src/md2ui/app.py = 1058
+# 2026-11-28, owner-approved (ADR-403, live-resize partial recording): +13 to 1071 -- the
+# frame tells the recording whether a drag is live, and the settled drag records whole.
+src/md2ui/app.py = 1071
 
 # wire.py: the server's own copy decides -- it verifies a client event against that
 # copy, edits it in place for the agent (marks, sliders, bars, feeds, commits), and

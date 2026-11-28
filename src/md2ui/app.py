@@ -52,6 +52,7 @@ from md2ui.pipeline.layout_render import (
     _layout_width,
     _toggle_state,
     _viewport_metrics,
+    content_rows,
     draw_scene,
     load_background_images,
     make_surface,
@@ -498,7 +499,10 @@ def main() -> None:
         if image_cache.drain_pending(context):
             image_generation += 1
 
-    def _draw(canvas, win_w: int, win_h: int, scroll_state, dpr: float) -> None:
+    def _draw(
+        canvas, win_w: int, win_h: int, scroll_state, dpr: float, live: bool = False
+    ) -> None:
+        """One frame. *live* is a resize drag: record only the rows on screen."""
         VIEW.pixel_ratio = dpr  # photos are decoded for the pixels they land on
         draw_scene(
             canvas,
@@ -514,6 +518,7 @@ def main() -> None:
                 scene.layout,
                 background_images,
                 image_generation,
+                content_rows(win_w, win_h, shown, scroll_state) if live else None,
             ),
             scene.width,
             scene.height,
@@ -564,7 +569,9 @@ def main() -> None:
         if native is not None:
             native.sync(cur_win_w, cur_win_h)
         with surface as canvas:
-            _draw(canvas, cur_win_w, cur_win_h, scroll, dpr)
+            _draw(
+                canvas, cur_win_w, cur_win_h, scroll, dpr, _resize_pending is not None
+            )
         surface.flushAndSubmit()
         glfw.swap_buffers(window)
 
@@ -1012,15 +1019,21 @@ def main() -> None:
         if bar is not None:
             bar.composing()
 
-        # Debounced layout regeneration after resize (final settle)
+        # The drag settled (ADR-403): no resize for RESIZE_DEBOUNCE. On macOS a live
+        # resize blocks this loop, so this is the first pass after the mouse-up
+        # that is that late; elsewhere the loop runs mid-drag, so only the quiet
+        # time can tell. The layout takes the final width, and the document
+        # records whole before anything can scroll past the rows it holds.
         if (
             _resize_pending is not None
             and time.monotonic() - _resize_pending >= RESIZE_DEBOUNCE
         ):
             _resize_pending = None
-            if not layout_is_current():
+            stale = not layout_is_current()
+            if stale:
                 _last_regen = time.monotonic()
                 regenerate_layout()
+            if stale or document.partial:
                 render()
 
         # Document watcher: regroup when the Markdown is saved, or when the wire

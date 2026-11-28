@@ -2565,9 +2565,16 @@ def draw_document(
     theme: Theme | None = None,
     ast_layout: LayoutNode | None = None,
     background_images: dict | None = None,
+    paint_box: Callable[[skia.Canvas, LayoutBox, Callable], None] | None = None,
 ) -> None:
     """Paint the document itself, in content coordinates: the root content box,
     every section background, every content box, and the D/P/B debug overlays.
+
+    *paint_box*, when given, is handed each content box with the call that paints
+    it, ``paint(canvas)``, and decides what becomes of it: ``render_picture`` skips
+    a box outside a live resize's viewport, or records one apart to measure its
+    ink. Everything else (the backgrounds, whose colour counter is positional,
+    the strokes, the overlays) is always painted.
 
     Everything here scrolls with the content and nothing here depends on the
     window — not its size, the scroll offset, the chrome or the pixel ratio.
@@ -2694,8 +2701,17 @@ def draw_document(
     )
     for box in boxes:
         node = node_index.get(box.content_id) if box.content_id else None
-        draw_content_box(
-            canvas, box, node, fonts, image_cache, _theme, background_images
+        if paint_box is None:
+            draw_content_box(
+                canvas, box, node, fonts, image_cache, _theme, background_images
+            )
+            continue
+        paint_box(
+            canvas,
+            box,
+            lambda c, b=box, n=node: draw_content_box(
+                c, b, n, fonts, image_cache, _theme, background_images
+            ),
         )
     # Every section's stroke is the front layer, above whatever reached its edge.
     for rect, r, paint, align, clip in strokes:
@@ -2795,6 +2811,17 @@ def window_to_content(
     if not (vp_x <= mx < vp_x + vp_w and vp_y <= my < vp_y + vp_h):
         return None
     return mx - origin_x + scroll.x, my - vp_y + scroll.y - _theme.root.padding.top
+
+
+def content_rows(
+    win_w: int, win_h: int, theme: Theme | None, scroll: ScrollState
+) -> tuple[float, float]:
+    """The content rows ``(top, bottom)`` the viewport shows at *scroll*: the
+    clip ``draw_scene`` replays the document through, taken back through the
+    same scroll and top-pad translates ``window_to_content`` inverts."""
+    _, _, _, vp_h = _viewport_metrics(win_w, win_h)
+    top = scroll.y - (theme or Theme()).root.padding.top
+    return top, top + vp_h
 
 
 def draw_scene(

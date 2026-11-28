@@ -12,12 +12,29 @@ that safe, and each is pinned here:
     identity) and the same values (by equality) — and every part of the key,
     including each display toggle the document reads, forces a new recording.
 
+During a live resize a recording may hold only the rows on screen (ADR-403).
+Two more facts make that safe:
+
+  * a box is left out only when its ink, as Skia bounds it, cannot reach those
+    rows — the reach is MEASURED from the box's own draws, a shadow's blur and
+    offset included, and a box whose draws Skia cannot bound is always painted;
+  * a partial picture is handed out only for rows inside its own: any other
+    request, and every request without rows, records again.
+
 Run with: uv run python tests/render_picture_tests.py
 """
 
 import skia
 
-from md2ui.pipeline.render_picture import DocumentPicture, record, view_state
+from md2ui.pipeline.layout_script_parser import LayoutBox
+from md2ui.pipeline.render_picture import (
+    DocumentPicture,
+    Measure,
+    Reach,
+    record,
+    view_state,
+    within,
+)
 from md2ui.pipeline.render_settings import VIEW
 from md2ui.pipeline.render_shadows import paint_shadows
 from md2ui.pipeline.render_style import FontSet
@@ -70,7 +87,7 @@ def test_the_same_key_replays_without_recording():
 
     def rec():
         calls.append(1)
-        return record(lambda c: None, 10, 10)
+        return record(lambda c: None, 10, 10), None
 
     first = cache.get((scene,), (0, "a"), rec)
     second = cache.get((scene,), (0, "a"), rec)
@@ -82,7 +99,7 @@ def test_each_part_of_the_key_records_again():
     cache = DocumentPicture()
 
     def rec():
-        return record(lambda c: None, 10, 10)
+        return record(lambda c: None, 10, 10), None
 
     scene = []
     cache.get((scene,), (0,), rec)
@@ -138,9 +155,13 @@ def test_view_state_names_every_toggle_the_document_reads():
     print("  ✓  every document toggle is in the key, and the chrome toggle is not")
 
 
-def test_document_records_once_per_scene_and_again_when_an_image_lands():
+def _fonts() -> FontSet:
     typeface = skia.Typeface.MakeFromName("Helvetica", skia.FontStyle.Normal())
-    fonts = FontSet(typeface, typeface, typeface, typeface, typeface)
+    return FontSet(typeface, typeface, typeface, typeface, typeface)
+
+
+def test_document_records_once_per_scene_and_again_when_an_image_lands():
+    fonts = _fonts()
     cache, images, theme = DocumentPicture(), ImageCache(), Theme()
     # Held once, as a scene holds them: the key compares these by IDENTITY, so a
     # caller that rebuilt them on every frame would record on every frame.
@@ -173,12 +194,132 @@ def test_document_records_once_per_scene_and_again_when_an_image_lands():
     print("  ✓  document() records once per scene, and again when an image lands")
 
 
+# Two content boxes of a live resize: one in the rows on screen, and one wholly
+# below them whose shadow (moved 50px up, blurred over 40px, as above) reaches
+# back into those rows. The window shows content rows 60..160.
+_ROWS = (60.0, 160.0)
+_NEAR = LayoutBox(40.0, 80.0, 120.0, 40.0, "near")
+_FAR = LayoutBox(40.0, 170.0, 120.0, 80.0, "far")
+
+
+def _paint_box(canvas: skia.Canvas, box: LayoutBox) -> None:
+    rect = skia.Rect.MakeXYWH(box.x, box.y, box.width, box.height)
+    if box is _FAR:
+        paint_shadows(canvas, rect, 12.0, [_SHADOW], inner=False)
+    canvas.drawRoundRect(rect, 12.0, 12.0, skia.Paint(Color=0xFF3366CC))
+
+
+def _boxes_through(paint_box) -> skia.Picture:
+    """The two boxes recorded as ``draw_document`` hands them to *paint_box*."""
+
+    def draw(canvas: skia.Canvas) -> None:
+        for box in (_NEAR, _FAR):
+            paint_box(canvas, box, lambda c, b=box: _paint_box(c, b))
+
+    return record(draw, _VIEW_W, 400.0)
+
+
+def test_reach_is_measured_from_what_a_box_paints():
+    measure = Measure(_VIEW_W, 400.0)
+    whole = _boxes_through(measure)
+    reach = measure.reach()
+    # The shadow's ink starts 50px above the card, plus its blur; the measured
+    # reach covers it without any rule about shadows having been written.
+    assert reach.margin > 50.0, reach
+    assert reach.kinds == {"near", "far"} and not reach.always, reach
+    shown = _frame(lambda c: c.drawPicture(whole))
+    partial = _boxes_through(within(_ROWS, reach))
+    assert _frame(lambda c: c.drawPicture(partial)) == shown, (
+        "a box whose measured ink reaches the rows was left out"
+    )
+    # Sensitivity: a reach that ignores the shadow leaves the far card out, and
+    # its shadow goes missing from rows the window shows.
+    too_small = Reach(0.0, reach.always, reach.kinds)
+    culled = _boxes_through(within(_ROWS, too_small))
+    assert _frame(lambda c: c.drawPicture(culled)) != shown, (
+        "a too-small reach must show, or this proves nothing"
+    )
+    # Far enough below, even the shadow cannot reach: the box is left out.
+    painted = []
+    within(_ROWS, reach)(
+        None, LayoutBox(0, 160.0 + reach.margin + 2, 10, 10), painted.append
+    )
+    assert not painted, "a box beyond its measured reach must be left out"
+    print("  ✓  a box is left out only beyond the reach measured from its own ink")
+
+
+def test_a_box_skia_cannot_bound_is_always_painted():
+    measure = Measure(_VIEW_W, 400.0)
+    box = LayoutBox(0.0, 1000.0, 10.0, 10.0, "everywhere")
+    measure(skia.Canvas(skia.Bitmap()), box, lambda c: c.drawPaint(skia.Paint()))
+    reach = measure.reach()
+    assert reach.always == {"everywhere"} and reach.margin == 0.0, reach
+    painted = []
+    within(_ROWS, reach)(None, box, painted.append)
+    assert painted, "a draw Skia cannot bound must be painted wherever it is"
+    print("  ✓  a box whose draws Skia cannot bound is painted at any distance")
+
+
+def test_a_partial_picture_is_never_replayed_outside_its_rows():
+    fonts, images, theme = _fonts(), ImageCache(), Theme()
+    sections: list = []
+    node_index: dict = {}
+    backgrounds: dict = {}
+
+    def get(boxes, rows):
+        return cache.document(
+            boxes,
+            sections,
+            node_index,
+            100.0,
+            50.0,
+            fonts,
+            images,
+            theme,
+            None,
+            backgrounds,
+            0,
+            rows,
+        )
+
+    cache = DocumentPicture()
+    get([], (0.0, 100.0))
+    assert not cache.partial and cache.recordings == 1, (
+        "the first live request measures the document, in a whole recording"
+    )
+    scene = []  # the next drag event: a new width, a new scene
+    get(scene, (0.0, 100.0))
+    assert cache.partial and cache.span == (0.0, 100.0), cache.span
+    get(scene, (10.0, 90.0))
+    assert cache.recordings == 2, "rows inside the partial picture replay it"
+    get(scene, (50.0, 150.0))
+    assert cache.recordings == 3 and cache.span == (50.0, 150.0), (
+        "rows the partial picture does not hold must record"
+    )
+    get(scene, None)
+    assert cache.recordings == 4 and not cache.partial, (
+        "a request without rows (a settled window) must get the whole document"
+    )
+    get(scene, (500.0, 600.0))
+    assert cache.recordings == 4, "a whole picture serves any rows"
+    VIEW.wireframe = not VIEW.wireframe
+    try:
+        get([], (0.0, 100.0))
+        assert not cache.partial, "a toggle that moves the paint measures again"
+    finally:
+        VIEW.wireframe = not VIEW.wireframe
+    print("  ✓  a partial picture replays only inside its rows; settled is whole")
+
+
 TESTS = [
     test_replay_keeps_a_shadow_cast_from_outside_the_viewport,
     test_the_same_key_replays_without_recording,
     test_each_part_of_the_key_records_again,
     test_view_state_names_every_toggle_the_document_reads,
     test_document_records_once_per_scene_and_again_when_an_image_lands,
+    test_reach_is_measured_from_what_a_box_paints,
+    test_a_box_skia_cannot_bound_is_always_painted,
+    test_a_partial_picture_is_never_replayed_outside_its_rows,
 ]
 
 if __name__ == "__main__":

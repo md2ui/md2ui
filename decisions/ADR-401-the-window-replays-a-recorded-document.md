@@ -35,6 +35,9 @@ cast into the viewport by an off-screen box is kept by construction
   - Skipping a box would shift the section loop's positional colour counter, so table zebra
     rows would change colour with the scroll offset.
   - It would still repeat every visible box's styling on each frame.
+  - A live resize does leave boxes out of its recordings, on a reach Skia MEASURES
+    rather than one derived beside the drawers; ADR-403 says how that answers each
+    point above.
 
 ## Constraint created
 
