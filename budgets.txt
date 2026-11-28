@@ -64,7 +64,10 @@ src/md2ui/pipeline/detector_vocabulary.py = 190
 # before its line gives up a piece (ADR-305): the floor passed from
 # _flow_line_group, the fit test in _flow_rows' batching and the share on close.
 # The rule itself lives in generator_wrap_first.py.
-src/md2ui/pipeline/layout_generator.py = 3984
+# 2026-11-27, owner-approved: +50 to 4034 -- _cell_height keeps its heights across
+# generate() (a resize re-asks most cells at buckets the last width measured), with
+# the key that makes that safe and the reasons for each part of it, in comments.
+src/md2ui/pipeline/layout_generator.py = 4034
 # generator_displays.py: building the drawn datapoint displays (date chips, rings,
 # bars, charts, lines) and the gates that enable them. Under the default.
 src/md2ui/pipeline/generator_displays.py = 361

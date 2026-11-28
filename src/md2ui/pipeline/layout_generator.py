@@ -114,6 +114,12 @@ ASPECT_CAP_SHORTER_BY: float = 1.0
 # narrow comes out taller, and the aspect cap drops a column). Keep it well
 # under that cliff.
 CELL_HEIGHT_BUCKET: int = 8
+# How many cell heights a generator keeps between generate() calls (see
+# _cell_height) before it starts again. A document's own cells at every bucket of
+# every width a window takes stay far below it; what it bounds is the cells a
+# generate() builds for itself (a `|||` stack), new objects each time, which a
+# long drag would otherwise pile up.
+CELL_HEIGHT_KEEP_MAX: int = 50_000
 # A kind's shared column count (_kind_cols) is aspect-capped against EVERY member
 # in the document at every width a trial build tries, which dominates measuring.
 # So a large kind is checked on a SAMPLE first:
@@ -246,6 +252,15 @@ class LayoutGenerator:
         # It survives generate() (see there); ``_MISSING`` makes the first call build it.
         self._block_w_cache: dict[tuple[str, float], float] = {}
         self._block_w_theme = self._block_w_root = _MISSING
+        # _cell_height's two memos: the one per generate(), and the heights kept
+        # across generate() under the same theme and document (see there).
+        self._cell_h_cache: dict[tuple[int, int], float] = {}
+        self._cell_h_kept: dict[tuple, tuple] = {}
+        # What the kept heights were measured under, set per generate(); None
+        # when this document's heights may not be kept (see generate).
+        self._cell_h_state: tuple | None = None
+        # Members of the runs _unify_run_render has pinned in this generate().
+        self._unified: set[int] = set()
         # The document's shallowest heading level, set per ``generate()`` call;
         # see _packs_unique.
         self._top_heading_level: int | None = None
@@ -345,7 +360,7 @@ class LayoutGenerator:
         self._measure_width = measure_width
         self._measure_line = measure_line
         self._measure_block = measure_block
-        # Unlike every other memo here, _block_width's SURVIVES generate(): a window
+        # Unlike the other memos here, _block_width's SURVIVES generate(): a window
         # resize re-generates at a new width and must not pay to measure every
         # candidate again. Its key holds the width offered, so a layout still
         # depends only on the document, the theme and the width. Thrown away when
@@ -356,9 +371,12 @@ class LayoutGenerator:
         # session.effective_width holds its root: a tree is replaced, never edited.
         # `_MISSING`, not None: a measurer-less caller generates with theme=None,
         # and `None is not None` would read as "unchanged" and never build these.
+        # _cell_height's kept heights follow the same rule, and are bounded.
         if self._block_w_theme is not theme or self._block_w_root is not ast_root:
-            self._block_w_cache = {}
+            self._block_w_cache, self._cell_h_kept = {}, {}
             self._block_w_theme, self._block_w_root = theme, ast_root
+        if len(self._cell_h_kept) > CELL_HEIGHT_KEEP_MAX:
+            self._cell_h_kept = {}
         # The shallowest heading level the document uses — its chapters. A TITLED
         # section there keeps the whole line (see _packs_unique).
         self._top_heading_level = ast_root.top_heading_level
@@ -383,6 +401,7 @@ class LayoutGenerator:
         # candidate-width) at most once instead
         # of re-rendering per K-candidate (which recurses combinatorially).
         self._cell_h_cache = {}
+        self._unified = set()
         # Per-kind grid maps (built below) so every repeated run of a kind — and its
         # orphans — share ONE column count: widest member min-width, largest run size,
         # all members (for a per-kind aspect cap), and every run's length (for the
@@ -436,6 +455,14 @@ class LayoutGenerator:
         )
         self._setup_bento(ast_root, theme)
         self._pack_unique = self.pack_unique_requested
+        # What a kept cell height was built under beyond its key: bento and section
+        # stacking (both can change between generate() calls on one document). None
+        # when a run's pinned render hints depend on the width its run was unified at
+        # (a `_wide` twin), which no key here holds: such a document keeps nothing.
+        wide = any(k.endswith("_wide") for p in self._url_props.values() for k in p)
+        self._cell_h_state = (
+            None if wide else (self._bento, self._bento_level, self._pack_unique)
+        )
         if not ast_root.children:
             return LayoutNode(type="layout", ratios=[available_width, 0.0], children=[])
         root_layout = self._decide_group(ast_root, available_width, None)
@@ -1345,6 +1372,7 @@ class LayoutGenerator:
         styles all six identically instead of breaking the run's visual
         consistency.
         """
+        self._unified.update(id(m) for m in run)  # see _cell_height
         paths: dict[tuple, list] = {}
 
         def collect(n, path):
@@ -1721,6 +1749,13 @@ class LayoutGenerator:
         never repeat to the pixel, and a card's height barely moves across a few.
         This is an approximation on purpose — the generator only decides the
         arrangement, and the renderer measures the real one.
+
+        A resize asks most cells again at buckets an earlier width measured, so the
+        heights are also kept ACROSS generate() (``self._cell_h_kept``), dropped with
+        the theme or the document like ``_block_w_cache``. The narrow band is another
+        theme object (theme_narrow), so it drops them too. The measurer reads the
+        fonts and node index that come with that theme and document, and no image
+        size: one arriving later never changes a height.
         """
         if width <= 0:
             return 0.0
@@ -1729,6 +1764,32 @@ class LayoutGenerator:
         cached = self._cell_h_cache.get(key)
         if cached is not None:
             return cached
+        # The first ask in a generate() may take a height kept from an earlier one,
+        # so a resize does not build again what the last width already measured.
+        # A height is kept under everything its build reads that is not fixed by the
+        # theme and the document: the width (the bucket), the build's arguments, the
+        # context _decide_group threads through the instance, whether the unit's run
+        # has pinned its icon aside and render hints yet, and the generate's own
+        # state. Never while a run's poll is open: the build would cast votes in it
+        # and read its pins (generator_fit_votes), which a kept height skips.
+        # The unit and its parent are held with the height, so their ids are never
+        # reused while it is kept.
+        kept = None
+        if self._cell_h_state is not None and not self._fit_polls:
+            kept = (
+                *key,
+                id(parent),
+                owner_level,
+                self._marker_suppressed,
+                self._spacer_scope,
+                id(unit) in self._pinned,
+                id(unit) in self._unified,
+                self._cell_h_state,
+            )
+            hit = self._cell_h_kept.get(kept)
+            if hit is not None and hit[0] is unit and hit[1] is parent:
+                self._cell_h_cache[key] = hit[2]
+                return hit[2]
         # Measured at the bucket's FLOOR, so a card is never measured wider than
         # it is: a height from a narrower width errs taller, which leans the
         # aspect cap toward fewer columns rather than toward a tall-thin sliver.
@@ -1739,6 +1800,8 @@ class LayoutGenerator:
         else:
             h = _estimate_cell_height(unit, w)
         self._cell_h_cache[key] = h
+        if kept is not None:
+            self._cell_h_kept[kept] = (unit, parent, h)
         return h
 
     def _aspect_cap(
