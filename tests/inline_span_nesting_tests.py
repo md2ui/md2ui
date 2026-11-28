@@ -19,9 +19,10 @@ Run with: uv run python tests/inline_span_nesting_tests.py
 import time
 
 import skia
+from md2ui.pipeline import render_measure
 from md2ui.pipeline.render_measure import _explode_words, _line_width
 from md2ui.pipeline.render_metrics import _measure_word
-from md2ui.pipeline.render_style import FontSet, _effective_text_fonts
+from md2ui.pipeline.render_style import FontSet, _effective_text_fonts, _span_font
 from md2ui.pipeline.layout_render import (
     _flag_runs,
     _FLAG_CODE,
@@ -243,6 +244,31 @@ def test_strike_run_spans_the_spaces_between_words():
     print("  ✓  a multi-word struck run draws one unbroken rule")
 
 
+def test_a_line_spaces_each_word_in_its_own_span_with_one_font_per_pair():
+    # Each written space advances in the face of the word after it, as the
+    # drawer's does; the line builds one font per bold/italic pair, not per word.
+    words = _explode_words("one **two three** *four five* six seven")
+    want = sum(_measure_word(w[0], w[1], w[2], _fonts(), SIZE) for w in words) + sum(
+        _span_font(_fonts(), SIZE, w[1], w[2]).measureText(" ")
+        for i, w in enumerate(words)
+        if i > 0 and w[6]
+    )
+    built: list[tuple[bool, bool]] = []
+
+    def counted(fonts, size, bold, italic):
+        built.append((bold, italic))
+        return _span_font(fonts, size, bold, italic)
+
+    render_measure._span_font = counted
+    try:
+        got = _line_width(words, _fonts(), SIZE)
+    finally:
+        render_measure._span_font = _span_font
+    assert got == want, (got, want)
+    assert sorted(built) == [(False, False), (False, True), (True, False)], built
+    print("  ✓  a line spaces each word in its own span, one font per bold/italic pair")
+
+
 def test_separate_struck_runs_stay_separate():
     words = _explode_words("~~one~~ plain ~~two~~")
     runs = _flag_runs(words, _FLAG_STRIKE, 0.0, _fonts(), SIZE)
@@ -433,6 +459,7 @@ TESTS = [
     test_recursion_terminates_on_degenerate_input,
     test_nested_emphasis_in_a_heading_keeps_the_heading_family,
     test_strike_run_spans_the_spaces_between_words,
+    test_a_line_spaces_each_word_in_its_own_span_with_one_font_per_pair,
     test_separate_struck_runs_stay_separate,
     test_run_x_walk_matches_the_drawing_walk,
     test_adjacent_markers_paint_separately,

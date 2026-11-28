@@ -229,10 +229,15 @@ def _line_width(line: list, fonts: FontSet, size: float) -> float:
             segments[-1].append(w)
         return max(_line_width(seg, fonts, size) for seg in segments)
     total = 0.0
+    spaces: dict[tuple[bool, bool], float] = {}  # one font per pair, as the drawer
     for i, w in enumerate(line):
         word, bold, italic = w[0], w[1], w[2]
         if i > 0 and w[6]:
-            total += _span_font(fonts, size, bold, italic).measureText(" ")
+            space = spaces.get((bold, italic))
+            if space is None:
+                font = _span_font(fonts, size, bold, italic)
+                space = spaces[bold, italic] = font.measureText(" ")
+            total += space
         total += _measure_word(word, bold, italic, fonts, size)
     return total
 
