@@ -23,8 +23,10 @@ from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s")
 
-# A list item's opening: its marker, and a task box if it has one.
-_ITEM_OPENING_RE = re.compile(r"^([ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?)")
+# What follows a list item's marker in its opening: the rest of the pad, and a
+# task box if it has one. The marker itself is ``_ITEM_MARKER_RE``, the one
+# definition ``_is_item`` reads too, so a bare marker (``-`` alone) opens an item.
+_ITEM_OPENING_TAIL_RE = re.compile(r"[ \t]*(?:\[[ xX]\][ \t]+)?")
 
 
 def _indent(line: str) -> int:
@@ -95,12 +97,19 @@ def _open_next_item(lines: list[str], rule: int, item_indent: int) -> None:
         return
     if _indent(lines[j]) != item_indent:
         return
-    m = _ITEM_OPENING_RE.match(lines[j])
-    assert m is not None  # _is_item matched it
-    opening, pad = m.group(1), " " * len(m.group(1))
+    marker = _ITEM_MARKER_RE.match(lines[j])
+    tail = marker and _ITEM_OPENING_TAIL_RE.match(lines[j], marker.end())
+    # Holds by construction: _is_item matched this same marker regex, and the
+    # tail matches anything, an empty string included.
+    assert tail
+    opening, own = lines[j][: tail.end()], lines[j][tail.end() :].strip()
+    if not opening[-1].isspace():  # a bare marker: the moved lines are its text
+        opening += " "
+    pad = " " * len(opening)
     body = [opening + moved[0].strip()]
     body += [pad + line.strip() for line in moved[1:]]
-    body.append(pad + lines[j][len(opening) :].strip())
+    if own:
+        body.append(pad + own)
     lines[rule + 1 : j + 1] = body
 
 

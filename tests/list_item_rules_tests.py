@@ -8,7 +8,8 @@ what it means:
 
   * indented, with the item going on right after it: a divider inside that item;
   * at column 0, with indented lines after it: a line between two items, and those
-    lines open the next item's card, in the order written;
+    lines open the next item's card, in the order written; when that item is a bare
+    marker (`-` alone, an empty item), those lines are its text;
   * between two items, after the list, or followed by a blank line: a break, as
     before.
 
@@ -17,8 +18,11 @@ Run with: uv run python tests/list_item_rules_tests.py
 
 from markdown_datapoint_split_tests import _processed_with_criteria
 
+from md2ui.pipeline.grouper_block_ast import _is_item, place_item_rules
+
 RULES = ("---", "___", "***")
 ITEMS = (("- ", "- "), ("1. ", "2. "), ("- [ ] ", "- [x] "))
+MARKERS = ("-", "*", "+", "1.", "1)")
 
 
 def _shape(node, depth: int = 0) -> list[str]:
@@ -109,10 +113,39 @@ def test_rules_that_stay_breaks():
     print("  ✓  a rule between items, after a list or before a blank line is a break")
 
 
+def test_a_bare_marker_after_a_rule_takes_the_lines_as_its_text():
+    for rule in RULES:
+        for marker in MARKERS:
+            first = "1. " if marker[0].isdigit() else marker + " "
+            md = f"{first}Orchard\n{rule}\n  4.91 Rating\n  873 Reviews\n{marker}\n"
+            items = _items(md)
+            assert items == [["Orchard"], ["4.91 Rating", "873 Reviews"]], (md, items)
+            assert _rules_outside_items(md) == 1, md
+    print("  ✓  a bare marker after a rule holds the indented lines as its text")
+
+
+def test_the_opening_is_read_for_every_line_is_item_accepts():
+    """The item opening and _is_item read one marker regex: every line _is_item
+    accepts, bare or padded, opens the moved lines; any other line leaves them."""
+    suffixes = ("", " ", "  ", "\t", " Pear", "\tPear", "  [ ] Pear")
+    for marker in MARKERS:
+        for line in [marker + s for s in suffixes] + [marker + "x", marker + "5"]:
+            before = ["- Orchard", "***", "  4.91", line]
+            after = place_item_rules(before)[0]
+            if not _is_item(line):
+                assert after == before, (line, after)
+                continue
+            assert after[2].startswith(marker) and "4.91" in after[2], (line, after)
+            assert all(text.strip() for text in after), (line, after)  # no blank cut
+    print("  ✓  the item opening is read for exactly the lines _is_item accepts")
+
+
 TESTS = [
     test_an_indented_rule_divides_its_item,
     test_a_column_zero_rule_sits_between_items_and_its_lines_open_the_next,
     test_rules_that_stay_breaks,
+    test_a_bare_marker_after_a_rule_takes_the_lines_as_its_text,
+    test_the_opening_is_read_for_every_line_is_item_accepts,
 ]
 
 if __name__ == "__main__":
