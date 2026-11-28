@@ -337,10 +337,37 @@ def _base_role_style(theme: Theme, role: str) -> TextStyle:
     return theme.key_style if theme.key_style is not None else theme.text
 
 
+# Each theme's cascades, keyed by ``id(theme)`` -> ``(theme, {(role, scopes): style})``.
+# A rebuild asks for the same few (often four to six) about 800 times, and every
+# patched answer is a ``TextStylePatch.apply`` copy. The theme is held, so its id
+# cannot be reused; a theme is replaced on reload, never edited (``narrow_theme``).
+# Every caller reads the style it is handed and copies before changing it
+# (``_rotated_marker``), so one answer may be shared. Emptied past a few themes,
+# which only a test run reaches: a drag alternates the wide and the narrow theme.
+_SCOPED: dict[int, tuple[Theme, dict[tuple[str, tuple[str, ...]], TextStyle]]] = {}
+_SCOPED_THEMES_MAX = 8
+
+
 def scoped_text_style(
     theme: Theme, role: str, scopes: tuple[str, ...] = ()
 ) -> TextStyle:
-    """Resolve one role through its outer-to-inner styling-scope cascade."""
+    """Resolve one role through its outer-to-inner styling-scope cascade.
+
+    Memoised per theme in ``_SCOPED``: the result is shared, never to be edited."""
+    held = _SCOPED.get(id(theme))
+    if held is None:
+        if len(_SCOPED) >= _SCOPED_THEMES_MAX:
+            _SCOPED.clear()
+        held = _SCOPED[id(theme)] = (theme, {})
+    memo = held[1]
+    key = (role, scopes)
+    style = memo.get(key)
+    if style is None:
+        style = memo[key] = _scoped_text_style(theme, role, scopes)
+    return style
+
+
+def _scoped_text_style(theme: Theme, role: str, scopes: tuple[str, ...]) -> TextStyle:
     style = _base_role_style(theme, role)
     for scope in scopes:
         patch = theme.text_style_overrides.get(scope, {}).get(role)

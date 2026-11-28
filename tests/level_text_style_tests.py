@@ -6,6 +6,7 @@ measurement and paint resolve the same outer-to-inner role cascade.
 Run with: uv run python tests/level_text_style_tests.py
 """
 
+import dataclasses
 import tempfile
 from pathlib import Path
 
@@ -20,8 +21,10 @@ from md2ui.pipeline.render_style import (
     _kv_role_style,
     scoped_text_style,
 )
-from md2ui.pipeline.render_text_scopes import _TEXT_TYPEFACES
+from md2ui.pipeline.layout_render import _marker_style
+from md2ui.pipeline.render_text_scopes import _TEXT_TYPEFACES, _scoped_text_style
 from md2ui.pipeline.theme import Theme, parse_theme
+from md2ui.pipeline.theme_narrow import narrow_theme
 
 
 def _theme(markdown: str) -> Theme:
@@ -215,6 +218,56 @@ On background color: #101010
     print("  ✓  local role colors flow through background color replacements")
 
 
+def test_a_cascade_is_remembered_per_theme():
+    # A drag alternates the wide theme and its narrow copy: each keeps its own
+    # answer, and asking one never hands back the other's.
+    theme = _theme(
+        "## Styling & Spacing\n### Heading 2\n#### Text\n"
+        "- Font size: 19\n- Font size narrow: 11\n"
+    )
+    narrow = narrow_theme(theme)
+    scopes = ("root", "heading:2")
+    wide = scoped_text_style(theme, "text", scopes)
+    assert scoped_text_style(theme, "text", scopes) is wide, "asked again, remembered"
+    assert scoped_text_style(narrow, "text", scopes).font_size == 11
+    assert scoped_text_style(theme, "text", scopes).font_size == 19
+    assert wide == _scoped_text_style(theme, "text", scopes)
+    print("  ✓  a resolved cascade is remembered per theme, never across two")
+
+
+def test_no_reader_edits_the_shared_cascade():
+    # The remembered style is handed to every leaf in the scope, so a reader that
+    # changed it would repaint every later one: the marker's rotation copies.
+    theme = _theme(
+        """## Styling & Spacing
+### Quotes
+#### Text
+- Font size: 17
+- Marker text color:
+  - #AA0000
+  - #00AA00
+#### Key
+- Font weight: bold
+"""
+    )
+    scopes = ("root", "quotes")
+    node = {"type": "text", "text_style_chain": list(scopes), "rotation_index": 1}
+    shared = {role: scoped_text_style(theme, role, scopes) for role in ("text", "key")}
+    before = {role: dataclasses.asdict(ts) for role, ts in shared.items()}
+    _marker_style(theme, "text", 0, node=node)
+    _marker_style(theme, "key", 0, node={**node, "type": "key"})
+    _effective_text_fonts("text", 0, _font_set(), theme, text_scopes=scopes)
+    _effective_text_fonts("key", 0, _font_set(), theme, text_scopes=scopes)
+    _kv_role_style(theme, "key", scopes)
+    for role, ts in shared.items():
+        assert scoped_text_style(theme, role, scopes) is ts
+        assert dataclasses.asdict(ts) == before[role], role
+        assert ts == _scoped_text_style(theme, role, scopes), role
+    print(
+        "  ✓  measuring and painting a scoped leaf leave the shared cascade as it was"
+    )
+
+
 TESTS = [
     test_canonical_section_parses_partial_role_patches,
     test_section_aliases_and_fixed_depth_parse,
@@ -224,6 +277,8 @@ TESTS = [
     test_grouper_annotation_orders_heading_fixed_and_surfaces,
     test_scoped_font_family_is_used_by_effective_measurement_style,
     test_local_colors_reach_background_replacements,
+    test_a_cascade_is_remembered_per_theme,
+    test_no_reader_edits_the_shared_cascade,
 ]
 
 
