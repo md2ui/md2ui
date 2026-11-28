@@ -2973,7 +2973,7 @@ Background color: #F1F0FA
 - #E8B93E
 ```
 
-Vertical bars that fill their card, as in `data/markdown/tests-render/home-dashboards/bento-cards`
+Vertical bars that fill their card, as in `data/markdown/tests-render/home-dashboards/kawsar-ahmed-macos-custom-widget`
 (five rows, `Mon: 90%` … `Fri: 10%`):
 
 ```md

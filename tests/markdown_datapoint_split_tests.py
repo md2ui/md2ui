@@ -144,8 +144,9 @@ def _make_dp(dp_type, start: int, end: int, matched: str) -> dict:
 
 
 def test_annotate_only_ratio_group_keeps_the_unsplit_fingerprint():
-    # `0:18 ... -2:24` (tests-render/home-dashboards/bento-cards) annotates the
-    # ratio and leaves [TEXT, TEXT]. `_is_datapoint_split_group` must collapse
+    # `0:18 ... -2:24` (tests-render/home-dashboards/
+    # kawsar-ahmed-macos-custom-widget) annotates the ratio and leaves
+    # [TEXT, TEXT]. `_is_datapoint_split_group` must collapse
     # that to the fingerprint an unsplit value line carries, or the line stops
     # matching its siblings and grids differently.
     group = _processed_with_criteria("0:18 ... -2:24").children[0]

@@ -36,9 +36,10 @@ _ANNOTATE_ONLY_SPLIT_GROUP_TYPES = frozenset(
         DataPointType.CHANGE,
         DataPointType.CURRENCY,
         DataPointType.RANKING,
-        # `0:18 ... -2:24` (tests-render/home-dashboards/bento-cards) is a same-line
-        # [DATAPOINT, TEXT] group; annotating the ratio leaves [TEXT, TEXT],
-        # which stops collapsing to the unsplit line's fingerprint without this.
+        # `0:18 ... -2:24` (tests-render/home-dashboards/
+        # kawsar-ahmed-macos-custom-widget) is a same-line [DATAPOINT, TEXT]
+        # group; annotating the ratio leaves [TEXT, TEXT], which stops
+        # collapsing to the unsplit line's fingerprint without this.
         DataPointType.RATIO,
         DataPointType.PERCENTAGE,
     }
