@@ -17,6 +17,9 @@ Owns no drawing and no measurement: given two nodes and a theme, it returns a
 number.
 """
 
+import contextlib
+from collections.abc import Iterator
+
 from md2ui.pipeline.layout_script_parser import LayoutNode
 from md2ui.pipeline.grouper_types import ELEMENT_LEAF_TYPES
 from md2ui.pipeline.render_list_surfaces import is_row
@@ -164,7 +167,53 @@ def _is_key_block(n: LayoutNode, node_index: dict) -> bool:
     return found
 
 
+# One placement's gaps, live only inside ``gap_memo()``: ``natural_height`` asks for
+# a pair's gap and ``place_boxes`` asks for it again (about half the asks in a
+# rebuild repeat one). ``None`` outside a scope, so ``generate``'s measurers, whose
+# nodes the bakes edit later, never hit it. The key leaves out ``node_index``,
+# which one scope never changes; the value holds the three nodes so no id is reused.
+_GAP_MEMO: dict[tuple, tuple[object, tuple[float, bool]]] | None = None
+
+
+@contextlib.contextmanager
+def gap_memo() -> Iterator[None]:
+    """Memoise ``_sibling_gap`` for one placement of a finished, baked layout."""
+    global _GAP_MEMO
+    _GAP_MEMO = {}
+    try:
+        yield
+    finally:
+        _GAP_MEMO = None
+
+
 def _sibling_gap(
+    prev_child: LayoutNode,
+    child: LayoutNode,
+    theme: Theme,
+    axis: str,
+    owner_level: int,
+    node_index: dict,
+    container: LayoutNode | None = None,
+) -> tuple[float, bool]:
+    """``_sibling_gap_uncached``, memoised inside ``gap_memo()``."""
+    memo = _GAP_MEMO
+    if memo is None:
+        return _sibling_gap_uncached(
+            prev_child, child, theme, axis, owner_level, node_index, container
+        )
+    key = (id(prev_child), id(child), id(container), id(theme), axis, owner_level)
+    hit = memo.get(key)
+    if hit is None:
+        hit = memo[key] = (
+            (prev_child, child, container, theme),
+            _sibling_gap_uncached(
+                prev_child, child, theme, axis, owner_level, node_index, container
+            ),
+        )
+    return hit[1]
+
+
+def _sibling_gap_uncached(
     prev_child: LayoutNode,
     child: LayoutNode,
     theme: Theme,

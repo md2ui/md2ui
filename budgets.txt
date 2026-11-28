@@ -170,6 +170,12 @@ src/md2ui/pipeline/render_drawing_elements.py = 516
 # rather than the family staying uniform.
 src/md2ui/pipeline/render_style.py = 763
 
+# render_spacing.py is the gap taxonomy: which of the three gaps two siblings take,
+# and the predicates that classify the boundary. One concept.
+# 2026-11-27, owner-approved: to 537 -- gap_memo, the per-placement memo of
+# _sibling_gap (about half a rebuild's asks repeat one; 1-3% per rebuild).
+src/md2ui/pipeline/render_spacing.py = 537
+
 # render_measure.py is intrinsic sizing: natural_width/height and everything they
 # reach, including row layout and its memo. Not subdivided: the obvious sub-seam
 # (table planning) is not one, because table planning calls the general measurers.
@@ -401,7 +407,9 @@ src/md2ui/pipeline/render_metrics.py = 565
 # from those files or the locked fonts' cache: the same loading, for a wheel.
 # Raised for that, and for the theme a shell with no document uses
 # (default_theme_path), which sits beside resolve_theme_path.
-src/md2ui/session.py = 623
+# 2026-11-27, owner-approved: +1 (623 -> 624) -- the import of gap_memo, opened beside
+# height_memo around the placement (render_spacing's entry).
+src/md2ui/session.py = 624
 
 # render_colors.py: the color rules (replacements, rotation, fixed pins, the
 # invisibility exception judged on the composited stack). One concept: which color

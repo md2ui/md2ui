@@ -49,6 +49,7 @@ from md2ui.pipeline.render_list_surfaces import bake_list_run_cards, bake_merged
 from md2ui.pipeline.render_metrics import bake_card_ratios
 from md2ui.pipeline.render_code_blocks import code_block_scrollables
 from md2ui.pipeline.render_measure import height_memo, natural_height
+from md2ui.pipeline.render_spacing import gap_memo
 from md2ui.pipeline.render_actions import build_regions
 from md2ui.pipeline.render_picture import record_document
 from md2ui.pipeline.render_place import (
@@ -468,9 +469,9 @@ def _build_scene(
     bake_merged_lists(layout, theme)
     bake_list_run_cards(layout, theme)
     bake_card_ratios(layout)
-    # Placement re-asks the heights it just measured; the layout is baked, so
+    # Placement re-asks the heights and gaps it just measured; the layout is baked, so
     # nothing in it changes until the scope closes.
-    with height_memo():
+    with height_memo(), gap_memo():
         height = natural_height(layout, width, node_index, fonts, theme)
         sections: list = []
         marks: list = []
