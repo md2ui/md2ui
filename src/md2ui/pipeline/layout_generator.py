@@ -63,6 +63,8 @@ from md2ui.pipeline.generator_units import (
     kv_role_map,
     _measured_min_width,
     _min_width,
+    _mosaic_cells,
+    _mosaic_shape,
     _row_pair_gap,
     _section_level,
     _unit_padding_x,
@@ -259,6 +261,19 @@ class LayoutGenerator:
         # What the kept heights were measured under, set per generate(); None
         # when this document's heights may not be kept (see generate).
         self._cell_h_state: tuple | None = None
+        # The mosaics kept for a window drag (F6, see _build_bento): run key ->
+        # (the run's cells, held so their ids cannot be reused; the division count
+        # d; the mosaic's shape). The shape is the search's own last answer for the
+        # run, never one the author did not write or the rules did not choose.
+        # Dropped with the theme or document, and when the bento state below moves.
+        self._kept_mosaics: dict[tuple[int, ...], tuple[tuple, int, tuple]] = {}
+        # The bento state the kept mosaics were chosen under.
+        self._kept_mosaic_state: tuple | None = None
+        # This generate()'s keep_mosaic: a drag is in progress.
+        self._keep_mosaic = False
+        # Whether the last generate() laid out any run from a kept mosaic: the
+        # window builds again once the drag settles only when it did.
+        self.mosaic_kept = False
         # Members of the runs _unify_run_render has pinned in this generate().
         self._unified: set[int] = set()
         # The document's shallowest heading level, set per ``generate()`` call;
@@ -311,6 +326,10 @@ class LayoutGenerator:
         layout = getattr(self._theme.root, "layout", "default") if self._theme else ""
         return layout == "bento" or (layout == "auto" and self.bento_auto)
 
+    def forget_mosaics(self) -> None:
+        """Drop every mosaic kept for a drag, so the next bento run searches."""
+        self._kept_mosaics = {}
+
     @property
     def pack_unique_requested(self) -> bool:
         """Whether section stacking was asked for: the override when one is set,
@@ -330,6 +349,7 @@ class LayoutGenerator:
         measure_line=None,
         measure_marker=None,
         measure_block=None,
+        keep_mosaic: bool = False,
     ) -> LayoutNode:
         """Generate a layout for *ast_root* at *available_width*.
 
@@ -354,7 +374,14 @@ class LayoutGenerator:
         drawn width of a gutter marker's glyphs from its baked props. A marked
         item's content is laid out at ``width - gutter``, so the gutter must be
         the real one; ``None`` falls back to the marker's em size (``size``).
+
+        *keep_mosaic* is the window's "a drag is in progress": a bento run whose
+        division count is unchanged keeps the mosaic the last search chose for it
+        and only builds its cells at this width (see ``_rebuild_mosaic``). The
+        caller generates again without it once the drag settles, so a settled
+        layout is always the full search's.
         """
+        self._keep_mosaic, self.mosaic_kept = keep_mosaic, False
         self._theme = theme
         self._measure = measure
         self._measure_width = measure_width
@@ -374,6 +401,7 @@ class LayoutGenerator:
         # _cell_height's kept heights follow the same rule, and are bounded.
         if self._block_w_theme is not theme or self._block_w_root is not ast_root:
             self._block_w_cache, self._cell_h_kept = {}, {}
+            self._kept_mosaics = {}
             self._block_w_theme, self._block_w_root = theme, ast_root
         if len(self._cell_h_kept) > CELL_HEIGHT_KEEP_MAX:
             self._cell_h_kept = {}
@@ -455,6 +483,12 @@ class LayoutGenerator:
         )
         self._setup_bento(ast_root, theme)
         self._pack_unique = self.pack_unique_requested
+        # A kept mosaic was chosen under one bento state: an override, a
+        # `Layout: Auto` band that decided otherwise, or a stacking toggle each
+        # change what the search would tile, so each drops them all.
+        mosaic_state = (self._bento, self._bento_level, self._pack_unique)
+        if mosaic_state != self._kept_mosaic_state:
+            self._kept_mosaics, self._kept_mosaic_state = {}, mosaic_state
         # What a kept cell height was built under beyond its key: bento and section
         # stacking (both can change between generate() calls on one document). None
         # when a run's pinned render hints depend on the width its run was unified at
@@ -622,6 +656,16 @@ class LayoutGenerator:
 
         def span_w(s: int) -> float:
             return s * unit + (s - 1) * g_x
+
+        # While a drag is in progress, the mosaic the last search chose for this
+        # run at the same d, rebuilt at today's widths (F6); None searches.
+        run_key = tuple(id(c) for c in cells)
+        kept = self._kept_mosaics.get(run_key)
+        if self._keep_mosaic and kept is not None and kept[1] == d:
+            rebuilt = self._rebuild_mosaic(kept[2], cells, span_w, d, node, owner_level)
+            if rebuilt is not None:
+                self.mosaic_kept = True
+                return rebuilt
 
         # The d span widths, looked up in the inner loops: the same expression,
         # so the same floats, and the search's ties break exactly as before.
@@ -806,7 +850,53 @@ class LayoutGenerator:
         if best is None:  # defensive: the full-width stack is always feasible
             return None
         parts = list(best[0])
+        # Every search leaves its answer for a drag to keep: the shape alone,
+        # each cell named by its index and span, never its built subtree.
+        cell_of = {id(sub): (i, s) for (i, s), (sub, _) in cell_cache.items()}
+        shape = ("col", tuple(_mosaic_shape(p, cell_of) for p in parts))
+        self._kept_mosaics[run_key] = (tuple(cells), d, shape)
         return parts[0] if len(parts) == 1 else _bento_col(parts)
+
+    def _rebuild_mosaic(
+        self,
+        shape: tuple,
+        cells: list[MarkdownGroupNode],
+        span_w,
+        d: int,
+        node: MarkdownGroupNode,
+        owner_level: int,
+    ) -> LayoutNode | None:
+        """A kept mosaic *shape* (see ``_mosaic_shape``) built at today's span
+        widths, with no search: each cell is built once, at its kept span.
+
+        ``None`` when a kept span is now narrower than its cell's minimum — the
+        search's own feasibility rule (``s_min``: a full-width span always holds)
+        — so the caller searches again rather than squeeze a cell below it.
+        """
+        theme = self._theme
+        if any(
+            s < d and span_w(s) < self._unit_min(cells[i], theme)
+            for i, s in _mosaic_cells(shape)
+        ):
+            return None
+
+        def build(sh: tuple) -> LayoutNode:
+            if sh[0] == "cell":
+                return self._render_child(
+                    cells[sh[1]], span_w(sh[2]), node, owner_level
+                )
+            if sh[0] == "row":
+                row = LayoutNode(
+                    type="row",
+                    ratios=[float(span) for span, _ in sh[1]],
+                    children=[build(band) for _, band in sh[1]],
+                )
+                row.bento = True
+                return row
+            parts = [build(part) for part in sh[1]]
+            return parts[0] if len(parts) == 1 else _bento_col(parts)
+
+        return build(shape)
 
     # ------------------------------------------------------------------
     # Core dispatch

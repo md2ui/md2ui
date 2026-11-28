@@ -6,6 +6,8 @@ _valign_offset distributes a row cell's slack per its content_valign hint.
 Run with: uv run layout_icon_aside_tests.py
 """
 
+from typing import Any
+
 from layout_bento_tests import _ast, _group, _leaf
 from md2ui.pipeline.render_measure import _valign_offset
 from md2ui.pipeline.layout_generator import LayoutGenerator
@@ -183,15 +185,13 @@ def _themed():
         tf(700, True),
         tf(base_w, False),
     )
-    return (
-        theme,
-        fonts,
-        dict(
-            measure_width=make_width_measurer(fonts, theme),
-            measure_line=make_line_width_measurer(fonts, theme),
-            measure_marker=make_marker_measurer(fonts, theme),
-        ),
+    # Any: the dict unpacks into generate(), which also takes a bool keyword.
+    measurers: dict[str, Any] = dict(
+        measure_width=make_width_measurer(fonts, theme),
+        measure_line=make_line_width_measurer(fonts, theme),
+        measure_marker=make_marker_measurer(fonts, theme),
     )
+    return theme, fonts, measurers
 
 
 def test_icon_cell_is_its_rendered_width():

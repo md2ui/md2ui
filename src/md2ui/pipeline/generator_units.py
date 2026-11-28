@@ -688,6 +688,32 @@ def _bento_col(parts: list[LayoutNode]) -> LayoutNode:
     return col
 
 
+def _mosaic_shape(part: LayoutNode, cell_of: dict[int, tuple[int, int]]) -> tuple:
+    """A built mosaic *part* as a shape that holds no node: ``("cell", i, span)``
+    for a cell (*cell_of* maps a built cell's id to its index and span), ``("row",
+    ((span, band), ...))`` for a row, ``("col", (part, ...))`` for a band."""
+    if id(part) in cell_of:
+        return ("cell", *cell_of[id(part)])
+    if part.type == "row":
+        return (
+            "row",
+            tuple(
+                (int(r), _mosaic_shape(c, cell_of))
+                for r, c in zip(part.ratios, part.children)
+            ),
+        )
+    return ("col", tuple(_mosaic_shape(c, cell_of) for c in part.children))
+
+
+def _mosaic_cells(shape: tuple) -> list[tuple[int, int]]:
+    """Every ``(index, span)`` cell of a ``_mosaic_shape``, in document order."""
+    if shape[0] == "cell":
+        return [(shape[1], shape[2])]
+    if shape[0] == "row":
+        return [cell for _, band in shape[1] for cell in _mosaic_cells(band)]
+    return [cell for part in shape[1] for cell in _mosaic_cells(part)]
+
+
 def _fill_container_levels(node: LayoutNode, enclosing: str | None = None) -> None:
     """Give generator-made *transparent containers* a ``section_level``, bottom-up.
 

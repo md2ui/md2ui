@@ -93,6 +93,9 @@ def choose(
     if here in tiles:
         gen.bento_auto = tiles[here]
         return build()
+    # The band's choice is kept for the document's life, so it is made on the full
+    # search, never on a mosaic a drag kept from another band.
+    gen.forget_mosaics()
     gen.bento_auto = True
     tiled = build()
     if not gen._bento or not any(gen._bento_runs(n) for n in _walk(root)):

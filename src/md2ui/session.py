@@ -424,12 +424,17 @@ def build_scene(
     theme: Theme,
     fonts: FontSet,
     asked_width: float,
+    dragging: bool = False,
 ) -> Scene:
     """The scene at *asked_width*; under ``Layout: Auto`` (and no override), the one
-    ``layout_auto`` picks for the width's band."""
+    ``layout_auto`` picks for the width's band.
+
+    *dragging* is the window's "a resize drag is in progress": a bento mosaic keeps
+    its last shape while its division count holds (``LayoutGenerator.generate``'s
+    ``keep_mosaic``). The window builds again without it when the drag settles."""
 
     def build() -> Scene:
-        return _build_scene(gen, root, node_index, theme, fonts, asked_width)
+        return _build_scene(gen, root, node_index, theme, fonts, asked_width, dragging)
 
     if gen.bento_override is not None or theme.root.layout != "auto":
         return build()
@@ -444,6 +449,7 @@ def _build_scene(
     theme: Theme,
     fonts: FontSet,
     asked_width: float,
+    dragging: bool,
 ) -> Scene:
     """Generate, bake and place the layout at *asked_width*.
 
@@ -462,6 +468,7 @@ def _build_scene(
         measure_line=make_line_width_measurer(fonts, theme),
         measure_marker=make_marker_measurer(fonts, theme),
         measure_block=make_block_width_measurer(node_index, fonts, theme),
+        keep_mosaic=dragging,
     )
     bake_render_cascade(layout, theme=theme)
     bake_merged_row_cards(layout, theme)

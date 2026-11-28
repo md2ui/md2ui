@@ -355,6 +355,7 @@ class ClosureLedger(Hooks):
             measure_line: Any = None,
             measure_marker: Any = None,
             measure_block: Any = None,
+            keep_mosaic: bool = False,
         ) -> Any:
             fonts.closed = True
             try:
@@ -368,6 +369,7 @@ class ClosureLedger(Hooks):
                     measure_line,
                     measure_marker,
                     measure_block,
+                    keep_mosaic,
                 )
             finally:
                 fonts.closed = False

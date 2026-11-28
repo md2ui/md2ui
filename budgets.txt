@@ -67,7 +67,11 @@ src/md2ui/pipeline/detector_vocabulary.py = 190
 # 2026-11-27, owner-approved: +50 to 4034 -- _cell_height keeps its heights across
 # generate() (a resize re-asks most cells at buckets the last width measured), with
 # the key that makes that safe and the reasons for each part of it, in comments.
-src/md2ui/pipeline/layout_generator.py = 4034
+# 2026-11-28, owner-approved: +90 to 4124 -- a bento run keeps the mosaic its last
+# search chose while a window drag holds its division count (plan F6): keep_mosaic,
+# the kept shapes and the states that drop them, _rebuild_mosaic and the min-width
+# fallback, with the reasons in comments.
+src/md2ui/pipeline/layout_generator.py = 4124
 # generator_displays.py: building the drawn datapoint displays (date chips, rings,
 # bars, charts, lines) and the gates that enable them. Under the default.
 src/md2ui/pipeline/generator_displays.py = 361
@@ -75,7 +79,9 @@ src/md2ui/pipeline/generator_displays.py = 361
 # two of them. One concept: the numbers and predicates every arrangement decision
 # is written in terms of. Pure functions of a node (no theme, measurer or oracle),
 # which is why they could leave the generator.
-src/md2ui/pipeline/generator_units.py = 801
+# 2026-11-28: +23 to 824 -- _mosaic_shape / _mosaic_cells, a built mosaic as a shape
+# that holds no node (plan F6): pure functions of a LayoutNode, beside _bento_col.
+src/md2ui/pipeline/generator_units.py = 824
 # layout_render.py: the renderer. This ceiling is a DEFERRAL, not an argument that
 # the file is one concept -- it is not (see SEAMS in scripts/check_conventions.py).
 # Colour resolution is the slice to extract first (render_colors.py is its home);
@@ -414,7 +420,9 @@ src/md2ui/pipeline/render_metrics.py = 565
 # (default_theme_path), which sits beside resolve_theme_path.
 # 2026-11-27, owner-approved: +1 (623 -> 624) -- the import of gap_memo, opened beside
 # height_memo around the placement (render_spacing's entry).
-src/md2ui/session.py = 624
+# 2026-11-28, owner-approved: +7 (624 -> 631) -- build_scene's `dragging`, passed to
+# the generator as keep_mosaic (plan F6), and its docstring.
+src/md2ui/session.py = 631
 
 # render_colors.py: the color rules (replacements, rotation, fixed pins, the
 # invisibility exception judged on the composited stack). One concept: which color
