@@ -407,6 +407,9 @@ def main() -> None:
 
     _resize_pending: float | None = None
     _last_regen: float = 0.0
+    # True while the scene on screen kept a bento mosaic for the drag (plan F6):
+    # the settle below then runs the full search even if the width has not moved.
+    _scene_kept_mosaic = False
 
     def clamp_scroll() -> None:
         cur_win_w, cur_win_h = glfw.get_window_size(window)
@@ -423,14 +426,19 @@ def main() -> None:
         band = band_theme(theme, _layout_width(win_w, win_h, theme))
         return band, _layout_width(win_w, win_h, band)
 
-    def regenerate_layout() -> None:
-        nonlocal scene, shown, title, block_offsets
+    def regenerate_layout(dragging: bool = False) -> None:
+        """Build the scene at the window's width. *dragging* is a resize drag
+        step: a bento run may keep its last mosaic until the drag settles."""
+        nonlocal scene, shown, title, block_offsets, _scene_kept_mosaic
         cur_win_w, cur_win_h = glfw.get_window_size(window)
         # The document's own minimum is memoised by session.effective_width on
         # the IDENTITY of (root, theme, fonts), so reload / reload_theme / drop
         # re-measure by handing over new objects — nothing here invalidates it.
         shown, la_w = banded(cur_win_w, cur_win_h)
-        scene = session.build_scene(_gen, ast_root, node_index, shown, fonts, la_w)
+        scene = session.build_scene(
+            _gen, ast_root, node_index, shown, fonts, la_w, dragging
+        )
+        _scene_kept_mosaic = _gen.mosaic_kept
         block_offsets = clamp_offsets(block_offsets, scene.scrollables)
         title = _title()
 
@@ -658,7 +666,7 @@ def main() -> None:
         clamp_scroll()
         if not layout_is_current() and now - _last_regen >= RESIZE_REGEN_THROTTLE:
             _last_regen = now
-            regenerate_layout()
+            regenerate_layout(dragging=True)
         render()
 
     def block_under(mx: float, my: float):
@@ -1022,14 +1030,16 @@ def main() -> None:
         # The drag settled (ADR-403): no resize for RESIZE_DEBOUNCE. On macOS a live
         # resize blocks this loop, so this is the first pass after the mouse-up
         # that is that late; elsewhere the loop runs mid-drag, so only the quiet
-        # time can tell. The layout takes the final width, and the document
-        # records whole before anything can scroll past the rows it holds.
+        # time can tell. The layout takes the final width, with the full bento
+        # search if the drag kept a mosaic (plan F6), and the document records
+        # whole before anything can scroll past the rows it holds: one rebuild
+        # and one whole recording.
         if (
             _resize_pending is not None
             and time.monotonic() - _resize_pending >= RESIZE_DEBOUNCE
         ):
             _resize_pending = None
-            stale = not layout_is_current()
+            stale = _scene_kept_mosaic or not layout_is_current()
             if stale:
                 _last_regen = time.monotonic()
                 regenerate_layout()

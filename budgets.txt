@@ -295,7 +295,9 @@ src/md2ui/pipeline/grouper_separate.py = 462
 # scene is laid out and drawn with, picked per page width.
 # 2026-11-28, owner-approved (ADR-403, live-resize partial recording): +13 to 1071 -- the
 # frame tells the recording whether a drag is live, and the settled drag records whole.
-src/md2ui/app.py = 1071
+# 2026-11-28, owner-approved (plan F6, kept bento mosaic): +10 to 1081 -- a resize
+# event builds as a drag step, and the settle runs the full search when one kept a mosaic.
+src/md2ui/app.py = 1081
 
 # wire.py: the server's own copy decides -- it verifies a client event against that
 # copy, edits it in place for the agent (marks, sliders, bars, feeds, commits), and
