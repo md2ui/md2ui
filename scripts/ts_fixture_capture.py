@@ -43,6 +43,11 @@ def plain(obj: Any, rel_root: str | None = None) -> Any:
     ``repr()`` of an object would compare equal to nothing, or to everything.
     *rel_root*, when given, turns an absolute path under it into a path relative
     to it, so a fixture does not depend on where the checkout lives.
+
+    A dataclass field whose name starts with ``_`` is left out: it is how md2ui
+    keeps something (``LinksTheme._styles``, the resolved link variants), not
+    what the object means, and a fixture compares meaning. ``compare=False`` is
+    not the test, since ``PaddingBox.narrow`` is not compared and is authored.
     """
     if obj is None or isinstance(obj, (bool, int, str)):
         if rel_root and isinstance(obj, str) and obj.startswith(rel_root):
@@ -58,6 +63,7 @@ def plain(obj: Any, rel_root: str | None = None) -> Any:
         return {
             f.name: plain(getattr(obj, f.name), rel_root)
             for f in dataclasses.fields(obj)
+            if not f.name.startswith("_")
         }
     if isinstance(obj, dict):
         return {_key(k): plain(v, rel_root) for k, v in obj.items()}

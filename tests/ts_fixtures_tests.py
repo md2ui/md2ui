@@ -9,6 +9,7 @@ fixtures are regenerated instead of silently going stale.
 Run with: uv run python scripts/run_tests.py
 """
 
+import dataclasses
 import json
 import os
 import sys
@@ -29,6 +30,7 @@ from ts_fixture_capture import (  # noqa: E402
     CallRecorder,
     PhaseRecorder,
     installed,
+    plain,
     read_phases,
 )
 from ts_fixture_schema import GROUPING_AST_SCHEMA  # noqa: E402
@@ -304,6 +306,31 @@ def test_the_schema_holds_a_segmented_run_a_count_and_feed_slots():
 _MARKERS = "data/markdown/tests/marker-background-options/content.md"
 
 
+def _keys(obj) -> set[str]:
+    """Every dict key in *obj*, at any depth."""
+    if isinstance(obj, dict):
+        return set(obj).union(*map(_keys, obj.values()))
+    if isinstance(obj, list):
+        return set().union(*map(_keys, obj))
+    return set()
+
+
+@dataclasses.dataclass
+class _Cached:
+    value: int = 1
+    _cache: dict = dataclasses.field(default_factory=lambda: {"hit": 2}, compare=False)
+
+
+def test_a_private_field_is_not_exported():
+    # A private field is how md2ui keeps something (LinksTheme._styles), not what
+    # the object means: md2ui-ts compares themes field by field and fails on it.
+    assert plain(_Cached()) == {"value": 1}
+    exported = plain(session.load_theme(Path("data/markdown/tests/THEME.md")))
+    private = sorted(k for k in _keys(exported) if k.startswith("_"))
+    assert not private, private
+    assert "primary" in exported["links"], exported["links"].keys()
+
+
 def test_a_list_marker_is_recorded_as_an_outline_question():
     """A list marker's ink comes from its glyph outlines (``_text_ink``), so the
     recording asks it as an ``outline`` question, as it asks a ring label's, and
@@ -333,6 +360,7 @@ TESTS = [
     test_a_missing_code_family_is_recorded_as_the_monospace_md2ui_draws,
     test_the_schema_holds_a_segmented_run_a_count_and_feed_slots,
     test_a_list_marker_is_recorded_as_an_outline_question,
+    test_a_private_field_is_not_exported,
 ]
 
 
