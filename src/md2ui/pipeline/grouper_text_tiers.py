@@ -143,10 +143,8 @@ def _detect_underscore_span_run(
         # emphasis, so the piece keeps its markers for the renderer to
         # paint. Either way the line SPLITS the same, which is the point.
         if marker[0] == "_":
-            tier = _TEXT_STYLE_TIERS.get(len(marker))
-            if tier is None:
-                return None
-            out.append((tier, m.group(2).strip()))
+            # The span's marker is 1-3 characters, every one a tier.
+            out.append((_TEXT_STYLE_TIERS[len(marker)], m.group(2).strip()))
         else:
             out.append((None, m.group(0).strip()))
         pos = m.end()
