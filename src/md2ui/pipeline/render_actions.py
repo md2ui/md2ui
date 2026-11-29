@@ -350,7 +350,6 @@ _NOT_PROSE = frozenset(
         "horizontal_rule",
         "content_break",
         "spacer",
-        "bullet_point",
         "drawing_element",
     }
 )

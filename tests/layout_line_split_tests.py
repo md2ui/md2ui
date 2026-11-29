@@ -121,12 +121,12 @@ def _gen(ast, width, **kw):
 
 
 def test_separator_split_flows_one_row():
-    # Jan • Feb • Mar — text/bullet_point interleave (no repeated runs).
+    # Jan • Feb • Mar — text/segment interleave (no repeated runs).
     g = _line_group(
         _piece("Jan", "text"),
-        _piece("•", "bullet_point"),
+        _piece("•", "segment"),
         _piece("Feb", "text"),
-        _piece("•", "bullet_point"),
+        _piece("•", "segment"),
         _piece("Mar", "text"),
     )
     layout = _gen(_doc(g), 1280.0)
@@ -404,7 +404,7 @@ def test_line_group_flow_survives_an_aside_source():
     """
     g = _line_group(
         _piece("Jan", "text"),
-        _piece("•", "bullet_point"),
+        _piece("•", "segment"),
         _piece("Feb", "text"),
         glued_content_group=True,
     )

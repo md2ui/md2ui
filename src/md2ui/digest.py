@@ -231,9 +231,8 @@ def _lines_quote(data: dict) -> str:
 def _member(node: MarkdownGroupNode) -> _Part:
     """One node as a part: what it is, and the words that identify it."""
     if node.type in (NodeType.LIST_ITEM, NodeType.ORDERED_ITEM) and node.children:
-        inner = [c for c in node.children if c.type != NodeType.BULLET_POINT]
-        if len(inner) == 1 and inner[0].type == NodeType.KEY_VALUE:
-            return _member(inner[0])
+        if len(node.children) == 1 and node.children[0].type == NodeType.KEY_VALUE:
+            return _member(node.children[0])
         noun = "list item" if node.type == NodeType.LIST_ITEM else "numbered item"
         return _Part(noun, quote=f'"{_clip(_text(node))}"')
     drawn = _drawn(node)

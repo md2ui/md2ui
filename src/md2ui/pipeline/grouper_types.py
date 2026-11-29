@@ -43,7 +43,6 @@ class NodeType(StrEnum):
     TASK_DONE = "task_done"
     DRAWING_ELEMENT = "drawing_element"
     BLOCKQUOTE = "blockquote"
-    BULLET_POINT = "bullet_point"
     TABLE_HEADER = "table_header"
     TABLE_ROW = "table_row"
     TABLE_CELL = "table_cell"

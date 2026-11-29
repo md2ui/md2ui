@@ -2552,8 +2552,6 @@ def _text_extent_rect(
         text_off_y = pill_y + (pill_h - text_h) / 2
         return skia.Rect.MakeXYWH(text_off_x, text_off_y, text_w, text_h)
 
-    if node_type == "bullet_point":
-        raw_content = "•"
     laid = _text_leaf_lines(box, nd, raw_content, fonts, theme)
     if laid is None:
         return None

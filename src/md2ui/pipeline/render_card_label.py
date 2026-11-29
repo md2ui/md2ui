@@ -12,7 +12,7 @@ from md2ui.pipeline.render_text import parse_inline_spans, plain_link_label
 
 # Leaves a link card's name never reads: they draw no words.
 _NOT_WORDS = frozenset(
-    {"image", "horizontal_rule", "content_break", "spacer", "bullet_point"}
+    {"image", "horizontal_rule", "content_break", "spacer"}
     | {"drawing_element", "code_block"}
 )
 

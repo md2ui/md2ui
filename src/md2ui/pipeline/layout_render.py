@@ -985,7 +985,7 @@ def make_line_width_measurer(fonts: FontSet, theme: Theme | None):
 
     Returns the *uncapped* width a leaf occupies rendered on one line — the
     same measurement ``_leaf_natural_width`` collapses to (pills at pill
-    width; text/segment/emoji/bullet_point/datapoint via the text path with
+    width; text/segment/emoji/datapoint via the text path with
     emoji-aware word advances) — and ``None`` for images/rules. The
     generator's line-split flow uses it to batch one source line's pieces
     back into rows as if they were never split.
@@ -2351,19 +2351,6 @@ def draw_content_box(
             # real thing land identically.
             contain=is_vector,
             stand_in=named_placeholder(picture, raw_content, node, _theme, fonts),
-        )
-    elif node_type == "bullet_point":
-        draw_styled_text_box(
-            canvas,
-            box,
-            "•",
-            fonts,
-            _theme.text.font_size,
-            _theme.text.color,
-            _theme,
-            text_align,
-            # Pins only — a bullet keeps its own emoji font and text colour.
-            emoji_style=_pin_only_emoji_style(_theme),
         )
     elif atx_level or node_type.startswith("heading"):
         level = atx_level or _heading_level(node_type)

@@ -98,7 +98,8 @@ src/md2ui/pipeline/generator_units.py = 824
 # 2026-11-28, owner-approved: +27 (2921 -> 2948) inside this ceiling -- draw_document's
 # paint_box hook and content_rows, the wiring of the live-resize partial recording
 # (ADR-403); the policy itself is in render_picture.py.
-src/md2ui/pipeline/layout_render.py = 2965
+# 2026-11-29: 2965 -> 2935, the never-emitted `bullet_point` node type removed (its paint branch).
+src/md2ui/pipeline/layout_render.py = 2935
 # markdown_grouper.py: the grouper's phase sequence (_process_once, where every
 # phase is named and ordered, and which the md2ui-ts fixtures read by its phase
 # comments) plus preprocessing and to_ast. Each phase's logic lives in a
@@ -195,7 +196,8 @@ src/md2ui/pipeline/render_spacing.py = 537
 # and a rule no longer sizes a `:::0` cell. Row layout, with the helpers it needs.
 # 2026-11-12, owner-approved: to 2629 -- a code block takes no room from `:::0` pictures
 # (findings/code-block-floor-measured-as-body-text).
-src/md2ui/pipeline/render_measure.py = 2629
+# 2026-11-29: 2629 -> 2624, the never-emitted `bullet_point` node type removed (its measure branch).
+src/md2ui/pipeline/render_measure.py = 2624
 # render_chart.py is the chart leaf: its plan (orientation, scale, ticks, heights,
 # where vertical bars go) and the painting that reads it. Kept whole because measure
 # and paint must come from one plan (ADR-400).
@@ -236,7 +238,8 @@ src/md2ui/pipeline/render_place.py = 1226
 # 2026-11-13: to 1059 -- `feed_slots`, the ranges of content a feed writes into
 # (grouper_feed_slots), with its to_dict and from_dict; the rest paid by a shorter
 # __init__ signature (net +1).
-src/md2ui/pipeline/grouper_types.py = 1055
+# 2026-11-29: 1055 -> 1054, the never-emitted `bullet_point` node type removed.
+src/md2ui/pipeline/grouper_types.py = 1054
 # grouper_block_splits.py: where the document divides into blocks and lines join --
 # hard breaks, item-scoped `:::` / `...` / `+++`, list typing.
 # One concept, asked of lines before anything is cut; holding it here keeps
@@ -347,7 +350,8 @@ scripts/rewrite_bracket_groups.py = 530
 # the author wrote about a target, the hit regions built per width, and the
 # transient host state (ADR-401 lifetimes). It lives here rather than in the window
 # because it is a question about what a click reports, testable without a GPU.
-src/md2ui/pipeline/render_actions.py = 604
+# 2026-11-29: 604 -> 591, the never-emitted `bullet_point` node type removed.
+src/md2ui/pipeline/render_actions.py = 591
 
 # mcp_demo.py: the demo shell -- one conversation, its window, and the tools that
 # drive them. One concept, the channel to the user; most of the length is the tool
