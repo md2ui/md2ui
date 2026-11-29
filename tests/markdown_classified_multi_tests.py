@@ -56,6 +56,10 @@ def after_classified_multi(text: str) -> MarkdownGroupNode:
 
 # ---------------------------------------------------------------------------
 # Group A — _split_all_lists isolation (5 tests)
+#
+# Its input is always ONE piece of the newline split, which starts a new piece
+# at every list-marker line: a piece holds one item, its marker on line 0 and
+# its continuation lines under it. These tests send it only that.
 # ---------------------------------------------------------------------------
 
 
@@ -66,40 +70,39 @@ def test_split_all_lists_plain_text():
 
 
 def test_split_all_lists_unordered():
-    result = _split_all_lists("- a\n- b")
-    assert result == [(NodeType.LIST_ITEM, "a"), (NodeType.LIST_ITEM, "b")], (
-        f"Got {result!r}"
-    )
-    print("  ✓  _split_all_lists: '- a\\n- b' → [(LIST_ITEM,'a'),(LIST_ITEM,'b')]")
+    for marker in "-*+":
+        result = _split_all_lists(f"{marker} a")
+        assert result == [(NodeType.LIST_ITEM, "a")], f"{marker}: got {result!r}"
+    print("  ✓  _split_all_lists: '- a' / '* a' / '+ a' → [(LIST_ITEM,'a')]")
 
 
 def test_split_all_lists_ordered():
     # An ordered item carries a THIRD element: the number the author wrote, kept
     # so it survives the "1. " marker being stripped off the text (the ordinal a
     # run draws seeds from it — see layout_marker_tests).
-    result = _split_all_lists("1. first\n2. second")
-    assert result == [
-        (NodeType.ORDERED_ITEM, "first", 1),
-        (NodeType.ORDERED_ITEM, "second", 2),
-    ], f"Got {result!r}"
+    result = _split_all_lists("1. first")
+    assert result == [(NodeType.ORDERED_ITEM, "first", 1)], f"Got {result!r}"
+    result = _split_all_lists("12) twelfth")
+    assert result == [(NodeType.ORDERED_ITEM, "twelfth", 12)], f"Got {result!r}"
     print(
-        "  ✓  _split_all_lists: '1. first\\n2. second' → [(ORDERED_ITEM,'first',1),(ORDERED_ITEM,'second',2)]"
+        "  ✓  _split_all_lists: '1. first' / '12) twelfth' → (ORDERED_ITEM, text, number)"
     )
 
 
 def test_split_all_lists_tasks():
-    result = _split_all_lists("- [ ] open\n- [x] done")
-    assert result == [(NodeType.TASK_OPEN, "open"), (NodeType.TASK_DONE, "done")], (
-        f"Got {result!r}"
-    )
-    print("  ✓  _split_all_lists: task items → [(TASK_OPEN,'open'),(TASK_DONE,'done')]")
+    result = _split_all_lists("- [ ] open")
+    assert result == [(NodeType.TASK_OPEN, "open")], f"Got {result!r}"
+    result = _split_all_lists("- [x] done")
+    assert result == [(NodeType.TASK_DONE, "done")], f"Got {result!r}"
+    print("  ✓  _split_all_lists: task items → (TASK_OPEN,'open') / (TASK_DONE,'done')")
 
 
 def test_split_all_lists_continuation():
+    # The newline split hands its continuation lines over stripped.
     result = _split_all_lists("- item\ncontinuation")
     assert result is not None, "Expected result, got None"
     assert len(result) == 1, f"Expected 1 item, got {len(result)}"
-    label, content = result[0]
+    label, content = result[0][:2]
     assert label == NodeType.LIST_ITEM, f"Expected LIST_ITEM, got {label!r}"
     assert "item" in content and "continuation" in content, (
         f"Expected continuation joined, got {content!r}"

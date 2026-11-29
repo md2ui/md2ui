@@ -205,92 +205,54 @@ def _split_newlines(content: str):
 
 
 def _split_all_lists(content: str):
-    lines = content.split("\n")
-    first = lines[0]
-    # First line must be some kind of list marker
-    if not (re.match(r"^[-*+]\s", first) or re.match(r"^\d+[.)]\s", first)):
-        return None
+    """A list piece as its ONE item: the marker on its first line, typed, and the
+    lines under it as the item's text.
 
-    # An item is ``(label, text)``, or ``(label, text, source_number)`` for an
-    # ordered one: the number the author wrote, kept so it survives the marker
-    # being stripped off the text (see _stamp_list_ordinals). This is the only
-    # splitter that emits a third element; the consumers tolerate both shapes.
-    items: list[tuple] = []
-    current: list[str] = []
-    current_label: str = ""
-    current_number: int | None = None
+    ``_split_newlines`` starts a new piece at every line that is a list marker
+    once stripped, and every marker this reads implies that test, so the first
+    line is the only marker a piece can hold: a piece is one item, never a run.
+
+    An item is ``(label, text)``, or ``(label, text, source_number)`` for an
+    ordered one: the number the author wrote, kept so it survives the marker
+    being stripped off the text (see _stamp_list_ordinals). This is the only
+    splitter that emits a third element; the consumers tolerate both shapes.
+    """
+    first, *rest = content.split("\n")
+    number: int | None = None
     box = ""  # a task's linked box, `[[ ]](url)`, which its text keeps
     written = ""  # a task's box as written, linked or not
+    # Task item  — check before unordered (same bullet prefix)
+    # `- [ ]` ending its line is a task too -- its label may be the
+    # indented line under it, as any item's can. `- [[ ]](url)` is the
+    # same task, its box linked (grouper_drawing_elements).
+    if m := _TASK_ITEM_RE.match(first):
+        ticked = (m.group(2) or m.group(3)).lower() == "x"
+        label = NodeType.TASK_DONE if ticked else NodeType.TASK_OPEN
+        box, written, head = m.group(1) if m.group(3) else "", m.group(1), m.group(4)
+    elif m := re.match(r"^(\d+)[.)]\s+(.*)", first):
+        label, head, number = NodeType.ORDERED_ITEM, m.group(2), int(m.group(1))
+    elif m := re.match(r"^[-*+]\s+(.*)", first):
+        label, head = NodeType.LIST_ITEM, m.group(1)
+    else:
+        return None
 
-    def flush() -> None:
-        nonlocal current_label
-        text = "\n".join(current).strip("\n")
-        if not text.strip() and current_label in (
-            NodeType.TASK_OPEN,
-            NodeType.TASK_DONE,
-        ):
+    # The lines under the marker are its continuation -- blank lines kept (as
+    # "") so the item body retains its paragraph breaks for the
+    # body-restructuring pass.
+    text = "\n".join([head or ""] + [line.strip() for line in rest]).strip("\n")
+    if label in (NodeType.TASK_OPEN, NodeType.TASK_DONE):
+        if not text.strip():
             # A bare `- [ ]` with no label on or under it: a bullet holding the
             # box -- an empty task item would be pruned, box and all.
-            text = box or ("[x]" if current_label == NodeType.TASK_DONE else "[ ]")
-            current_label = NodeType.LIST_ITEM
-        elif current_label in (NodeType.TASK_OPEN, NodeType.TASK_DONE) and (
-            box or _LABEL_BOX_RE.match(text)
-        ):
+            text = box or ("[x]" if label == NodeType.TASK_DONE else "[ ]")
+            label = NodeType.LIST_ITEM
+        elif box or _LABEL_BOX_RE.match(text):
             # The text keeps its marker box where the box is linked, or where
             # the label opens with a box of its own: then the label's box is a
             # second control, and the marker has to be told apart from it
             # (grouper_drawing_elements).
             text = f"{written} {text}"
-        items.append(
-            (current_label, text, current_number)
-            if current_number is not None
-            else (current_label, text)
-        )
-
-    for line in lines:
-        # Task item  — check before unordered (same bullet prefix)
-        # `- [ ]` ending its line is a task too -- its label may be the
-        # indented line under it, as any item's can. `- [[ ]](url)` is the
-        # same task, its box linked (grouper_drawing_elements).
-        m = _TASK_ITEM_RE.match(line)
-        if m:
-            if current:
-                flush()
-            ticked = (m.group(2) or m.group(3)).lower() == "x"
-            current_label = NodeType.TASK_DONE if ticked else NodeType.TASK_OPEN
-            box, written = m.group(1) if m.group(3) else "", m.group(1)
-            current, current_number = [m.group(4) or ""], None
-            continue
-
-        # Ordered item
-        m = re.match(r"^(\d+)[.)]\s+(.*)", line)
-        if m:
-            if current:
-                flush()
-            current_label = NodeType.ORDERED_ITEM
-            current, current_number = [m.group(2)], int(m.group(1))
-            continue
-
-        # Unordered item
-        m = re.match(r"^[-*+]\s+(.*)", line)
-        if m:
-            if current:
-                flush()
-            current_label = NodeType.LIST_ITEM
-            current, current_number = [m.group(1)], None
-            continue
-
-        # Continuation line — keep blank lines (as "") so the item body
-        # retains its paragraph breaks for the body-restructuring pass.
-        # (The first line is guaranteed to be a marker, so an item is
-        # always active here.)
-        if current_label:
-            current.append(line.strip())
-
-    if current:
-        flush()
-
-    return items or None
+    return [(label, text, number) if number is not None else (label, text)]
 
 
 def _split_blockquote(content: str):
