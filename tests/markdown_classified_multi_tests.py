@@ -3,6 +3,7 @@ Unit tests for grouper_block_passes._subgroup_content_classified_multi and its s
 Run with: uv run markdown_classified_multi_tests.py
 """
 
+from md2ui import session
 from md2ui.pipeline.grouper_block_passes import (
     _subgroup_content,
     _subgroup_content_classified_multi,
@@ -10,6 +11,7 @@ from md2ui.pipeline.grouper_block_passes import (
 from md2ui.pipeline.grouper_block_splits import (
     _split_all_lists,
     _split_blank_lines,
+    _split_blockquote,
     _split_images,
     _split_newlines,
 )
@@ -287,6 +289,36 @@ def test_pipeline_list_item_with_image():
     )
 
 
+def test_a_list_item_that_is_wholly_a_quote_becomes_the_quote():
+    # `- > a` / `  > b`: the list splitter makes one LIST_ITEM holding
+    # "> a\n> b", and the quote splitter, run on the item it just made, absorbs
+    # its one piece into that item whatever its kind -- the item BECOMES the
+    # quote, rather than a list item drawing its `>` lines as text.
+    g = MarkdownGrouper("- > a\n  > b\n")
+    g.to_ast()
+    assert g.ast is not None
+    _subgroup_content(g.ast, _split_blank_lines, g._ids, crosses_segments=True)
+    _subgroup_tables_walk(g.ast)
+    _subgroup_content(g.ast, _split_newlines, g._ids, mints_segments=True)
+    _subgroup_content_classified_multi(
+        g.ast, [_split_all_lists, _split_blockquote], g._ids
+    )
+    assert len(g.ast.children) == 1, f"Got {g.ast.children!r}"
+    assert_node(g.ast.children[0], NodeType.BLOCKQUOTE, "a\nb", ctx="phase 2")
+
+    # And through the whole pipeline: one quote of two lines, no list item.
+    root = session.group_markdown("- > a\n  > b\n", session.load_grouping_kit())
+    assert root is not None
+    shape = [
+        (n.type, n.content, [(c.type, c.content) for c in n.children])
+        for n in root.children
+    ]
+    assert shape == [
+        (NodeType.BLOCKQUOTE, "", [(NodeType.TEXT, "a"), (NodeType.TEXT, "b")])
+    ], f"Got {shape!r}"
+    print("  ✓  '- > a / > b': the list item absorbs its one quote and is the quote")
+
+
 # ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
@@ -315,6 +347,7 @@ TESTS = [
     test_pipeline_code_span_image_survives_whole,
     # Group G — multi-splitter chaining
     test_pipeline_list_item_with_image,
+    test_a_list_item_that_is_wholly_a_quote_becomes_the_quote,
 ]
 
 if __name__ == "__main__":
