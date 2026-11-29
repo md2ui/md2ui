@@ -1016,25 +1016,16 @@ def _parse_duration_compound(matched):
 
 
 def _parse_duration(matched):
-    """Parse durations like '3-year period' or '2 weeks'."""
+    """Parse durations like '3-year period' or '2 weeks'.
+
+    The registered pattern puts the unit word right after the digits and one
+    separator, so the word read here is always the unit, never ``period`` or
+    ``long``.
+    """
     match = re.match(r"(\d+)[-\s]*(\w+)", matched, re.IGNORECASE)
     if match:
         value, unit = match.groups()
         unit = unit.lower().rstrip("s")
-        if unit == "period" or unit == "long":
-            # Find the actual unit
-            for u in [
-                "year",
-                "month",
-                "week",
-                "day",
-                "hour",
-                "minute",
-                "second",
-            ]:
-                if u in matched.lower():
-                    unit = u
-                    break
         return {
             "value": int(value),
             "unit": unit,
