@@ -282,9 +282,9 @@ def _region_valigns(n: int) -> list[str]:
     therefore reads "top | bottom" and two read "top | center | bottom", which
     is the ceiling: a third separates the middle without placing it, exactly as
     on the horizontal axis.
+
+    *n* is at least 2: the only caller counts the regions of at least one spring.
     """
-    if n == 1:
-        return ["top"]
     return ["top"] + ["center"] * (n - 2) + ["bottom"]
 
 
