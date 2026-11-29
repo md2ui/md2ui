@@ -364,7 +364,7 @@ def _subgroup_content_classified_multi(
                 # Apply remaining splitters to the newly created children
                 for remaining in splitters[i + 1 :]:
                     for child in list(node.children):
-                        _apply_splitter_recursive(child, remaining, ids)
+                        _apply_splitter_recursive(child, remaining)
                 break
 
 
@@ -416,19 +416,22 @@ def _nest_pieces(
     return new_children
 
 
-def _apply_splitter_recursive(node: MarkdownGroupNode, splitter, ids: IdMint) -> None:
+def _apply_splitter_recursive(node: MarkdownGroupNode, splitter) -> None:
     """Apply a single splitter depth-first, ungated.
 
     Used internally by ``_subgroup_content_classified_multi`` to apply
     remaining splitters to children created by an earlier splitter. Unlike
     :func:`_apply_splitter_pieces` it absorbs a single whole-content piece into
-    a node of ANY kind (a list item that is wholly a quote becomes the quote);
-    nesting is the same :func:`_nest_pieces`.
+    a node of ANY kind (a list item that is wholly a quote becomes the quote).
+
+    It only ever absorbs: the one splitter it is handed is ``_split_blockquote``
+    (the list splitter's follower), which returns exactly one piece, and the
+    items the list splitter just made have no children at Phase 2.
 
     Time: O(K + C), Space: O(C).
     """
     for child in list(node.children):
-        _apply_splitter_recursive(child, splitter, ids)
+        _apply_splitter_recursive(child, splitter)
     _flatten_empty_text(node)
 
     if not node.content:
@@ -440,5 +443,3 @@ def _apply_splitter_recursive(node: MarkdownGroupNode, splitter, ids: IdMint) ->
 
     if len(result) == 1 and not node.children:
         node.type, node.content = result[0]
-    else:
-        _nest_pieces(node, result, ids)
