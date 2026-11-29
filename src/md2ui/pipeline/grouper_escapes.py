@@ -240,10 +240,7 @@ def _value_escape_spans(content: str) -> list[tuple[int, int]]:
             end = i + 2
             while end < n and not content[end].isspace():
                 end += 1
-            if spans and spans[-1][0] == start:
-                spans[-1] = (start, end)
-            else:
-                spans.append((start, end))
+            spans.append((start, end))
             i = end
             continue
         i += 1
