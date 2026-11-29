@@ -392,27 +392,28 @@ Links Text
 Inline Code
 - Font Name: Inter 18pt
 - Font size: 11
-- Font color: #26262B
+- Font color: #00E700
 
 Inline Code Secondary
-- Font color: #FFFFFF
+- Font color: #823EE2
 
 Inline Code Tertiary
-- Font color: #FFFFFF
+- Font color: #474747
 
 Inline Code Quaternary
-- Font color: #26262B
+- Font color: #FF003F
 
 Inline Code Quinary
 - Font size: 9
+- Font color: #00E700
 
 Inline Code Senary
 - Font size: 9
-- Font color: #FFFFFF
+- Font color: #823EE2
 
 Inline Code Septenary
 - Font size: 9
-- Font color: #FFFFFF
+- Font color: #474747
 
 Code Block
 - Font Name: IBM Plex Mono
@@ -511,32 +512,38 @@ Text color: #00E700
 Underline: yes
 
 ## Inline Code
-<!-- Fills come from emoji-chips-palette.md. A muted chip is an outline: no fill,
-a stroke in its variant's fill colour, and the card's own text colour. The width
-is set for every chip; an enabled chip's stroke is transparent. -->
-Fill color: #00E7007F
+<!-- Outlined chips, as on md2ui's home page: each variant's palette colour as a 10% tint,
+a 1px stroke and the text. A muted chip is the outline alone: no fill, and the card's
+own text colour. -->
+Fill color: #00E7001A
 Stroke width: 1
-Stroke color: #00000000
+Stroke color: #00E700
 Disabled fill color: #00000000
 Disabled stroke color: #00E700
 Disabled text color: #26262B
-Corner radius: 12
-Padding: 5
+Corner radius: 4
+Padding top: 4
+Padding bottom: 4
+Padding left: 10
+Padding right: 10
 Emoji weight: 500
 Emoji optical size: auto
 
 ### Secondary
-Fill color: #823EE27F
+Fill color: #823EE21A
+Stroke color: #823EE2
 Disabled fill color: #00000000
 Disabled stroke color: #823EE2
 
 ### Tertiary
-Fill color: #4747477F
+Fill color: #4747471A
+Stroke color: #474747
 Disabled fill color: #00000000
 Disabled stroke color: #474747
 
 ### Quaternary
-Fill color: #FF003F7F
+Fill color: #FF003F1A
+Stroke color: #FF003F
 Disabled fill color: #00000000
 Disabled stroke color: #FF003F
 
@@ -544,24 +551,35 @@ Disabled stroke color: #FF003F
 Tertiary at a compact size (MEANINGS.md). -->
 ### Quinary
 Emoji weight: 600
-Corner radius: 8
-Padding: 3
+Corner radius: 3
+Padding top: 2
+Padding bottom: 2
+Padding left: 6
+Padding right: 6
 
 ### Senary
 Emoji weight: 600
-Fill color: #823EE27F
+Fill color: #823EE21A
+Stroke color: #823EE2
 Disabled fill color: #00000000
 Disabled stroke color: #823EE2
-Corner radius: 8
-Padding: 3
+Corner radius: 3
+Padding top: 2
+Padding bottom: 2
+Padding left: 6
+Padding right: 6
 
 ### Septenary
 Emoji weight: 600
-Fill color: #4747477F
+Fill color: #4747471A
+Stroke color: #474747
 Disabled fill color: #00000000
 Disabled stroke color: #474747
-Corner radius: 8
-Padding: 3
+Corner radius: 3
+Padding top: 2
+Padding bottom: 2
+Padding left: 6
+Padding right: 6
 
 ## Emoji styles
 Font: assets/icons/material-design-icons-md2ui.ttf
@@ -627,16 +645,16 @@ Color: #26262B
 
 ### Badges
 #### Contains
-- ▲ : Text color: #00E700, Fill color: #00E70019
-- ▼ : Text color: #FF003F, Fill color: #FF003F19
-- 🟢 : Text color: #00E700, Fill color: #00E7007F 
-- 🔴 : Text color: #FF003F, Fill color: #FF003F19
+- ▲ : Text color: #00E700, Fill color: #00E70019, Stroke color: #00E700
+- ▼ : Text color: #FF003F, Fill color: #FF003F19, Stroke color: #FF003F
+- 🟢 : Text color: #00E700, Fill color: #00E70019, Stroke color: #00E700
+- 🔴 : Text color: #FF003F, Fill color: #FF003F19, Stroke color: #FF003F
 <!-- Each status glyph is also pinned under ### Emoji in its chip's text colour, so the
 glyph and the words read as one colour. -->
-- ✓: Text color: #00E700, Fill color: #00E70019
-- 🔄: Text color: #823EE2, Fill color: #823EE219
-- ⏳: Text color: #FF8100, Fill color: #FF810019
-- ✕: Text color: #7C7C84, Fill color: #7C7C8419
+- ✓: Text color: #00E700, Fill color: #00E70019, Stroke color: #00E700
+- 🔄: Text color: #823EE2, Fill color: #823EE219, Stroke color: #823EE2
+- ⏳: Text color: #FF8100, Fill color: #FF810019, Stroke color: #FF8100
+- ✕: Text color: #7C7C84, Fill color: #7C7C8419, Stroke color: #7C7C84
 
 ### Buttons
   #### Exact
@@ -925,6 +943,12 @@ On background color: #00E700
 - Replacement: #26262B
 - Fill color: #00E700, Replacement: #26262B
 - Fill color: #00E7007F, Replacement: #26262B
+- Fill color: #00E7001A, Replacement: #26262B1A
+- Stroke color: #00E700, Replacement: #26262B
+
+<!-- A green chip on the green page: dark tint and outline (above), dark text. -->
+On background color: #26262B1A
+- Text color: #00E700, Replacement: #26262B
 
 <!-- A black button turned white keeps a black label. -->
 On background color: #FFFFFF
@@ -988,6 +1012,8 @@ On background color: #26262B
 - Replacement: #00E700
 - Text color: #474747, Replacement: #00E700
 - Text color: #FFFFFF, Replacement: #FFFFFF
+- Fill color: #4747471A, Replacement: #FFFFFF14
+- Stroke color: #474747, Replacement: #FFFFFF7F
 - Fill color: #47474714, Replacement: #FFFFFF14
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
@@ -1000,11 +1026,15 @@ white and green, and their text white, through the surfaces below. -->
 
 On background color: #FFFFFF14
 - Replacement: #00E700
+- Fill color: #4747471A, Replacement: #FFFFFF14
+- Stroke color: #474747, Replacement: #FFFFFF7F
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
 
 On background color: #FFFFFF0A
 - Replacement: #00E700
+- Fill color: #4747471A, Replacement: #FFFFFF14
+- Stroke color: #474747, Replacement: #FFFFFF7F
 - Fill color: #26262B, Replacement: #FFFFFF
 - Stroke color: #26262B, Replacement: #FFFFFF
 

@@ -44,7 +44,7 @@ _vs last month_
 ... ___$412M___ ...
 
 ... _Available balance_ ...
-... ___1,204___ - tems ...
+... ___1,204___ | tems ...
 
 
 <!--**Time** : _Pink Floyd · The Dark Side of the Moon, 7:03-->
@@ -123,27 +123,38 @@ __Next Month 📅__ ... `September` `2024` @ct
 <!-- Cards -->
 ## 
 
+[
 ![Icon](file:assets/images/star-symbol.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
+
 ### Card one
 
 Short copy, so the run can fit three across.
 
 [Discover how](/one)
 
+]
+
+[
 ![Icon](file:assets/images/heart-symbol.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
+
 ### Card two
 
 Short copy, so the run can fit three across.
 
 [Discover how](/two)
 
+]
+
+[
 ![Icon](file:assets/images/cubes-symbol.svg?md2ui.max_width=56&md2ui.aspect_ratio=1:1)
+
 ### Card three
 
 Short copy, so the run can fit three across.
 
 [Discover how](/three)
 
+]
 <<<
 
 Icons\: Spectrums by [Sachin Dhyani](https://spectrums.framer.website/).

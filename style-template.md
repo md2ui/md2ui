@@ -757,6 +757,8 @@ This paragraph is a separate element, because a blank line ended the one above.
 _Image credit\: [Luca Bravo](https://unsplash.com/@lucabravo)\, Unsplash [link](https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg)._
 ]
 
+;;;
+
 ## 
 
 ![Plain image](https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1200)
@@ -808,6 +810,7 @@ Two of them, so the pair grids as a run.
 ](https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1200)
 
 <<<
+
 
 **Placeholders**
 
