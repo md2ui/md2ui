@@ -67,17 +67,17 @@ def late_escape_edits(node: MarkdownGroupNode) -> list[tuple[int, int, str]]:
 
 
 def _extract_key_from_prefix(text: str) -> str | None:
-    """Return the key string if *text* looks like a bare key prefix (e.g.
-    ``"**Cover:**"``, ``"*Label:*"``, ``"Key:"``), otherwise ``None``.
-
-    Handles bold/italic/strikethrough markers that wrap the trailing colon:
+    """Return the key string if *text* is a bare key prefix whose trailing
+    colon a bold/italic/strikethrough marker wraps, otherwise ``None``:
       ``"**Cover:**"``         →  ``"**Cover**"``
       ``"*Label:*"``           →  ``"*Label*"``
       ``"~~Strikethrough:~~"`` →  ``"~~Strikethrough~~"``
-      ``"Key:"``               →  ``"Key"``
 
-    An escaped colon is the author keeping it: ``"Key\\:"`` and
-    ``"**Cover\\:**"`` are not bare keys.
+    A bare ``"Key:"`` is not read here: the one caller
+    (``grouper_separate``) tests ``endswith(":")`` itself first.
+
+    An escaped colon is the author keeping it: ``"**Cover\\:**"`` is not a
+    bare key.
     """
     s = text.strip()
     for m in ("***", "___", "~~", "**", "__", "*", "_"):
@@ -89,11 +89,6 @@ def _extract_key_from_prefix(text: str) -> str | None:
                 candidate = inner[:-1].rstrip() + m
                 key = _balance_markdown_markers(candidate)
                 return key or None
-    if s.endswith(":"):
-        if s.endswith("\\:"):
-            return None
-        key = _balance_markdown_markers(s[:-1].rstrip())
-        return key or None
     return None
 
 
