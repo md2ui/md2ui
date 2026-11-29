@@ -95,7 +95,6 @@ class TextMeasure(Hooks):
     The questions, each keyed by everything its answer depends on:
 
     * ``advance``: ``Font(face, size).measureText(text)``, the advance width;
-    * ``ink``: the same call with a bounds rect, the advance plus the ink box;
     * ``metrics``: ``Font(face, size).getMetrics()``, every field;
     * ``outline``: the advance plus the exact ink box of the glyph outlines
       (``render_metrics._outline_ink``: a ring label's fit, and through
@@ -105,7 +104,7 @@ class TextMeasure(Hooks):
     * ``system_face``: the platform face that draws ``cp`` in ``like``'s style,
       or none (``render_glyph_faces._system_face``).
 
-    A font stretched horizontally keys its ``advance``, ``ink`` and ``metrics``
+    A font stretched horizontally keys its ``advance`` and ``metrics``
     questions with ``scale_x`` as well; an unstretched one has no such field. An
     emoji run HarfBuzz shapes (``render_shaping``) is one ``advance`` question
     marked ``shaped``: its width, as md2ui's ``run_advance`` gives it.
@@ -292,25 +291,20 @@ class TextMeasure(Hooks):
                 bounds: Any = None,
                 paint: Any = None,
             ) -> float:
+                # No layout path asks for ink bounds (an ink box is an
+                # ``outline`` question), so a bounds rect raises rather than
+                # measuring unrecorded.
                 if (
                     not isinstance(text, str)
                     or encoding != skia.TextEncoding.kUTF8
+                    or bounds is not None
                     or paint is not None
                 ):
-                    raise TypeError("measureText: only UTF-8 str, no paint, is hooked")
-                kind = "advance" if bounds is None else "ink"
-                q = {**self.question(kind), "text": text}
-                if bounds is None:
-                    return ledger.ask(q, lambda: _SKIA_FONT.measureText(self, text))
-
-                def measure() -> list:
-                    box = skia.Rect()
-                    width = _SKIA_FONT.measureText(self, text, encoding, box)
-                    return [width, box.left(), box.top(), box.right(), box.bottom()]
-
-                width, *ltrb = ledger.ask(q, measure)
-                bounds.setLTRB(*ltrb)
-                return width
+                    raise TypeError(
+                        "measureText: only UTF-8 str, no bounds, no paint, is hooked"
+                    )
+                q = {**self.question("advance"), "text": text}
+                return ledger.ask(q, lambda: _SKIA_FONT.measureText(self, text))
 
             def getMetrics(self) -> Any:
                 q = self.question("metrics")
