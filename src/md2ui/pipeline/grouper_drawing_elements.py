@@ -250,6 +250,19 @@ def _split_list_contents(node: MarkdownGroupNode, ids: IdMint) -> None:
     )
     if marker is not None and has_control(node):
         marker = None
+    if (
+        marker is not None
+        and node.children[:1]
+        and node.children[0].type == NodeType.BLOCKQUOTE
+    ):
+        # `- [ ] > a`: the item is a quote, and its box marks the ITEM, as a
+        # bullet does, before the quote. The first-leaf walk below would put
+        # it inside the quote, beside its first line. The box is never in the
+        # quote's text: the block splitter keeps a written box only when the
+        # line goes on with something other than `>`.
+        node.children.insert(0, _control(marker, marker=True))
+        _inherit_glue(node, node.children, ids)
+        marker = None
     marker_url = _take_marker(node)[1] if marker is not None else None
     if marker is not None and node.authored_align and not node.align_group:
         # `- [ ] ... Word` with its one region folded into the item: the marker

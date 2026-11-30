@@ -314,17 +314,21 @@ def test_a_list_item_that_is_wholly_a_quote_keeps_the_quote():
 
 
 # A list item whose only content is a quote, in every item kind the list
-# splitter reads: its marker as written and the item's type.
+# splitter reads: its marker as written, the item's type, and, for a task, the
+# `checked` its box carries.
 _QUOTE_ITEM_MARKERS = [
-    ("- ", NodeType.LIST_ITEM),
-    ("* ", NodeType.LIST_ITEM),
-    ("1. ", NodeType.ORDERED_ITEM),
-    ("2) ", NodeType.ORDERED_ITEM),
+    ("- ", NodeType.LIST_ITEM, None),
+    ("* ", NodeType.LIST_ITEM, None),
+    ("1. ", NodeType.ORDERED_ITEM, None),
+    ("2) ", NodeType.ORDERED_ITEM, None),
+    ("- [ ] ", NodeType.TASK_OPEN, False),
+    ("+ [x] ", NodeType.TASK_DONE, True),
+    ("* [X] ", NodeType.TASK_DONE, True),
 ]
 
 
 def _items(node: MarkdownGroupNode) -> list[MarkdownGroupNode]:
-    kinds = {kind for _, kind in _QUOTE_ITEM_MARKERS}
+    kinds = {kind for _, kind, _ in _QUOTE_ITEM_MARKERS}
     found = [node] if node.type in kinds else []
     for child in node.children:
         found.extend(_items(child))
@@ -338,9 +342,9 @@ def _count(node: MarkdownGroupNode, kind: str) -> int:
 def _assert_items_keep_their_quote(frame: str) -> None:
     """Group ``frame`` with ``{item}`` replaced by an item that is wholly a
     quote, of every kind and of one line and two, and assert the tree holds
-    exactly that item, holding the quote."""
+    exactly that item, holding the quote, with a task's box on the item."""
     kit = session.load_grouping_kit()
-    for marker, kind in _QUOTE_ITEM_MARKERS:
+    for marker, kind, checked in _QUOTE_ITEM_MARKERS:
         pad = " " * len(marker)
         for lines in (["a"], ["a", "b"]):
             body = f"{marker}> {lines[0]}" + "".join(f"\n{pad}> {w}" for w in lines[1:])
@@ -353,7 +357,24 @@ def _assert_items_keep_their_quote(frame: str) -> None:
             item = items[0]
             assert item.type == kind and item.content == "", f"{ctx}: {item.type}"
             quote = item.children[-1]
-            assert len(item.children) == 1, f"{ctx}: {[c.type for c in item.children]}"
+            if checked is None:
+                assert len(item.children) == 1, (
+                    f"{ctx}: {[c.type for c in item.children]}"
+                )
+            else:
+                # The box is the item's own child, before the quote: the
+                # marker belongs to the item, not to the quote's first line.
+                assert len(item.children) == 2, (
+                    f"{ctx}: {[c.type for c in item.children]}"
+                )
+                box = item.children[0]
+                assert box.type == NodeType.DRAWING_ELEMENT, f"{ctx}: {box.type}"
+                assert box.drawing_element is not None, ctx
+                assert box.drawing_element["checked"] is checked, ctx
+                assert box.drawing_element["marker"] is True, ctx
+                assert _count(quote, NodeType.DRAWING_ELEMENT) == 0, (
+                    f"{ctx}: {quote.type}"
+                )
             assert quote.type == NodeType.BLOCKQUOTE, f"{ctx}: {quote.type}"
             if len(lines) == 1:
                 assert (quote.content, quote.children) == ("a", []), (
