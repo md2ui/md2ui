@@ -33,8 +33,8 @@ from md2ui.pipeline.grouper_types import (
 
 # Line separators split content into flat SEGMENT siblings.
 #
-# ASCII `|` only. A spaced ASCII ` - ` was one until 2026-11-25 and is a dash
-# now: it cut the sentences that use one (ADR-205 rule 1, amended). A separator
+# ASCII `|` only. A spaced ASCII ` - ` is a dash, not a separator: as one it cut
+# the sentences that use it (ADR-205 rule 1). A separator
 # has to be DECLINABLE, and the only way to decline one is to escape it
 # (`ESCAPABLE_SEPARATORS`, `\|` `\:` `\,` `\.`)
 # — which CommonMark allows for ASCII punctuation and nothing else. `\—` is not

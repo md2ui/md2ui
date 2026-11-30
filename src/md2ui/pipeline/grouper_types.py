@@ -47,13 +47,13 @@ class NodeType(StrEnum):
     TABLE_ROW = "table_row"
     TABLE_CELL = "table_cell"
     HORIZONTAL_RULE = "horizontal_rule"
-    # A ``;;;`` line, THE STOP (``___`` until 2026-11-26, now a drawn line):
+    # A ``;;;`` line, THE STOP:
     # splits a group in two and paints NOTHING. The level-agnostic sibling of an
     # empty ``# `` / ``## `` marker — those open a section at their heading level
     # (and take that level's card and spacing); this one only cuts, ending the
     # run it sits in and a ``|||`` row with it: what breaking up a grid needs.
     CONTENT_BREAK = "content_break"
-    # A ``<<<`` line, THE RETURN (``***`` until 2026-11-26, now a drawn line):
+    # A ``<<<`` line, THE RETURN:
     # closes the heading section holding it, lifting what follows out to the
     # section's PARENT as its next sibling. Purely a Phase 1 instruction —
     # _apply_section_stops consumes every one, so nothing downstream sees it.

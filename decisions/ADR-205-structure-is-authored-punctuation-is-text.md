@@ -52,8 +52,8 @@ punctuation written for other reasons.
 11. **A drawing that needs sub-structure builds it in the layout generator**, from the
     display's payload — not by asking the grouper to cut prose again.
 
-**Amended 2026-11-25 (rule 1).** A spaced ` - ` no longer cuts a line; ` | ` is the only
-inline cut. Until then ` - ` divided a line exactly as ` | ` does, and it divided the sentence
+**Why rule 1 has one inline cut.** A spaced ` - ` does not cut a line; ` | ` is the only
+inline cut. As a cut, ` - ` divided a line exactly as ` | ` does, and it divided the sentence
 an agent writes most often with a dash in it (`The lamp itself is fantastic - bright, warm and
 easy to set up.`) as surely as a badge from its words. ` | ` already said everything ` - ` said,
 and nobody writes it in a sentence. A value range (`Sep 10 - Sep 13`, `4:00 PM - 9:00 PM`) was
@@ -61,10 +61,10 @@ never cut, since a value covered it, and stays as it was. `check` names a ` - ` 
 elements, where a cut was likely meant, and offers ` | `. The fixture corpora were rewritten in
 the same change, each ` - ` the old grouper cut at becoming ` | ` (`scripts/rewrite_dash_cuts.py`).
 
-**Amended 2026-11-25 (rule 9).** A title line above a list is a display reading of the list, as
-the rows are. Until then a unit or series line declared its list only inside one `[ ]` with it
-and touching it, and agents wrote the line, a blank line, then the list nearly every time: the
-chart did not draw, and `check` offered the brackets. A blank line was never the author's
+**Why rule 9 reads a title line with its list.** A title line above a list is a display
+reading of the list, as the rows are. Read only inside one `[ ]` with it and touching it, a
+unit or series line missed its list: agents wrote the line, a blank line, then the list nearly
+every time, the chart did not draw, and `check` offered the brackets. A blank line was never the author's
 division here, since the tree is the same with or without it. The reading is the display's own
 spelling, not punctuation inferred: the line joins the list only when the two chart together. A
 unit or series line the list needs always joins. Over a list that charts anyway, only a line

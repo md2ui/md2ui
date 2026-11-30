@@ -364,9 +364,7 @@ def _split_images(content: str):
 #   ``***``  reaches for dashes when it wants a visible divider,
 #            so a document written without knowing this syntax still reads
 #            the way its author meant it to. ``___`` and ``***`` are
-#            CommonMark's other spellings of it, and draw the same line (until
-#            2026-11-26 they were the stop, now ``;;;``, and the section
-#            stop, now ``<<<``)
+#            CommonMark's other spellings of it, and draw the same line
 #   ``;;;``  THE STOP, an invisible break: it only cuts, which is what
 #            breaking up a repeated-element grid needs. It ends the run it
 #            sits in, and the ``|||`` row it closes. A semicolon ends a clause
@@ -378,7 +376,7 @@ def _split_images(content: str):
 #            cuts a line into pieces, three cut a block into side-by-side
 #            cells. An optional number (``|||2``) weights the cell ABOVE the
 #            divider, and an optional condition limits the cut to narrow or
-#            wide space. ``:::`` was its spelling until 2026-11-25: now text
+#            wide space. A line of ``:::`` is text.
 HORIZONTAL_RULE_RE = re.compile(r"^[ \t]*([-_*])(?:[ \t]*\1){2,}[ \t]*$")
 
 

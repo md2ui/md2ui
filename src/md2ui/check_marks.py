@@ -3,10 +3,10 @@ not mean what it was written for.
 
 - **A divider whose options fell back**: a `|||` line made of the divider's own
   characters that is not a valid one is laid out as a bare `|||`.
-- **A leftover `:::`**: the row divider's spelling until 2026-11-25, now plain
-  text. A line of colons shaped like a divider names `|||`, options kept.
+- **A leftover `:::`**: plain text, not a row divider. A line of colons shaped
+  like a divider names `|||`, options kept.
 - **An unmatched bracket**: a `[` line nothing closes, or a `]` line that closes
-  nothing (ADR-2xx, brackets hold a group). It prints as text, and the group it
+  nothing (brackets hold a group). It prints as text, and the group it
   was written for is not made.
 - **A line before the next section**: in a group whose top rank holds several
   headings, a line written right above one of them, after the section before
@@ -14,7 +14,7 @@ not mean what it was written for.
   the next heading. One group per card (``][``) was likely meant.
 - **A return with nothing to leave**: a ``<<<`` where no heading section is
   open (at the page's top level or a group's, before any heading, or past the
-  last one an earlier ``<<<`` left) does nothing (ADR-2xx).
+  last one an earlier ``<<<`` left) does nothing.
 
 Read off the lines, not the tree: a mark is gone by the time the tree exists.
 Fenced code is skipped, where a line is only text.

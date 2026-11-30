@@ -150,7 +150,7 @@ def _subgroup_content(
     blank-line split never wrapped). Every other splitter stays within one
     segment, so children simply inherit the parent's ``glued_content_id``.
 
-    A newline groups nothing (ADR-2xx, brackets hold a group) except where
+    A newline groups nothing (brackets hold a group) except where
     *glue_lines* says it still does: inside a list item, whose own lines are one
     block. Elsewhere only a list or a quote is a multi-line segment, and the
     lines of a paragraph become blocks of the parent, exactly as if a blank
