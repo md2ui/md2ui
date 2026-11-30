@@ -39,19 +39,19 @@ sudo apt install libgl1 libegl1 libfontconfig1
 
 ```
 uv tool install md2ui                    # or: pip install --pre md2ui
-uvx --from md2ui==0.1.0a1 md2ui render path/to/content.md    # one command, nothing installed
+uvx --from md2ui==0.1.0a2 md2ui render path/to/content.md    # one command, nothing installed
 ```
 
 **The library, for a backend** that sends md2ui Markdown to its frontends:
 
 ```
-uv add md2ui                             # or: pip install --pre md2ui, or pin md2ui==0.1.0a1
+uv add md2ui                             # or: pip install --pre md2ui, or pin md2ui==0.1.0a2
 ```
 
 **From git**, a release tag or the latest `main`, instead of PyPI:
 
 ```
-uvx --from git+https://github.com/md2ui/md2ui@v0.1.0a1 md2ui render path/to/content.md
+uvx --from git+https://github.com/md2ui/md2ui@v0.1.0a2 md2ui render path/to/content.md
 uv tool install git+https://github.com/md2ui/md2ui      # or: pip install git+https://github.com/md2ui/md2ui
 ```
 
@@ -238,7 +238,7 @@ delivers it. Each call runs once, like the CLI. Register it with your agent's ho
 Claude Code:
 
 ```
-claude mcp add md2ui -- uvx --from md2ui==0.1.0a1 md2ui-mcp --theme /path/to/THEME.md
+claude mcp add md2ui -- uvx --from md2ui==0.1.0a2 md2ui-mcp --theme /path/to/THEME.md
 ```
 
 | Option | Does |
@@ -269,7 +269,7 @@ md2ui-app --connect ws://127.0.0.1:8765/ws
 ```
 
 Where md2ui is not installed in an environment, run it with
-`uvx --from md2ui==0.1.0a1 md2ui-wire path/to/content.md`.
+`uvx --from md2ui==0.1.0a2 md2ui-wire path/to/content.md`.
 
 | Option | Does |
 | --- | --- |
@@ -288,7 +288,7 @@ plugin for ChatGPT Desktop and Codex. Its README has the steps.
 **Or register it by hand.** Claude Code:
 
 ```
-claude mcp add md2ui -- uvx --from md2ui==0.1.0a1 md2ui-mcp-window --fetch --theme /path/to/THEME.md
+claude mcp add md2ui -- uvx --from md2ui==0.1.0a2 md2ui-mcp-window --fetch --theme /path/to/THEME.md
 ```
 
 Claude Desktop, in `claude_desktop_config.json` (give the full path of `uvx` if Claude
@@ -299,7 +299,7 @@ Desktop does not find it):
   "mcpServers": {
     "md2ui": {
       "command": "uvx",
-      "args": ["--from", "md2ui==0.1.0a1", "md2ui-mcp-window", "--fetch"]
+      "args": ["--from", "md2ui==0.1.0a2", "md2ui-mcp-window", "--fetch"]
     }
   }
 }
