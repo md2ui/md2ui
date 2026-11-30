@@ -29,10 +29,9 @@ import skia  # type: ignore[import-untyped]
 _CACHE_DIR = Path.home() / ".cache" / "md2ui" / "images"
 _CACHE_SIZE_LIMIT = 500 * 1024 * 1024  # 500 MB
 
-# Where a host that wants to reach whoever runs md2ui should look. pyproject.toml
-# names no project URL yet; this placeholder (a reserved, unroutable domain, so
-# it points at no one else's project) stands in until it does.
-_PROJECT_URL = "https://md2ui.invalid"
+# Where a host that wants to reach whoever runs md2ui should look: the project's
+# home page, as pyproject.toml's [project.urls] names it.
+_PROJECT_URL = "https://md2ui.org"
 
 
 def _version() -> str:
