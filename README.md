@@ -82,8 +82,9 @@ To work on md2ui itself, from a checkout, see
 4. md2ui's default theme, shipped in the package.
 
 Both print the one they used (`[theme] …`). `md2ui-mcp` and `md2ui-mcp-window` use the theme
-passed with `--theme`. A `MEANINGS.md` beside `THEME.md` says what each of the theme's
-spellings is for; agents read it through `guide`. Every key of both files is in
+passed with `--theme`; without it, the `THEME.md` in the folder they start in, else md2ui's
+default. A `MEANINGS.md` beside `THEME.md` says what each of the theme's spellings is for;
+agents read it through `guide`. Every key of both files is in
 [`THEME_GUIDE.md`](https://github.com/md2ui/md2ui/blob/main/THEME_GUIDE.md).
 
 **What the package ships.** The authoring notes an agent reads (`skills/`), the section
