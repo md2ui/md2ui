@@ -1782,7 +1782,8 @@ def _apply_text_style_bullet(
     elif subsection in ("key", "value"):
         attr = f"{subsection}_style"
         if getattr(theme, attr) is None:
-            setattr(theme, attr, TextStyle())
+            # No family until the block names one: parse_theme gives it the body's.
+            setattr(theme, attr, TextStyle(font_name=""))
         _set_text_style_field(getattr(theme, attr), key, val, state=st)
     # Authored display tiers. Collected raw and merged at the end of parse_theme
     # because their defaults derive from ``Text`` —
@@ -2552,6 +2553,12 @@ def parse_theme(path: Path) -> Theme:
         for _t_key, _t_val in _t_fields.items():
             _set_text_style_field(_t_style, _t_key, _t_val)
         setattr(theme, _t_name, _t_style)
+
+    # `Key` / `Value` draw in the body's family unless they name their own: a pair is
+    # body text but for what its block states (ADR-205), as the tiers are.
+    for _kv_style in (theme.key_style, theme.value_style):
+        if _kv_style is not None and not _kv_style.font_name:
+            _kv_style.font_name = theme.text.font_name
 
     # Emoji-badge and chip variants: start from a deep copy of the base and
     # replay only what the block stated, so an unstated key inherits and block

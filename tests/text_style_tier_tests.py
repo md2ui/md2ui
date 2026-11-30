@@ -558,7 +558,11 @@ def _key_paints(md: str, theme_md: str) -> dict[str, tuple[float, str, int]]:
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "THEME.md"
         path.write_text(theme_md)
-        theme = session.load_theme(path)
+        return _key_paints_under(md, session.load_theme(path))
+
+
+def _key_paints_under(md: str, theme: Theme) -> dict[str, tuple[float, str, int]]:
+    """``_key_paints`` under an already loaded theme."""
     fonts = session.load_fonts(theme)
     root = session.group_markdown(md, session.load_grouping_kit())
     assert root is not None
@@ -652,6 +656,37 @@ def test_a_global_tier_draws_its_own_family_and_weight():
     print("  ✓  a global tier block draws its own family and weight")
 
 
+def test_key_and_value_take_the_body_family_unless_they_name_one():
+    # A `Key` or `Value` block that names no family draws in the body's, wherever
+    # the blocks stand; one that names a family keeps it.
+    key_first = _theme_from(
+        "## Text Styles\nKey\n- Font size: 12\n\nValue\n- Font weight: 900\n\n"
+        "Text\n- Font Name: Body Face\n- Font size: 15\n"
+    )
+    assert key_first.key_style is not None and key_first.value_style is not None
+    assert key_first.key_style.font_name == "Body Face", key_first.key_style
+    assert key_first.value_style.font_name == "Body Face", key_first.value_style
+    named = _theme_from(
+        "## Text Styles\nText\n- Font Name: Body Face\n\nKey\n- Font Name: Key Face\n"
+    )
+    assert named.key_style is not None and named.key_style.font_name == "Key Face"
+    assert named.value_style is None
+    print("  ✓  Key and Value take the body's family unless they name one")
+
+
+def test_the_shipped_theme_resolves_only_the_families_it_names():
+    # Loading the shipped theme resolved Arial, the parser's fallback, for its
+    # `Key` and `Value`, which name no family, and warned about it on every
+    # start: their faces are the body's.
+    from md2ui.pipeline.render_text_scopes import _TEXT_TYPEFACES
+
+    theme = session.load_theme(session.resource_root() / "THEME.md")
+    session.load_fonts(theme)
+    resolved = {name for name, _ in _TEXT_TYPEFACES}
+    assert resolved == {theme.text.font_name.casefold()}, resolved
+    print("  ✓  the shipped theme resolves only the families it names")
+
+
 TESTS = [
     test_a_global_tier_draws_its_own_family_and_weight,
     test_wrap_maps_run_length_to_tier,
@@ -686,6 +721,8 @@ TESTS = [
     test_marker_style_mirrors_the_font_branch_order,
     test_a_glyph_follows_any_tier_even_one_inked_like_body_text,
     test_a_muted_key_keeps_the_key_style_and_takes_the_muted_ink,
+    test_key_and_value_take_the_body_family_unless_they_name_one,
+    test_the_shipped_theme_resolves_only_the_families_it_names,
 ]
 
 if __name__ == "__main__":
