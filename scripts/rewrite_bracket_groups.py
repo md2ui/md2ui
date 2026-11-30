@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite each group the old grouper glued as a ``[`` … ``]`` bracket group.
 
-Until glue was removed (ADR-2xx, brackets hold a group), lines written with no
+Until glue was removed (brackets hold a group), lines written with no
 blank line between them were one group: one card, one label-over-value tile.
 Since then a newline groups nothing, and a group is written between a ``[`` line
 and a ``]`` line. A document written before reads differently now, so this
