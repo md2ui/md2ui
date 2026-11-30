@@ -260,7 +260,7 @@ def test_pipeline_code_span_image_survives_whole():
 
 
 # ---------------------------------------------------------------------------
-# Group G — multi-splitter chaining (2 tests)
+# Group G — multi-splitter chaining (4 tests)
 # ---------------------------------------------------------------------------
 
 
@@ -289,11 +289,11 @@ def test_pipeline_list_item_with_image():
     )
 
 
-def test_a_list_item_that_is_wholly_a_quote_becomes_the_quote():
+def test_a_list_item_that_is_wholly_a_quote_keeps_the_quote():
     # `- > a` / `  > b`: the list splitter makes one LIST_ITEM holding
-    # "> a\n> b", and the quote splitter, run on the item it just made, absorbs
-    # its one piece into that item whatever its kind -- the item BECOMES the
-    # quote, rather than a list item drawing its `>` lines as text.
+    # "> a\n> b", and the quote splitter, run on the item it just made, nests
+    # its one piece under the item: the item stays a list item and HOLDS the
+    # quote, rather than becoming it or drawing its `>` lines as text.
     g = MarkdownGrouper("- > a\n  > b\n")
     g.to_ast()
     assert g.ast is not None
@@ -304,19 +304,79 @@ def test_a_list_item_that_is_wholly_a_quote_becomes_the_quote():
         g.ast, [_split_all_lists, _split_blockquote], g._ids
     )
     assert len(g.ast.children) == 1, f"Got {g.ast.children!r}"
-    assert_node(g.ast.children[0], NodeType.BLOCKQUOTE, "a\nb", ctx="phase 2")
+    item = g.ast.children[0]
+    assert_node(item, NodeType.LIST_ITEM, n_children=1, ctx="phase 2")
+    assert_node(item.children[0], NodeType.BLOCKQUOTE, "a\nb", ctx="phase 2")
 
-    # And through the whole pipeline: one quote of two lines, no list item.
-    root = session.group_markdown("- > a\n  > b\n", session.load_grouping_kit())
-    assert root is not None
-    shape = [
-        (n.type, n.content, [(c.type, c.content) for c in n.children])
-        for n in root.children
-    ]
-    assert shape == [
-        (NodeType.BLOCKQUOTE, "", [(NodeType.TEXT, "a"), (NodeType.TEXT, "b")])
-    ], f"Got {shape!r}"
-    print("  ✓  '- > a / > b': the list item absorbs its one quote and is the quote")
+    # And through the whole pipeline, for every item kind and both lengths.
+    _assert_items_keep_their_quote("{item}")
+    print("  ✓  '- > a / > b': the list item keeps its quote, whole document")
+
+
+# A list item whose only content is a quote, in every item kind the list
+# splitter reads: its marker as written and the item's type.
+_QUOTE_ITEM_MARKERS = [
+    ("- ", NodeType.LIST_ITEM),
+    ("* ", NodeType.LIST_ITEM),
+    ("1. ", NodeType.ORDERED_ITEM),
+    ("2) ", NodeType.ORDERED_ITEM),
+]
+
+
+def _items(node: MarkdownGroupNode) -> list[MarkdownGroupNode]:
+    kinds = {kind for _, kind in _QUOTE_ITEM_MARKERS}
+    found = [node] if node.type in kinds else []
+    for child in node.children:
+        found.extend(_items(child))
+    return found
+
+
+def _count(node: MarkdownGroupNode, kind: str) -> int:
+    return (node.type == kind) + sum(_count(c, kind) for c in node.children)
+
+
+def _assert_items_keep_their_quote(frame: str) -> None:
+    """Group ``frame`` with ``{item}`` replaced by an item that is wholly a
+    quote, of every kind and of one line and two, and assert the tree holds
+    exactly that item, holding the quote."""
+    kit = session.load_grouping_kit()
+    for marker, kind in _QUOTE_ITEM_MARKERS:
+        pad = " " * len(marker)
+        for lines in (["a"], ["a", "b"]):
+            body = f"{marker}> {lines[0]}" + "".join(f"\n{pad}> {w}" for w in lines[1:])
+            markdown = frame.replace("{item}", body) + "\n"
+            ctx = repr(markdown)
+            root = session.group_markdown(markdown, kit)
+            assert root is not None, ctx
+            items = _items(root)
+            assert len(items) == 1, f"{ctx}: items {[i.type for i in items]}"
+            item = items[0]
+            assert item.type == kind and item.content == "", f"{ctx}: {item.type}"
+            quote = item.children[-1]
+            assert len(item.children) == 1, f"{ctx}: {[c.type for c in item.children]}"
+            assert quote.type == NodeType.BLOCKQUOTE, f"{ctx}: {quote.type}"
+            if len(lines) == 1:
+                assert (quote.content, quote.children) == ("a", []), (
+                    f"{ctx}: {quote.type}"
+                )
+            else:
+                shape = (quote.content, [(c.type, c.content) for c in quote.children])
+                want = ("", [(NodeType.TEXT, "a"), (NodeType.TEXT, "b")])
+                assert shape == want, f"{ctx}: {shape!r}"
+            assert _count(root, NodeType.BLOCKQUOTE) == 1, ctx
+
+
+def test_a_list_item_that_is_wholly_a_quote_keeps_it_under_a_heading():
+    _assert_items_keep_their_quote("## Card\n\n{item}")
+    print("  ✓  under a heading: the list item keeps its quote")
+
+
+def test_a_list_item_that_is_wholly_a_quote_keeps_it_after_a_paragraph():
+    _assert_items_keep_their_quote("Intro.\n\n{item}")
+    _assert_items_keep_their_quote("## Card\n\nIntro.\n\n{item}")
+    print(
+        "  ✓  after a paragraph, under a heading or not: the list item keeps its quote"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -347,7 +407,9 @@ TESTS = [
     test_pipeline_code_span_image_survives_whole,
     # Group G — multi-splitter chaining
     test_pipeline_list_item_with_image,
-    test_a_list_item_that_is_wholly_a_quote_becomes_the_quote,
+    test_a_list_item_that_is_wholly_a_quote_keeps_the_quote,
+    test_a_list_item_that_is_wholly_a_quote_keeps_it_under_a_heading,
+    test_a_list_item_that_is_wholly_a_quote_keeps_it_after_a_paragraph,
 ]
 
 if __name__ == "__main__":

@@ -330,9 +330,12 @@ def _subgroup_content_classified_multi(
 ) -> None:
     """Apply multiple authored splitters in a single tree walk.
 
-    For each node, applies the first splitter. If it produces children, the
-    remaining splitters are applied to those children via
-    ``_apply_splitter_recursive``. This avoids redundant tree walks.
+    For each node, applies the first splitter that matches. If it nests
+    children, the remaining splitters are applied to those children; if it
+    absorbed its one piece, the loop goes on with the next splitter on the
+    node itself. Both go through :func:`_apply_splitter_pieces`, so a piece
+    is absorbed or nested by one rule on either path. This avoids redundant
+    tree walks.
 
     Time: O(K + S*N), where S is the number of splitters.
     Space: O(N).
@@ -360,11 +363,19 @@ def _subgroup_content_classified_multi(
             result = splitter(node.content)
             if result is None:
                 continue
-            if _apply_splitter_pieces(node, result, ids):
-                # Apply remaining splitters to the newly created children
+            if nested := _apply_splitter_pieces(node, result, ids):
+                # The pieces just nested take the remaining splitters by the
+                # same rule as *node*: absorbed only into a TEXT or SEGMENT,
+                # nested under anything else. So a list item that is wholly a
+                # quote stays the item and holds the quote, whichever node its
+                # text was on: the tree this loop reaches anyway when the
+                # list piece was absorbed into a TEXT and the next splitter
+                # runs on the item itself.
                 for remaining in splitters[i + 1 :]:
-                    for child in list(node.children):
-                        _apply_splitter_recursive(child, remaining)
+                    for child in nested:
+                        pieces = remaining(child.content) if child.content else None
+                        if pieces is not None:
+                            _apply_splitter_pieces(child, pieces, ids)
                 break
 
 
@@ -414,32 +425,3 @@ def _nest_pieces(
     node.content = ""
     node.applicable = None  # now an internal node; cache no longer needed
     return new_children
-
-
-def _apply_splitter_recursive(node: MarkdownGroupNode, splitter) -> None:
-    """Apply a single splitter depth-first, ungated.
-
-    Used internally by ``_subgroup_content_classified_multi`` to apply
-    remaining splitters to children created by an earlier splitter. Unlike
-    :func:`_apply_splitter_pieces` it absorbs a single whole-content piece into
-    a node of ANY kind (a list item that is wholly a quote becomes the quote).
-
-    It only ever absorbs: the one splitter it is handed is ``_split_blockquote``
-    (the list splitter's follower), which returns exactly one piece, and the
-    items the list splitter just made have no children at Phase 2.
-
-    Time: O(K + C), Space: O(C).
-    """
-    for child in list(node.children):
-        _apply_splitter_recursive(child, splitter)
-    _flatten_empty_text(node)
-
-    if not node.content:
-        return
-
-    result = splitter(node.content)
-    if result is None:
-        return
-
-    if len(result) == 1 and not node.children:
-        node.type, node.content = result[0]
