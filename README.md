@@ -65,9 +65,9 @@ uv tool install git+https://github.com/md2ui/md2ui      # or: pip install git+ht
 | `md2ui` | The CLI: `render`, `layout`, `group`, `check`. See [The CLI](#the-cli-md2ui) |
 | `md2ui-app` | The window, with live reload. See [The app](#the-app-md2ui-app) |
 | `md2ui-mcp` | The authoring MCP server (stdio). See [The MCP authoring server](#the-mcp-authoring-server-md2ui-mcp) |
-| `md2ui-mcp-demo` | The live demo's MCP server, which opens the window. See [Live demo with Claude](#live-demo-with-claude) |
+| `md2ui-mcp-window` | The MCP server that answers in the user's window, which it opens. See [Live demo with Claude](#live-demo-with-claude) |
 | `md2ui-wire` | The wire's reference server, which serves one document. See [The wire reference server](#the-wire-reference-server) |
-| `md2ui-demo-activity` | The Claude Code hook the md2ui plugin runs, so the window says what Claude is doing. Not run by hand |
+| `md2ui-activity` | The Claude Code hook the md2ui plugin runs, so the window says what Claude is doing. Not run by hand |
 
 To work on md2ui itself, from a checkout, see
 [CONTRIBUTING.md](https://github.com/md2ui/md2ui/blob/main/CONTRIBUTING.md).
@@ -81,7 +81,7 @@ To work on md2ui itself, from a checkout, see
 3. `THEME.md` in the working directory;
 4. md2ui's default theme, shipped in the package.
 
-Both print the one they used (`[theme] …`). `md2ui-mcp` and `md2ui-mcp-demo` use the theme
+Both print the one they used (`[theme] …`). `md2ui-mcp` and `md2ui-mcp-window` use the theme
 passed with `--theme`. A `MEANINGS.md` beside `THEME.md` says what each of the theme's
 spellings is for; agents read it through `guide`. Every key of both files is in
 [`THEME_GUIDE.md`](https://github.com/md2ui/md2ui/blob/main/THEME_GUIDE.md).
@@ -109,7 +109,7 @@ where fetching is on:
 | Where | Fetches |
 | --- | --- |
 | `md2ui`, `md2ui-app` | Always |
-| `md2ui-mcp`, `md2ui-mcp-demo` | Only with `--fetch`; without it, pictures draw as placeholders |
+| `md2ui-mcp`, `md2ui-mcp-window` | Only with `--fetch`; without it, pictures draw as placeholders |
 | `md2ui.mcp_server.build_server()` in your own process | Only with `fetch=True` |
 
 A hosted server keeps fetching off, so a URL a model wrote never becomes a request from
@@ -287,7 +287,7 @@ plugin for ChatGPT Desktop and Codex. Its README has the steps.
 **Or register it by hand.** Claude Code:
 
 ```
-claude mcp add md2ui -- uvx --from md2ui==0.1.0a1 md2ui-mcp-demo --fetch --theme /path/to/THEME.md
+claude mcp add md2ui -- uvx --from md2ui==0.1.0a1 md2ui-mcp-window --fetch --theme /path/to/THEME.md
 ```
 
 Claude Desktop, in `claude_desktop_config.json` (give the full path of `uvx` if Claude
@@ -298,7 +298,7 @@ Desktop does not find it):
   "mcpServers": {
     "md2ui": {
       "command": "uvx",
-      "args": ["--from", "md2ui==0.1.0a1", "md2ui-mcp-demo", "--fetch"]
+      "args": ["--from", "md2ui==0.1.0a1", "md2ui-mcp-window", "--fetch"]
     }
   }
 }

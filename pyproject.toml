@@ -53,16 +53,16 @@ build-backend = "hatchling.build"
 #   md2ui           the LLM CLI: `group | layout | render`, each runs once and exits
 #   md2ui-app       the user's window: live reload, key bindings, watchers
 #   md2ui-mcp       the authoring MCP server (stdio)
-#   md2ui-mcp-demo  the live demo's MCP server, which opens the window
+#   md2ui-mcp-window  the MCP server that answers in the user's window
 #   md2ui-wire      the wire's reference server, which serves one document
-#   md2ui-demo-activity  the Claude Code hook that tells the demo's window what
-#                   Claude is doing (run by the md2ui plugins)
+#   md2ui-activity  the Claude Code hook that tells the window what Claude is
+#                   doing (run by the md2ui plugins)
 md2ui = "md2ui.main:main"
 md2ui-app = "md2ui.app:main"
 md2ui-mcp = "md2ui.mcp_server:main"
-md2ui-mcp-demo = "md2ui.mcp_demo:main"
+md2ui-mcp-window = "md2ui.mcp_demo:main"
 md2ui-wire = "md2ui.wire_server:main"
-md2ui-demo-activity = "md2ui.mcp_demo_activity:main"
+md2ui-activity = "md2ui.mcp_demo_activity:main"
 
 [project.urls]
 Homepage = "https://md2ui.org"

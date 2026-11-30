@@ -5,7 +5,7 @@ The demo shell sees only its own tools, so while the agent works between them
 host that sees every tool call can say more: Claude Code runs a ``PreToolUse``
 hook before each one, and this module is both ends of that channel (ADR-613):
 
-* **the hook**, ``md2ui-demo-activity [true|false]``, reads the call
+* **the hook**, ``md2ui-activity [true|false]``, reads the call
   Claude Code hands it on stdin, makes a short label of it, and posts the label
   to this conversation's server. It never blocks the call it reports: whatever
   goes wrong, it says nothing and exits 0;
@@ -46,7 +46,7 @@ if TYPE_CHECKING:
     from starlette.routing import Route
 
 # Where a server says where to post, by Claude Code session.
-ADVERTS = Path(tempfile.gettempdir()) / "md2ui-demo-activity"
+ADVERTS = Path(tempfile.gettempdir()) / "md2ui-activity"
 SESSION_ENV = "CLAUDE_CODE_SESSION_ID"
 # A label is a short line under the working animation, not a sentence.
 MAX_LABEL = 60

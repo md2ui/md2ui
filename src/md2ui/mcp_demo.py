@@ -47,7 +47,7 @@ child process of this server holding its secret, minted per run, or chosen by th
 launcher in ``MD2UI_WIRE_BEARER`` (at least ``LAUNCHER_BEARER_MIN`` characters). A demo shell, not a deployment: a real backend
 delivers through its own transport (ADR-601's binding, or its own).
 
-Run it: ``md2ui-mcp-demo [--theme PATH] [--no-window] [--port N]``.
+Run it: ``md2ui-mcp-window [--theme PATH] [--no-window] [--port N]``.
 ``--port`` puts the conversation at a known address, for a client of your own.
 """
 
@@ -981,7 +981,7 @@ def _terminated(demo: _Demo) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="md2ui-mcp-demo", description="An agent answers in an md2ui window"
+        prog="md2ui-mcp-window", description="An agent answers in an md2ui window"
     )
     parser.add_argument("--theme", help="the THEME.md the window and previews use")
     parser.add_argument("--fetch", action="store_true", help=FETCH_HELP)
