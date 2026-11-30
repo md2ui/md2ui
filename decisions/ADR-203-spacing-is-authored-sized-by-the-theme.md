@@ -65,8 +65,8 @@ grid's column count is one an author can predict.
   in the document as a spacer; a photo card's room is a `+++++` sized under
   `### Image Cards`. An image card's ratio (rule 7) is written on the card's own
   URL, so it is authored, not guessed.
-- **Space between sections is written `***` then `+++`.** A spacer after a
-  section's body belongs to that section by rule 2; `***` ends the section
+- **Space between sections is written `<<<` then `+++`.** A spacer after a
+  section's body belongs to that section by rule 2; `<<<` ends the section
   first, so the spacer sits between the runs, which then form two grids.
 - **Open:** what a spacer between two cells of ONE grid means.
 - **A document with spacers is grouped twice.** The cost falls only on

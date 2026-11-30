@@ -22,7 +22,7 @@ unchanged: it is sent plain Markdown (ADR-601).
   blank line (or the document's edge) before and after, outside a code fence. A `{{…}}` inside
   text is never an include: inline braces are left to `variable-replacement`.
 - **At the page's top level only.** A lone include line between list items or in a cell of a
-  `:::` row is left as written, and `check` warns (`nested-include`): an include drawing a
+  `|||` row is left as written, and `check` warns (`nested-include`): an include drawing a
   heading there would take the rest of the list, or the row's close, into its section.
 - **The log keeps each include's region**, the lines it drew, with its line, so the source
   can be given back (`showing`'s `source`) and a region drawn again. A region is carried
@@ -115,7 +115,7 @@ text. The user sees no error: the agent, who now holds the click, answers it in 
 - **Inline includes.** They would take `{{name}}` from `variable-replacement`, whose values
   the client fills.
 - **Expanding a streamed message.** Whether a line is an include depends on what follows it (a
-  `:::` later in the run makes it a cell), so the stream would have to hold text back, and a
+  `|||` later in the run makes it a cell), so the stream would have to hold text back, and a
   page streamed would differ from the same page sent whole.
 - **md2ui's own words for a failed include.** It does not know the page's language; a backend
   that wants the user told registers its line.

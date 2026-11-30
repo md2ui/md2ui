@@ -19,7 +19,7 @@ Today's voters:
 - **The theme's `Emoji aside`.** When the theme asks any member for an icon gutter, every
   member takes one.
 - **The fit votes:**
-  - *One wraps, all wrap.* A line, or a weighted `:::` row, that wraps before a piece makes
+  - *One wraps, all wrap.* A line, or a weighted `|||` row, that wraps before a piece makes
     every member's same line wrap there. Column counts never move.
   - *A run's spacers give way together.* The generator settles it per run and pins it on
     each row (`render_properties["spacers"]`); the renderer obeys the pin instead of deciding

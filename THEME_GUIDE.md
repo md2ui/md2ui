@@ -372,7 +372,7 @@ the same construct always looks the same:
 | A **line block** (one source line's flowed pieces) | element, one-sided | a line reads as one element toward its neighbours. Exceptions: a glued card spaces as a card, a heading's line as a heading, and a line whose pieces are **all blocks** (colon columns, KV pairs) as a *group* — it is a group of groups, not a line of words |
 | A **row separator** (` \| ` ` \|\| `, see `## Vertical Rule`) | element, both sides | a separator divides whatever is beside it; its spacing must not change with what that happens to be |
 | A **horizontal rule** (`---`) | **group**, both sides | a rule is a divider between blocks. A section boundary still wins — it describes the neighbour, not the rule |
-| A **content break** (`___`) | **none** — it is transparent | it cuts a run without occupying space; the pair either side keeps the single gap it would have had |
+| A **content break** (`;;;`) | **none** — it is transparent | it cuts a run without occupying space; the pair either side keeps the single gap it would have had |
 | A **KV key** and its value | element | the value never detaches from its key, whatever shape it is |
 | The rows one flowed run **wrapped** onto | element | they are still one unit |
 
@@ -382,13 +382,13 @@ Two of those are authored in the markdown, not in the theme:
   it (`94% : Accuracy`). It binds tighter than ` | `, so `92 : days | ⬇` is
   two columns, the first of which stacks. `Key: value` (colon tight to the key) is
   text, drawn as written, unless a display reads it (ADR-205);
-- a **content break** — `___` on its own line. It splits a group in two and
+- a **content break** — `;;;` on its own line. It splits a group in two and
   paints nothing, which is what breaks a repeated-element grid into separate bands.
   An empty `# ` / `## ` heading does the same *and* opens that level's section;
-- a **section stop** — `***` on its own line. It tells the heading section
+- a **section closer** — `<<<` on its own line. It tells the heading section
   holding it to stop swallowing: everything after it is lifted out and becomes
   the section's next *sibling*, so a footer row sits beside the section's
-  painted box instead of inside it. See *Section stops* below.
+  painted box instead of inside it. See *Section closers* below.
 
 #### Per-axis
 
@@ -2014,16 +2014,15 @@ Supplies the global fallback paint for **`---`**, three dashes or more. Override
 `Stroke color` and/or `Stroke width` at a structural level with nested
 `Horizontal Rule` blocks under `## Styling & Spacing` (§3).
 
-Markdown has three thematic-break spellings and each one has its own job here.
-All three are whole-line, content-free, three characters or more, interior
-spaces allowed (`- - -`), and all three cut a run of siblings identically. They
-differ only in what they leave behind:
+Markdown's three thematic-break spellings, `---`, `___` and `***`, are all this one
+painted rule: whole-line, content-free, three characters or more, interior spaces
+allowed (`- - -`). Two other whole-line marks are md2ui's own and paint nothing:
 
 | Spelling | Meaning |
 |---|---|
-| `---` | the painted rule this block styles |
-| `___` | a **content break** — cuts, paints nothing, costs no space |
-| `***` | a **section stop** — closes the heading section holding it |
+| `---` (or `___`, `***`) | the painted rule this block styles |
+| `;;;` | a **content break** — cuts a run of siblings, paints nothing, costs no space |
+| `<<<` | a **section closer** — closes the heading section holding it |
 
 ```md
 Stroke color: #C0C0C0
@@ -2036,17 +2035,17 @@ Two behaviours are built in and take no keys:
   tight element gap from a leaf neighbour (see *Items that override the table*).
 - **A rule stays where it is written.** Written between two sections, a `---`
   belongs to the section above as its last child and paints inside that card. To
-  divide the two sections instead, close the first one with `***` before the
+  divide the two sections instead, close the first one with `<<<` before the
   rule: the `---` is then a sibling between them, with the gap on both sides.
 
-### Section stops (`***`)
+### Section closers (`<<<`)
 
 Authored in the markdown, not in the theme — there is nothing to style, because
-a stop paints nothing.
+a closer paints nothing.
 
 A heading owns everything up to the next heading, so a footer row written under
 a section is *inside* that section's box and takes its background, padding and
-radius. `***` says where the section ends. Everything after it is re-parented as
+radius. `<<<` says where the section ends. Everything after it is re-parented as
 the section's next sibling, in source order:
 
 ```md
@@ -2055,19 +2054,19 @@ the section's next sibling, in source order:
 ### Web Design            <- the tinted block (## Heading 3 style)
 Crafts engaging, user-friendly websites.
 `Landing Page` | `One Page` | `Website`
-***                       <- the tint stops here
+<<<                       <- the tint stops here
 Explore | [➡️](/web-design)   <- beside the block, still inside the card
 ```
 
-The rules, all of which fall out of "a stop closes the section holding it":
+The rules, all of which fall out of "a closer closes the section holding it":
 
-- **It composes.** A stop that ends up first in a lifted tail becomes the
-  parent's stop and closes that level too, exactly as if it had been written
-  there. Two stops in a row therefore climb two levels.
-- **A stopped section cannot be re-entered.** A deeper heading written after the
-  stop is lifted out with the rest of the tail, as a sibling.
-- **With no section to close it only cuts.** At the top of a document, or in a
-  fragment with no headings, `***` behaves like `___`.
+- **It composes.** Each `<<<` leaves one enclosing section, so two in a row climb
+  two levels.
+- **A closed section cannot be re-entered.** A deeper heading written after the
+  closer is lifted out with the rest of the tail, as a sibling.
+- **With no section to close it does nothing,** and `md2ui check` names it
+  (`return-nothing-open`). A section inside a group ends at `]`, so a `<<<` there
+  never leaves the group.
 - **Spacing is not special.** The lifted content is an ordinary sibling and takes
   whatever gap the table above gives it.
 

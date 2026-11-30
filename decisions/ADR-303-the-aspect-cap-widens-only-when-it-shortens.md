@@ -30,7 +30,7 @@ The cap measures the result it is for — a shorter, more readable card — inst
 
 - **Exempting columns made only of links.** Fixes the footer but not ring cards or key lists;
   a special case.
-- **Leaving the cap as it was.** An author could force four across with a `:::` row, but the
+- **Leaving the cap as it was.** An author could force four across with a `|||` row, but the
   default would still double pages for nothing.
 
 ## Constraint created

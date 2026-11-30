@@ -26,7 +26,7 @@ on its line and wraps the full name in its column; `A long dish name ... $14.50`
 name beside its price.
 
 A line that does not fit even at its floors wraps as it always has, and from there the run's
-votes (ADR-301) and the spring settling (ADR-304) decide as before. A `:::` row the run's vote
+votes (ADR-301) and the spring settling (ADR-304) decide as before. A `|||` row the run's vote
 stacks one cell per line is not squeezed back onto one line.
 
 ## Reason

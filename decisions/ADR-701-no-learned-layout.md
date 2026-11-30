@@ -8,12 +8,12 @@ the pipeline, or to make the generator guess an arrangement the author did not w
 ## Decision
 
 The pipeline has **no learned parts**. The grouper's split criteria and the data point detector
-are rules. The layout generator is rules, plus what the author writes (`:::` rows, `...`
+are rules. The layout generator is rules, plus what the author writes (`|||` rows, `...`
 springs, `+++` spacers, image URL params) and what the theme asks for.
 
 An experimental per-group layout model, a topic labeler, their training data and the hooks that
 served them were removed. So was the image aside only they could reach: an image goes beside
-text through a `:::` row the author writes. The per-node render-hint vocabulary stayed, as
+text through a `|||` row the author writes. The per-node render-hint vocabulary stayed, as
 `pipeline/render_hints.py`, because image URL params use it.
 
 ## Why
