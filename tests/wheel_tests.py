@@ -81,7 +81,13 @@ def test_the_sdist_holds_what_the_wheel_is_built_from():
 
 def test_every_console_script_names_a_function():
     scripts = PYPROJECT["project"]["scripts"]
-    assert {"md2ui", "md2ui-app", "md2ui-mcp", "md2ui-mcp-window", "md2ui-activity"} <= set(scripts)
+    assert {
+        "md2ui",
+        "md2ui-app",
+        "md2ui-mcp",
+        "md2ui-mcp-window",
+        "md2ui-activity",
+    } <= set(scripts)
     for name, target in scripts.items():
         module, function = target.split(":")
         assert callable(getattr(importlib.import_module(module), function)), name
