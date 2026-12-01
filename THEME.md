@@ -938,13 +938,14 @@ Key spacing: 6
 ## Color Replacements
 <!-- Green and dark are one pair. On green, text takes the dark, and anything filled the
 green itself (a Primary emoji, a Primary chip, a green card inside a green one) turns
-dark: it then reads as a dark surface, below. -->
+dark: it then reads as a dark surface, below. A `####` outline turns dark. -->
 On background color: #00E700
 - Replacement: #26262B
 - Fill color: #00E700, Replacement: #26262B
 - Fill color: #00E7007F, Replacement: #26262B
 - Fill color: #00E7001A, Replacement: #26262B1A
 - Stroke color: #00E700, Replacement: #26262B
+- Stroke color: #D8D5E1, Replacement: #26262B
 
 <!-- A green chip on the green page: dark tint and outline (above), dark text. -->
 On background color: #26262B1A
