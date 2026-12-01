@@ -17,8 +17,8 @@ Pinned here:
     another path is refused, and closing the shell removes the file;
   * the route refuses a browser and a wrong secret;
   * a step lands as ``n`` under ``w`` and re-arms ``w``'s deadline; under ``l``
-    it is dropped; ``l`` or ``i`` drops the note; the hook's ``false`` switch
-    posts nothing;
+    it is dropped; ``l`` or ``i`` drops the note; the plugin's Working line
+    option saved as ``false`` posts nothing, and unset posts;
   * the bar draws the step only while the agent works.
 
 Run with: uv run python tests/activity_line_tests.py
@@ -199,19 +199,28 @@ def test_the_switch_turns_the_hook_off():
     real = mcp_demo_activity.post
     mcp_demo_activity.post = lambda c: sent.append(True) or True
     stdin = sys.stdin
+    saved = os.environ.pop(mcp_demo_activity.SWITCH_ENV, None)
     try:
-        for switch, expected in ((["false"], []), (["true"], [True]), ([], [True])):
+        for switch, expected in (("false", []), ("true", [True]), (None, [True])):
             sent.clear()
+            if switch is None:
+                os.environ.pop(mcp_demo_activity.SWITCH_ENV, None)
+            else:
+                os.environ[mcp_demo_activity.SWITCH_ENV] = switch
             sys.stdin = io.StringIO(json.dumps(call))
-            mcp_demo_activity.main(switch)
+            mcp_demo_activity.main()
             assert sent == expected, (switch, sent)
     finally:
         mcp_demo_activity.post, sys.stdin = real, stdin
+        os.environ.pop(mcp_demo_activity.SWITCH_ENV, None)
+        if saved is not None:
+            os.environ[mcp_demo_activity.SWITCH_ENV] = saved
     assert not _hook("Edit", {}, session="nobody"), "no advert, nothing posted"
     demo.close()
     assert not advert.exists(), "closing the shell removes its advert"
     print(
-        "  ✓  `false` posts nothing; an unknown session posts nothing; close cleans up"
+        "  ✓  the option `false` posts nothing, unset posts; an unknown session"
+        " posts nothing; close cleans up"
     )
 
 

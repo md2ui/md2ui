@@ -5,7 +5,7 @@ The demo shell sees only its own tools, so while the agent works between them
 host that sees every tool call can say more: Claude Code runs a ``PreToolUse``
 hook before each one, and this module is both ends of that channel (ADR-613):
 
-* **the hook**, ``md2ui-activity [true|false]``, reads the call
+* **the hook**, ``md2ui-activity``, reads the call
   Claude Code hands it on stdin, makes a short label of it, and posts the label
   to this conversation's server. It never blocks the call it reports: whatever
   goes wrong, it says nothing and exits 0;
@@ -48,6 +48,9 @@ if TYPE_CHECKING:
 # Where a server says where to post, by Claude Code session.
 ADVERTS = Path(tempfile.gettempdir()) / "md2ui-activity"
 SESSION_ENV = "CLAUDE_CODE_SESSION_ID"
+# The plugin's Working line option, as Claude Code exports it to the hook. An
+# option the user never saved is not exported, so unset means the default: on.
+SWITCH_ENV = "CLAUDE_PLUGIN_OPTION_WORKING_LINE"
 # A label is a short line under the working animation, not a sentence.
 MAX_LABEL = 60
 MAX_BODY_BYTES = 512
@@ -139,10 +142,13 @@ def post(call: dict) -> bool:
         return False
 
 
-def main(argv: list[str] | None = None) -> None:
-    """The hook: ``false``, the plugin's switch turned off, posts nothing."""
-    args = sys.argv[1:] if argv is None else argv
-    if args[:1] != ["false"]:
+def main() -> None:
+    """The hook: the plugin's Working line turned off (``SWITCH_ENV`` is
+    ``false``) posts nothing.
+
+    The switch is read from the environment, not an argument: Claude Code refuses
+    to run a hook whose arguments name an option the user never saved."""
+    if os.environ.get(SWITCH_ENV) != "false":
         try:
             call = json.load(sys.stdin)
         except ValueError:
