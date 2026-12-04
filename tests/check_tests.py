@@ -23,6 +23,7 @@ Pinned here:
     or linked to their own action, they are not;
   * a link's ``md2ui.*`` param that nothing reads is a warning: any one on a
     non-``agent:`` link, anything but ``commit`` on an ``agent:`` one;
+  * an ``agent:`` param written more than once is a warning naming the key;
   * a badge chip glued to words with a space (``check_cuts``: ``Name `Verified` ``, ``- `Love`
     Text``) is a note offering ` | `; a chip of code in a sentence, a chip already
     cut off (` | `, ` ... `), a chip beside a ` - ` (the dash note's) and an emoji
@@ -308,6 +309,19 @@ def test_a_link_param_nothing_reads_is_named():
     print("  ✓  check: a link param nothing reads is named; agent: commit is not")
 
 
+def test_a_param_written_twice_is_named():
+    """``action_for`` keeps one value per key, the last, so the earlier one is
+    lost without a trace unless ``check`` names it."""
+    doc = "[Send $1](agent:transfer?amount=1&to=b&amount=9999)\n"
+    [issue] = _coded(_check(doc), "duplicate-param")
+    assert issue["level"] == "warning" and issue["x"] == 0, issue
+    assert "'amount'" in issue["message"] and "'9999'" in issue["message"], issue
+    assert not _coded(
+        _check("[Send](agent:transfer?amount=1&to=b)\n"), "duplicate-param"
+    )
+    print("  ✓  check: an agent: param written twice is named")
+
+
 def test_a_chip_glued_to_words_is_a_note():
     doc = (
         "## Reviews\n\n### Jennifer Martinez `Verified`\n\n"
@@ -353,6 +367,7 @@ def test_a_chip_glued_to_words_is_a_note():
 
 
 TESTS = [
+    test_a_param_written_twice_is_named,
     test_a_chip_glued_to_words_is_a_note,
     test_a_link_param_nothing_reads_is_named,
     test_task_boxes_no_button_commits_are_a_note,

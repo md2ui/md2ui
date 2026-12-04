@@ -7,6 +7,8 @@ md2ui reports WHAT was clicked, as data, and the host decides. Pinned here:
     are links for the host to route, ``#id`` is an anchor md2ui scrolls to itself,
     ``agent:<slug>?<args>`` is the agent's own action; an empty destination, a bare
     ``agent:`` and a ``~~disabled~~`` link report nothing;
+  * an ``agent:`` query keeps one value per key — a key written twice keeps its
+    first place and its last value — and names the key for ``check``;
   * the priority rule: the innermost target wins, so a button inside a link card
     reports itself and the card's body reports the card (ADR-404);
   * the geometry: every region is where its ink is. A button's region is the pill
@@ -150,6 +152,18 @@ def test_md2ui_params_never_leave_a_link():
     assert agent is not None and agent.commit and agent.params == (("id", "7"),)
     assert "hints" not in agent.to_dict(), agent.to_dict()
     print("  ✓  md2ui params never leave a link; commit is read on agent: only")
+
+
+def test_a_param_written_twice_keeps_its_last_value():
+    """The agent's sentence, the event and a backend handler's ``dict`` all read
+    ``Action.params``, so one value per key there is one value everywhere."""
+    a = action_for("agent:transfer?amount=1&to=b&amount=9999", "Send $1", "n")
+    assert a is not None and a.params == (("amount", "9999"), ("to", "b")), a
+    assert a.to_dict()["params"] == {"amount": "9999", "to": "b"}, a.to_dict()
+    assert a._repeated == ("amount",) and "_repeated" not in a.to_dict(), a
+    once = action_for("agent:transfer?amount=1&to=b", "Send $1", "n")
+    assert once is not None and once._repeated == (), once
+    print("  ✓  a param written twice keeps its first place and its last value")
 
 
 def test_innermost_target_wins_then_last_painted():
@@ -816,6 +830,7 @@ def test_a_label_balances_its_brackets():
 
 TESTS = [
     test_md2ui_params_never_leave_a_link,
+    test_a_param_written_twice_keeps_its_last_value,
     test_a_label_balances_its_brackets,
     test_a_link_card_reports_its_visible_text,
     test_a_card_inside_a_sentence_is_clickable,

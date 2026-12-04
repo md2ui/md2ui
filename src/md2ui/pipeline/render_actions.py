@@ -109,7 +109,10 @@ class Action:
     label: str = ""
     href: str | None = None  # link, anchor
     action: str | None = None  # agent: the slug
-    params: tuple[tuple[str, str], ...] = ()  # agent: the query, in order
+    # agent: the query, in order, one value per key: a key written twice keeps
+    # its first place and its LAST value, so the agent's sentence, the event and
+    # a backend handler's ``dict`` all read the same one.
+    params: tuple[tuple[str, str], ...] = ()
     checked: bool | None = None  # a task control: the state the click asks for
     value: float | None = None  # a slider: the value currently shown, 0–100
     index: int | None = None  # a task control/slider ordinal in the document
@@ -129,6 +132,9 @@ class Action:
     # The `md2ui.*` params the destination carried, split off: never reported,
     # and read only for `commit` on an `agent:` link. `check` names the rest.
     hints: tuple[tuple[str, str], ...] = ()
+    # The keys an `agent:` query wrote twice (the last value kept): never reported,
+    # read only by `check`; underscored, so the TS fixture export leaves it out.
+    _repeated: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
         """The event as JSON-safe data, for a host to forward."""
@@ -190,13 +196,16 @@ def action_for(url: str | None, label: str, node_id: str) -> Action | None:
         slug, _, query = u[len(AGENT_SCHEME) :].partition("?")
         if not slug.strip():
             return None
-        params = tuple(urllib.parse.parse_qsl(query, keep_blank_values=True))
+        pairs = urllib.parse.parse_qsl(query, keep_blank_values=True)
+        params = dict(pairs)  # first place, last value
+        names = [name for name, _ in pairs]
         return Action(
             "agent",
             node_id,
             label,
             action=slug.strip(),
-            params=params,
+            params=tuple(params.items()),
+            _repeated=tuple(k for k in params if names.count(k) > 1),
             commit=hints.get("commit", "").lower() not in ("", "0", "none", "false"),
             hints=seen,
         )

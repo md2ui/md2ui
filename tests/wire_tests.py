@@ -24,7 +24,8 @@ Pinned here:
     frame layer checks only that a value is a number and ``verify`` checks the
     domain — which tightens it, because the target is known there;
   * a typing frame (``k``) carries nothing and keeps the event cap;
-  * the sentence handed to the agent is built from the server's Markdown only.
+  * the sentence handed to the agent is built from the server's Markdown only,
+    with one value per param, the one a backend handler reads.
 
 Run with: uv run python tests/wire_tests.py
 """
@@ -203,6 +204,16 @@ def test_verify_resolves_an_offered_target():
         'User chose "Yes": generate-report {format: pdf} (message c7.12)'
     ), got.agent_text()
     print("  ✓  an offered target verifies; the agent reads its own words")
+
+
+def test_a_param_written_twice_reaches_the_agent_once():
+    log = _log(("m1", "[Send $1](agent:transfer?amount=1&amount=9999)\n"))
+    event = {"t": "e", "m": "m1", "x": 0, "q": 1, "a": "transfer"}
+    got = log.verify(decode_client(encode(event)))
+    assert isinstance(got, Verified), got
+    text = got.agent_text()
+    assert text == 'User chose "Send $1": transfer {amount: 9999} (message m1)', text
+    print("  ✓  a param written twice reaches the agent once, as the handler reads it")
 
 
 def test_verify_a_checkbox_takes_only_its_state():
@@ -901,6 +912,7 @@ def test_mark_disables_a_slider_and_a_count():
 
 
 TESTS = [
+    test_a_param_written_twice_reaches_the_agent_once,
     test_a_typing_frame_carries_nothing,
     test_the_proto_names_the_schema_fields,
     test_a_prompt_is_the_users_own_words,

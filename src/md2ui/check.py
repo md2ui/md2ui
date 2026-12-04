@@ -4,8 +4,9 @@ What an agent can get wrong that a render would not tell it in words: something
 clickable that reports nothing, an anchor that scrolls nowhere, an action hidden in
 a sentence, an image param that is ignored, repeated pictures left at the default
 ratio, an escape that draws its backslash, a document that draws nothing at all,
-an element spelling the theme's contract does not declare, and a chart or line
-that a row's extra words or units kept from drawing (``check_charts``).
+an element spelling the theme's contract does not declare, a chart or line
+that a row's extra words or units kept from drawing (``check_charts``), and an
+``agent:`` param written twice.
 An issue's ``level`` is ``error`` or ``warning`` for a defect, and ``note`` for
 advice: a fact of the tree an author may have meant — one offer shown twice, a
 run whose cards are not all tappable, a sentence a spaced colon cut into a label,
@@ -651,6 +652,17 @@ def check_grouped(
                     "link-param",
                     f"Target {x}, `{action.label}`: 'md2ui.{name}' does nothing — "
                     f"{reads}, and it is never sent on.",
+                    x,
+                )
+            )
+        for key in action._repeated:
+            issues.append(
+                _issue(
+                    "warning",
+                    "duplicate-param",
+                    f"Target {x}, `{action.label}`: '{key}' is written more than once; "
+                    f"only its last value, '{dict(action.params)[key]}', is sent. "
+                    "Write it once.",
                     x,
                 )
             )

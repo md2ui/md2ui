@@ -334,16 +334,16 @@ def build_server(
     @server.tool(annotations=READ_ONLY)
     def check(markdown: str) -> list[dict]:
         """Authoring issues in an md2ui response: something clickable that reports
-        nothing, an anchor that scrolls nowhere, an action inside a sentence, an
-        image param the renderer ignores, repeated pictures with no ratio, an
-        escape that draws its backslash, a document that draws nothing, an
-        element spelling neither this theme (``guide("theme")``) nor a pattern
-        declares, a card whose number of buttons breaks its run. An issue with a mechanical fix carries its ``line``, the
-        ``text`` there and its ``replacements``: pick one. A ``note`` is advice
-        (one offer shown twice, a run whose cards are not all tappable), never a
-        defect; an ``advice`` note names, under ``read``, the section of the notes
-        that teaches something your answer used, with what to write. An empty
-        list means none were found."""
+        nothing, an anchor that scrolls nowhere, an action inside a sentence, an image
+        param the renderer ignores, repeated pictures with no ratio, an escape that
+        draws its backslash, a document that draws nothing, an element spelling neither
+        this theme (``guide("theme")``) nor a pattern declares, a card whose number of
+        buttons breaks its run, an ``agent:`` param written twice. An issue with a
+        mechanical fix carries its ``line``, the ``text`` there and its
+        ``replacements``: pick one. A ``note`` is advice (one offer shown twice, a run
+        whose cards are not all tappable), never a defect; an ``advice`` note names,
+        under ``read``, the section of the notes that teaches something your answer
+        used, with what to write. An empty list means none were found."""
         contract = shell.run(lambda: theme_lint.answer_contract(theme_path))
 
         def work() -> list[dict]:

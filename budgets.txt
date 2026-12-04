@@ -353,7 +353,10 @@ scripts/rewrite_bracket_groups.py = 530
 # transient host state (ADR-401 lifetimes). It lives here rather than in the window
 # because it is a question about what a click reports, testable without a GPU.
 # 2026-11-29: 604 -> 591, the never-emitted `bullet_point` node type removed.
-src/md2ui/pipeline/render_actions.py = 591
+# 2026-12-04, owner-approved: +9 (591 -> 600): an `agent:` query keeps one value per
+# key, the last, so every path that reports a click agrees, and `Action.repeated`
+# keeps the keys written twice for check's `duplicate-param`.
+src/md2ui/pipeline/render_actions.py = 600
 
 # mcp_demo.py: the demo shell -- one conversation, its window, and the tools that
 # drive them. One concept, the channel to the user; most of the length is the tool
@@ -387,7 +390,9 @@ src/md2ui/mcp_demo.py = 1033
 # (` - `, and a chip glued by a space) moved to check_cuts.py.
 # 2026-11-25: -31 (736 -> 705): the whole-line mark notes (a fallen-back `:::`, and
 # the new unmatched `[` / `]`) moved to check_marks.py, with the prose-line reader.
-src/md2ui/check.py = 705
+# 2026-12-04, owner-approved: +11 (705 -> 716): `duplicate-param`, an `agent:` key
+# written twice, whose earlier value is dropped. A target check, read in the target loop.
+src/md2ui/check.py = 716
 # wire_server.py: the reference WebSocket binding (ADR-601) -- one conversation,
 # served, and the one place that knows WHO is watching (`Presence`): its queue,
 # streams, feeds, patches, handshake and per-connection state. Only the thing
