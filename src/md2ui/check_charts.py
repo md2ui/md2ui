@@ -18,9 +18,7 @@ from __future__ import annotations
 import copy
 import re
 
-from md2ui.check_marks import prose_lines
-from md2ui.pipeline.grouper_link_scan import _scan_links
-from md2ui.pipeline.grouper_groups import scan_groups
+from md2ui.check_marks import Level, group_levels, prose_lines
 from md2ui.pipeline.grouper_charts import (
     LINE_ASCII,
     LINE_PLAIN,
@@ -340,18 +338,16 @@ _CLOSES_GROUP = (
 def _group_spans(markdown: str) -> list[tuple[int, int]]:
     """``(open line, close line)`` of every ``[ ]`` group, nested ones too,
     numbered from 1; fenced code is no group."""
-    shown = {number for number, _ in prose_lines(markdown)}
-    lines = markdown.splitlines()
-    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     spans: list[tuple[int, int]] = []
 
-    def walk(first: int, body: str, depth: int) -> None:
-        for g in scan_groups(body, _scan_links(body), depth)[0]:
+    def walk(level: Level) -> None:
+        first, body = level.first, level.body
+        for g, inside in zip(level.groups, level.inside):
             opened = first + body.count("\n", 0, g.start)
             spans.append((opened, first + body.count("\n", 0, g.end - 1)))
-            walk(opened + 1, g.inner, depth + 1)
+            walk(inside)
 
-    walk(1, text, 0)
+    walk(group_levels(markdown))
     return spans
 
 

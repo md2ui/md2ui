@@ -221,7 +221,9 @@ src/md2ui/pipeline/render_line_chart.py = 304
 # 2026-12-04: +9 (445 -> 454): `paired` copies only the nodes on the way to a line
 # that was a pair, not the whole tree for each of its seven notes, and says why
 # the rest of the tree can be shared. Still one concept.
-src/md2ui/check_charts.py = 454
+# 2026-12-04: -4 (454 -> 450): `_group_spans` walks the group levels check_marks
+# scans once for the three notes that read them.
+src/md2ui/check_charts.py = 450
 # value_format.py: how a declared unit is read off its line and shown on bare values
 # (`Value format`), shared by the grouper, generator and renderer. One concept.
 src/md2ui/pipeline/value_format.py = 50

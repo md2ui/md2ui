@@ -23,10 +23,13 @@ Fenced code is skipped, where a line is only text.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
+from typing import NamedTuple
 
 from md2ui.pipeline.grouper_block_splits import SECTION_STOP_RE, divider_fell_back
 from md2ui.pipeline.grouper_link_scan import _scan_links
 from md2ui.pipeline.grouper_groups import scan_groups
+from md2ui.pipeline.grouper_types import _BracketConstruct
 
 
 def prose_lines(markdown: str) -> list[tuple[int, str]]:
@@ -43,11 +46,50 @@ def prose_lines(markdown: str) -> list[tuple[int, str]]:
     return found
 
 
+def _prose_text(markdown: str) -> str:
+    """*markdown* with each line of fenced code blank, so lines keep their numbers."""
+    shown = {number for number, _ in prose_lines(markdown)}
+    lines = markdown.splitlines()
+    return "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
+
+
+class Level(NamedTuple):
+    """One level of ``[ ]`` groups: the page, or a group's inside."""
+
+    first: int  # the line number of *body*'s first line
+    body: str
+    depth: int
+    links: list[_BracketConstruct]  # the bracket links scanned in *body*
+    groups: list[_BracketConstruct]  # the groups *body* holds at its top
+    inside: list[Level]  # each group's own level, one per entry of *groups*
+
+
+def _level(first: int, body: str, depth: int) -> Level:
+    links = _scan_links(body)
+    groups = scan_groups(body, links, depth)[0]
+    inside = [
+        _level(first + body.count("\n", 0, g.start) + 1, g.inner, depth + 1)
+        for g in groups
+    ]
+    return Level(first, body, depth, links, groups, inside)
+
+
+@lru_cache(maxsize=1)
+def group_levels(markdown: str) -> Level:
+    """The page's ``[ ]`` groups, nested ones too, each level scanned once.
+
+    Three notes walk them (``_lines_before_sections``,
+    ``_returns_with_nothing_open``, ``check_charts._group_spans``), on the same
+    page within one check: each scan of a level reads all the text inside it, so
+    one scan shared is a third of the cost on deep nesting. Kept for the last
+    page only, by its text; the walks read it and never change it."""
+    return _level(1, _prose_text(markdown), 0)
+
+
 def _unmatched_brackets(markdown: str) -> list[tuple[int, str]]:
     """``(line number, mark)`` for each bracket line no other one matches."""
     lines = markdown.splitlines()
-    shown = {number for number, _ in prose_lines(markdown)}
-    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
+    text = _prose_text(markdown)
     _, stray = scan_groups(text, _scan_links(text))
     return [
         (n, lines[n - 1].strip()) for n in (text.count("\n", 0, at) + 1 for at in stray)
@@ -64,13 +106,10 @@ _COLON_DIVIDER_RE = re.compile(r"^[ \t]*:(?:[ \t]*:){2,}([ \t\d.<>]*)$")
 def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
     """``(line number, line)`` for each line right above a top-rank heading of
     a group holding several, after the section before and no ``<<<``."""
-    lines = markdown.splitlines()
-    shown = {number for number, _ in prose_lines(markdown)}
-    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     found: list[tuple[int, str]] = []
 
-    def walk(body_start: int, body: str, depth: int) -> None:
-        groups, _ = scan_groups(body, _scan_links(body), depth)
+    def walk(level: Level) -> None:
+        body_start, body, groups = level.first, level.body, level.groups
         inner = [(g.start, g.end) for g in groups]
         at, own = 0, []
         for i, line in enumerate(body.split("\n")):
@@ -93,12 +132,11 @@ def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
                 and not any(SECTION_STOP_RE.match(x) for x in between + [above])
             ):
                 found.append((body_start + head - 1, above))
-        for g in groups:
-            opened = body.count("\n", 0, g.start) + 1
-            walk(body_start + opened, g.inner, depth + 1)
+        for inside in level.inside:
+            walk(inside)
 
-    for g in scan_groups(text, _scan_links(text))[0]:
-        walk(text.count("\n", 0, g.start) + 2, g.inner, 1)
+    for inside in group_levels(markdown).inside:
+        walk(inside)
     return found
 
 
@@ -109,15 +147,12 @@ def _returns_with_nothing_open(markdown: str) -> list[int]:
     inside one ends at its ``]``, and one outside does not reach in. A heading
     opens a section and closes those at its level or deeper; a ``<<<`` closes
     the innermost, as ``grouper_block_ast._apply_section_stops`` does."""
-    lines = markdown.splitlines()
-    shown = {number for number, _ in prose_lines(markdown)}
-    text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     found: list[int] = []
 
-    def walk(first: int, body: str, depth: int) -> None:
-        links = _scan_links(body)
-        inner = scan_groups(body, links, depth)[0]
-        inner += [c for c in links if "\n" in c.inner]
+    def walk(level: Level) -> None:
+        first, body = level.first, level.body
+        cards = [c for c in level.links if "\n" in c.inner]
+        inner = level.groups + cards
         at, levels = 0, []
         for i, line in enumerate(body.split("\n")):
             if any(c.start <= at < c.end for c in inner):
@@ -131,16 +166,13 @@ def _returns_with_nothing_open(markdown: str) -> list[int]:
                 else:
                     found.append(first + i)
             at += len(line) + 1
-        for c in inner:
-            # A group's lines start under its `[`; a link's label on its line.
-            is_group = c.url is None
-            walk(
-                first + body.count("\n", 0, c.start) + is_group,
-                c.inner,
-                depth + is_group,
-            )
+        for inside in level.inside:
+            walk(inside)
+        for c in cards:
+            # A link's label starts on its line, a level of the same depth.
+            walk(_level(first + body.count("\n", 0, c.start), c.inner, level.depth))
 
-    walk(1, text, 0)
+    walk(group_levels(markdown))
     return sorted(found)
 
 
