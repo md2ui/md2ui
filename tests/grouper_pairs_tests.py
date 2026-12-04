@@ -11,7 +11,10 @@ did not draw as the pair it was (``check_charts.paired``).
 Run with: uv run python tests/grouper_pairs_tests.py
 """
 
-from md2ui import check_charts, session
+import copy
+from types import SimpleNamespace
+
+from md2ui import check, check_charts, session
 from md2ui.pipeline.grouper_pairs import unpair_unread
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
@@ -99,6 +102,63 @@ def test_check_still_reads_a_row_a_chart_left_out():
     print("  ✓  check names the row a chart left out, from the pair it was")
 
 
+def _state(node: MarkdownGroupNode) -> tuple:
+    """Every field of *node* and of the nodes under it, its unread pair's too."""
+    own = sorted((k, repr(v)) for k, v in vars(node).items() if k != "children")
+    pair = _state(node.unpaired) if node.unpaired is not None else None
+    return own, pair, [_state(c) for c in node.children]
+
+
+def _on_path(node: MarkdownGroupNode) -> int:
+    """The nodes from *node* down to each line that was a pair, that line too."""
+    if node.unpaired is not None:
+        return 1
+    below = sum(_on_path(c) for c in node.children)
+    return below + 1 if below else 0
+
+
+def test_the_chart_notes_share_the_tree_and_copy_none_of_it():
+    # ``paired`` copies only the nodes on the way to a line that was a pair; the
+    # rest of its view is the tree itself, shared by the seven notes that call
+    # it and by the rest of check. So a whole-tree copy per note must not come
+    # back, and no note may write to the tree another one reads after it.
+    doc = (
+        "# Report\n\nDay one: old town\n\n- Revenue: 40%\n- Costs: 25% est\n"
+        "- Profit: 35%\n\n## Trend\n\nPrice: 710 → 713 → 720\n\n"
+        "- Spain: Madrid\n- France: Paris\n- Italy: Rome\n"
+    )
+    ast = _group(doc)
+    path = _on_path(ast)
+    assert 0 < path < len(list(_walk(ast))) / 2, path
+    before = _state(ast)
+    counts = {"copy": 0, "deepcopy": 0, "paired": 0}
+
+    def counted(name, real):
+        def call(*args):
+            counts[name] += 1
+            return real(*args)
+
+        return call
+
+    real_copy, real_paired = check_charts.copy, check_charts.paired
+    check_charts.copy = SimpleNamespace(
+        copy=counted("copy", copy.copy), deepcopy=counted("deepcopy", copy.deepcopy)
+    )
+    check_charts.paired = counted("paired", real_paired)
+    try:
+        issues = check.check_grouped(doc, ast)
+    finally:
+        check_charts.copy, check_charts.paired = real_copy, real_paired
+    assert any(i["code"] == "chart-row-left-out" for i in issues), issues
+    assert counts["deepcopy"] == 0, counts
+    assert counts["paired"] and counts["copy"] == counts["paired"] * path, (
+        counts,
+        path,
+    )
+    assert _state(ast) == before, "a chart note wrote to the tree the others read"
+    print("  ✓  the chart notes share one tree and copy only the paths to its pairs")
+
+
 def test_the_pass_leaves_a_finished_tree_as_it_is():
     # Every pair it could restore is already its line, and every pair a display
     # reads is left alone: running it again on a grouped tree changes nothing.
@@ -121,6 +181,7 @@ TESTS = [
     test_a_separator_outranks_the_colon,
     test_a_pair_a_display_reads_stays_a_pair,
     test_check_still_reads_a_row_a_chart_left_out,
+    test_the_chart_notes_share_the_tree_and_copy_none_of_it,
     test_the_pass_leaves_a_finished_tree_as_it_is,
 ]
 

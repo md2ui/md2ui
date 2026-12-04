@@ -218,7 +218,10 @@ src/md2ui/pipeline/render_line_chart.py = 304
 # 2026-11-25: -35 (480 -> 445): a title right above its list joins it in the grouper
 # (ADR-205, rule 9), so the note keeps one case, a title closing a `[ ]` its list is
 # outside, and the trial that decides a title moved to grouper_charts.py.
-src/md2ui/check_charts.py = 445
+# 2026-12-04: +9 (445 -> 454): `paired` copies only the nodes on the way to a line
+# that was a pair, not the whole tree for each of its seven notes, and says why
+# the rest of the tree can be shared. Still one concept.
+src/md2ui/check_charts.py = 454
 # value_format.py: how a declared unit is read off its line and shown on bare values
 # (`Value format`), shared by the grouper, generator and renderer. One concept.
 src/md2ui/pipeline/value_format.py = 50

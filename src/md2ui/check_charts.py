@@ -240,18 +240,27 @@ def lines_left_text(ast: MarkdownGroupNode) -> list[tuple[str, str]]:
 def paired(ast: MarkdownGroupNode) -> MarkdownGroupNode:
     """A copy of *ast* in which each line that was a pair no display read is
     that pair again (ADR-205): the shape a chart is decided on, so these notes
-    can name the row a chart left out and why."""
-    view = copy.deepcopy(ast)
+    can name the row a chart left out and why.
 
-    def walk(node: MarkdownGroupNode) -> None:
-        for kid in node.children:
-            walk(kid)
+    Only the nodes on the way to such a line are copied, and shallowly: the rest
+    of the view is *ast*'s own nodes, so it costs a walk, not a copy of the tree
+    for each of the notes that call it. Nothing here or in the notes writes to a
+    node; ``_charts_with``, which does, tries a copy of its own."""
+
+    def view(node: MarkdownGroupNode) -> MarkdownGroupNode:
         if node.unpaired is not None:
-            node.content = ""
-            node.children = [node.unpaired]
+            line = copy.copy(node)
+            line.content = ""
+            line.children = [node.unpaired]
+            return line
+        kids = [view(kid) for kid in node.children]
+        if all(new is old for new, old in zip(kids, node.children)):
+            return node
+        copied = copy.copy(node)
+        copied.children = kids
+        return copied
 
-    walk(view)
-    return view
+    return view(ast)
 
 
 def chains_without_key(ast: MarkdownGroupNode) -> list[tuple[str, str, str]]:
