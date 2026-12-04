@@ -232,8 +232,9 @@ the agent.
   exactly as if it had been typed into the agent's own chat. Everything else the agent is
   handed is built from its own Markdown.
 - The agent still authorises an action against the actions it offers — the slug is a request.
-- A client opens only allow-listed link schemes: `https:`, `mailto:` and its own routes;
-  never `javascript:`, `data:` or `file:`.
+- A client opens only `http(s):` and `mailto:` links, never `javascript:`, `data:` or `file:`.
+  A relative path (`/route`) belongs to the host's own router; a client without one opens
+  nothing. ADR-404 lists what a `link` reports.
 - TLS always. Frames carry no credentials: authentication and sessions belong to the host,
   which checks them when the connection opens. What the reference WebSocket binding checks,
   and how a backend that serves browsers authenticates the upgrade, is in
