@@ -21,7 +21,9 @@ The rules a group follows, all of them here:
   lines once made (``glued_content_group``). **A group of groups is not**: it
   takes no padding and no style, but stays a node, so it bounds its runs. A
   group holding one line is that line.
-* Groups do not count toward the card depth limit.
+* Groups do not count toward the card depth limit; they have a limit of their
+  own, ``_MAX_GROUP_DEPTH``. A ``[`` line that would open a group deeper is
+  text, and so is the ``]`` that closes it.
 """
 
 import re
@@ -36,6 +38,16 @@ _NEXT_RE = re.compile(r"\]\[[ \t]*")
 _LINK_CLOSE = "]("
 _HEADING_LINE_RE = re.compile(r"^(#{1,6})\s", re.M)
 
+# How many levels of *groups* may nest, counted from the document, through any
+# link card between them. The deepest real document nests 2 (corpus, skills and
+# evals, 2026-12-04); every level costs the grouper about four Python frames
+# (the card expander builds a group's subtree by recursion), and 249 levels
+# exhausted the stack. 64 is far beyond any page and leaves most of the stack
+# to the rest of the pipeline and to an embedding caller: grouping 64 levels
+# needs a recursion limit of about 320, of Python's 1,000. Past it a `[` line
+# and the `]` that closes it are written text, so the document always groups.
+_MAX_GROUP_DEPTH = 64
+
 
 def group_marks(line: str) -> tuple[bool, bool]:
     """Whether *line* closes a group and whether it opens one: ``]``, ``[``,
@@ -49,10 +61,16 @@ def group_marks(line: str) -> tuple[bool, bool]:
 
 
 def scan_groups(
-    text: str, links: list[_BracketConstruct]
+    text: str, links: list[_BracketConstruct], depth: int = 0
 ) -> tuple[list[_BracketConstruct], list[int]]:
     """The top-level bracket groups of *text*, and the offsets of the lines
     holding a bracket nothing matched.
+
+    *depth* is how many groups already hold *text*. A ``[`` that would open
+    group ``_MAX_GROUP_DEPTH + 1`` is text, and so is everything it would
+    match: its ``]`` and the brackets between. They are matched on a stack of
+    their own, above the groups', as they would be without the limit, and an
+    unmatched one is still stray.
 
     *links* are the link and image constructs the character scanner found: the
     lines inside one are its label, never a group's marks at this level (a
@@ -65,6 +83,7 @@ def scan_groups(
     groups: list[_BracketConstruct] = []
     stray: list[int] = []
     stack: list[tuple[int, int]] = []  # (where its "[" is, where its body starts)
+    too_deep: list[int] = []  # where each "[" past the limit is, above the stack
     pos, k = 0, 0
     for line in text.split("\n"):
         start, end = pos, pos + len(line)
@@ -74,7 +93,9 @@ def scan_groups(
         if k < len(spans) and spans[k][0] < end and start < spans[k][1]:
             continue  # a link's label, or the line it opens or closes on
         closes, opens = group_marks(line)
-        if closes and stack:
+        if closes and too_deep:
+            too_deep.pop()
+        elif closes and stack:
             opened, body = stack.pop()
             # A `](` line the scanner did not take as a link closes its `[`
             # all the same, and makes nothing of it.
@@ -92,8 +113,12 @@ def scan_groups(
         elif closes and not line.startswith(_LINK_CLOSE):
             stray.append(start)
         if opens:
-            stack.append((end - len(line.lstrip("]")), end + 1))
-    stray += [opened for opened, _ in stack]
+            opened = end - len(line.lstrip("]"))
+            if too_deep or depth + len(stack) >= _MAX_GROUP_DEPTH:
+                too_deep.append(opened)
+            else:
+                stack.append((opened, end + 1))
+    stray += [opened for opened, _ in stack] + too_deep
     return groups, sorted(stray)
 
 

@@ -69,8 +69,8 @@ def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
     text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     found: list[tuple[int, str]] = []
 
-    def walk(body_start: int, body: str) -> None:
-        groups, _ = scan_groups(body, _scan_links(body))
+    def walk(body_start: int, body: str, depth: int) -> None:
+        groups, _ = scan_groups(body, _scan_links(body), depth)
         inner = [(g.start, g.end) for g in groups]
         at, own = 0, []
         for i, line in enumerate(body.split("\n")):
@@ -95,10 +95,10 @@ def _lines_before_sections(markdown: str) -> list[tuple[int, str]]:
                 found.append((body_start + head - 1, above))
         for g in groups:
             opened = body.count("\n", 0, g.start) + 1
-            walk(body_start + opened, g.inner)
+            walk(body_start + opened, g.inner, depth + 1)
 
     for g in scan_groups(text, _scan_links(text))[0]:
-        walk(text.count("\n", 0, g.start) + 2, g.inner)
+        walk(text.count("\n", 0, g.start) + 2, g.inner, 1)
     return found
 
 
@@ -114,9 +114,10 @@ def _returns_with_nothing_open(markdown: str) -> list[int]:
     text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     found: list[int] = []
 
-    def walk(first: int, body: str) -> None:
+    def walk(first: int, body: str, depth: int) -> None:
         links = _scan_links(body)
-        inner = scan_groups(body, links)[0] + [c for c in links if "\n" in c.inner]
+        inner = scan_groups(body, links, depth)[0]
+        inner += [c for c in links if "\n" in c.inner]
         at, levels = 0, []
         for i, line in enumerate(body.split("\n")):
             if any(c.start <= at < c.end for c in inner):
@@ -132,9 +133,14 @@ def _returns_with_nothing_open(markdown: str) -> list[int]:
             at += len(line) + 1
         for c in inner:
             # A group's lines start under its `[`; a link's label on its line.
-            walk(first + body.count("\n", 0, c.start) + (c.url is None), c.inner)
+            is_group = c.url is None
+            walk(
+                first + body.count("\n", 0, c.start) + is_group,
+                c.inner,
+                depth + is_group,
+            )
 
-    walk(1, text)
+    walk(1, text, 0)
     return sorted(found)
 
 

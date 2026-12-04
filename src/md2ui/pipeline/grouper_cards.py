@@ -68,12 +68,14 @@ _CARD_SENTINEL_RE = re.compile(r"⟦md2ui-card-(\d+)⟧")
 _CARD_SENTINEL_MARK = "⟦"  # cheap "might contain one" pre-check
 
 
-def _scan_bracket_constructs(text: str) -> list[_BracketConstruct]:
+def _scan_bracket_constructs(
+    text: str, groups_open: int = 0
+) -> list[_BracketConstruct]:
     """Every *top-level* construct in ``text``: the bracket groups
     (``grouper_groups``) and the link and image constructs outside them, in
-    document order."""
+    document order. *groups_open* groups already hold ``text``."""
     links = _scan_links(text)
-    groups, _ = scan_groups(text, links)
+    groups, _ = scan_groups(text, links, groups_open)
     links = [c for c in links if not any(g.start < c.start < g.end for g in groups)]
     return sorted(groups + links, key=lambda c: c.start)
 
@@ -139,6 +141,7 @@ def _rewrite_constructs(
     depth: int = 0,
     in_link: bool = False,
     in_image: bool = False,
+    groups_open: int = 0,
 ) -> str:
     """Normalise every link / image construct in *text*. One scan, three
     outcomes per construct.
@@ -174,7 +177,8 @@ def _rewrite_constructs(
     past ``_MAX_CARD_DEPTH``.
 
     Single-line content that needs none of the above is returned byte for
-    byte unchanged.
+    byte unchanged. *groups_open* is how many bracket groups hold *text*: a
+    group may not nest past ``grouper_groups._MAX_GROUP_DEPTH``.
 
     Time: O(N × nesting) — a discarded construct's label is rescanned as a text
     of its own, once per level of links nested in it. Space: O(N).
@@ -183,7 +187,7 @@ def _rewrite_constructs(
     once per four characters (``[[[x]()]()]()``), so a few kilobytes would
     otherwise exhaust Python's stack and fail the whole document.
     """
-    frames = [_Frame(text, _scan_bracket_constructs(text))]
+    frames = [_Frame(text, _scan_bracket_constructs(text, groups_open))]
     while True:
         f = frames[-1]
         if f.next == len(f.constructs):
@@ -201,7 +205,7 @@ def _rewrite_constructs(
             # `][` the next one starts on the line the last one closed on.
             f.out.append(f.text[f.prev : c.start] or "\n" * bool(f.prev))
             f.prev = c.end
-            f.out.append(_plant_card(c, ctx, depth, in_link, in_image))
+            f.out.append(_plant_card(c, ctx, depth, in_link, in_image, groups_open))
             continue
         f.out.append(f.text[f.prev : c.start])
         f.prev = c.end
@@ -221,12 +225,14 @@ def _rewrite_constructs(
             # card. Such a button takes its own clicks and the card the
             # rest of its area (``render_actions.hit_region``, ADR-404).
             if not c.is_image:
-                frames.append(_Frame(c.inner, _scan_bracket_constructs(c.inner)))
+                frames.append(
+                    _Frame(c.inner, _scan_bracket_constructs(c.inner, groups_open))
+                )
             continue
 
         if block:
             # Flattening block content would mangle it: it becomes a card.
-            f.out.append(_plant_card(c, ctx, depth, in_link, in_image))
+            f.out.append(_plant_card(c, ctx, depth, in_link, in_image, groups_open))
             continue
 
         if "\n" in f.text[c.start : c.end]:
@@ -253,6 +259,7 @@ def _plant_card(
     depth: int,
     in_link: bool,
     in_image: bool,
+    groups_open: int,
 ) -> str:
     """Stash a block-content construct and return its sentinel.
 
@@ -265,7 +272,7 @@ def _plant_card(
     # not match HEADING_PATTERN — the body would parse as flat text. Only
     # the COMMON prefix goes, so nested indentation inside the card (a
     # sub-list, say) is preserved. A group (no URL) is neither a link nor an
-    # image and takes no depth.
+    # image and takes no card depth, only a level of group depth.
     link = c.url is not None
     inner = _rewrite_constructs(
         textwrap.dedent(c.inner),
@@ -273,6 +280,7 @@ def _plant_card(
         depth + link,
         in_link or (link and not c.is_image),
         in_image or c.is_image,
+        groups_open + (not link),
     )
     inner = finish_lines(inner, HEADING_PATTERN, BACKSLASH_ESCAPE_RE)
     cid = len(ctx.specs)

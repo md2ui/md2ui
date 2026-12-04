@@ -19,7 +19,9 @@ Pinned here:
     and a line after `]` stays in the section around it;
   * a group of groups is no card (no flag), yet still a node: two outer pairs
     of the same tiles are two runs;
-  * groups nest past the card depth limit;
+  * groups nest past the card depth limit, up to a limit of their own: a `[`
+    deeper than `_MAX_GROUP_DEPTH` and its `]` stay text, so nesting of any
+    depth groups and checks without exhausting the stack;
   * a row's edge cell that is only `+++` spacers stays that row's space when
     the row is bracketed, as it does unbracketed;
   * a link label of two lines with a blank line between is a card, not a pill;
@@ -35,7 +37,7 @@ import io
 from md2ui import check_marks, session
 from md2ui.check import check_markdown
 from md2ui.pipeline.grouper_glue import _collapse_groups
-from md2ui.pipeline.grouper_groups import scan_groups
+from md2ui.pipeline.grouper_groups import _MAX_GROUP_DEPTH, scan_groups
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 
 _KIT = None
@@ -180,6 +182,42 @@ def test_groups_nest_past_the_card_depth_limit():
     assert "[" not in leaves and "]" not in leaves
 
 
+def _nested(depth: int) -> str:
+    """Groups *depth* deep, a line in each above the next."""
+    return "".join(f"[\nline {i}\n" for i in range(depth)) + "end\n" + "]\n" * depth
+
+
+def _height(node: MarkdownGroupNode) -> int:
+    return 1 + max((_height(c) for c in node.children), default=0)
+
+
+def test_groups_nest_to_the_group_depth_limit():
+    root = _group(_nested(_MAX_GROUP_DEPTH))
+    leaves = [n.content for n in _walk(root) if not n.children]
+    assert leaves == [f"line {i}" for i in range(_MAX_GROUP_DEPTH)] + ["end"], leaves
+    assert _height(root) == _MAX_GROUP_DEPTH + 2  # the root, each group, a line
+
+
+def test_a_group_past_the_limit_is_text():
+    # The `[` that would open one group too many, and its `]`, are lines of
+    # the deepest group; every group above is as it was.
+    deep = _MAX_GROUP_DEPTH + 1
+    root = _group(_nested(deep))
+    leaves = [n.content for n in _walk(root) if not n.children]
+    lines = [f"line {i}" for i in range(deep)]
+    assert leaves == [*lines[:-1], "[", lines[-1], "end", "]"], leaves
+    assert _height(root) == _MAX_GROUP_DEPTH + 2
+    assert scan_groups(_nested(deep), [])[1] == []  # matched: not stray
+
+
+def test_nesting_ten_thousand_deep_groups_and_checks():
+    # Once 249 deep exhausted the stack, grouping or checking. The bare shape
+    # keeps this fast: each line past the limit is a leaf of its own.
+    root = _group("[\n" * 10_000 + "a\nb\n" + "]\n" * 10_000)
+    assert _height(root) == 3, _shape(root)  # the root, the groups as one, a line
+    check_markdown("[\n" * 300 + "a\nb\n" + "]\n" * 300, _kit())
+
+
 def _walk(node: MarkdownGroupNode):
     yield node
     for child in node.children:
@@ -307,6 +345,9 @@ TESTS = [
     test_sections_at_one_rank_split_a_group,
     test_a_group_of_groups_is_no_card_but_bounds_its_run,
     test_groups_nest_past_the_card_depth_limit,
+    test_groups_nest_to_the_group_depth_limit,
+    test_a_group_past_the_limit_is_text,
+    test_nesting_ten_thousand_deep_groups_and_checks,
     test_a_link_label_with_a_blank_line_is_a_card,
     test_an_unmatched_bracket_is_text_and_check_names_it,
     test_brackets_out_of_column_zero_fenced_or_escaped_stay_text,

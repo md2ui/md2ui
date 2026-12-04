@@ -336,13 +336,13 @@ def _group_spans(markdown: str) -> list[tuple[int, int]]:
     text = "\n".join(line if n in shown else "" for n, line in enumerate(lines, 1))
     spans: list[tuple[int, int]] = []
 
-    def walk(first: int, body: str) -> None:
-        for g in scan_groups(body, _scan_links(body))[0]:
+    def walk(first: int, body: str, depth: int) -> None:
+        for g in scan_groups(body, _scan_links(body), depth)[0]:
             opened = first + body.count("\n", 0, g.start)
             spans.append((opened, first + body.count("\n", 0, g.end - 1)))
-            walk(opened + 1, g.inner)
+            walk(opened + 1, g.inner, depth + 1)
 
-    walk(1, text)
+    walk(1, text, 0)
     return spans
 
 
