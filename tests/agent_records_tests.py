@@ -16,18 +16,22 @@ Pinned here:
   * ``MessageLog.record`` carries a page across a replacement and a re-send;
   * a heading of markers that never close is named in linear time;
   * a patch adds whole sections after or before a named one, past its ``<<<``,
-    or removes one, and refuses with the call to make instead.
+    or removes one, and refuses with the call to make instead;
+  * a CRLF message is kept, hashed and sent as LF, so its sections, a patch and a
+    replace read it exactly as its LF twin (the grouper reads it so too).
 
 Run with: uv run python tests/agent_records_tests.py
 """
 
 import time
 
+from pathlib import Path
+
 from md2ui import session
 from md2ui.mcp_demo_records import freshness
 from md2ui.pipeline.grouper_feed_slots import feed_slots, with_value
 from md2ui.wire import MessageLog
-from md2ui.wire_frames import FrameError
+from md2ui.wire_frames import FrameError, md_hash
 from md2ui.wire_patch import (
     insert_section_markdown,
     patch_page,
@@ -390,7 +394,62 @@ def test_a_heading_of_unclosed_markers_reads_in_linear_time():
     print(f"  ✓  a 48 KB heading of unclosed markers reads in {took:.2f} s")
 
 
+def _crlf(text: str) -> str:
+    return text.replace("\n", "\r\n")
+
+
+def test_a_crlf_message_is_kept_and_sent_as_lf():
+    """The server's copy is LF, whatever the agent's line ends: the frame's ``md``,
+    the stored copy and the end frame's hash are those of the LF twin."""
+    log = MessageLog(_kit())
+    message, end = log.record("c1", _crlf(BANDS))
+    assert message["md"] == BANDS and log.markdown("c1") == BANDS, repr(message["md"])
+    assert end["h"] == md_hash(BANDS), (end["h"], md_hash(BANDS))
+    print("  ✓  a CRLF message is kept, hashed and sent as its LF twin")
+
+
+def _spans(markdown: str) -> list[tuple]:
+    return [(s.name, s.line, s.end, s.closed) for s in sections(markdown)]
+
+
+def test_a_crlf_message_has_the_sections_of_its_lf_twin():
+    """A `<<<` stop read as `<<<\\r` was missed: tests-task-lists.md had 0 sections
+    as LF and 6 as CRLF, and BANDS' closed sections ran on."""
+    tasks = Path(__file__).parent.parent / "data/markdown/tests/tests-task-lists.md"
+    for i, text in enumerate((BANDS, tasks.read_text(encoding="utf-8"))):
+        log = MessageLog(_kit())
+        log.record(f"c{i}", _crlf(text))
+        crlf, lf = _spans(log.markdown(f"c{i}")), _spans(text)
+        assert crlf == lf, (crlf, lf)
+    print("  ✓  a CRLF message has the sections, ends and closers of its LF twin")
+
+
+def test_a_crlf_patch_patches_as_its_lf_twin():
+    """A CRLF page patched with a CRLF section gives the LF edit, not mixed line
+    ends; and a replace on it, or with a CRLF pair, does what the LF one does."""
+    edits = []
+    for to in (lambda t: t, _crlf):
+        log = MessageLog(_kit())
+        log.record("c1", to(BANDS))
+        edits.append(patch_page(log, "c1", to("new body\nmore"), "repo", None)[1])
+        log.record("c2", to(_COVERS))
+        pairs = [(to("ab0.jpg)"), to("a.jpg)"))]
+        edits.append(patch_page(log, "c2", "", None, None, replace=pairs)[1])
+        try:
+            pairs = [(to("ab1.jpg)\n**Mix 1**"), to("a.jpg)\n**Mix 1**"))]
+            patch_page(log, "c2", "", None, None, replace=pairs)
+        except FrameError as exc:
+            edits.append(str(exc))
+    lf, crlf = edits[:3], edits[3:]
+    assert crlf == lf, (crlf, lf)
+    assert "\r" not in "".join(crlf) and "one line" in lf[2], lf[2]
+    print("  ✓  a CRLF patch and replace give the edit of their LF twins")
+
+
 TESTS = [
+    test_a_crlf_message_is_kept_and_sent_as_lf,
+    test_a_crlf_message_has_the_sections_of_its_lf_twin,
+    test_a_crlf_patch_patches_as_its_lf_twin,
     test_replace_edits_exact_text_where_a_section_cannot_be_named,
     test_replace_refuses_what_it_cannot_place_safely,
     test_a_replace_quoting_a_fed_slot_names_the_slot,

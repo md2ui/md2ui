@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import Literal
 
 from md2ui import session
-from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN
+from md2ui.pipeline.grouper_block_ast import HEADING_ID_PATTERN, HEADING_PATTERN, lf
 from md2ui.pipeline.render_actions import Target
 from md2ui.wire import MessageLog
 from md2ui.wire_edits import _LINK_TOKEN, _signature, _targets
@@ -406,7 +406,10 @@ def patch_page(
     latest message, whichever id named it; with *side*, *section* is the one the
     new sections go beside. *x* is an ordinal of the message it was read on, so
     that one must still be the page's latest, as for ``mark``. *replace* edits
-    exact text instead, on the page's latest message."""
+    exact text instead, on the page's latest message. *markdown* and *replace* are
+    read as LF, as the page was stored (``MessageLog.record``)."""
+    markdown = lf(markdown)
+    replace = [(lf(a), lf(b)) for a, b in replace] if replace is not None else None
     if x is None:
         mid = log.pages.latest(message_id)
     else:

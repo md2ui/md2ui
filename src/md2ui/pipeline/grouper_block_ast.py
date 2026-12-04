@@ -29,6 +29,12 @@ HEADING_PATTERN = re.compile(r"^(#{1,6})\s")
 _ITEM_OPENING_TAIL_RE = re.compile(r"[ \t]*(?:\[[ xX]\][ \t]+)?")
 
 
+def lf(text: str) -> str:
+    """*text* with CRLF and a lone CR read as LF: what a line is, for every reader
+    of a document's lines (the grouper, and the server's copy of what it sent)."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def _indent(line: str) -> int:
     return len(line) - len(line.lstrip(" \t"))
 

@@ -46,7 +46,7 @@ from md2ui.pipeline.grouper_sliders import (
 from md2ui.pipeline.grouper_fingerprints import ASTPatternAnalyzer
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.grouper_element_walk import _peel_boundary_dps_walk
-from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN, _build_block_ast
+from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN, _build_block_ast, lf
 from md2ui.pipeline.grouper_block_passes import (
     _assign_source_line_ids,
     _prune_empty,
@@ -114,7 +114,7 @@ class MarkdownGrouper:
 
     def __init__(self, text: str):
         # LF only, before anything reads it (spacers, code): a server's text may be CRLF.
-        self.text = text.replace("\r\n", "\n").replace("\r", "\n")
+        self.text = lf(text)
         self.ast: MarkdownGroupNode | None = None
         # The document's id counters, explicit rather than loose on self:
         # see grouper_ids.IdMint for why they are an object.

@@ -321,7 +321,10 @@ src/md2ui/app.py = 1081
 # 2026-11-15 finding refused-commit-press-spends-its-button: +7 (554 -> 561) --
 # verify checks everything before it records anything, so a refused press spends
 # nothing; the recording of a commit's `vs` values moved out of _settle to that point.
-src/md2ui/wire.py = 561
+# 2026-12-04 finding crlf-is-not-normalized-by-the-grouper: +2 (561 -> 563) -- record
+# reads a message as LF at the server's entry (grouper_block_ast.lf), so its sections,
+# patches, marks, hash and frame see the lines the grouper sees.
+src/md2ui/wire.py = 563
 # wire_frames.py: whether a frame is WELL FORMED, and nothing about what it names. It
 # imports nothing from md2ui on purpose: a validator that could reach a target would
 # be tempted to check one, and that check belongs on the other side.

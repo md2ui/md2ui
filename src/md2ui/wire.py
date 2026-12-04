@@ -32,6 +32,7 @@ from md2ui.pipeline.render_actions import (
     action_targets,
     commit_carries,
 )
+from md2ui.pipeline.grouper_block_ast import lf
 from md2ui.pipeline.render_choices import choice_name
 from md2ui.wire_bars import set_bar_markdown
 from md2ui.wire_edits import (
@@ -292,11 +293,12 @@ class MessageLog:
         continues: str | None = None,
         renewed: Collection[str] = (),
     ) -> list[dict]:
-        """Store a complete message and return the frames that send it whole:
-        the message, then its end. A replaced message is stale from now on; one
-        whose frame a client would refuse is refused here, before anything.
-        *continues* is a message this one re-sends: the same page, sent again;
-        *renewed* names the sections whose data it gives anew (``wire_patch``)."""
+        """Store a complete message, read as LF, and return the frames that send it
+        whole: the message, then its end. A replaced message is stale from now on; one
+        whose frame a client would refuse is refused here, before anything. *continues*
+        is a message this one re-sends: the same page, sent again; *renewed* names the
+        sections whose data it gives anew (``wire_patch``)."""
+        markdown = lf(markdown)
         frame: dict = {"t": "m", "m": message_id, "md": markdown}
         if replaces is not None:
             frame["r"] = replaces
