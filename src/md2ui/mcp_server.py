@@ -338,12 +338,12 @@ def build_server(
         param the renderer ignores, repeated pictures with no ratio, an escape that
         draws its backslash, a document that draws nothing, an element spelling neither
         this theme (``guide("theme")``) nor a pattern declares, a card whose number of
-        buttons breaks its run, an ``agent:`` param written twice. An issue with a
-        mechanical fix carries its ``line``, the ``text`` there and its
-        ``replacements``: pick one. A ``note`` is advice (one offer shown twice, a run
-        whose cards are not all tappable), never a defect; an ``advice`` note names,
-        under ``read``, the section of the notes that teaches something your answer
-        used, with what to write. An empty list means none were found."""
+        buttons breaks its run, an ``agent:`` param written twice, a slug too long to
+        send. An issue with a mechanical fix carries its ``line``, the ``text`` there
+        and its ``replacements``: pick one. A ``note`` is advice (one offer shown twice,
+        a run whose cards are not all tappable), never a defect; an ``advice`` note
+        names, under ``read``, the section of the notes that teaches something your
+        answer used, with what to write. An empty list means none were found."""
         contract = shell.run(lambda: theme_lint.answer_contract(theme_path))
 
         def work() -> list[dict]:

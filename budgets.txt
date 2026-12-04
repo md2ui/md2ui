@@ -392,7 +392,9 @@ src/md2ui/mcp_demo.py = 1033
 # the new unmatched `[` / `]`) moved to check_marks.py, with the prose-line reader.
 # 2026-12-04, owner-approved: +11 (705 -> 716): `duplicate-param`, an `agent:` key
 # written twice, whose earlier value is dropped. A target check, read in the target loop.
-src/md2ui/check.py = 716
+# 2026-12-04, owner-approved: +12 (716 -> 728): `long-slug`, an action the wire refuses
+# to send (over wire_frames.MAX_SLUG code points). Same loop, same concept.
+src/md2ui/check.py = 728
 # wire_server.py: the reference WebSocket binding (ADR-601) -- one conversation,
 # served, and the one place that knows WHO is watching (`Presence`): its queue,
 # streams, feeds, patches, handshake and per-connection state. Only the thing

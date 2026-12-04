@@ -23,7 +23,8 @@ Pinned here:
     or linked to their own action, they are not;
   * a link's ``md2ui.*`` param that nothing reads is a warning: any one on a
     non-``agent:`` link, anything but ``commit`` on an ``agent:`` one;
-  * an ``agent:`` param written more than once is a warning naming the key;
+  * an ``agent:`` param written more than once is a warning naming the key, and
+    a slug over the wire's ``MAX_SLUG``, counted in code points, is another;
   * a badge chip glued to words with a space (``check_cuts``: ``Name `Verified` ``, ``- `Love`
     Text``) is a note offering ` | `; a chip of code in a sentence, a chip already
     cut off (` | `, ` ... `), a chip beside a ` - ` (the dash note's) and an emoji
@@ -40,6 +41,7 @@ import sys
 
 from md2ui import check_cuts, session
 from md2ui.check import check_markdown
+from md2ui.wire_frames import MAX_SLUG
 
 _MODELS = None
 
@@ -322,6 +324,19 @@ def test_a_param_written_twice_is_named():
     print("  ✓  check: an agent: param written twice is named")
 
 
+def test_a_slug_the_wire_refuses_is_named():
+    """The wire refuses an event whose slug is over ``MAX_SLUG`` code points, so
+    the button would draw and never send."""
+    assert not _coded(_check(f"[Go](agent:{'a' * MAX_SLUG})\n"), "long-slug")
+    [issue] = _coded(_check(f"[Go](agent:{'a' * (MAX_SLUG + 1)})\n"), "long-slug")
+    assert issue["level"] == "warning" and issue["x"] == 0, issue
+    assert f"is {MAX_SLUG + 1} characters" in issue["message"], issue
+    # Code points, as the wire's `len` counts: 128 two-byte letters pass.
+    assert not _coded(_check(f"[Go](agent:{'é' * MAX_SLUG})\n"), "long-slug")
+    assert _coded(_check(f"[Go](agent:{'é' * (MAX_SLUG + 1)})\n"), "long-slug")
+    print("  ✓  check: a slug over the wire's limit is named; at the limit it is not")
+
+
 def test_a_chip_glued_to_words_is_a_note():
     doc = (
         "## Reviews\n\n### Jennifer Martinez `Verified`\n\n"
@@ -368,6 +383,7 @@ def test_a_chip_glued_to_words_is_a_note():
 
 TESTS = [
     test_a_param_written_twice_is_named,
+    test_a_slug_the_wire_refuses_is_named,
     test_a_chip_glued_to_words_is_a_note,
     test_a_link_param_nothing_reads_is_named,
     test_task_boxes_no_button_commits_are_a_note,
