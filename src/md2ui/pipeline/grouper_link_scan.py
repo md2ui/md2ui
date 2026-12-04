@@ -7,6 +7,8 @@ labels; what each one becomes (flattened, carded or discarded) is
 """
 
 import re
+from bisect import bisect_left
+from typing import NamedTuple
 
 from md2ui.pipeline.grouper_types import LINK_DESTINATION_RE, _BracketConstruct
 
@@ -19,7 +21,18 @@ _MAX_CONSTRUCT_LINES = 40
 _MAX_CONSTRUCT_CHARS = 4000
 
 
-def _scan_links(text: str) -> list[_BracketConstruct]:
+class LinkTables(NamedTuple):
+    """What :func:`_construct_ends` finds in a text, by offset in that text."""
+
+    starts: list[int]  # every unescaped "[", and every "!" before one, in order
+    closes: dict[int, int]  # each "[" that closes, to its "]"
+    lines: dict[int, int]  # each bracket, to the newlines before it
+    parens: dict[int, int]  # each "(" that closes on its line, to its ")"
+
+
+def _scan_links(
+    text: str, tables: LinkTables | None = None, base: int = 0
+) -> list[_BracketConstruct]:
     """Find every *top-level* link / image construct in ``text``.
 
     A balanced scanner rather than a regex: the label may itself contain
@@ -36,47 +49,59 @@ def _scan_links(text: str) -> list[_BracketConstruct]:
     ``)`` (:func:`_construct_ends`), both under _MAX_CONSTRUCT_CHARS from the
     construct's start, and the label within _MAX_CONSTRUCT_LINES newlines.
 
+    *tables*, when given, are those of a text that holds *text* at offset
+    *base* as a construct's label: just past an unescaped ``[``, up to the
+    ``]`` matching it. Every bracket inside is then matched inside, escapes
+    pair as they do from the label's start, and a paren matched at or past
+    its end is unmatched in it, so the tables hold for the label as they
+    stand; a nest of labels is then matched once, not once per level.
+
     Time: O(N) — the brackets and parens are matched in one pass, so a
-    candidate costs O(1) steps before the destination pattern reads its URL.
-    Space: O(N).
+    candidate costs O(1) steps before the destination pattern reads its URL,
+    and the scan jumps over each construct it finds. Given *tables*, O(the
+    candidates outside the constructs found). Space: O(N).
     """
     out: list[_BracketConstruct] = []
-    n = len(text)
-    starts, closes, lines, parens = _construct_ends(text)
-    i = 0
-    for open_idx in starts:
-        if open_idx < i:  # inside the construct found last
-            continue
-        is_image = text[open_idx] == "!"
+    if tables is None:
+        tables, base = _construct_ends(text), 0
+    starts, closes, lines, parens = tables
+    end = base + len(text)  # every offset below is one in the tables' text
+    x = bisect_left(starts, base)
+    while x < len(starts) and starts[x] < end:
+        open_idx = starts[x]
+        x += 1
+        is_image = text[open_idx - base] == "!"
         bracket_idx = open_idx + is_image
-        limit = min(n, open_idx + _MAX_CONSTRUCT_CHARS)
+        limit = min(end, open_idx + _MAX_CONSTRUCT_CHARS)
 
-        j = closes.get(bracket_idx, n)
+        j = closes.get(bracket_idx, end)
         # "](" must be adjacent — a lone "[...]" is not a construct.
         if (
             j >= limit
             or lines[j] - lines[bracket_idx] > _MAX_CONSTRUCT_LINES
-            or j + 1 >= n
-            or text[j + 1] != "("
+            or j + 1 >= end
+            or text[j + 1 - base] != "("
         ):
             continue
 
         # The URL runs to the ")" matching the "(", on the same line.
-        k = parens.get(j + 1, n)
-        if k >= limit or not LINK_DESTINATION_RE.fullmatch(text, j + 2, k):
+        k = parens.get(j + 1, end)
+        if k >= limit or not LINK_DESTINATION_RE.fullmatch(
+            text, j + 2 - base, k - base
+        ):
             continue
 
         out.append(
             _BracketConstruct(
-                start=open_idx,
-                end=k + 1,
+                start=open_idx - base,
+                end=k + 1 - base,
                 is_image=is_image,
-                inner=text[bracket_idx + 1 : j],
-                url=text[j + 2 : k],
-                raw=text[open_idx : k + 1],
+                inner=text[bracket_idx + 1 - base : j - base],
+                url=text[j + 2 - base : k - base],
+                raw=text[open_idx - base : k + 1 - base],
             )
         )
-        i = k + 1
+        x = bisect_left(starts, k + 1, x)  # past the construct's own brackets
     return out
 
 
@@ -85,9 +110,7 @@ def _scan_links(text: str) -> list[_BracketConstruct]:
 _CONSTRUCT_MARK_RE = re.compile(r"\\.|!(?=\[)|[\[\]()\n]", re.DOTALL)
 
 
-def _construct_ends(
-    text: str,
-) -> tuple[list[int], dict[int, int], dict[int, int], dict[int, int]]:
+def _construct_ends(text: str) -> LinkTables:
     """Where a construct may start, where each label and destination ends, in
     one pass.
 
@@ -129,4 +152,4 @@ def _construct_ends(
                 parens[open_parens.pop()] = at
         elif mark == "!":
             starts.append(at)
-    return starts, closes, lines, parens
+    return LinkTables(starts, closes, lines, parens)

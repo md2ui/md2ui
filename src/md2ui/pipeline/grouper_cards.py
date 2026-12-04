@@ -36,7 +36,7 @@ from md2ui.pipeline.grouper_block_splits import (
 from md2ui.pipeline.grouper_escapes import BACKSLASH_ESCAPE_RE
 from md2ui.pipeline.grouper_groups import heading_level, mark_group, scan_groups
 from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
-from md2ui.pipeline.grouper_link_scan import _scan_links
+from md2ui.pipeline.grouper_link_scan import LinkTables, _construct_ends, _scan_links
 from md2ui.pipeline.grouper_sliders import _SLIDER_RE
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.grouper_types import (
@@ -69,12 +69,16 @@ _CARD_SENTINEL_MARK = "⟦"  # cheap "might contain one" pre-check
 
 
 def _scan_bracket_constructs(
-    text: str, groups_open: int = 0
+    text: str,
+    groups_open: int = 0,
+    tables: LinkTables | None = None,
+    base: int = 0,
 ) -> list[_BracketConstruct]:
     """Every *top-level* construct in ``text``: the bracket groups
     (``grouper_groups``) and the link and image constructs outside them, in
-    document order. *groups_open* groups already hold ``text``."""
-    links = _scan_links(text)
+    document order. *groups_open* groups already hold ``text``; *tables* and
+    *base* are :func:`_scan_links`'."""
+    links = _scan_links(text, tables, base)
     groups, _ = scan_groups(text, links, groups_open)
     links = [c for c in links if not any(g.start < c.start < g.end for g in groups)]
     return sorted(groups + links, key=lambda c: c.start)
@@ -180,14 +184,17 @@ def _rewrite_constructs(
     byte unchanged. *groups_open* is how many bracket groups hold *text*: a
     group may not nest past ``grouper_groups._MAX_GROUP_DEPTH``.
 
-    Time: O(N × nesting) — a discarded construct's label is rescanned as a text
-    of its own, once per level of links nested in it. Space: O(N).
+    Time: O(N) Python steps — a discarded construct's label is scanned with
+    the brackets matched in *text* (``_scan_links``' *tables*), so a nest of
+    labels costs O(its constructs), not a scan of each label. Each label is
+    still copied and its lines split once a level, in C. Space: O(N).
 
     The discard is a loop over a stack of texts, not a recursion: links nest
     once per four characters (``[[[x]()]()]()``), so a few kilobytes would
     otherwise exhaust Python's stack and fail the whole document.
     """
-    frames = [_Frame(text, _scan_bracket_constructs(text, groups_open))]
+    tables = _construct_ends(text)
+    frames = [_Frame(text, 0, _scan_bracket_constructs(text, groups_open, tables))]
     while True:
         f = frames[-1]
         if f.next == len(f.constructs):
@@ -225,8 +232,13 @@ def _rewrite_constructs(
             # card. Such a button takes its own clicks and the card the
             # rest of its area (``render_actions.hit_region``, ADR-404).
             if not c.is_image:
+                at = f.base + c.start + 1  # the label's offset in *text*
                 frames.append(
-                    _Frame(c.inner, _scan_bracket_constructs(c.inner, groups_open))
+                    _Frame(
+                        c.inner,
+                        at,
+                        _scan_bracket_constructs(c.inner, groups_open, tables, at),
+                    )
                 )
             continue
 
@@ -243,10 +255,12 @@ def _rewrite_constructs(
 
 @dataclass
 class _Frame:
-    """One text :func:`_rewrite_constructs` is rewriting: its constructs, the
-    next one to take, where the text not yet copied starts, and the output."""
+    """One text :func:`_rewrite_constructs` is rewriting: where it starts in
+    the text the call was given, its constructs, the next one to take, where
+    the text not yet copied starts, and the output."""
 
     text: str
+    base: int
     constructs: list[_BracketConstruct]
     next: int = 0
     prev: int = 0

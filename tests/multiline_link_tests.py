@@ -22,7 +22,7 @@ Run with: uv run python tests/multiline_link_tests.py
 
 import sys
 
-from md2ui.pipeline import grouper_link_scan
+from md2ui.pipeline import grouper_cards, grouper_groups, grouper_link_scan
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 from md2ui.pipeline.grouper_cards import (
     _CARD_SENTINEL_RE,
@@ -126,9 +126,10 @@ def test_deeply_nested_link_reads_as_its_innermost_label():
     print("  ✓  990 nested links read as 3 do")
 
 
-def _scan_steps(text: str) -> int:
-    """The lines of ``grouper_link_scan`` executed to scan *text*: its work,
-    counted the same on any machine at any load, as a clock cannot be."""
+def _steps(call, *modules) -> int:
+    """The lines of *modules* executed by *call*: its work, counted the same on
+    any machine at any load, as a clock cannot be."""
+    files = {m.__file__ for m in modules}
     steps = 0
 
     def count(frame, event, arg):
@@ -137,14 +138,19 @@ def _scan_steps(text: str) -> int:
         return count
 
     def enter(frame, event, arg):
-        return count if frame.f_code.co_filename == grouper_link_scan.__file__ else None
+        return count if frame.f_code.co_filename in files else None
 
     sys.settrace(enter)
     try:
-        grouper_link_scan._scan_links(text)
+        call()
     finally:
         sys.settrace(None)
     return steps
+
+
+def _scan_steps(text: str) -> int:
+    """The lines of ``grouper_link_scan`` executed to scan *text*."""
+    return _steps(lambda: grouper_link_scan._scan_links(text), grouper_link_scan)
 
 
 def _assert_linear(shape, n: int) -> None:
@@ -153,6 +159,26 @@ def _assert_linear(shape, n: int) -> None:
     small, large = _scan_steps(shape(n)), _scan_steps(text)
     assert large <= 2.1 * small, f"{small} steps, then {large} for twice the input"
     assert large <= 20 * len(text), f"{large} steps for {len(text)} bytes"
+
+
+def test_nested_links_rewrite_in_linear_steps():
+    """Each discarded label was scanned afresh, its brackets matched again once
+    a level, so a nest 990 deep took 0.5 s: twice the depth cost four times the
+    steps. Every level reads the brackets matched in the whole text."""
+
+    def rewrite_steps(depth: int) -> int:
+        text = _nested_links(depth)
+        return _steps(
+            lambda: _rewrite_constructs(text, CardContext(IdMint())),
+            grouper_link_scan,
+            grouper_cards,
+            grouper_groups,
+        )
+
+    small, large = rewrite_steps(250), rewrite_steps(500)
+    assert large <= 2.1 * small, f"{small} steps, then {large} for twice the depth"
+    assert large <= 200 * 500, f"{large} steps for 500 levels"
+    print("  ✓  nested links rewrite in linear steps")
 
 
 def test_unclosed_brackets_scan_in_linear_steps():
@@ -307,6 +333,7 @@ TESTS = [
     test_scanner_abandons_runaway_candidate,
     test_deeply_nested_links_group,
     test_deeply_nested_link_reads_as_its_innermost_label,
+    test_nested_links_rewrite_in_linear_steps,
     test_unclosed_brackets_scan_in_linear_steps,
     test_unclosed_destinations_scan_in_linear_steps,
     test_flatten_matches_single_line_form,
