@@ -724,6 +724,41 @@ def test_a_code_span_keeps_its_backslashes():
     print("  ✓  a code span keeps its backslashes; escapes outside it resolve")
 
 
+def test_crlf_groups_as_its_lf_twin():
+    """A server hands the grouper the text as received, so CRLF (or a lone CR)
+    must group exactly as LF: the same tree, the same runs, and a code block's
+    source -- and so its copied text -- with no ``\\r``. ``banco-plata`` drew raw
+    markers when CRLF hid its blank lines; ``revolut`` has ``+++`` spacers,
+    which are read before preprocess."""
+    import json
+    import sys
+    from pathlib import Path
+
+    from md2ui.pipeline.render_code_blocks import copied_text
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "scripts"))
+    from grouper_snapshot import _runs
+
+    def grouped(text: str) -> str:
+        tree = session.group_markdown(text, _KIT)
+        assert tree is not None
+        return json.dumps(tree.to_dict(), sort_keys=True) + json.dumps(_runs(tree))
+
+    render = root / "data/markdown/tests-render"
+    for path in ("banking-financial/banco-plata", "banking-financial/revolut"):
+        lf = (render / path / "content.md").read_text()
+        for eol in ("\r\n", "\r"):
+            assert grouped(lf.replace("\n", eol)) == grouped(lf), (path, repr(eol))
+    code = "Run:\n\n```sh\nmake check\nmake assets\n```\n"
+    for eol in ("\r\n", "\r"):
+        crlf = code.replace("\n", eol)
+        assert code_blocks(crlf) == code_blocks(code), repr(eol)
+        assert [copied_text(c) for c in code_blocks(crlf)] == [
+            "make check\nmake assets"
+        ]
+
+
 # ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
@@ -784,6 +819,7 @@ TESTS = [
     test_a_heading_style_line_inside_a_list_item_or_quote,
     test_a_near_heading_style_line_stays_text,
     test_a_code_span_keeps_its_backslashes,
+    test_crlf_groups_as_its_lf_twin,
 ]
 
 if __name__ == "__main__":

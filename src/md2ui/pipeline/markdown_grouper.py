@@ -113,7 +113,8 @@ class MarkdownGrouper:
     """
 
     def __init__(self, text: str):
-        self.text = text
+        # LF only, before anything reads it (spacers, code): a server's text may be CRLF.
+        self.text = text.replace("\r\n", "\n").replace("\r", "\n")
         self.ast: MarkdownGroupNode | None = None
         # The document's id counters, explicit rather than loose on self:
         # see grouper_ids.IdMint for why they are an object.
