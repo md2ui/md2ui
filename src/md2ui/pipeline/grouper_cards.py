@@ -36,24 +36,16 @@ from md2ui.pipeline.grouper_block_splits import (
 from md2ui.pipeline.grouper_escapes import BACKSLASH_ESCAPE_RE
 from md2ui.pipeline.grouper_groups import heading_level, mark_group, scan_groups
 from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
+from md2ui.pipeline.grouper_link_scan import _scan_links
 from md2ui.pipeline.grouper_sliders import _SLIDER_RE
 from md2ui.pipeline.grouper_tables import _subgroup_tables_walk
 from md2ui.pipeline.grouper_types import (
-    LINK_DESTINATION_RE,
     MarkdownGroupNode,
     NodeType,
     _BracketConstruct,
     _CardSpec,
 )
 from md2ui.utils.image_params import destination_url
-
-# A candidate that runs past either bound is abandoned. Without them a stray
-# "[" scans to end-of-document before failing, making N stray brackets O(N^2).
-_MAX_CONSTRUCT_LINES = 40
-
-
-_MAX_CONSTRUCT_CHARS = 4000
-
 
 # How many levels of *cards* may nest. An ordinary inline link inside a card is
 # not a card and does not consume depth, so 2 covers the real shapes (a link
@@ -84,99 +76,6 @@ def _scan_bracket_constructs(text: str) -> list[_BracketConstruct]:
     groups, _ = scan_groups(text, links)
     links = [c for c in links if not any(g.start < c.start < g.end for g in groups)]
     return sorted(groups + links, key=lambda c: c.start)
-
-
-def _scan_links(text: str) -> list[_BracketConstruct]:
-    """Find every *top-level* link / image construct in ``text``.
-
-    A balanced scanner rather than a regex: the label may itself contain
-    brackets (``[![](icon.svg)](/x)``), which ``\\[[^\\]]*\\]`` cannot count.
-    Nested constructs are deliberately *not* returned — they live inside the
-    enclosing construct's ``inner`` and are the caller's business.
-
-    Backslash-escaped characters are skipped, so ``\\[not a link\\](x)`` is not
-    reported. A construct may span lines inside its label; its destination is
-    a link's (``LINK_DESTINATION``), so ``[card](/my file)`` is not one.
-
-    Time: O(N) amortised — each candidate is bounded by _MAX_CONSTRUCT_CHARS /
-    _MAX_CONSTRUCT_LINES, so a failed scan cannot walk the whole document.
-    Space: O(number of constructs).
-    """
-    out: list[_BracketConstruct] = []
-    n = len(text)
-    i = 0
-    while i < n:
-        ch = text[i]
-        if ch == "\\":
-            i += 2
-            continue
-        is_image = ch == "!" and i + 1 < n and text[i + 1] == "["
-        if not is_image and ch != "[":
-            i += 1
-            continue
-
-        open_idx = i
-        bracket_idx = i + 1 if is_image else i
-        limit = min(n, open_idx + _MAX_CONSTRUCT_CHARS)
-
-        # Walk the label, counting nested brackets.
-        j = bracket_idx + 1
-        depth = 1
-        lines = 0
-        while j < limit:
-            c = text[j]
-            if c == "\\":
-                j += 2
-                continue
-            if c == "\n":
-                lines += 1
-                if lines > _MAX_CONSTRUCT_LINES:
-                    break
-            elif c == "[":
-                depth += 1
-            elif c == "]":
-                depth -= 1
-                if depth == 0:
-                    break
-            j += 1
-        # "](" must be adjacent — a lone "[...]" is not a construct.
-        if depth != 0 or j + 1 >= n or text[j] != "]" or text[j + 1] != "(":
-            i += 1
-            continue
-
-        # Walk the URL, counting nested parens. A URL never spans lines.
-        k = j + 2
-        pdepth = 1
-        while k < limit:
-            c = text[k]
-            if c == "\\":
-                k += 2
-                continue
-            if c == "\n":
-                break
-            if c == "(":
-                pdepth += 1
-            elif c == ")":
-                pdepth -= 1
-                if pdepth == 0:
-                    break
-            k += 1
-        if pdepth or k >= n or not LINK_DESTINATION_RE.fullmatch(text, j + 2, k):
-            i += 1
-            continue
-
-        out.append(
-            _BracketConstruct(
-                start=open_idx,
-                end=k + 1,
-                is_image=is_image,
-                inner=text[bracket_idx + 1 : j],
-                url=text[j + 2 : k],
-                raw=text[open_idx : k + 1],
-            )
-        )
-        i = k + 1
-    return out
 
 
 @dataclass

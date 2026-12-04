@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 
 from md2ui.pipeline.grouper_block_splits import SECTION_STOP_RE, divider_fell_back
-from md2ui.pipeline.grouper_cards import _scan_links
+from md2ui.pipeline.grouper_link_scan import _scan_links
 from md2ui.pipeline.grouper_groups import scan_groups
 
 

@@ -19,7 +19,7 @@ import copy
 import re
 
 from md2ui.check_marks import prose_lines
-from md2ui.pipeline.grouper_cards import _scan_links
+from md2ui.pipeline.grouper_link_scan import _scan_links
 from md2ui.pipeline.grouper_groups import scan_groups
 from md2ui.pipeline.grouper_charts import (
     LINE_ASCII,
