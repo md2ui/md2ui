@@ -162,6 +162,13 @@ def test_unclosed_brackets_scan_in_linear_steps():
     print("  ✓  unclosed brackets scan in linear steps")
 
 
+def test_unclosed_destinations_scan_in_linear_steps():
+    """Each "(" after a closed label once walked to the end of its line, or
+    4,000 characters, counting parens: "[a](" 3,200 times took 1.3 s."""
+    _assert_linear(lambda n: "[a](" * n, 400)
+    print("  ✓  unclosed destinations scan in linear steps")
+
+
 # ---------------------------------------------------------------------------
 # Flattening
 # ---------------------------------------------------------------------------
@@ -301,6 +308,7 @@ TESTS = [
     test_deeply_nested_links_group,
     test_deeply_nested_link_reads_as_its_innermost_label,
     test_unclosed_brackets_scan_in_linear_steps,
+    test_unclosed_destinations_scan_in_linear_steps,
     test_flatten_matches_single_line_form,
     test_flatten_preserves_variant_and_emoji,
     test_trailing_space_still_reads_as_pure_emoji,

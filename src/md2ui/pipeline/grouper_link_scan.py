@@ -32,16 +32,17 @@ def _scan_links(text: str) -> list[_BracketConstruct]:
     a link's (``LINK_DESTINATION``), so ``[card](/my file)`` is not one.
 
     Each ``[`` is tried in turn, and one that fails is given up for the next.
-    Its label is the text up to its matching ``]`` (:func:`_label_ends`), which
-    must lie under _MAX_CONSTRUCT_CHARS from the construct's start and
-    _MAX_CONSTRUCT_LINES newlines from its ``[``.
+    Its label runs to its matching ``]`` and its destination to the matching
+    ``)`` (:func:`_construct_ends`), both under _MAX_CONSTRUCT_CHARS from the
+    construct's start, and the label within _MAX_CONSTRUCT_LINES newlines.
 
-    Time: O(N) for the labels, matched in one pass, plus a destination walk of
-    up to _MAX_CONSTRUCT_CHARS for each label that closes onto "(". Space: O(N).
+    Time: O(N) — the brackets and parens are matched in one pass, so a
+    candidate costs O(1) steps before the destination pattern reads its URL.
+    Space: O(N).
     """
     out: list[_BracketConstruct] = []
     n = len(text)
-    starts, closes, lines = _label_ends(text)
+    starts, closes, lines, parens = _construct_ends(text)
     i = 0
     for open_idx in starts:
         if open_idx < i:  # inside the construct found last
@@ -60,24 +61,9 @@ def _scan_links(text: str) -> list[_BracketConstruct]:
         ):
             continue
 
-        # Walk the URL, counting nested parens. A URL never spans lines.
-        k = j + 2
-        pdepth = 1
-        while k < limit:
-            c = text[k]
-            if c == "\\":
-                k += 2
-                continue
-            if c == "\n":
-                break
-            if c == "(":
-                pdepth += 1
-            elif c == ")":
-                pdepth -= 1
-                if pdepth == 0:
-                    break
-            k += 1
-        if pdepth or k >= n or not LINK_DESTINATION_RE.fullmatch(text, j + 2, k):
+        # The URL runs to the ")" matching the "(", on the same line.
+        k = parens.get(j + 1, n)
+        if k >= limit or not LINK_DESTINATION_RE.fullmatch(text, j + 2, k):
             continue
 
         out.append(
@@ -94,32 +80,40 @@ def _scan_links(text: str) -> list[_BracketConstruct]:
     return out
 
 
-# What the label scan reads: an escape (a backslash and the character after
-# it, a newline too), the "!" before a "[", a bracket, a newline.
-_LABEL_MARK_RE = re.compile(r"\\.|!(?=\[)|[\[\]\n]", re.DOTALL)
+# What the scan reads: an escape (a backslash and the character after it, a
+# newline too), the "!" before a "[", a bracket, a paren, a newline.
+_CONSTRUCT_MARK_RE = re.compile(r"\\.|!(?=\[)|[\[\]()\n]", re.DOTALL)
 
 
-def _label_ends(text: str) -> tuple[list[int], dict[int, int], dict[int, int]]:
-    """Where a construct may start and where each label ends, in one pass.
+def _construct_ends(
+    text: str,
+) -> tuple[list[int], dict[int, int], dict[int, int], dict[int, int]]:
+    """Where a construct may start, where each label and destination ends, in
+    one pass.
 
     Returns the offsets of every unescaped ``[`` and every ``!`` before one,
-    in order; each unescaped ``[`` that closes, mapped to its ``]``; and, for
-    every bracket, the count of newlines before it.
+    in order; each unescaped ``[`` that closes, mapped to its ``]``; for every
+    bracket, the count of newlines before it; and each unescaped ``(`` that
+    closes on its own line, mapped to its ``)``.
 
     A ``]`` closes the nearest ``[`` still open, which is where a walk from
-    that ``[`` counting brackets would end. Escapes pair from the start of the
-    text, and every walk starts just past an unescaped character, so a walk
-    pairs them the same way. Time: O(N), Space: O(N).
+    that ``[`` counting brackets would end; parens likewise, except that a
+    newline ends every walk, so it drops the ``(`` still open. Escapes pair
+    from the start of the text, and every walk starts just past an unescaped
+    character, so a walk pairs them the same way. Time: O(N), Space: O(N).
     """
     starts: list[int] = []
     closes: dict[int, int] = {}
     lines: dict[int, int] = {}
+    parens: dict[int, int] = {}
     stack: list[int] = []
+    open_parens: list[int] = []
     newlines = 0
-    for m in _LABEL_MARK_RE.finditer(text):
+    for m in _CONSTRUCT_MARK_RE.finditer(text):
         mark, at = m.group(), m.start()
         if mark == "\n":
             newlines += 1
+            open_parens.clear()
         elif mark == "[":
             starts.append(at)
             stack.append(at)
@@ -128,6 +122,11 @@ def _label_ends(text: str) -> tuple[list[int], dict[int, int], dict[int, int]]:
             lines[at] = newlines
             if stack:
                 closes[stack.pop()] = at
+        elif mark == "(":
+            open_parens.append(at)
+        elif mark == ")":
+            if open_parens:
+                parens[open_parens.pop()] = at
         elif mark == "!":
             starts.append(at)
-    return starts, closes, lines
+    return starts, closes, lines, parens
