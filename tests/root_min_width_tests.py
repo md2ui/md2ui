@@ -8,6 +8,10 @@ per-column minima — and the app shell hands it to ``_content_width`` as a floo
 Past that width the layout stops shrinking and the window scrolls horizontally,
 rather than being handed a width its content cannot render in.
 
+With no such floor, the lower bound is a PAGE floor: ``CONTENT_WIDTH_MIN`` is
+the narrowest page, so the content floor is it minus the root's horizontal
+padding, never under ``CONTENT_WIDTH_SANITY``.
+
 A table under ``Stacking cards: yes`` is the exception, and the last three tests
 are about it: down there the table is not a grid at all, every row is a card, so
 the floor is what a CARD needs and the page keeps shrinking to reach it. Only
@@ -29,6 +33,7 @@ from md2ui.pipeline.render_style import FontSet
 from md2ui.pipeline.theme import (
     CONTENT_WIDTH_MAX,
     CONTENT_WIDTH_MIN,
+    CONTENT_WIDTH_SANITY,
     TABLE_KEY_COL_MAX_SHARE,
     Theme,
 )
@@ -129,6 +134,40 @@ def test_the_floor_outranks_max_width():
     assert LR._content_width(2000.0, theme) == 400.0, "cap still caps growth"
     assert LR._content_width(2000.0, theme, min_width=900.0) == 900.0
     print("  ✓  the content floor outranks Max width")
+
+
+def _padded(side: float) -> Theme:
+    """A theme whose root pads each side by *side* px."""
+    t = Theme()
+    t.root.padding.left = t.root.padding.right = side
+    return t
+
+
+def test_the_floor_is_a_page_floor():
+    """``CONTENT_WIDTH_MIN`` is the narrowest PAGE: with 40px root padding a side,
+    the content shrinks to 240, so a 320px window does not scroll sideways."""
+    theme = _padded(40.0)
+    floor = CONTENT_WIDTH_MIN - 80.0
+    assert LR._content_width(10.0, theme) == floor
+    assert LR._content_width(floor, theme) + theme.root.padding.x == CONTENT_WIDTH_MIN
+    assert LR._content_width(300.0, theme) == 300.0
+    print(f"  ✓  a 40px-padded page bottoms out at {CONTENT_WIDTH_MIN:.0f}px wide")
+
+
+def test_a_huge_padding_stops_at_the_sanity_minimum():
+    """Padding wider than the page cannot collapse the content to nothing."""
+    for side in (80.0, 150.0, 400.0):
+        assert LR._content_width(10.0, _padded(side)) == CONTENT_WIDTH_SANITY, side
+    print(f"  ✓  the content never goes under {CONTENT_WIDTH_SANITY:.0f}px")
+
+
+def test_the_document_floor_outranks_the_page_floor():
+    """What the content needs still wins, either side of the page floor."""
+    theme = _padded(40.0)
+    assert LR._content_width(10.0, theme, min_width=300.0) == 300.0
+    assert LR._content_width(10.0, theme, min_width=200.0) == 240.0
+    assert LR._content_width(10.0, _padded(400.0), min_width=200.0) == 200.0
+    print("  ✓  document_min_width outranks the page floor")
 
 
 # ---------------------------------------------------------------------------
@@ -315,6 +354,9 @@ TESTS = [
     test_a_floor_under_the_sanity_minimum_changes_nothing,
     test_a_floor_over_the_sanity_minimum_stops_the_shrink,
     test_the_floor_outranks_max_width,
+    test_the_floor_is_a_page_floor,
+    test_a_huge_padding_stops_at_the_sanity_minimum,
+    test_the_document_floor_outranks_the_page_floor,
     test_document_min_width_needs_a_measurer,
     test_document_min_width_is_the_widest_unbreakable_leaf,
     test_document_min_width_reaches_through_nesting,

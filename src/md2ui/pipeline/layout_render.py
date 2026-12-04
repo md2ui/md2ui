@@ -146,6 +146,7 @@ from md2ui.pipeline.theme import (
     BG_IMAGE,
     CONTENT_WIDTH_MAX,
     CONTENT_WIDTH_MIN,
+    CONTENT_WIDTH_SANITY,
     EmojiTextStyle,
     InlineCodeTheme,
     PaddingBox,
@@ -380,25 +381,24 @@ def _content_width(
     by the chrome when the frame is shown), so the layout fills the window width
     when the frame is hidden.
 
-    The upper bound is the THEME's root ``Max width`` (default
-    ``CONTENT_WIDTH_MAX``); ``theme=None`` keeps that default, which is why the
-    parameter is optional — hand-built callers and tests pass a bare width.
+    The upper bound is the THEME's root ``Max width`` (default ``CONTENT_WIDTH_MAX``;
+    ``theme=None`` is ``Theme()``, so hand-built callers may pass a bare width).
+    The lower bound is a PAGE floor: ``CONTENT_WIDTH_MIN`` minus the root's
+    horizontal padding in THIS theme (the narrow band's, as the shells pass it),
+    so a 320px page fits; never under ``CONTENT_WIDTH_SANITY``.
 
     ``min_width`` is what the DOCUMENT's own content needs — the app shell
     measures it with ``generator_units.document_min_width`` and hands it in as a
     plain float (the renderer imports nothing from the generator). It outranks
-    both ``CONTENT_WIDTH_MIN`` and the cap, because content is incompressible: a
-    pill, a word and a table column do not shrink at draw time, so a width under
-    this one is a width the layout cannot render in, whatever asked for it.
-    ``Max width`` is a limit on GROWTH. Past this floor
-    the layout stops shrinking and the window scrolls horizontally instead.
-    Defaults to 0.0, so a caller with no measurer simply gets no floor.
+    both that floor and the cap, because content is incompressible: a pill, a
+    word and a table column do not shrink at draw time. ``Max width`` is a limit
+    on GROWTH. Past this floor the layout stops shrinking and the window scrolls
+    horizontally instead. Defaults to 0.0: no measurer, no floor.
     """
-    cap = (
-        getattr((theme or Theme()).root, "max_width", CONTENT_WIDTH_MAX)
-        or CONTENT_WIDTH_MAX
-    )
-    return float(max(CONTENT_WIDTH_MIN, min_width, min(cap, avail_w)))
+    t = theme or Theme()
+    cap = getattr(t.root, "max_width", CONTENT_WIDTH_MAX) or CONTENT_WIDTH_MAX
+    floor = max(CONTENT_WIDTH_SANITY, CONTENT_WIDTH_MIN - t.root.padding.x)
+    return float(max(floor, min_width, min(cap, avail_w)))
 
 
 def _content_origin_x(

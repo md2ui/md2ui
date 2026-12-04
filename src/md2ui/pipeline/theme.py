@@ -120,11 +120,15 @@ def resolve_section_style(
 ORPHAN_ROW_VALUES = ("left", "center", "stretch")
 
 # The layout content-width range. ``CONTENT_WIDTH_MAX`` is only the DEFAULT of
-# the root's ``Max width``; ``CONTENT_WIDTH_MIN`` is a sanity floor, not a
-# policy, so a typo can never collapse a layout to nothing. They live here
-# rather than in layout_render because the theme parser has to clamp against
-# them and layout_render already imports this module.
+# the root's ``Max width``. ``CONTENT_WIDTH_MIN`` is the narrowest PAGE, root
+# padding included: the content floor is it minus the root's horizontal padding,
+# so a 320px page reflows without scrolling sideways (WCAG 1.4.10).
+# ``CONTENT_WIDTH_SANITY`` bounds that subtraction, so a huge padding can never
+# collapse the content to nothing. They live here rather than in layout_render
+# because the theme parser has to clamp against them and layout_render already
+# imports this module.
 CONTENT_WIDTH_MIN = 320.0
+CONTENT_WIDTH_SANITY = 160.0
 
 # Most of a stacking-cards table's width a key label may take before it is
 # capped and the label wraps instead. Lives here for the same reason as the
