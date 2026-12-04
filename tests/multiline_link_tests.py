@@ -20,6 +20,9 @@ emoji badge, pill sizing) follows for free.
 Run with: uv run python tests/multiline_link_tests.py
 """
 
+import sys
+
+from md2ui.pipeline import grouper_link_scan
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper
 from md2ui.pipeline.grouper_cards import (
     _CARD_SENTINEL_RE,
@@ -121,6 +124,42 @@ def test_deeply_nested_link_reads_as_its_innermost_label():
         _processed(_nested_links(3)).to_dict()
     )
     print("  ✓  990 nested links read as 3 do")
+
+
+def _scan_steps(text: str) -> int:
+    """The lines of ``grouper_link_scan`` executed to scan *text*: its work,
+    counted the same on any machine at any load, as a clock cannot be."""
+    steps = 0
+
+    def count(frame, event, arg):
+        nonlocal steps
+        steps += event == "line"
+        return count
+
+    def enter(frame, event, arg):
+        return count if frame.f_code.co_filename == grouper_link_scan.__file__ else None
+
+    sys.settrace(enter)
+    try:
+        grouper_link_scan._scan_links(text)
+    finally:
+        sys.settrace(None)
+    return steps
+
+
+def _assert_linear(shape, n: int) -> None:
+    """Twice the input costs at most twice the steps, and few steps a byte."""
+    text = shape(2 * n)
+    small, large = _scan_steps(shape(n)), _scan_steps(text)
+    assert large <= 2.1 * small, f"{small} steps, then {large} for twice the input"
+    assert large <= 20 * len(text), f"{large} steps for {len(text)} bytes"
+
+
+def test_unclosed_brackets_scan_in_linear_steps():
+    """Each "[" that never closed once walked up to 4,000 characters before it
+    was given up, so 6,400 of them took 1.9 s."""
+    _assert_linear(lambda n: "[" * n + "x", 800)
+    print("  ✓  unclosed brackets scan in linear steps")
 
 
 # ---------------------------------------------------------------------------
@@ -261,6 +300,7 @@ TESTS = [
     test_scanner_abandons_runaway_candidate,
     test_deeply_nested_links_group,
     test_deeply_nested_link_reads_as_its_innermost_label,
+    test_unclosed_brackets_scan_in_linear_steps,
     test_flatten_matches_single_line_form,
     test_flatten_preserves_variant_and_emoji,
     test_trailing_space_still_reads_as_pure_emoji,
