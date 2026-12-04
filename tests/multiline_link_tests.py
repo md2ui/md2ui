@@ -98,6 +98,31 @@ def test_scanner_abandons_runaway_candidate():
     print("  ✓  scanner abandons a runaway candidate")
 
 
+def _nested_links(depth: int) -> str:
+    """Links nested *depth* deep with empty destinations, four bytes a level:
+    ``[[[x]()]()]()``. About 1,000 levels fit in one 4,000-character label."""
+    return "[" * depth + "x" + "]()" * depth + "\n"
+
+
+def test_deeply_nested_links_group():
+    """A link inside a link is discarded to its label, level after level. That
+    once recursed once per level and raised RecursionError near 990 levels
+    (4 KB), failing the whole document."""
+    for depth in (1_000, 10_000):
+        tree = str(_processed(_nested_links(depth)).to_dict())
+        assert "'[x]()'" in tree, f"depth {depth}: the innermost link is lost"
+    print("  ✓  links nested 1,000 and 10,000 deep group")
+
+
+def test_deeply_nested_link_reads_as_its_innermost_label():
+    """However deep, the links around a link read as nothing but its label: 990
+    levels, the most one 4,000-character label holds, group as 3 do."""
+    assert _processed(_nested_links(990)).to_dict() == (
+        _processed(_nested_links(3)).to_dict()
+    )
+    print("  ✓  990 nested links read as 3 do")
+
+
 # ---------------------------------------------------------------------------
 # Flattening
 # ---------------------------------------------------------------------------
@@ -234,6 +259,8 @@ TESTS = [
     test_scanner_balances_parens_in_url,
     test_scanner_reads_a_links_destination,
     test_scanner_abandons_runaway_candidate,
+    test_deeply_nested_links_group,
+    test_deeply_nested_link_reads_as_its_innermost_label,
     test_flatten_matches_single_line_form,
     test_flatten_preserves_variant_and_emoji,
     test_trailing_space_still_reads_as_pure_emoji,

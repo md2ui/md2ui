@@ -176,32 +176,44 @@ def _rewrite_constructs(
     Single-line content that needs none of the above is returned byte for
     byte unchanged.
 
-    Time: O(N) — inner texts are disjoint, so the bounded recursion still
-    visits each character a constant number of times. Space: O(N).
-    """
-    constructs = _scan_bracket_constructs(text)
-    if not constructs:
-        return text
+    Time: O(N × nesting) — a discarded construct's label is rescanned as a text
+    of its own, once per level of links nested in it. Space: O(N).
 
-    out: list[str] = []
-    prev = 0
-    for c in constructs:
+    The discard is a loop over a stack of texts, not a recursion: links nest
+    once per four characters (``[[[x]()]()]()``), so a few kilobytes would
+    otherwise exhaust Python's stack and fail the whole document.
+    """
+    frames = [_Frame(text, _scan_bracket_constructs(text))]
+    while True:
+        f = frames[-1]
+        if f.next == len(f.constructs):
+            f.out.append(f.text[f.prev :])
+            done = "".join(f.out)
+            frames.pop()
+            if not frames:
+                return done
+            frames[-1].out.append(done)
+            continue
+        c = f.constructs[f.next]
+        f.next += 1
         if c.url is None:
             # A group is always a card, and always on a line of its own: after
             # `][` the next one starts on the line the last one closed on.
-            out.append(text[prev : c.start] or "\n" * bool(prev))
-            prev = c.end
-            out.append(_plant_card(c, ctx, depth, in_link, in_image))
+            f.out.append(f.text[f.prev : c.start] or "\n" * bool(f.prev))
+            f.prev = c.end
+            f.out.append(_plant_card(c, ctx, depth, in_link, in_image))
             continue
-        out.append(text[prev : c.start])
-        prev = c.end
+        f.out.append(f.text[f.prev : c.start])
+        f.prev = c.end
 
         same_kind = in_image if c.is_image else in_link
-        block = not _construct_is_inline_only(c.inner) or c.is_group_link(text)
+        block = not _construct_is_inline_only(c.inner) or c.is_group_link(f.text)
 
         if (same_kind and block) or (block and depth >= _MAX_CARD_DEPTH):
             # Prohibited or too deep: keep a link's visible label, drop an
-            # image entirely. The label may hold constructs of its own.
+            # image entirely. The label may hold constructs of its own, so it
+            # is rewritten next, in this same context, and its result takes
+            # this construct's place in ``f.out``.
             # Only a same-kind *card* is prohibited. A plain one has no
             # block content, so it cannot nest any further — it passes
             # through below and becomes an ordinary LINK or IMAGE leaf: a
@@ -209,21 +221,30 @@ def _rewrite_constructs(
             # card. Such a button takes its own clicks and the card the
             # rest of its area (``render_actions.hit_region``, ADR-404).
             if not c.is_image:
-                out.append(_rewrite_constructs(c.inner, ctx, depth, in_link, in_image))
+                frames.append(_Frame(c.inner, _scan_bracket_constructs(c.inner)))
             continue
 
         if block:
             # Flattening block content would mangle it: it becomes a card.
-            out.append(_plant_card(c, ctx, depth, in_link, in_image))
+            f.out.append(_plant_card(c, ctx, depth, in_link, in_image))
             continue
 
-        if "\n" in text[c.start : c.end]:
-            out.append(f"{'!' * c.is_image}[{flat_label(c.inner)}]({c.url})")
+        if "\n" in f.text[c.start : c.end]:
+            f.out.append(f"{'!' * c.is_image}[{flat_label(c.inner)}]({c.url})")
         else:
-            out.append(text[c.start : c.end])
+            f.out.append(f.text[c.start : c.end])
 
-    out.append(text[prev:])
-    return "".join(out)
+
+@dataclass
+class _Frame:
+    """One text :func:`_rewrite_constructs` is rewriting: its constructs, the
+    next one to take, where the text not yet copied starts, and the output."""
+
+    text: str
+    constructs: list[_BracketConstruct]
+    next: int = 0
+    prev: int = 0
+    out: list[str] = field(default_factory=list)
 
 
 def _plant_card(
