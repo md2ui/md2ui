@@ -50,11 +50,13 @@ def _scan_links(
     construct's start, and the label within _MAX_CONSTRUCT_LINES newlines.
 
     *tables*, when given, are those of a text that holds *text* at offset
-    *base* as a construct's label: just past an unescaped ``[``, up to the
-    ``]`` matching it. Every bracket inside is then matched inside, escapes
-    pair as they do from the label's start, and a paren matched at or past
-    its end is unmatched in it, so the tables hold for the label as they
-    stand; a nest of labels is then matched once, not once per level.
+    *base*, cut where no escape spans the cut and no ``[`` follows it: a
+    label (just past an unescaped ``[``, up to its ``]``) or a group's body
+    (from a line's start to the ``]`` line). Escapes then pair as from the
+    cut, and a pair of brackets or of parens both inside is matched as it
+    would be in *text* alone: whatever is open outside lies below it on the
+    stack. A match at or past the end is no match, so the tables hold as they
+    stand, and a nest of labels or groups is matched once, not once a level.
 
     Time: O(N) — the brackets and parens are matched in one pass, so a
     candidate costs O(1) steps before the destination pattern reads its URL,
@@ -66,8 +68,8 @@ def _scan_links(
         tables, base = _construct_ends(text), 0
     starts, closes, lines, parens = tables
     end = base + len(text)  # every offset below is one in the tables' text
-    x = bisect_left(starts, base)
-    while x < len(starts) and starts[x] < end:
+    x, last = bisect_left(starts, base), bisect_left(starts, end)
+    while x < last:
         open_idx = starts[x]
         x += 1
         is_image = text[open_idx - base] == "!"
@@ -101,7 +103,8 @@ def _scan_links(
                 raw=text[open_idx - base : k + 1 - base],
             )
         )
-        x = bisect_left(starts, k + 1, x)  # past the construct's own brackets
+        if x < last and starts[x] <= k:  # past the construct's own brackets
+            x = bisect_left(starts, k + 1, x, last)
     return out
 
 

@@ -147,6 +147,8 @@ def _rewrite_constructs(
     in_link: bool = False,
     in_image: bool = False,
     groups_open: int = 0,
+    tables: LinkTables | None = None,
+    base: int = 0,
 ) -> str:
     """Normalise every link / image construct in *text*. One scan, three
     outcomes per construct.
@@ -183,19 +185,24 @@ def _rewrite_constructs(
 
     Single-line content that needs none of the above is returned byte for
     byte unchanged. *groups_open* is how many bracket groups hold *text*: a
-    group may not nest past ``grouper_groups._MAX_GROUP_DEPTH``.
+    group may not nest past ``grouper_groups._MAX_GROUP_DEPTH``. *tables* and
+    *base*, given, are ``_scan_links``': those of the text a card's body was
+    cut from, which hold for the body as it stands (``_plant_card``).
 
-    Time: O(N) Python steps — a discarded construct's label is scanned with
-    the brackets matched in *text* (``_scan_links``' *tables*), so a nest of
-    labels costs O(its constructs), not a scan of each label. Each label is
-    still copied and its lines split once a level, in C. Space: O(N).
+    Time: O(N) Python steps — a discarded construct's label, and a card's body
+    unchanged by its dedent, is scanned with the brackets matched in the text
+    it came from (``_scan_links``' *tables*), so a nest of labels costs O(its
+    constructs), not a scan of each label. Each label is still copied and its
+    lines split once a level, in C. Space: O(N).
 
     The discard is a loop over a stack of texts, not a recursion: links nest
     once per four characters (``[[[x]()]()]()``), so a few kilobytes would
     otherwise exhaust Python's stack and fail the whole document.
     """
-    tables = _construct_ends(text)
-    frames = [_Frame(text, 0, _scan_bracket_constructs(text, groups_open, tables))]
+    if tables is None:
+        tables, base = _construct_ends(text), 0
+    found = _scan_bracket_constructs(text, groups_open, tables, base)
+    frames = [_Frame(text, base, found)]
     while True:
         f = frames[-1]
         if f.next == len(f.constructs):
@@ -213,7 +220,11 @@ def _rewrite_constructs(
             # `][` the next one starts on the line the last one closed on.
             f.out.append(f.text[f.prev : c.start] or "\n" * bool(f.prev))
             f.prev = c.end
-            f.out.append(_plant_card(c, ctx, depth, in_link, in_image, groups_open))
+            f.out.append(
+                _plant_card(
+                    c, ctx, depth, in_link, in_image, groups_open, tables, f.base
+                )
+            )
             continue
         f.out.append(f.text[f.prev : c.start])
         f.prev = c.end
@@ -247,7 +258,11 @@ def _rewrite_constructs(
 
         if block:
             # Flattening block content would mangle it: it becomes a card.
-            f.out.append(_plant_card(c, ctx, depth, in_link, in_image, groups_open))
+            f.out.append(
+                _plant_card(
+                    c, ctx, depth, in_link, in_image, groups_open, tables, f.base
+                )
+            )
             continue
 
         if "\n" in f.text[c.start : c.end]:
@@ -287,12 +302,16 @@ def _plant_card(
     in_link: bool,
     in_image: bool,
     groups_open: int,
+    tables: LinkTables,
+    base: int,
 ) -> str:
     """Stash a block-content construct and return its sentinel.
 
     The body is normalised in the same way as the document (so nested
     constructs inside it are flattened, carded or discarded) with this
-    construct's kind added to the enclosing set.
+    construct's kind added to the enclosing set. *tables* are those of the
+    text that holds *c* at *base*: a body its dedent leaves as it stands is
+    scanned with them (``_scan_links``), not matched again.
     """
     # Dedent first: a card written inside a list item carries that item's
     # continuation indent on every line, and an indented ``## Title`` does
@@ -301,13 +320,20 @@ def _plant_card(
     # sub-list, say) is preserved. A group (no URL) is neither a link nor an
     # image and takes no card depth, only a level of group depth.
     link = c.url is not None
+    body = textwrap.dedent(c.inner)
+    # Where the body starts in the tables' text: past a link's "[", or past a
+    # group's "[" line; a group's "]" opens the line after the body.
+    at = base + c.start + c.is_image + 1 if link else base + c.end - 1 - len(c.inner)
+    same = body == c.inner
     inner = _rewrite_constructs(
-        textwrap.dedent(c.inner),
+        body,
         ctx,
         depth + link,
         in_link or (link and not c.is_image),
         in_image or c.is_image,
         groups_open + (not link),
+        tables if same else None,
+        at if same else 0,
     )
     inner = finish_lines(inner, HEADING_PATTERN, BACKSLASH_ESCAPE_RE)
     cid = len(ctx.specs)
