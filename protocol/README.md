@@ -67,7 +67,9 @@ stream cut short its actions never enable.
    streamed (`m` with the first chunk, `d` frames for the rest, then `z`); a message with
    no Markdown — a stream of no chunks too — is an `m` with empty `md`, then `z`. The client
    may render while it streams; **it enables the message's actions only after `z`**, and
-   checks `h` against what it assembled.
+   checks `h` against what it assembled. **A message's lines end in LF**: a server reads
+   CRLF and a lone CR as LF before it stores, hashes or sends a message, so `h`, sections
+   and patches all count the lines the client groups.
 3. A message with `r` replaces the named one **in place, keeping the scroll**. This is how
    the agent changes state (a tick, a disabled choice): the replaced message is from then on
    stale, and its events are rejected.
