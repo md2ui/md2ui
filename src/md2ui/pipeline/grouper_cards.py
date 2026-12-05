@@ -11,6 +11,7 @@ sentinel the expander missed.
 
 import re
 import textwrap
+from bisect import bisect_left
 from dataclasses import dataclass, field
 
 from md2ui.pipeline.grouper_block_ast import HEADING_PATTERN, _build_block_ast
@@ -218,7 +219,9 @@ def _rewrite_constructs(
         f.prev = c.end
 
         same_kind = in_image if c.is_image else in_link
-        block = not _construct_is_inline_only(c.inner) or c.is_group_link(f.text)
+        block = not _construct_is_inline_only(c.inner) or c.is_group_link(
+            f.text, *f.lines_around(c)
+        )
 
         if (same_kind and block) or (block and depth >= _MAX_CARD_DEPTH):
             # Prohibited or too deep: keep a link's visible label, drop an
@@ -265,6 +268,16 @@ class _Frame:
     next: int = 0
     prev: int = 0
     out: list[str] = field(default_factory=list)
+    newlines: list[int] | None = None  # where each "\n" is, once a line is asked
+
+    def lines_around(self, c: _BracketConstruct) -> tuple[int, int]:
+        """Where the line *c* starts on starts, and where the one it ends on
+        ends: O(log lines), where a search from *c* would walk its lines."""
+        if self.newlines is None:
+            self.newlines = [m.start() for m in re.finditer("\n", self.text)]
+        nl = self.newlines
+        i, j = bisect_left(nl, c.start), bisect_left(nl, c.end)
+        return nl[i - 1] + 1 if i else 0, nl[j] if j < len(nl) else len(self.text)
 
 
 def _plant_card(

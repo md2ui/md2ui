@@ -22,7 +22,7 @@ from md2ui.pipeline.grouper_split_criteria import Criterion
 from md2ui.pipeline.grouper_ids import IdMint, _inherit_glue
 from md2ui.pipeline.grouper_inline_marks import _SPLIT_WRAP_CHARS, _detect_style_wrap
 from md2ui.pipeline.grouper_node_reads import _classification_text
-from md2ui.pipeline.grouper_ranges import _partition_ranges
+from md2ui.pipeline.grouper_ranges import _partition_ranges, _span_holder
 from md2ui.pipeline.grouper_types import MarkdownGroupNode, NodeType
 from md2ui.pipeline import grouper_value_splits
 
@@ -148,7 +148,8 @@ def _partition_data_points(
     coordinates.  Data points that span a split boundary are silently
     dropped (compact patterns make this exceedingly rare in practice).
 
-    Time:  O(C + R) where C = len(parent_content), R = len(data_points).
+    Time:  O(C + R log C) where C = len(parent_content), R = len(data_points):
+    the holder of each data point is bisected (``_span_holder``).
     Space: O(R).
     """
     if not data_points:
@@ -208,18 +209,15 @@ def _partition_data_points(
 
     # Assign each data point to the first child that fully contains it.
     partitioned: list[list[dict]] = [[] for _ in result]
+    holder = _span_holder(child_ranges)
     for dp in data_points:
         dp_start, dp_end = dp["start"], dp["end"]
-        for i, r in enumerate(child_ranges):
-            if r is None:
-                continue
-            c_start, c_end, lead_off = r
-            if dp_start >= c_start and dp_end <= c_end:
-                adjusted = dict(dp)
-                adjusted["start"] = dp_start - c_start + lead_off
-                adjusted["end"] = dp_end - c_start + lead_off
-                partitioned[i].append(adjusted)
-                break
+        if found := holder(dp_start, dp_end):
+            i, (c_start, _, lead_off) = found
+            adjusted = dict(dp)
+            adjusted["start"] = dp_start - c_start + lead_off
+            adjusted["end"] = dp_end - c_start + lead_off
+            partitioned[i].append(adjusted)
 
     return partitioned
 

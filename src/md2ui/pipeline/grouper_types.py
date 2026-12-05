@@ -289,6 +289,9 @@ class _CardSpec(NamedTuple):
 # a spaced ` ... ` spring between two words. An escaped mark is text, as on any line.
 _ROW_LABEL_RE = re.compile(r"\S \.\.\. \S")
 _ESCAPED_MARK_RE = re.compile(r"\\.")
+# What may stand before a link alone on its line: blanks, and a list marker.
+_ALONE_BEFORE_RE = re.compile(r"\s*(?:(?:[-*+]|\d+[.)])\s)?\s*")
+_BLANK_RE = re.compile(r"\s*")
 
 
 class _BracketConstruct(NamedTuple):
@@ -301,21 +304,18 @@ class _BracketConstruct(NamedTuple):
     url: str | None  # raw text between the parens; None for a bracket group
     raw: str  # the whole construct, verbatim
 
-    def is_group_link(self, text: str) -> bool:
+    def is_group_link(self, text: str, line_start: int, line_end: int) -> bool:
         """A link alone on its lines, or a list item's whole content, whose label
         holds two lines, blank lines between them or not, or one line that lays
         itself out: a card of those lines, not a pill. A one-line label without layout stays a pill, an
         image's alt is metadata, and a link wrapped inside a sentence is prose.
+        *line_start*, *line_end*: where its first line starts, its last ends, in *text*.
 
         A one-line label lays itself out when it holds a spaced ` ... ` spring
         (``_ROW_LABEL_RE``). A pill is only as wide as its words, so a spring
         means nothing inside one; it can only mean a row. Inside the row every
         mark divides as on any line, ` - ` included. A ` - ` alone never makes
         a row: names carry one (`[Amazon - Echo Show 11](…)`)."""
-        before = text[text.rfind("\n", 0, self.start) + 1 : self.start].lstrip()
-        if m := _LIST_MARKER_RE.match(before):
-            before = before[m.end() :]  # a list item's content is a line of its own
-        after = text[self.end :].split("\n", 1)[0]
         lines = sum(1 for line in self.inner.split("\n") if line.strip())
         row = lines == 1 and bool(
             _ROW_LABEL_RE.search(_ESCAPED_MARK_RE.sub("", self.inner))
@@ -323,7 +323,8 @@ class _BracketConstruct(NamedTuple):
         return (
             (lines >= 2 or row)
             and not self.is_image
-            and not (before.strip() or after.strip())
+            and bool(_ALONE_BEFORE_RE.fullmatch(text, line_start, self.start))
+            and bool(_BLANK_RE.fullmatch(text, self.end, line_end))
         )
 
 

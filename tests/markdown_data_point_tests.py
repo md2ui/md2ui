@@ -7,11 +7,14 @@ carry correctly-partitioned data_points after every KV-split path.
 Run with: uv run markdown_data_point_tests.py
 """
 
+import sys
+
 from md2ui.pipeline.data_point_detector import (
     DataPointDetector,
     DataPointType,
 )
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, MarkdownGroupNode, NodeType
+from md2ui.pipeline import grouper_ranges, grouper_split_apply
 from md2ui.pipeline.grouper_split_apply import _partition_data_points
 
 # ---------------------------------------------------------------------------
@@ -181,6 +184,43 @@ def test_partition_identical_sibling_segments():
     print("  ✓  partition fix: 3 identical sibling segments each receive one dp")
 
 
+def _partition_steps(n: int) -> int:
+    """The lines of the partition executed to hand n links' data points to the
+    n pieces of their one line: its work, the same at any load, as a clock is not."""
+    parent = " ".join(f"[l{i}](u{i})" for i in range(n))
+    pieces = parent.split(" ")
+    dps, at = [], 0
+    for piece in pieces:
+        dps.append({"type": DataPointType.LINK, "start": at, "end": at + len(piece)})
+        at += len(piece) + 1
+    files = {grouper_split_apply.__file__, grouper_ranges.__file__}
+    steps = 0
+
+    def count(frame, event, arg):
+        nonlocal steps
+        steps += event == "line"
+        return count
+
+    def enter(frame, event, arg):
+        return count if frame.f_code.co_filename in files else None
+
+    sys.settrace(enter)
+    try:
+        shares = _partition_data_points(parent, dps, [(None, p) for p in pieces])
+    finally:
+        sys.settrace(None)
+    assert [len(share) for share in shares] == [1] * n
+    return steps
+
+
+def test_partition_of_a_line_of_links_is_linear():
+    """Each data point was looked for from the first piece on, so a line of
+    6,400 links spent 1.2 s here: twice the links cost four times the steps."""
+    small, large = _partition_steps(400), _partition_steps(800)
+    assert large <= 2.1 * small, f"{small} steps, then {large} for twice the links"
+    print("  ✓  a line of links partitions its data points in linear steps")
+
+
 # ---------------------------------------------------------------------------
 # Emoji persistence inside a LINK data point
 #
@@ -274,6 +314,7 @@ TESTS = [
     test_iso_date_not_matched_inside_hyphenated_identifier,
     test_iso_date_standalone_still_matched,
     test_partition_identical_sibling_segments,
+    test_partition_of_a_line_of_links_is_linear,
     test_link_label_emoji_persisted_in_value,
     test_link_multi_emoji_run_flattened_per_char,
     test_link_without_emoji_has_no_emojis_key,

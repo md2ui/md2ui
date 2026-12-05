@@ -244,7 +244,10 @@ src/md2ui/pipeline/render_place.py = 1226
 # (grouper_feed_slots), with its to_dict and from_dict; the rest paid by a shorter
 # __init__ signature (net +1).
 # 2026-11-29: 1055 -> 1054, the never-emitted `bullet_point` node type removed.
-src/md2ui/pipeline/grouper_types.py = 1054
+# 2026-12-04: to 1055 -- `is_group_link` reads the text around a link in place
+# (two patterns and the line bounds), not a copy of its line and of the rest of the
+# document per link, which made a line of links quadratic.
+src/md2ui/pipeline/grouper_types.py = 1055
 # grouper_block_splits.py: where the document divides into blocks and lines join --
 # hard breaks, item-scoped `:::` / `...` / `+++`, list typing.
 # One concept, asked of lines before anything is cut; holding it here keeps

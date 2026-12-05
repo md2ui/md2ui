@@ -195,6 +195,34 @@ def test_unclosed_destinations_scan_in_linear_steps():
     print("  ✓  unclosed destinations scan in linear steps")
 
 
+class _CountingText(str):
+    """A text that counts the characters sliced out of it."""
+
+    read = 0
+
+    def __getitem__(self, key):
+        part = str.__getitem__(self, key)
+        _CountingText.read += len(part)
+        return part
+
+
+def _rewrite_reads(n: int) -> int:
+    """The characters of a line of n row links the rewrite slices out."""
+    text = _CountingText(" ".join(f"[a ... b{i}](/u{i})" for i in range(n)) + "\n")
+    _CountingText.read = 0
+    _rewrite_constructs(text, CardContext(IdMint()))
+    return _CountingText.read
+
+
+def test_a_line_of_links_is_read_in_linear_characters():
+    """Whether a link stands alone on its line was read by copying the line
+    before it and the whole text after it, once a link: twice the links on one
+    line cost four times the characters."""
+    small, large = _rewrite_reads(400), _rewrite_reads(800)
+    assert large <= 2.1 * small, f"{small} characters, then {large} for twice the links"
+    print("  ✓  a line of links is read in linear characters")
+
+
 # ---------------------------------------------------------------------------
 # Flattening
 # ---------------------------------------------------------------------------
@@ -334,6 +362,7 @@ TESTS = [
     test_deeply_nested_links_group,
     test_deeply_nested_link_reads_as_its_innermost_label,
     test_nested_links_rewrite_in_linear_steps,
+    test_a_line_of_links_is_read_in_linear_characters,
     test_unclosed_brackets_scan_in_linear_steps,
     test_unclosed_destinations_scan_in_linear_steps,
     test_flatten_matches_single_line_form,

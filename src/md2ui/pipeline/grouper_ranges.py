@@ -15,6 +15,8 @@ which takes a ``MarkdownGroupNode``, lives in ``grouper_node_reads`` instead.
 """
 
 import re
+from bisect import bisect_left, bisect_right
+from collections.abc import Callable, Sequence
 
 
 _BRACKET_QUOTE_CHARS = re.compile(r"[()\"`']")
@@ -49,7 +51,7 @@ def _partition_ranges(
     start/end are remapped to child-local coordinates.  Ranges spanning a
     split boundary are silently dropped.
 
-    Time: O(C + P) where C = len(parent_content), P = len(ranges).
+    Time: O(C + P log C) where C = len(parent_content), P = len(ranges).
     """
     if not ranges:
         return [[] for _ in result]
@@ -74,16 +76,41 @@ def _partition_ranges(
             child_ranges.append(None)
 
     partitioned: list[list[tuple[int, int]]] = [[] for _ in result]
+    holder = _span_holder(child_ranges)
     for ps, pe in ranges:
-        for i, cr in enumerate(child_ranges):
-            if cr is None:
-                continue
-            cs, ce = cr
-            if ps >= cs and pe <= ce:
-                partitioned[i].append((ps - cs, pe - cs))
-                break
+        if found := holder(ps, pe):
+            i, (cs, _) = found
+            partitioned[i].append((ps - cs, pe - cs))
 
     return partitioned
+
+
+def _span_holder[S: tuple[int, ...]](
+    spans: Sequence[S | None],
+) -> Callable[[int, int], tuple[int, S] | None]:
+    """Which of *spans* first holds a run: ``holder(start, end)`` is the index
+    and the span of the first ``(s, e, ...)`` with ``s <= start`` and
+    ``end <= e``, or ``None``. A ``None`` span is a child that was not located.
+
+    The spans are a split's children located in order, each found at or past
+    the end of the one before, so their starts and their ends both never
+    decrease. The spans starting at or before *start* are then a prefix, those
+    of them ending at or after *end* its tail, and the first holder is where
+    that tail begins: two bisections, where a walk from the first span made a
+    split of R values into C pieces cost R x C / 2 steps.
+
+    Time: O(C) to build, O(log C) a lookup.
+    """
+    located = [(i, r) for i, r in enumerate(spans) if r is not None]
+    starts = [r[0] for _, r in located]
+    ends = [r[1] for _, r in located]
+
+    def holder(start: int, end: int) -> tuple[int, S] | None:
+        p = bisect_right(starts, start)
+        m = bisect_left(ends, end, 0, p)
+        return located[m] if m < p else None
+
+    return holder
 
 
 def _merge_pq(
