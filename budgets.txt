@@ -30,7 +30,7 @@ src/md2ui/pipeline/grouper_column_rows.py = 547
 src/md2ui/pipeline/render_hints.py = 279
 # grouper_split_criteria.py: the rules the grouper asks to tell prose from
 # structure (the KEY_VALUE, SEPARATOR and ELEMENT criteria). Under the default.
-src/md2ui/pipeline/grouper_split_criteria.py = 384
+src/md2ui/pipeline/grouper_split_criteria.py = 324
 # data_point_detector.py is the ENGINE and the pattern table: the registry,
 # detect_all, overlap resolution, and the ordered map of regex -> type -> parser.
 # One concept: the table's ORDER is meaningful (overlap resolution reads it), so

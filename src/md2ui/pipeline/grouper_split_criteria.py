@@ -209,8 +209,11 @@ def _is_labelled_paragraph(text: str) -> bool:
 _DETACHED_COLON = re.compile(r"(?:^|\s):[A-Za-z]")
 # A mid-line spring inside a sentence is an ellipsis, a pause the author wrote:
 # `He paused ... unsure what to say next.` The lowercase word after the dots
-# and the full stop at the end are what a row never has.
-_ELLIPSIS_PAUSE = re.compile(r"\S \.\.\. [a-z].*[.!?]$")
+# and the full stop at the end are what a row never has. The end is read once
+# in `_prose_shape`, so this pattern has no `.*[.!?]$` tail: that tail ran to
+# the end of the line and back from every spring, and a line of k springs cost
+# k times its length.
+_ELLIPSIS_PAUSE = re.compile(r"\S \.\.\. [a-z]")
 # A lone trailing `...` after one plain region is a truncation:
 # `Loading your dashboard ...`. As a spring it would push the text to the
 # edge it already sits at, so nothing is lost by reading it as punctuation.
@@ -222,7 +225,8 @@ def _prose_shape(text: str) -> int | None:
     t = text.strip()
     if ": " not in t and _DETACHED_COLON.search(t):
         return 0
-    if _ELLIPSIS_PAUSE.search(t):
+    # The spring and the stop share the last line: `.` never crosses a newline.
+    if t.endswith((".", "!", "?")) and _ELLIPSIS_PAUSE.search(t, t.rfind("\n") + 1):
         return 0
     if _TRAILING_TRUNCATION.match(t) and not _STRUCTURAL_SEPARATOR.search(t[:-4]):
         return 0

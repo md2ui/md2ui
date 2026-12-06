@@ -9,8 +9,10 @@ which applies ordered prose-detection rules before falling back to cap uniformit
 Run with: uv run python tests/grouper_split_criteria_tests.py
 """
 
+import importlib
 import re
 
+from md2ui.pipeline import grouper_split_criteria
 from md2ui.pipeline.grouper_split_criteria import (
     Criterion,
     SplitCriteria,
@@ -354,6 +356,46 @@ def test_the_prose_shapes_answer_first():
         assert _key_value_rule(other) != 0, other
 
 
+class _CountedPattern:
+    """A compiled pattern that adds up the characters each search may examine.
+
+    From every start position the engine reads at most the pattern's widest
+    match, so a search costs at most (characters searched) × (that width). An
+    unbounded tail such as ``.*`` has no width short of the rest of the text.
+    """
+
+    def __init__(self, pattern: re.Pattern[str]) -> None:
+        self.pattern = pattern
+        # re's own parser, the one that compiles the pattern, knows its width.
+        parser = importlib.import_module("re._parser")
+        self.widest: int = parser.parse(pattern.pattern).getwidth()[1]
+        self.examined = 0
+
+    def search(self, text: str, pos: int = 0) -> re.Match[str] | None:
+        rest = len(text) - pos
+        self.examined += rest * min(self.widest, rest)
+        return self.pattern.search(text, pos)
+
+
+def test_a_line_of_springs_is_read_once_for_a_pause():
+    """A line of row-labelled links holds a spring in every label. Asking
+    whether it is a pause reads it in linear time: a pattern ending in
+    ``.*[.!?]$`` ran from every spring to the line's end and back, so a line of
+    k springs cost k times its length (finding many-links-on-a-line, 2026-12-06).
+    """
+    line = " ".join(f"[a ... b{i}](https://e.x/{i})" for i in range(1600))
+    real = grouper_split_criteria._ELLIPSIS_PAUSE
+    counted = _CountedPattern(real)
+    grouper_split_criteria._ELLIPSIS_PAUSE = counted  # pyright: ignore[reportAttributeAccessIssue]
+    try:
+        assert grouper_split_criteria._prose_shape(line) is None
+        paused = line + " he paused ... and went on."
+        assert grouper_split_criteria._prose_shape(paused) == 0
+    finally:
+        grouper_split_criteria._ELLIPSIS_PAUSE = real
+    assert counted.examined <= 8 * 2 * len(line), counted.examined
+
+
 def test_a_struck_key_is_a_key_value():
     assert _key_value_rule("~~KeyStrikethrough:~~ value") == 1
 
@@ -378,6 +420,7 @@ TESTS = [
     test_an_unanswered_key_value_is_structured,
     test_key_value_rules_answer_first,
     test_the_prose_shapes_answer_first,
+    test_a_line_of_springs_is_read_once_for_a_pause,
     test_a_struck_key_is_a_key_value,
     test_element_criterion_reads_regular_text_evidence,
     test_applicable_answers_key_value_by_its_rules,
