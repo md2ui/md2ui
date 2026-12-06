@@ -13,6 +13,7 @@ import importlib
 import re
 
 from md2ui.pipeline import grouper_split_criteria
+from md2ui.pipeline.grouper_element_splits import _has_regular_text
 from md2ui.pipeline.grouper_split_criteria import (
     Criterion,
     SplitCriteria,
@@ -396,6 +397,36 @@ def test_a_line_of_springs_is_read_once_for_a_pause():
     assert counted.examined <= 8 * 2 * len(line), counted.examined
 
 
+class _CopyCountingText(str):
+    """A text that counts the characters copied out of it, and out of every
+    text copied or joined from it."""
+
+    copied = 0
+
+    def __getitem__(self, key):
+        part = _CopyCountingText(str.__getitem__(self, key))
+        _CopyCountingText.copied += len(part)
+        return part
+
+    def __add__(self, other):
+        joined = _CopyCountingText(str.__add__(self, other))
+        _CopyCountingText.copied += len(joined)
+        return joined
+
+
+def test_regular_text_is_read_in_linear_characters():
+    """Whether a line of links holds regular text is read from the gaps between
+    them in place: cutting each link out of a copy of the line copied the line
+    once a link, so twice the links cost four times the characters (finding
+    many-links-on-a-line, 2026-12-06)."""
+    line = " ".join(f"[l{i}](https://e.x/{i})" for i in range(1600))
+    spans = [m.span() for m in re.finditer(r"\[[^\]]*\]\([^)]*\)", line)]
+    for text, regular in ((line, False), (line + " and more", True)):
+        _CopyCountingText.copied = 0
+        assert _has_regular_text(_CopyCountingText(text), spans) is regular
+        assert _CopyCountingText.copied <= 2 * len(text), _CopyCountingText.copied
+
+
 def test_a_struck_key_is_a_key_value():
     assert _key_value_rule("~~KeyStrikethrough:~~ value") == 1
 
@@ -423,6 +454,7 @@ TESTS = [
     test_a_line_of_springs_is_read_once_for_a_pause,
     test_a_struck_key_is_a_key_value,
     test_element_criterion_reads_regular_text_evidence,
+    test_regular_text_is_read_in_linear_characters,
     test_applicable_answers_key_value_by_its_rules,
     test_labelled_paragraph_is_prose,
     test_one_label_with_a_prose_value_still_pairs,

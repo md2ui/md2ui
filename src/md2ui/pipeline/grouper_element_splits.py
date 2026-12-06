@@ -87,11 +87,16 @@ def _has_regular_text(content: str, spans: list[tuple[int, int]]) -> bool:
     facing-edge test in :meth:`_split_elements`. That is the authoring
     control: run an element into your prose to keep it inline, separate it
     to make it a badge / chip / button.
+
+    The gaps between the spans are read in place: cutting each span out of a
+    copy cost a copy of the line per span, quadratic on a line of links.
     """
-    bare = content
-    for start, end in reversed(_merge_ranges(spans)):
-        bare = bare[:start] + bare[end:]
-    return bool(bare.strip())
+    pos = 0
+    for start, end in _merge_ranges(spans):
+        if content[pos:start].strip():
+            return True
+        pos = end
+    return bool(content[pos:].strip())
 
 
 def _element_applicable(content: str, spans: list[tuple[int, int]]) -> bool:
