@@ -17,6 +17,7 @@ inline splitting, and this module has no import from it.
 
 import re
 
+from md2ui.pipeline.bracket_matches import bracket_matches, image_openings
 from md2ui.pipeline.grouper_escapes import HARD_BREAK, resolve_escape
 from md2ui.pipeline.grouper_types import _LIST_MARKER_RE, ITEM_DIVIDER, NodeType
 from md2ui.pipeline.render_text import LINK_DESTINATION
@@ -278,12 +279,13 @@ def _split_blockquote(content: str):
 
 def _split_inline(
     content: str,
-    pattern: re.Pattern,
+    matches: list[re.Match[str]],
     label: str,
     unwrap: int = 0,
     protected: list[tuple[int, int]] | None = None,
 ):
-    """Generic inline splitter: split content by a regex pattern.
+    """Generic inline splitter: split content at *matches*, a pattern's
+    ``finditer`` over it.
 
     Matched segments get the given label; surrounding text gets 'text'.
     When *unwrap* > 0, that many characters are stripped from both ends of
@@ -294,21 +296,17 @@ def _split_inline(
     *protected* is a list of ``(start, end)`` ranges a match may not overlap
     — markup inside a code span is literal text, not markup. It only changes
     WHICH matches count; the assembly below is shared, so a protected split
-    and a plain one produce identically shaped output. Left unset, plain
-    ``pattern.split`` runs.
+    and a plain one produce identically shaped output.
 
     Time: O(C·P) with P protected ranges (P is tiny), Space: O(C).
     """
-    if protected:
-        parts, last = [], 0
-        for m in pattern.finditer(content):
-            if any(s < m.end() and m.start() < e for s, e in protected):
-                continue
-            parts.extend([content[last : m.start()], m.group(0)])
-            last = m.end()
-        parts.append(content[last:])
-    else:
-        parts = pattern.split(content)
+    parts, last = [], 0
+    for m in matches:
+        if protected and any(s < m.end() and m.start() < e for s, e in protected):
+            continue
+        parts.extend([content[last : m.start()], m.group(0)])
+        last = m.end()
+    parts.append(content[last:])
     # Also the "every match was protected" exit: nothing to split on.
     if len(parts) == 1:
         return None
@@ -339,10 +337,14 @@ def _split_images(content: str):
     that peel uses, so both agree on where a code span starts and ends without
     depending on the two staying adjacent.
 
+    The pictures are found once per closing bracket (``bracket_matches``):
+    searched whole, a line of unclosed ``![`` ran each one to the line's end.
+
     Time: O(C), Space: O(C).
     """
     code = [m.span() for m in INLINE_CODE_RE.finditer(content)]
-    return _split_inline(content, _PICTURE_RE, NodeType.IMAGE, protected=code or None)
+    pictures = bracket_matches(_PICTURE_RE, content, image_openings)
+    return _split_inline(content, pictures, NodeType.IMAGE, protected=code or None)
 
 
 # The whole-line BREAK spellings, each given its own job. All are whole-line
