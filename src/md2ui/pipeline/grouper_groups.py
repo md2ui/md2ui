@@ -46,6 +46,12 @@ _HEADING_LINE_RE = re.compile(r"^(#{1,6})\s", re.M)
 # to the rest of the pipeline and to an embedding caller: grouping 64 levels
 # needs a recursion limit of about 320, of Python's 1,000. Past it a `[` line
 # and the `]` that closes it are written text, so the document always groups.
+#
+# An accepted cost, not a defect (owner, 2026-12-06): each level still walks
+# the body it holds, so grouping a document nested to the cap costs at most
+# about 3x grouping the same text flat (0.48 s against 0.17 s on a 25 KB probe
+# of 64 groups holding link cards). It is a multiplier on size, not a ceiling,
+# and only nesting past the 2 levels real documents use pays it.
 _MAX_GROUP_DEPTH = 64
 
 
