@@ -1,10 +1,11 @@
 """``finditer`` for a bracket pattern, each start tried once per closing bracket.
 
 A bracket pattern is one whose every match opens with a label ``[^\\]]*`` after
-its ``[``: an image ``![alt](src)``, a linked picture ``[![alt](src)](url)``.
-Searched whole, the regex engine tries every start, and from each one the label
-runs to the next ``]`` — or to the end of the text when none comes. A line of
-*n* unclosed ``![`` therefore cost *n* times its length.
+its ``[``: a link ``[label](url)``, an image ``![alt](src)``, a linked picture
+``[![alt](src)](url)``. Searched whole, the regex engine tries every start, and
+from each one the label runs to the next ``]`` — or to the end of the text when
+none comes. A line of *n* unclosed ``[`` or ``![`` therefore cost *n* times its
+length.
 
 The label cannot hold a ``]``, so it closes at the first ``]`` after its ``[``
 and cannot close anywhere shorter; what follows depends on that ``]`` alone.
@@ -20,6 +21,12 @@ from collections.abc import Callable, Sequence
 # Where a match may start, given the ``[`` that opens its label: each start with
 # its shape, leftmost first. Two shapes differ in what stands before the label.
 Openings = Callable[[str, int], Sequence[tuple[int, int]]]
+
+
+def link_openings(text: str, label: int) -> Sequence[tuple[int, int]]:
+    """A link's label opens at its ``[``, unless an image's ``!`` stands before
+    it (the pattern's ``(?<!!)``)."""
+    return () if label >= 1 and text[label - 1] == "!" else ((label, 0),)
 
 
 def image_openings(text: str, label: int) -> Sequence[tuple[int, int]]:

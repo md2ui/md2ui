@@ -19,6 +19,11 @@ import re
 
 from md2ui.pipeline import grouper_block_splits
 from md2ui.pipeline.bracket_matches import bracket_matches, image_openings
+from md2ui.pipeline.data_point_detector import (
+    _BRACKET_OPENINGS,
+    DataPointDetector,
+    DataPointType,
+)
 from md2ui.pipeline.grouper_types import NodeType
 
 
@@ -30,8 +35,9 @@ class _CountedPattern:
     ``match`` tries the one start it is given.
     """
 
-    def __init__(self, pattern: re.Pattern[str]) -> None:
-        self.pattern = pattern
+    def __init__(self, regex: re.Pattern[str]) -> None:
+        self.regex = regex
+        self.pattern, self.flags = regex.pattern, regex.flags  # for the guards
         self.read = 0
 
     def _charge(self, text: str, start: int) -> None:
@@ -45,15 +51,15 @@ class _CountedPattern:
 
     def match(self, text: str, pos: int = 0) -> re.Match[str] | None:
         self._charge(text, pos)
-        return self.pattern.match(text, pos)
+        return self.regex.match(text, pos)
 
     def split(self, text: str) -> list[str]:
         self._charge_all(text)
-        return self.pattern.split(text)
+        return self.regex.split(text)
 
     def finditer(self, text: str, pos: int = 0):
         self._charge_all(text, pos)
-        return self.pattern.finditer(text, pos)
+        return self.regex.finditer(text, pos)
 
 
 def _split_images_counted(content: str):
@@ -85,10 +91,41 @@ def test_closed_images_between_unclosed_ones_are_still_cut():
     assert read <= 2 * len(line), read
 
 
+def _detected_counted(text: str):
+    """The pipeline's detection of *text*, its LINK and IMAGE patterns counted."""
+    detector = DataPointDetector()
+    counted: list[_CountedPattern] = []
+    entries = []
+    for regex, kind, parse in detector._pipeline_patterns:
+        if kind in (DataPointType.LINK, DataPointType.IMAGE):
+            counted.append(_CountedPattern(regex))
+            regex = counted[-1]
+        entries.append((regex, kind, parse))
+    detector._pipeline_patterns = entries
+    found = [(p["type"], p["matched"]) for p in detector.detect_pipeline(text)]
+    return found, sum(c.read for c in counted)
+
+
+def test_a_line_of_unclosed_links_detects_in_one_reading():
+    """2,000 unclosed ``[`` or ``![`` before one ``]``: the guard that skips a
+    pattern when the text holds no ``]`` cannot help, and the labels still read
+    the line about once each (finding detector-link-pattern-quadratic-past-its-
+    guard, 2026-12-06)."""
+    for line in ("[a " * 2000 + "] (u)", "![a " * 2000 + "] (u)"):
+        found, read = _detected_counted(line)
+        assert found == [], found[:3]
+        assert read <= 4 * len(line), (line[:12], read)
+    line = "[a " * 2000 + "](u)"
+    found, read = _detected_counted(line)
+    assert found == [(DataPointType.LINK, line)], found[:3]
+    assert read <= 4 * len(line), read
+
+
 def test_the_matches_are_finditers():
     """Every start the engine would match is tried, leftmost first, so the
     driver's matches are ``finditer``'s, spans and all."""
     picture = grouper_block_splits._PICTURE_RE
+    detector = DataPointDetector()
     for text in (
         "",
         "no brackets",
@@ -98,14 +135,22 @@ def test_the_matches_are_finditers():
         "![x] ![y](z) [!](a) !![b](c) [![![d](e)](f)",
         '![a\n](b) ![c `d` ](e "t") ![](<a b>)',
         "![a] (b) ![c]] ![d](e)",
+        "[a [b](c) ![d](e) [f] [g](h)",
+        "[a] (b) [c [d] e](f) !![g](h)",
     ):
         got = [m.span() for m in bracket_matches(picture, text, image_openings)]
         assert got == [m.span() for m in picture.finditer(text)], text
+        for regex, kind, _ in detector.patterns:  # the LINK and IMAGE patterns
+            openings = _BRACKET_OPENINGS.get(kind)
+            if openings is not None:
+                got = [m.span() for m in bracket_matches(regex, text, openings)]
+                assert got == [m.span() for m in regex.finditer(text)], text
 
 
 TESTS = [
     test_a_line_of_unclosed_images_splits_in_one_reading,
     test_closed_images_between_unclosed_ones_are_still_cut,
+    test_a_line_of_unclosed_links_detects_in_one_reading,
     test_the_matches_are_finditers,
 ]
 

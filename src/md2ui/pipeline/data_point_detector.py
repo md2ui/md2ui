@@ -41,6 +41,11 @@ from md2ui.pipeline.detector_scope import _PIPELINE_TYPES
 from md2ui.pipeline.render_text import LINK_DESTINATION
 from md2ui.pipeline.detector_signs import take_sign
 from md2ui.pipeline.detector_guards import PatternGuards
+from md2ui.pipeline.bracket_matches import (
+    bracket_matches,
+    image_openings,
+    link_openings,
+)
 from md2ui.pipeline.detector_parsers import (
     emoji_to_text,
     _guard_value,
@@ -131,6 +136,14 @@ _TIME_TAIL = (
     rf"(?:\d{{1,2}}:\d{{2}}(?::\d{{2}})?\s*(?:{_AMPM})?"
     rf"|(?:1[0-2]|0?[1-9])\s*(?:{_AMPM}))"
 )
+
+
+# The bracket patterns, by type: every LINK and IMAGE match opens with a label
+# `[^\]]*` at one of these starts, so `bracket_matches` finds them (see there).
+_BRACKET_OPENINGS = {
+    DataPointType.LINK: link_openings,
+    DataPointType.IMAGE: image_openings,
+}
 
 
 class DataPointDetector:
@@ -1058,7 +1071,12 @@ class DataPointDetector:
             held = self._guards[id(patterns)] = (patterns, PatternGuards(patterns))
         results = []
         for regex, data_type, parser in held[1].live(scan):
-            for match in regex.finditer(scan):
+            openings = _BRACKET_OPENINGS.get(data_type)
+            if openings is None:
+                matches = regex.finditer(scan)
+            else:  # a label tried from every `[` read on to its `]`: quadratic
+                matches = bracket_matches(regex, scan, openings)
+            for match in matches:
                 # Trim whitespace the pattern happened to swallow, and move the
                 # span with it. Several patterns end in `\s*(?:...)?` and so
                 # match `'4 hours '`, `'750/1800 '`, `'+$3.25 '`; one trim here
