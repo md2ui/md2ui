@@ -24,6 +24,7 @@ from md2ui.pipeline.grouper_display_vocab import (
     _dp_kind,
     _dp_scalar,
     _dp_unit,
+    _ratio_ends,
     _subtree_dps,
     _subtree_text,
 )
@@ -138,16 +139,19 @@ def _try_leaf_display(node: "MarkdownGroupNode", star_context: bool) -> None:
             }
             return
         # Bare `4/8`.
-        if (
-            kind == "ratio"
+        ends = (
+            _ratio_ends(v)
+            if kind == "ratio"
             and not star_context
             and isinstance(v, dict)
             and v.get("format") == "slash"
-        ):
+            else None
+        )
+        if ends:
             node.datapoint_display = "ratio_bar"
             node.datapoint_payload = {
-                "value": float(v["left"]),
-                "max": float(v["right"]),
+                "value": ends[0],
+                "max": ends[1],
                 "text": _bare_content(node.content),
             }
             return
@@ -279,11 +283,7 @@ def _try_kv_display(node: "MarkdownGroupNode") -> None:
             and isinstance(v, dict)
             and v.get("format") == "slash"
         )
-        ends = (
-            (float(v["left"]), float(v["right"]))
-            if ratio and isinstance(v, dict)
-            else None
-        )
+        ends = _ratio_ends(v) if ratio and isinstance(v, dict) else None
         # `Disk (GB): 61/128` — the key declares the unit, as a chart's does:
         # drawn as `Disk: 61/128 GB` is, the key above and the unit in the ring.
         shown = declared_unit(_subtree_text(key)) if ratio else None

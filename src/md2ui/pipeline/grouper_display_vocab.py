@@ -30,10 +30,24 @@ def _dp_scalar(dp: dict) -> float | None:
             return None
     if v is None:
         return None
+    return _as_float(v)
+
+
+def _as_float(x) -> float | None:
+    """*x* as a float, or None when it has none. Decimal/int/float/str all
+    coerce; an ``int`` past float's range (a 310-digit run, still one NUMBER
+    or one ratio end to the detector) raises ``OverflowError``, and no display
+    can draw it, so it stays text. A ``Decimal`` that large gives ``inf``."""
     try:
-        return float(v)  # Decimal/int/float/str all coerce
-    except (TypeError, ValueError):
+        return float(x)
+    except (TypeError, ValueError, OverflowError):
         return None
+
+
+def _ratio_ends(v: dict) -> tuple[float, float] | None:
+    """A slash ratio's two ends as floats, or None when either has none."""
+    left, right = _as_float(v["left"]), _as_float(v["right"])
+    return None if left is None or right is None else (left, right)
 
 
 def _dp_unit(dp: dict) -> str | None:

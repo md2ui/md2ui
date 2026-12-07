@@ -140,6 +140,28 @@ def test_a_grade_beside_a_one_word_cell_is_not_a_unit_ratio():
     assert not _displays(ast, "unit_ratio"), _all_displays(ast)
 
 
+# An int past float's range (about 1.8e308): still one ratio end or NUMBER to
+# the detector, but `float()` raises OverflowError on it, which once escaped
+# the display pass and took the document down. No display draws it.
+_PAST_FLOAT = "1" * 310
+
+
+def test_a_ratio_past_float_range_draws_no_bar():
+    ast = _grouped(f"{_PAST_FLOAT}/2")
+    assert not _all_displays(ast), _all_displays(ast)
+
+
+def test_a_key_value_ratio_past_float_range_draws_no_ring():
+    ast = _grouped(f"Ratio: {_PAST_FLOAT}/3")
+    assert not _all_displays(ast), _all_displays(ast)
+
+
+def test_a_value_past_float_range_after_a_slash_draws_no_unit_ratio():
+    # The `75/100g` path reads both sides' scalars; the NUMBER has none.
+    ast = _grouped(f"1/2/{_PAST_FLOAT}")
+    assert not _displays(ast, "unit_ratio"), _all_displays(ast)
+
+
 def test_unit_ratio_pair():
     ast = _processed("750/1800 Kcal")
     units = _displays(ast, "unit_ratio")
@@ -469,6 +491,9 @@ TESTS = [
     test_unit_ratio_leaf_trailing_word,
     test_a_grade_with_a_one_word_rest_is_not_a_unit_ratio,
     test_a_grade_beside_a_one_word_cell_is_not_a_unit_ratio,
+    test_a_ratio_past_float_range_draws_no_bar,
+    test_a_key_value_ratio_past_float_range_draws_no_ring,
+    test_a_value_past_float_range_after_a_slash_draws_no_unit_ratio,
     test_unit_ratio_pair,
     test_annotate_only_score_still_draws_its_unit_ratio,
     test_unit_ratio_slash_quantity,
