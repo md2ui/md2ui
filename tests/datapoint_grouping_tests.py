@@ -10,6 +10,7 @@ round-trip of the four fields.
 Run with: uv run tests/datapoint_grouping_tests.py
 """
 
+from md2ui import session
 from md2ui.pipeline.grouper_display_vocab import _subtree_text
 from md2ui.pipeline.data_point_detector import DataPointDetector, DataPointType
 from md2ui.pipeline.markdown_grouper import (
@@ -117,6 +118,26 @@ def test_unit_ratio_leaf_trailing_word():
     assert len(units) == 1, [n.content for n in _all_displays(ast)]
     p = units[0].datapoint_payload
     assert p == {"value": 25.0, "max": 100.0, "unit": "progress"}, p
+
+
+def _grouped(text: str) -> MarkdownGroupNode:
+    """Through the real pipeline, split criteria included."""
+    ast = session.group_markdown(text, session.load_grouping_kit())
+    assert ast is not None
+    return ast
+
+
+def test_a_grade_with_a_one_word_rest_is_not_a_unit_ratio():
+    # A letter grade is a SCORE with no max; the `25/100 progress` display
+    # once read its `score` anyway, and the KeyError took the document down.
+    ast = _grouped("Grade B+")
+    assert not _displays(ast, "unit_ratio"), _all_displays(ast)
+
+
+def test_a_grade_beside_a_one_word_cell_is_not_a_unit_ratio():
+    # The same, where the word sits in its own cell (`750/1800` + `Kcal`).
+    ast = _grouped("Grade A | done")
+    assert not _displays(ast, "unit_ratio"), _all_displays(ast)
 
 
 def test_unit_ratio_pair():
@@ -446,6 +467,8 @@ TESTS = [
     test_score_with_stars_label_excluded,
     test_the_of_family_is_gone,
     test_unit_ratio_leaf_trailing_word,
+    test_a_grade_with_a_one_word_rest_is_not_a_unit_ratio,
+    test_a_grade_beside_a_one_word_cell_is_not_a_unit_ratio,
     test_unit_ratio_pair,
     test_annotate_only_score_still_draws_its_unit_ratio,
     test_unit_ratio_slash_quantity,

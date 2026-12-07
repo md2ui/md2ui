@@ -152,10 +152,12 @@ def _try_leaf_display(node: "MarkdownGroupNode", star_context: bool) -> None:
             }
             return
     # `25/100 progress` — one SCORE fraction, remainder exactly one word.
+    # Only a fraction has a max: a letter grade (`Grade B+`) is a SCORE too,
+    # and stays text.
     if len(node.data_points) == 1 and not star_context:
         dp = node.data_points[0]
         v = dp.get("value")
-        if _dp_kind(dp) == "score" and isinstance(v, dict):
+        if _dp_kind(dp) == "score" and isinstance(v, dict) and "max" in v:
             label = str(v.get("label") or "")
             if label.lower() in _STAR_SCORE_LABELS:
                 return
@@ -237,8 +239,11 @@ def _try_container_display(node: "MarkdownGroupNode", star_context: bool) -> Non
         and _dp_kind(leaf_dps[0]) == "score"
     ):
         v = leaf_dps[0].get("value")
-        if isinstance(v, dict) and str(v.get("label") or "").lower() not in (
-            _STAR_SCORE_LABELS
+        # A letter grade is a SCORE with no max (`Grade A | done`): text.
+        if (
+            isinstance(v, dict)
+            and "max" in v
+            and str(v.get("label") or "").lower() not in _STAR_SCORE_LABELS
         ):
             node.datapoint_display = "unit_ratio"
             node.datapoint_payload = {
