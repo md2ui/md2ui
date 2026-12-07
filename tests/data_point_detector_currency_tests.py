@@ -7,6 +7,7 @@ the ``$``), and ``$19,357.500`` / ``$19,357.123`` keep every decimal.
 Run with: uv run python tests/data_point_detector_currency_tests.py
 """
 
+from md2ui import session
 from md2ui.pipeline.data_point_detector import DataPointDetector, DataPointType
 from md2ui.pipeline.markdown_grouper import MarkdownGrouper, NodeType
 
@@ -368,6 +369,31 @@ def test_trailing_symbol_dotted_non_amount_groups():
     print("  ✓  integration: dotted non-amounts before € group without error")
 
 
+def _assert_two_points_not_an_amount(text: str) -> None:
+    # The separator read as the decimal point (the rightmost) appears twice:
+    # no grouping rule reads that, so nothing is a CURRENCY and the line still
+    # groups. It once raised decimal.InvalidOperation out of the detector and
+    # took the whole document down with it.
+    found = [r for r in _detect(text) if r["type"] == DataPointType.CURRENCY]
+    assert not found, f"{text!r}: read as CURRENCY: {found}"
+    assert session.group_markdown(f"Total: {text}", session.load_grouping_kit())
+
+
+def test_trailing_symbol_two_dot_points_is_not_an_amount():
+    _assert_two_points_not_an_amount("1,2.3.4$")
+    print("  ✓  trailing symbol: '1,2.3.4$' (two '.' points) → no CURRENCY, groups")
+
+
+def test_trailing_symbol_two_comma_points_is_not_an_amount():
+    _assert_two_points_not_an_amount("1.2,3,4€")
+    print("  ✓  trailing symbol: '1.2,3,4€' (two ',' points) → no CURRENCY, groups")
+
+
+def test_trailing_symbol_reported_malformed_amount_is_not_an_amount():
+    _assert_two_points_not_an_amount("12.501,2341,234$")
+    print("  ✓  trailing symbol: '12.501,2341,234$' → no CURRENCY, groups")
+
+
 def test_line20_grouper_styled_currency_round_trip():
     # The test-isolated-1.md / tests-text-styles.md line 20:
     # the unseparated run stays one text leaf; both exact spans remain annotated.
@@ -555,6 +581,9 @@ TESTS = [
     test_trailing_symbol_dotted_version_is_not_an_amount,
     test_trailing_symbol_dot_thousands,
     test_trailing_symbol_dotted_non_amount_groups,
+    test_trailing_symbol_two_dot_points_is_not_an_amount,
+    test_trailing_symbol_two_comma_points_is_not_an_amount,
+    test_trailing_symbol_reported_malformed_amount_is_not_an_amount,
     test_line20_grouper_styled_currency_round_trip,
     test_quantity_with_thousands_units,
     test_quantity_with_thousands_kg,
