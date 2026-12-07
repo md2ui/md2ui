@@ -543,11 +543,9 @@ def _normalize_amount(num: str) -> Decimal:
     treated as a decimal point; a repeated '.' can only be a thousands
     separator, so every group after the first must be three digits.
 
-    Anything else ('25.12.2021', '1.2.3', and a decimal point written twice
-    beside the other separator: '1,2.3.4', '12.501,2341,234') is not an
-    amount, and says so with ``ValueError`` — the detector's signal for "not
-    this type". ``Decimal`` would raise ``InvalidOperation`` instead, which
-    the detector does not catch, and the whole document would fail to group.
+    Anything else ('25.12.2021', '1.2.3', a point written twice: '1,2.3.4')
+    is not an amount, and says so with ``ValueError`` — the detector's signal
+    for "not this type" (``Decimal``'s ``InvalidOperation`` is not caught).
     """
     if "." in num and "," in num:
         point = "." if num.rfind(".") > num.rfind(",") else ","

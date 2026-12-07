@@ -43,7 +43,9 @@ src/md2ui/pipeline/data_point_detector.py = 1190
 # precedent: a budget is a prompt, not a verdict.
 # 2026-11-24: 1653 -> 1355, the guard types nothing reads (phone, email, url,
 # version, quarter, date range, dimension, range, time) build no value.
-src/md2ui/pipeline/detector_parsers.py = 1346
+# 2026-12-06: 1346 -> 1350, `_normalize_amount` rejects a decimal point written
+# twice (`1,2.3.4$`) instead of raising InvalidOperation out of the detector.
+src/md2ui/pipeline/detector_parsers.py = 1350
 # detector_vocabulary.py: month names, currencies, units, signs, the date-chip join,
 # emoji ranges. Under the default; listed so a reader sees the third layer beside
 # the other two.
