@@ -22,6 +22,131 @@ The design comes from patterns observed in real LLM answers, from UI design samp
 several Gestalt principles, not from a spec: "what should this do?" is answered by looking at
 documents and designs.
 
+## What it looks like
+
+Every image below is `md2ui render` output from a Markdown file and a `THEME.md` in
+[`data/markdown/tests-render/`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render).
+There is no HTML, CSS or layout code behind any of them. The Markdown says what the content is;
+md2ui decides the cards, the grid and the controls, and the theme decides how they look.
+
+Each sample's command downloads its two files into a temporary folder and opens them in the
+md2ui window; nothing is installed. Use `md2ui render content.md` in place of
+`md2ui-app content.md` to write a PNG instead.
+
+### One document, two widths
+
+md2ui lays the page out again for each width. At 767 px the transactions move under the
+dashboard; at 1280 px they become a column beside it. Resize the window to see it.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/banking-dashboard-two-widths.webp" alt="The same banking dashboard rendered at 767 px and at 1280 px">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/banking-financial/figma-ai-generated-banking-dashboard/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`banking-financial/figma-ai-generated-banking-dashboard`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/banking-financial/figma-ai-generated-banking-dashboard)
+
+### Task controls
+
+The To do widget, with its checkboxes, chip and `+` action, comes from an ordinary task list:
+
+```md
+`To do` ... *[➕](/add)*
+
+- [ ] Schedule call
+- [ ] Reply to emails
+- [ ] Revise timeline
+```
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/tasks.webp" alt="Phone widgets: a day agenda, a to-do list with checkboxes, weather and a transit countdown">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/home-dashboards/whipsaw-phone-os/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`home-dashboards/whipsaw-phone-os`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/home-dashboards/whipsaw-phone-os)
+
+### Charts
+
+A bar chart with a dollar scale and an area chart, both written as values in the text.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/charts.webp" alt="A bar chart with a dollar scale and an area chart" width="480">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/banking-financial/unknown-author-transactions-dashboard/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`banking-financial/unknown-author-transactions-dashboard`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/banking-financial/unknown-author-transactions-dashboard)
+
+### Sparklines
+
+A stock list with a sparkline and a change badge on every row.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/sparklines.webp" alt="A dark stock list with sparklines and change badges" width="480">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/banking-financial/apple-stocks/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`banking-financial/apple-stocks`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/banking-financial/apple-stocks)
+
+### Image cards
+
+Photo cards with badges, overlay buttons and carousel controls.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/image-cards.webp" alt="Listing cards with photos, badges and favourite buttons">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/catalogs/airbnb/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`catalogs/airbnb`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/catalogs/airbnb)
+
+### Panels over an image
+
+Translucent panels over a full-page background image.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/glass.webp" alt="Weather panels over a photo background" width="480">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/weather/apple-weather/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`weather/apple-weather`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/weather/apple-weather)
+
+### Widget board
+
+Toggles, rings, progress bars and month calendars, packed into one board.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/widgets.webp" alt="A board of widgets with toggles, rings, progress bars and calendars">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/home-dashboards/kawsar-ahmed-macos-custom-widget/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`home-dashboards/kawsar-ahmed-macos-custom-widget`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/home-dashboards/kawsar-ahmed-macos-custom-widget)
+
+### A look set by the theme
+
+Thick borders and hard offset shadows. The look comes from `THEME.md`, not from the
+Markdown.
+
+<img src="https://raw.githubusercontent.com/md2ui/md2ui/main/assets/images/readme/brutalism.webp" alt="A brutalist page with thick borders and hard offset shadows">
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO "https://raw.githubusercontent.com/md2ui/md2ui/main/data/markdown/tests-render/landing-pages/superdesign-brutalism/{content,THEME}.md" \
+  && uvx --from git+https://github.com/md2ui/md2ui md2ui-app content.md
+```
+
+Source: [`landing-pages/superdesign-brutalism`](https://github.com/md2ui/md2ui/tree/main/data/markdown/tests-render/landing-pages/superdesign-brutalism)
+
 ## Install
 
 md2ui needs Python 3.13 or later. It depends on `skia-python` and `glfw`, and is tested on
