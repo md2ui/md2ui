@@ -438,10 +438,9 @@ ___[OK action](/x)___ ___[Accept action](/x)___ ___[Approve action](/x)___
 
 **Plain text links**
 
-"[About](/about)" • "[Careers](/careers)" • "[Press](/press)" • "[Blog](/blog)" • "[Help](/help)" • "[Contact](/contact)"
+"[About](/about)" | "[Careers](/careers)" | "[Press](/press)" | "[Blog](/blog)" | "[Help](/help)" | "[Contact](/contact)"
 
 
----
 
 ## Chips
 
@@ -773,7 +772,6 @@ _Image credit\: [Luca Bravo](https://unsplash.com/@lucabravo)\, Unsplash [link](
 Photo by:
 "[Alex Sprun](https://unsplash.com/photos/man-in-black-button-up-shirt-ZHvM3XIOHoE)"
 
-___
 
 ...
 ## Text beside a picture
@@ -880,12 +878,16 @@ ___
 
 ---
 
+[
 ... "🔊" ...
 ... [65%] ...
 ... "🔈" ...
+]
 
+[
 ... Effects ...
 ... [[35%]](agent:set-effects?channel=music) ...
+]
 
 ___
 
