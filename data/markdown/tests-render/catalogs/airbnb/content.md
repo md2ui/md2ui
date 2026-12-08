@@ -27,8 +27,7 @@ _$5,522 MXN en total_ · _★ 4.88_
 ### 
 [
 ![
-... _[🤍](agent:save?id=3)_
-+++
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=3)_
 +++++
 ](https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800)
 **Departamento en Centro**
@@ -39,10 +38,7 @@ _$8,545 MXN en total_ · _★ 4.83_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=4)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=4)_
 +++++
 ](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800)
 **Condominio en Zazil Ha**
@@ -53,8 +49,7 @@ _$1,757 MXN en total_ · _★ 4.81_
 ### 
 [
 ![
-... _[🤍](agent:save?id=5)_
-+++
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=5)_
 +++++
 ](https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800)
 **Condominio en Playa del Carmen**
@@ -65,10 +60,7 @@ _$3,416 MXN en total_ · _★ 4.92_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=6)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=6)_
 +++++
 ](https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800)
 **Habitación en Centro**
@@ -79,8 +71,7 @@ _$1,419 MXN en total_ · _★ 5.0_
 ### 
 [
 ![
-... _[🤍](agent:save?id=7)_
-+++
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=7)_
 +++++
 ](https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800)
 **Departamento en Gonzalo Guerrero**
@@ -145,10 +136,7 @@ Espectáculos
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=8)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=8)_
 +++++
 ](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800)
 **Departamento en Costa Azul**
@@ -159,10 +147,7 @@ _$3,180 MXN en total_ · _★ 4.95_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=9)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=9)_
 +++++
 ](https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800)
 **Condominio en Playa Icacos**
@@ -173,10 +158,7 @@ _$2,764 MXN en total_ · _★ 4.89_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=10)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=10)_
 +++++
 ](https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800)
 **Casa en Las Brisas**
@@ -187,10 +169,7 @@ _$9,870 MXN en total_ · _★ 4.97_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=11)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=11)_
 +++++
 ](https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800)
 **Departamento en Punta Diamante**
@@ -201,10 +180,7 @@ _$4,215 MXN en total_ · _★ 4.90_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=12)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=12)_
 +++++
 ](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800)
 **Loft en Costera Miguel Alemán**
@@ -215,10 +191,7 @@ _$1,980 MXN en total_ · _★ 4.86_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=13)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=13)_
 +++++
 ](https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800)
 **Habitación en Acapulco Tradicional**
@@ -229,10 +202,7 @@ _$1,240 MXN en total_ · _★ 4.84_
 ### 
 [
 ![
-[
-... _[🤍](agent:save?id=14)_
-`Favorito entre huéspedes`
-]
+`Favorito entre huéspedes` ... _[🤍](agent:save?id=14)_
 +++++
 ](https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800)
 **Villa en Pichilingue**
