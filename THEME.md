@@ -938,7 +938,9 @@ Key spacing: 6
 ## Color Replacements
 <!-- Green and dark are one pair. On green, text takes the dark, and anything filled the
 green itself (a Primary emoji, a Primary chip, a green card inside a green one) turns
-dark: it then reads as a dark surface, below. A `####` outline turns dark. -->
+dark: it then reads as a dark surface, below. A `####` outline turns dark. The grey
+tint of a `###` card and of list and task rows turns white: on the green it read as a
+muddy green, and hid a task toggle's green "on" track. -->
 On background color: #00E700
 - Replacement: #26262B
 - Fill color: #00E700, Replacement: #26262B
@@ -946,6 +948,7 @@ On background color: #00E700
 - Fill color: #00E7001A, Replacement: #26262B1A
 - Stroke color: #00E700, Replacement: #26262B
 - Stroke color: #D8D5E1, Replacement: #26262B
+- Fill color: #47474714, Replacement: #FFFFFF
 
 <!-- A green chip on the green page: dark tint and outline (above), dark text. -->
 On background color: #26262B1A
